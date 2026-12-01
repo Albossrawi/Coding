@@ -1,0 +1,416 @@
+// =============================================================================
+// scrReports.OnVisible
+// Already included in screens/06_scrReports_Paste.yaml. Kept here for review and
+// for re-pasting into an existing screen.
+// =============================================================================
+UpdateContext({locActive: true, locShowLeave: false});
+If(
+    IsBlank(locInit),
+    UpdateContext(
+        {
+            locInit: true,
+            locKind: "Customer",
+            locMonthLabel: Index(MonthOptions, 2).Value,
+            locMonthKey: Index(MonthOptions, 2).key,
+            locMonthStart: Index(MonthOptions, 2).start,
+            locSender: "",
+            locRptCc: "",
+            locRptDep: "Alle depoter",
+            locBusy: false,
+            locLoaded: false,
+            locIncomplete: false,
+            locError: "",
+            locRptBusy: false,
+            locSendersBusy: false,
+            locSendersKey: "",
+            locSendersIncomplete: false,
+            locPrevBusy: false,
+            locPrevReady: false,
+            locPrevIncomplete: false,
+            locPending: false
+        }
+    )
+);
+If(
+    !locLoaded || IsBlank(locLastRefresh) ||
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    Select(rptBtnLoad)
+)
+
+// =============================================================================
+// rptBtnLoad.OnSelect — the screen's data loader (hidden button).
+// Called from OnVisible, the header refresh icon and rptTimer.OnTimerEnd.
+// =============================================================================
+If(
+    !locBusy,
+    UpdateContext({locBusy: true, locError: ""});
+    IfError(
+        ClearCollect(
+            colRptHist,
+            ForAll(
+                SortByColumns(
+                    Filter('DSV Report Requests', Created >= DateAdd(Today(), -90, TimeUnit.Days)),
+                    Created,
+                    SortOrder.Descending
+                ),
+                {
+                    id: ID,
+                    key: Title,
+                    kind: ReportKind.Value,
+                    sender: Coalesce(SenderName, ""),
+                    codes: Coalesce(CourierCode, ""),
+                    dep: Coalesce(DepotName, ""),
+                    month: MonthStart,
+                    st: RequestStatus.Value,
+                    url: Coalesce(ReportUrl, ""),
+                    msg: Coalesce(RequestMessage, ""),
+                    created: Created,
+                    by: 'Created By'.DisplayName
+                }
+            )
+        );
+        UpdateContext(
+            {
+                locPending: CountRows(Filter(colRptHist, st = "Queued" || st = "Processing")) > 0,
+                locIncomplete: CountRows(colRptHist) >= RowLimit,
+                locLoaded: true,
+                locLastRefresh: Now()
+            }
+        ),
+        UpdateContext({locError: FirstError.Message})
+    );
+    UpdateContext({locBusy: false})
+)
+
+// =============================================================================
+// rptBtnSendersLoad.OnSelect
+// =============================================================================
+// Distinct customers (Sender) for the selected month. On demand and cached per month, because it reads
+// one column for every delivery in the month (daily partitions).
+If(
+    !locSendersBusy,
+    UpdateContext({locSendersBusy: true});
+    With(
+        {
+            wFrom: locMonthStart,
+            wTo: DateAdd(DateAdd(locMonthStart, 1, TimeUnit.Months), -1, TimeUnit.Days)
+        },
+        IfError(
+            Clear(colRptSendRaw);
+            ForAll(
+                Sequence(DateDiff(wFrom, wTo, TimeUnit.Days) + 1, 0) As part,
+                With(
+                    {pA: DateAdd(wFrom, part.Value, TimeUnit.Days), pB: DateAdd(wFrom, part.Value + 1, TimeUnit.Days)},
+                    Collect(
+                        colRptSendRaw,
+                        AddColumns(ShowColumns(Filter('Master Deliveries', DeliveryDate >= pA && DeliveryDate < pB), Sender), pIdx, part.Value)
+                    )
+                )
+            );
+            ClearCollect(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), Sender), Value));
+            UpdateContext(
+                {
+                    locSendersKey: locMonthKey,
+                    locSendersIncomplete: CountRows(Filter(AddColumns(GroupBy(colRptSendRaw, pIdx, pRows), pN, CountRows(pRows)), pN >= RowLimit)) > 0
+                }
+            );
+            Clear(colRptSendRaw),
+            Notify("Kundelisten kunne ikke hentes: " & FirstError.Message, NotificationType.Error)
+        )
+    );
+    UpdateContext({locSendersBusy: false})
+)
+
+// =============================================================================
+// rptBtnPreview.OnSelect
+// =============================================================================
+// Indicative preview. The PDF itself is calculated by the backend flow directly from SharePoint.
+If(
+    !locPrevBusy,
+    UpdateContext({locPrevBusy: true, locPrevReady: false});
+    With(
+        {
+            wFrom: locMonthStart,
+            wTo: With(
+                {mEnd: DateAdd(DateAdd(locMonthStart, 1, TimeUnit.Months), -1, TimeUnit.Days)},
+                If(mEnd < Today(), mEnd, Today())
+            )
+        },
+        IfError(
+            If(
+                locKind = "Customer",
+                // Customer: only this sender's deliveries are read (server-side filter on Sender)
+                Clear(colRptPRaw);
+                ForAll(
+                    Sequence(Max(1, DateDiff(wFrom, wTo, TimeUnit.Days) + 1), 0) As part,
+                    With(
+                        {pA: DateAdd(wFrom, part.Value, TimeUnit.Days), pB: DateAdd(wFrom, part.Value + 1, TimeUnit.Days)},
+                        Collect(
+                            colRptPRaw,
+                            AddColumns(
+                                ShowColumns(
+                                    Filter('Master Deliveries', DeliveryDate >= pA && DeliveryDate < pB && Sender = locSender),
+                                    Depot, DeliveryStatus, SurveyStatus, SurveyRating
+                                ),
+                                pIdx, part.Value
+                            )
+                        )
+                    )
+                );
+                ClearCollect(
+                    colRptP,
+                    ForAll(
+                        Filter(colRptPRaw, locRptDep = "Alle depoter" || Depot.Value = locRptDep),
+                        With(
+                            {
+                                isDone: DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered",
+                                okRating: SurveyStatus.Value = "Received" && !IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5
+                            },
+                            {
+                                dep: Coalesce(Depot.Value, "Ukendt"),
+                                tot: 1,
+                                comp: If(isDone, 1, 0),
+                                pend: If(isDone, 0, 1),
+                                rated: If(isDone && okRating, 1, 0),
+                                rsum: If(isDone && okRating, SurveyRating, 0),
+                                r1: If(isDone && okRating && SurveyRating < 1.5, 1, 0),
+                                r2: If(isDone && okRating && SurveyRating >= 1.5 && SurveyRating < 2.5, 1, 0),
+                                r3: If(isDone && okRating && SurveyRating >= 2.5 && SurveyRating < 3.5, 1, 0),
+                                r4: If(isDone && okRating && SurveyRating >= 3.5 && SurveyRating < 4.5, 1, 0),
+                                r5: If(isDone && okRating && SurveyRating >= 4.5, 1, 0)
+                            }
+                        )
+                    )
+                );
+                UpdateContext({locPrevIncomplete: CountRows(Filter(AddColumns(GroupBy(colRptPRaw, pIdx, pRows), pN, CountRows(pRows)), pN >= RowLimit)) > 0}),
+                // Courier / Internal: from the aggregate list
+                Clear(colRptStRaw);
+                ForAll(
+                    Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                    With(
+                        {
+                            pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                            pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                        },
+                        Collect(
+                            colRptStRaw,
+                            AddColumns(
+                                ShowColumns(
+                                    Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                    StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                                ),
+                                pIdx, part.Value
+                            )
+                        )
+                    )
+                );
+                ClearCollect(colRptStMeta, AddColumns(GroupBy(colRptStRaw, pIdx, pRows), pN, CountRows(pRows)));
+                ClearCollect(
+                    colRptSt,
+                    ForAll(
+                        colRptStRaw,
+                        {
+                            d: StatisticsDate,
+                            dep: Coalesce(Depot, "Ukendt"),
+                            cc: Lower(Trim(CourierCompany)),
+                            ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
+                            rt: Coalesce(Trim(RouteNumber), ""),
+                            typ: Coalesce(DeliveryType, "Unknown"),
+                            tot: Coalesce(TotalStops, 0),
+                            comp: Coalesce(CompletedStops, 0),
+                            pend: Coalesce(PendingStops, 0),
+                            fDel: Coalesce(FailedDeliveries, 0),
+                            fPick: Coalesce(FailedPickups, 0),
+                            unk: Coalesce(UnknownStatusStops, 0),
+                            resp: Coalesce(SurveyResponses, 0),
+                            rated: Coalesce(RatedResponses, 0),
+                            rsum: Coalesce(RatingSum, 0),
+                            r1: Coalesce(Rating1, 0),
+                            r2: Coalesce(Rating2, 0),
+                            r3: Coalesce(Rating3, 0),
+                            r4: Coalesce(Rating4, 0),
+                            r5: Coalesce(Rating5, 0),
+                            comm: Coalesce(CommentCount, 0),
+                            calc: LastCalculated
+                        }
+                    )
+                );
+                ClearCollect(
+                    colRptP,
+                    ShowColumns(
+                        Filter(
+                            colRptSt,
+                            (locRptDep = "Alle depoter" || dep = locRptDep) &&
+                            (locKind <> "Courier" || ccName = locRptCc)
+                        ),
+                        dep, tot, comp, pend, rated, rsum, r1, r2, r3, r4, r5
+                    )
+                );
+                UpdateContext({locPrevIncomplete: CountRows(Filter(colRptStMeta, pN >= RowLimit)) > 0})
+            );
+            ClearCollect(
+                colRptPDep,
+                SortByColumns(
+                    DropColumns(AddColumns(GroupBy(colRptP, dep, g), tt, Sum(g, tot), cp, Sum(g, comp), rn, Sum(g, rated), rs, Sum(g, rsum)), g),
+                    tt,
+                    SortOrder.Descending
+                )
+            );
+            ClearCollect(
+                colRptPDist,
+                {k: 5, n: Sum(colRptP, r5)},
+                {k: 4, n: Sum(colRptP, r4)},
+                {k: 3, n: Sum(colRptP, r3)},
+                {k: 2, n: Sum(colRptP, r2)},
+                {k: 1, n: Sum(colRptP, r1)}
+            );
+            UpdateContext(
+                {
+                    locPTot: Sum(colRptP, tot),
+                    locPComp: Sum(colRptP, comp),
+                    locPPend: Sum(colRptP, pend),
+                    locPRated: Sum(colRptP, rated),
+                    locPSum: Sum(colRptP, rsum),
+                    locPrevReady: true,
+                    locPrevScope: Switch(locKind, "Customer", locSender, "Courier", locRptCc, "Alle kunder og vognmænd") &
+                        " · " & locRptDep & " · " & locMonthLabel
+                }
+            ),
+            Notify("Forhåndsvisningen kunne ikke beregnes: " & FirstError.Message, NotificationType.Error)
+        )
+    );
+    UpdateContext({locPrevBusy: false})
+)
+
+// =============================================================================
+// rptBtnCreate.OnSelect
+// =============================================================================
+If(
+    locKind = "Customer" && IsBlank(locSender),
+    Notify("Vælg en kunde (afsender) før rapporten oprettes.", NotificationType.Warning),
+    locKind = "Courier" && IsBlank(If(locKind = "Courier", Concat(Filter(colCourierMap, name = locRptCc), code, ","), "")),
+    Notify("Vælg en vognmand før rapporten oprettes.", NotificationType.Warning),
+    If(
+        !locRptBusy,
+        UpdateContext({locRptBusy: true});
+        With(
+            {
+                rKind: locKind,
+                rSender: If(locKind = "Customer", locSender, ""),
+                rCodes: If(locKind = "Courier", Concat(Filter(colCourierMap, name = locRptCc), code, ","), ""),
+                rDepot: locRptDep,
+                rMonth: locMonthStart
+            },
+            IfError(
+                With(
+                    {
+                        rOpen: LookUp(
+                            'DSV Report Requests',
+                            ReportKind.Value = rKind && SenderName = rSender && CourierCode = rCodes &&
+                            DepotName = rDepot && MonthStart = rMonth &&
+                            (RequestStatus.Value = "Queued" || RequestStatus.Value = "Processing")
+                        )
+                    },
+                    If(
+                        !IsBlank(rOpen),
+                        Notify("Der findes allerede en igangværende anmodning for denne rapport (" & rOpen.Title & ").", NotificationType.Information),
+                        With(
+                            {
+                                rNew: Patch(
+                                    'DSV Report Requests',
+                                    Defaults('DSV Report Requests'),
+                                    {
+                                        Title: "RPT-" & Text(Now(), "yyyymmdd-hhmmss") & "-" & Left(Substitute(Text(GUID()), "-", ""), 8),
+                                        ReportKind: {Value: rKind},
+                                        SenderName: rSender,
+                                        CourierCode: rCodes,
+                                        DepotName: rDepot,
+                                        MonthStart: rMonth,
+                                        RequestStatus: {Value: "Queued"},
+                                        RequestMessage: "Anmodet fra Kunderapporter af " & varUserName
+                                    }
+                                )
+                            },
+                            If(
+                                IsBlank(rNew.ID),
+                                Notify("Anmodningen kunne ikke gemmes.", NotificationType.Error),
+                                Notify("Rapportanmodning " & rNew.Title & " er sat i kø. Følg status under Kunderapporter.", NotificationType.Success);
+                                Select(rptBtnLoad)
+                            )
+                        )
+                    )
+                ),
+                Notify("Rapportanmodningen mislykkedes: " & FirstError.Message, NotificationType.Error)
+            )
+        );
+        UpdateContext({locRptBusy: false})
+    )
+)
+
+// =============================================================================
+// rptHistOpen.OnSelect
+// =============================================================================
+If(
+    ThisItem.st = "Ready" && StartsWith(ThisItem.url, ReportsLibraryPrefix) && EndsWith(Lower(ThisItem.url), ".pdf"),
+    Launch(ThisItem.url),
+    Notify("Linket er afvist: PDF'en skal ligge i det godkendte bibliotek DSV Reports.", NotificationType.Error)
+)
+
+// =============================================================================
+// rptHistRetry.OnSelect
+// =============================================================================
+If(
+    !locRptBusy,
+    UpdateContext({locRptBusy: true});
+    With(
+        {
+            rKind: ThisItem.kind,
+            rSender: ThisItem.sender,
+            rCodes: ThisItem.codes,
+            rDepot: ThisItem.dep,
+            rMonth: ThisItem.month
+        },
+        IfError(
+            With(
+                {
+                    rOpen: LookUp(
+                        'DSV Report Requests',
+                        ReportKind.Value = rKind && SenderName = rSender && CourierCode = rCodes &&
+                        DepotName = rDepot && MonthStart = rMonth &&
+                        (RequestStatus.Value = "Queued" || RequestStatus.Value = "Processing")
+                    )
+                },
+                If(
+                    !IsBlank(rOpen),
+                    Notify("Der findes allerede en igangværende anmodning for denne rapport (" & rOpen.Title & ").", NotificationType.Information),
+                    With(
+                        {
+                            rNew: Patch(
+                                'DSV Report Requests',
+                                Defaults('DSV Report Requests'),
+                                {
+                                    Title: "RPT-" & Text(Now(), "yyyymmdd-hhmmss") & "-" & Left(Substitute(Text(GUID()), "-", ""), 8),
+                                    ReportKind: {Value: rKind},
+                                    SenderName: rSender,
+                                    CourierCode: rCodes,
+                                    DepotName: rDepot,
+                                    MonthStart: rMonth,
+                                    RequestStatus: {Value: "Queued"},
+                                    RequestMessage: "Nyt forsøg af " & ThisItem.key & " (" & varUserName & ")"
+                                }
+                            )
+                        },
+                        If(
+                            IsBlank(rNew.ID),
+                            Notify("Anmodningen kunne ikke gemmes.", NotificationType.Error),
+                            Notify("Rapportanmodning " & rNew.Title & " er sat i kø. Følg status under Kunderapporter.", NotificationType.Success);
+                            Select(rptBtnLoad)
+                        )
+                    )
+                )
+            ),
+            Notify("Rapportanmodningen mislykkedes: " & FirstError.Message, NotificationType.Error)
+        )
+    );
+    UpdateContext({locRptBusy: false})
+)

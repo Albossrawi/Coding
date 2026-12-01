@@ -1,0 +1,76 @@
+// =============================================================================
+// DSV Customer Intelligence — App.OnStart
+// Paste into: App > OnStart
+//
+// Deliberately minimal. No shipment, statistics or survey data is loaded here:
+// every screen loads its own bounded data in its OnVisible / loader button.
+// Only three small reads run (concurrently): the Global settings record,
+// the courier-code mapping list and the settings edit permission.
+// =============================================================================
+
+// --- Session UI state --------------------------------------------------------
+Set(varDark, true);                       // dark is the default theme
+Set(varT, ThemeDark);                     // active design tokens (record)
+Set(varSideOpen, true);                   // sidebar expanded on desktop
+Set(varUserName, User().FullName);
+Set(varUserEmail, User().Email);
+Set(
+    varUserInitials,
+    Upper(
+        Left(varUserName, 1) &
+        Mid(varUserName, Find(" ", varUserName & " ") + 1, 1)
+    )
+);
+
+// --- Shared settings (fallback to defaults until/if SharePoint answers) -------
+Set(varCfg, DefaultCfg);
+Set(varCfgSource, "Standardværdier (ingen Global-post fundet)");
+Set(varCfgError, "");
+Set(varCfgLoadedAt, Blank());
+
+Concurrent(
+    // 1) Global settings record from 'DSV App Settings'
+    IfError(
+        With(
+            {g: LookUp('DSV App Settings', Title = "Global")},
+            If(
+                !IsBlank(g),
+                Set(
+                    varCfg,
+                    {
+                        RefreshEnabled: Coalesce(g.RefreshEnabled, DefaultCfg.RefreshEnabled),
+                        RefreshMinutes: Max(1, Min(30, Coalesce(g.RefreshMinutes, DefaultCfg.RefreshMinutes))),
+                        QualityMinReplies: Max(1, Coalesce(g.QualityMinReplies, DefaultCfg.QualityMinReplies)),
+                        QualityThreshold: Coalesce(g.QualityThreshold, DefaultCfg.QualityThreshold),
+                        BonusMinReplies: Max(1, Coalesce(g.BonusMinReplies, DefaultCfg.BonusMinReplies)),
+                        BonusThreshold: Coalesce(g.BonusThreshold, DefaultCfg.BonusThreshold),
+                        BonusAmount: Coalesce(g.BonusAmount, DefaultCfg.BonusAmount)
+                    }
+                );
+                Set(varCfgSource, "SharePoint: DSV App Settings / Global");
+                Set(varCfgLoadedAt, Now())
+            )
+        ),
+        Set(varCfgError, "Indstillinger kunne ikke hentes – standardværdier bruges. " & FirstError.Message)
+    ),
+
+    // 2) Courier code -> display name mapping (small list, authoritative)
+    IfError(
+        ClearCollect(
+            colCourierMap,
+            ForAll(
+                'Courier Companies',
+                {
+                    code: Lower(Trim(CourierCode)),
+                    name: Trim(Title),
+                    depots: Concat(Depot, Value, ", "),
+                    active: Active
+                }
+            )
+        ),
+        Set(varCourierMapError, FirstError.Message)
+    ),
+
+    // 3) UI hint only – SharePoint permissions are the real enforcement.
+    Set(varCanEditSettings, DataSourceInfo('DSV App Settings', DataSourceInfo.EditPermission))
+);

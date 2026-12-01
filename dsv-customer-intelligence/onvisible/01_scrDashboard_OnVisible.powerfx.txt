@@ -1,0 +1,181 @@
+// =============================================================================
+// scrDashboard.OnVisible
+// Already included in screens/01_scrDashboard_Paste.yaml. Kept here for review and
+// for re-pasting into an existing screen.
+// =============================================================================
+UpdateContext({locActive: true, locShowLeave: false});
+If(
+    IsBlank(locInit),
+    UpdateContext(
+        {
+            locInit: true,
+            locFrom: Date(Year(Today()), Month(Today()), 1),
+            locTo: Today(),
+            locFDep: "Alle depoter",
+            locFCc: "Alle vognmænd",
+            locFRt: "Alle ruter",
+            locFTyp: "Alle typer",
+            locBusy: false,
+            locLoaded: false,
+            locIncomplete: false,
+            locError: ""
+        }
+    )
+);
+If(
+    !locLoaded || IsBlank(locLastRefresh) ||
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    Select(dshBtnLoad)
+)
+
+// =============================================================================
+// dshBtnLoad.OnSelect — the screen's data loader (hidden button).
+// Called from OnVisible, the header refresh icon and dshTimer.OnTimerEnd.
+// =============================================================================
+If(
+    !locBusy,
+    UpdateContext({locBusy: true, locError: ""});
+    With(
+        {wFrom: locFrom, wTo: locTo},
+        IfError(
+            Clear(colDshRaw);
+            ForAll(
+                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                With(
+                    {
+                        pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                        pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                    },
+                    Collect(
+                        colDshRaw,
+                        AddColumns(
+                            ShowColumns(
+                                Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                            ),
+                            pIdx, part.Value
+                        )
+                    )
+                )
+            );
+            ClearCollect(colDshMeta, AddColumns(GroupBy(colDshRaw, pIdx, pRows), pN, CountRows(pRows)));
+            ClearCollect(
+                colDshStats,
+                ForAll(
+                    colDshRaw,
+                    {
+                        d: StatisticsDate,
+                        dep: Coalesce(Depot, "Ukendt"),
+                        cc: Lower(Trim(CourierCompany)),
+                        ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
+                        rt: Coalesce(Trim(RouteNumber), ""),
+                        typ: Coalesce(DeliveryType, "Unknown"),
+                        tot: Coalesce(TotalStops, 0),
+                        comp: Coalesce(CompletedStops, 0),
+                        pend: Coalesce(PendingStops, 0),
+                        fDel: Coalesce(FailedDeliveries, 0),
+                        fPick: Coalesce(FailedPickups, 0),
+                        unk: Coalesce(UnknownStatusStops, 0),
+                        resp: Coalesce(SurveyResponses, 0),
+                        rated: Coalesce(RatedResponses, 0),
+                        rsum: Coalesce(RatingSum, 0),
+                        r1: Coalesce(Rating1, 0),
+                        r2: Coalesce(Rating2, 0),
+                        r3: Coalesce(Rating3, 0),
+                        r4: Coalesce(Rating4, 0),
+                        r5: Coalesce(Rating5, 0),
+                        comm: Coalesce(CommentCount, 0),
+                        calc: LastCalculated
+                    }
+                )
+            );
+            // Survey responses that still need a human (not date bound: the queue is small)
+            ClearCollect(
+                colDshReview,
+                ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "- Needs review"), ID, ReviewedRating)
+            );
+            ClearCollect(
+                colDshAwait,
+                ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "Awaiting D scan"), ID)
+            );
+            // Courier filter options from the loaded period
+            ClearCollect(colDshCcOpt, {Value: "Alle vognmænd"});
+            Collect(colDshCcOpt, Sort(Distinct(colDshStats, ccName), Value));
+            UpdateContext(
+                {
+                    locIncomplete: CountRows(Filter(colDshMeta, pN >= RowLimit)) > 0,
+                    locReviewCapped: CountRows(colDshReview) >= RowLimit,
+                    locLoaded: true,
+                    locLastRefresh: Now(),
+                    locStatsChanged: First(Sort(colDshStats, calc, SortOrder.Descending)).calc
+                }
+            );
+            Select(dshBtnApply),
+            UpdateContext({locError: FirstError.Message})
+        )
+    );
+    UpdateContext({locBusy: false})
+)
+
+// =============================================================================
+// dshBtnApply.OnSelect
+// =============================================================================
+// Local filtering + aggregation of the already-loaded statistics (no server calls)
+With(
+    {wTyp: Coalesce(LookUp(DeliveryTypes, da = locFTyp).v, "")},
+    ClearCollect(
+        colDshF,
+        Filter(
+            colDshStats,
+            (locFDep = "Alle depoter" || dep = locFDep) &&
+            (locFCc = "Alle vognmænd" || ccName = locFCc) &&
+            (locFRt = "Alle ruter" || rt = locFRt) &&
+            (locFTyp = "Alle typer" || typ = wTyp)
+        )
+    )
+);
+ClearCollect(
+    colDshDaily,
+    SortByColumns(
+        DropColumns(
+            AddColumns(GroupBy(colDshF, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), rp, Sum(g, resp), cp, Sum(g, comp)),
+            g
+        ),
+        d
+    )
+);
+ClearCollect(
+    colDshDepot,
+    SortByColumns(
+        DropColumns(
+            AddColumns(GroupBy(colDshF, dep, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
+            g
+        ),
+        dep
+    )
+);
+ClearCollect(
+    colDshCc,
+    DropColumns(
+        AddColumns(GroupBy(colDshF, ccName, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
+        g
+    )
+);
+ClearCollect(
+    colDshDist,
+    {k: 5, n: Sum(colDshF, r5)},
+    {k: 4, n: Sum(colDshF, r4)},
+    {k: 3, n: Sum(colDshF, r3)},
+    {k: 2, n: Sum(colDshF, r2)},
+    {k: 1, n: Sum(colDshF, r1)}
+);
+UpdateContext(
+    {
+        locKRated: Sum(colDshF, rated),
+        locKSum: Sum(colDshF, rsum),
+        locKComp: Sum(colDshF, comp),
+        locKTot: Sum(colDshF, tot),
+        locKPend: Sum(colDshF, pend),
+        locKResp: Sum(colDshF, resp)
+    }
+)

@@ -1,0 +1,217 @@
+// =============================================================================
+// scrSMS.OnVisible
+// Already included in screens/05_scrSMS_Paste.yaml. Kept here for review and
+// for re-pasting into an existing screen.
+// =============================================================================
+UpdateContext({locActive: true, locShowLeave: false});
+Set(varCanReview, DataSourceInfo('Survey Responses', DataSourceInfo.EditPermission));
+If(
+    IsBlank(locInit),
+    UpdateContext(
+        {
+            locInit: true,
+            locFrom: DateAdd(Today(), -30, TimeUnit.Days),
+            locTo: Today(),
+            locFStatus: "Kræver kontrol",
+            locBusy: false,
+            locLoaded: false,
+            locIncomplete: false,
+            locError: "",
+            locPanel: false,
+            locSubmitting: false,
+            locSubmitted: false,
+            locConfirmClose: false,
+            locMatchBusy: false,
+            locMatchError: ""
+        }
+    )
+);
+If(
+    !locPanel &&
+    (!locLoaded || IsBlank(locLastRefresh) || DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes),
+    Select(smsBtnLoad)
+)
+
+// =============================================================================
+// smsBtnLoad.OnSelect — the screen's data loader (hidden button).
+// Called from OnVisible, the header refresh icon and smsTimer.OnTimerEnd.
+// =============================================================================
+If(
+    !locBusy,
+    UpdateContext({locBusy: true, locError: ""});
+    With(
+        {wFrom: locFrom, wTo: locTo},
+        IfError(
+            Clear(colSmsRaw);
+            ForAll(
+                Sequence(DateDiff(wFrom, wTo, TimeUnit.Days) + 1, 0) As part,
+                With(
+                    {pA: DateAdd(wFrom, part.Value, TimeUnit.Days), pB: DateAdd(wFrom, part.Value + 1, TimeUnit.Days)},
+                    Collect(
+                        colSmsRaw,
+                        AddColumns(
+                            ShowColumns(
+                                Filter('Survey Responses', ReceivedDate >= pA && ReceivedDate < pB),
+                                ID, Title, ShipmentID, SenderPhone, SurveyRating, SurveyComment, ReceivedDate,
+                                ProcessingStatus, MasterDeliveryID, ProcessingNotes, ReviewedRating, ReviewedDate
+                            ),
+                            pIdx, part.Value
+                        )
+                    )
+                )
+            );
+            ClearCollect(colSmsMeta, AddColumns(GroupBy(colSmsRaw, pIdx, pRows), pN, CountRows(pRows)));
+            ClearCollect(
+                colSms,
+                ForAll(
+                    colSmsRaw,
+                    {
+                        id: ID,
+                        title: Coalesce(Title, ""),
+                        ship: Coalesce(ShipmentID, ""),
+                        phone: Coalesce(SenderPhone, ""),
+                        rating: SurveyRating,
+                        msg: Coalesce(SurveyComment, Title, ""),
+                        recvAt: ReceivedDate,
+                        st: Coalesce(ProcessingStatus.Value, ""),
+                        uiSt: If(ProcessingStatus.Value = "- Needs review" && !IsBlank(ReviewedRating), "Indsendt til flow", Coalesce(LookUp(ProcStatus, v = ProcessingStatus.Value).da, Coalesce(ProcessingStatus.Value, "Ukendt status"))),
+                        mdId: MasterDeliveryID,
+                        notes: Coalesce(ProcessingNotes, ""),
+                        reviewed: ReviewedRating,
+                        reviewedAt: ReviewedDate
+                    }
+                )
+            );
+            UpdateContext(
+                {
+                    locIncomplete: CountRows(Filter(colSmsMeta, pN >= RowLimit)) > 0,
+                    locLoaded: true,
+                    locLastRefresh: Now()
+                }
+            ),
+            UpdateContext({locError: FirstError.Message})
+        )
+    );
+    UpdateContext({locBusy: false})
+)
+
+// =============================================================================
+// smsRow OnSelect (open review).OnSelect
+// =============================================================================
+UpdateContext(
+    {
+        locSel: ThisItem,
+        locPanel: true,
+        locSubmitted: false,
+        locSubmitting: false,
+        locConfirmClose: false,
+        locSelSt: ThisItem.st,
+        locSelReviewed: ThisItem.reviewed,
+        locSelReviewedAt: ThisItem.reviewedAt,
+        locSelNotes: ThisItem.notes,
+        locMatchBusy: true,
+        locMatchError: ""
+    }
+);
+Reset(smsTxtRating);
+// Matching shipment(s): exact link when the flow stored MasterDeliveryID, otherwise candidates by ShipmentID.
+IfError(
+    If(
+        !IsBlank(ThisItem.mdId),
+        ClearCollect(
+            colSmsMatch,
+            ShowColumns(Filter('Master Deliveries', ID = ThisItem.mdId), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, SurveyStatus, SurveyRating)
+        ),
+        !IsBlank(ThisItem.ship),
+        ClearCollect(
+            colSmsMatch,
+            FirstN(
+                ShowColumns(Filter('Master Deliveries', ShipmentID = ThisItem.ship), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, SurveyStatus, SurveyRating),
+                10
+            )
+        ),
+        Clear(colSmsMatch)
+    ),
+    Clear(colSmsMatch);
+    UpdateContext({locMatchError: "Forsendelsen kunne ikke slås op: " & FirstError.Message})
+);
+UpdateContext({locMatchBusy: false})
+
+// =============================================================================
+// smsBtnSubmit.OnSelect
+// =============================================================================
+With(
+    {t: Trim(smsTxtRating.Text)},
+    With(
+        {vNew: IfError(Value(Substitute(t, ",", "."), "en-US"), Blank())},
+        If(
+            locSubmitting || locSubmitted,
+            false,
+            IsBlank(t),
+            Notify("Indtast en karakter mellem 1 og 5.", NotificationType.Warning),
+            !IsMatch(t, "[0-9]+([.,][0-9]+)?"),
+            Notify("Karakteren skal være et tal, fx 4 eller 4,5.", NotificationType.Warning),
+            IsBlank(vNew) || vNew < 1 || vNew > 5,
+            Notify("Karakteren skal være mellem 1 og 5. Nul, negative tal og tal over 5 afvises.", NotificationType.Warning),
+            UpdateContext({locSubmitting: true});
+            IfError(
+                // Re-read the LATEST version of the response before writing
+                With(
+                    {latest: LookUp('Survey Responses', ID = locSel.id)},
+                    If(
+                        IsBlank(latest),
+                        Notify("Svaret findes ikke længere.", NotificationType.Error),
+                        latest.ProcessingStatus.Value <> "- Needs review",
+                        Notify("Svaret kræver ikke længere kontrol (status: " & Coalesce(LookUp(ProcStatus, v = latest.ProcessingStatus.Value).da, latest.ProcessingStatus.Value) & "). Intet er ændret.", NotificationType.Warning),
+                        !IsBlank(latest.ReviewedRating),
+                        Notify("Der er allerede indsendt en karakter (" & Text(latest.ReviewedRating, "[$-en-US]0.0#", "da-DK") & ") af en anden medarbejder. Intet er ændret.", NotificationType.Warning),
+                        // Only ReviewedRating is written. The original SMS, SurveyRating and status are never touched.
+                        // The 'Process Reviewed Survey Ratings' flow validates and accepts the rating into Master Deliveries.
+                        IfError(
+                            Patch('Survey Responses', latest, {ReviewedRating: vNew}),
+                            Notify("Karakteren blev ikke gemt: " & FirstError.Message, NotificationType.Error),
+                            UpdateContext({locSubmitted: true, locSubmittedValue: vNew});
+                            Notify("Karakteren er indsendt til flowet. Svaret markeres først som behandlet, når flowet har godkendt den.", NotificationType.Success)
+                        )
+                    )
+                ),
+                Notify("Indsendelse mislykkedes: " & FirstError.Message, NotificationType.Error)
+            );
+            UpdateContext({locSubmitting: false});
+            Select(smsBtnRecheck)
+        )
+    )
+)
+
+// =============================================================================
+// smsBtnRecheck.OnSelect
+// =============================================================================
+// Re-read the selected response so the panel shows the real backend state
+IfError(
+    With(
+        {r: LookUp('Survey Responses', ID = locSel.id)},
+        If(
+            !IsBlank(r),
+            UpdateContext(
+                {
+                    locSelSt: r.ProcessingStatus.Value,
+                    locSelReviewed: r.ReviewedRating,
+                    locSelReviewedAt: r.ReviewedDate,
+                    locSelNotes: Coalesce(r.ProcessingNotes, "")
+                }
+            )
+        )
+    ),
+    Notify("Status kunne ikke hentes: " & FirstError.Message, NotificationType.Error)
+)
+
+// =============================================================================
+// smsClose.OnSelect
+// =============================================================================
+If(
+    !IsBlank(Trim(smsTxtRating.Text)) && !locSubmitted,
+    UpdateContext({locConfirmClose: true}),
+    UpdateContext({locPanel: false, locConfirmClose: false});
+    Reset(smsTxtRating);
+    If(locSubmitted, Select(smsBtnLoad))
+)

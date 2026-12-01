@@ -1,0 +1,256 @@
+// =============================================================================
+// scrFeedback.OnVisible
+// Already included in screens/02_scrFeedback_Paste.yaml. Kept here for review and
+// for re-pasting into an existing screen.
+// =============================================================================
+UpdateContext({locActive: true, locShowLeave: false});
+If(
+    IsBlank(locInit),
+    UpdateContext(
+        {
+            locInit: true,
+            locFrom: Date(Year(Today()), Month(Today()), 1),
+            locTo: Today(),
+            locFDep: "Alle depoter",
+            locFCc: "Alle vognmænd",
+            locFRating: "Alle karakterer",
+            locBusy: false,
+            locLoaded: false,
+            locIncomplete: false,
+            locError: "",
+            locPanel: false,
+            locShowContact: false
+        }
+    )
+);
+If(
+    !locLoaded || IsBlank(locLastRefresh) ||
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    Select(fbBtnLoad)
+)
+
+// =============================================================================
+// fbBtnLoad.OnSelect — the screen's data loader (hidden button).
+// Called from OnVisible, the header refresh icon and fbTimer.OnTimerEnd.
+// =============================================================================
+If(
+    !locBusy,
+    UpdateContext({locBusy: true, locError: ""});
+    With(
+        {wFrom: locFrom, wTo: locTo},
+        IfError(
+            // 1) Accepted responses straight from Master Deliveries (no wait for the statistics flow)
+            Clear(colFbRaw);
+            ForAll(
+                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 1, 0), 0) As part,
+                With(
+                    {
+                        pA: DateAdd(wFrom, part.Value * 1, TimeUnit.Days),
+                        pB: DateAdd(wFrom, part.Value * 1 + 1, TimeUnit.Days)
+                    },
+                    Collect(
+                        colFbRaw,
+                        AddColumns(
+                            ShowColumns(
+                                Filter(
+                                    'Master Deliveries',
+                                    DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= wTo &&
+                                    SurveyStatus.Value = "Received"
+                                ),
+                                ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate
+                            ),
+                            pIdx, part.Value
+                        )
+                    )
+                )
+            );
+            ClearCollect(colFbMeta, AddColumns(GroupBy(colFbRaw, pIdx, pRows), pN, CountRows(pRows)));
+            ClearCollect(
+                colFb,
+                ForAll(
+                    Filter(colFbRaw, DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered"),
+                    {
+                        id: ID,
+                        ship: ShipmentID,
+                        d: DeliveryDate,
+                        dep: Coalesce(Depot.Value, "Ukendt"),
+                        cc: Lower(Trim(CourierCompany)),
+                        ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
+                        rt: Coalesce(Trim(RouteNumber), ""),
+                        typ: Coalesce(DeliveryType.Value, "Unknown"),
+                        sender: Coalesce(Sender, ""),
+                        rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
+                        hasRating: !IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5,
+                        comment: Coalesce(Trim(SurveyComment), ""),
+                        respAt: SurveyResponseDate
+                    }
+                )
+            );
+            // 2) Confirmed-stop denominators from the aggregate list
+            Clear(colFbStRaw);
+            ForAll(
+                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                With(
+                    {
+                        pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                        pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                    },
+                    Collect(
+                        colFbStRaw,
+                        AddColumns(
+                            ShowColumns(
+                                Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                            ),
+                            pIdx, part.Value
+                        )
+                    )
+                )
+            );
+            ClearCollect(colFbStMeta, AddColumns(GroupBy(colFbStRaw, pIdx, pRows), pN, CountRows(pRows)));
+            ClearCollect(
+                colFbStats,
+                ForAll(
+                    colFbStRaw,
+                    {
+                        d: StatisticsDate,
+                        dep: Coalesce(Depot, "Ukendt"),
+                        cc: Lower(Trim(CourierCompany)),
+                        ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
+                        rt: Coalesce(Trim(RouteNumber), ""),
+                        typ: Coalesce(DeliveryType, "Unknown"),
+                        tot: Coalesce(TotalStops, 0),
+                        comp: Coalesce(CompletedStops, 0),
+                        pend: Coalesce(PendingStops, 0),
+                        fDel: Coalesce(FailedDeliveries, 0),
+                        fPick: Coalesce(FailedPickups, 0),
+                        unk: Coalesce(UnknownStatusStops, 0),
+                        resp: Coalesce(SurveyResponses, 0),
+                        rated: Coalesce(RatedResponses, 0),
+                        rsum: Coalesce(RatingSum, 0),
+                        r1: Coalesce(Rating1, 0),
+                        r2: Coalesce(Rating2, 0),
+                        r3: Coalesce(Rating3, 0),
+                        r4: Coalesce(Rating4, 0),
+                        r5: Coalesce(Rating5, 0),
+                        comm: Coalesce(CommentCount, 0),
+                        calc: LastCalculated
+                    }
+                )
+            );
+            ClearCollect(colFbCcOpt, {Value: "Alle vognmænd"});
+            Collect(colFbCcOpt, Sort(Distinct(colFbStats, ccName), Value));
+            UpdateContext(
+                {
+                    locIncomplete: CountRows(Filter(colFbMeta, pN >= RowLimit)) > 0 ||
+                                   CountRows(Filter(colFbStMeta, pN >= RowLimit)) > 0,
+                    locLoaded: true,
+                    locLastRefresh: Now()
+                }
+            );
+            Select(fbBtnApply),
+            UpdateContext({locError: FirstError.Message})
+        )
+    );
+    UpdateContext({locBusy: false})
+)
+
+// =============================================================================
+// fbBtnApply.OnSelect
+// =============================================================================
+ClearCollect(
+    colFbF,
+    AddColumns(
+        Filter(
+            colFb,
+            (locFDep = "Alle depoter" || dep = locFDep) &&
+            (locFCc = "Alle vognmænd" || ccName = locFCc)
+        ),
+        bin, If(!hasRating, 0, rating < 1.5, 1, rating < 2.5, 2, rating < 3.5, 3, rating < 4.5, 4, 5),
+        wk, DateAdd(d, -Weekday(d, StartOfWeek.MondayZero), TimeUnit.Days)
+    )
+);
+ClearCollect(
+    colFbRated,
+    Filter(colFbF, hasRating)
+);
+ClearCollect(
+    colFbStF,
+    Filter(
+        colFbStats,
+        (locFDep = "Alle depoter" || dep = locFDep) &&
+        (locFCc = "Alle vognmænd" || ccName = locFCc)
+    )
+);
+ClearCollect(
+    colFbDaily,
+    SortByColumns(
+        DropColumns(AddColumns(GroupBy(colFbF, d, g), rn, CountRows(Filter(g, hasRating)), rs, Sum(Filter(g, hasRating), rating), rp, CountRows(g)), g),
+        d
+    )
+);
+ClearCollect(
+    colFbWeekly,
+    SortByColumns(
+        DropColumns(AddColumns(GroupBy(colFbRated, wk, g), rn, CountRows(g), rs, Sum(g, rating)), g),
+        wk,
+        SortOrder.Descending
+    )
+);
+ClearCollect(
+    colFbDepot,
+    SortByColumns(
+        ForAll(
+            GroupBy(colFbF, dep, g) As grp,
+            {
+                dep: grp.dep,
+                rn: CountRows(Filter(grp.g, hasRating)),
+                rs: Sum(Filter(grp.g, hasRating), rating),
+                ra: CountRows(grp.g),
+                // Coverage denominator: confirmed stops from the statistics list
+                cp: Sum(Filter(colFbStF, dep = grp.dep), comp)
+            }
+        ),
+        dep
+    )
+);
+ClearCollect(
+    colFbCc,
+    DropColumns(
+        AddColumns(
+            GroupBy(colFbF, ccName, g),
+            rn, CountRows(Filter(g, hasRating)),
+            rs, Sum(Filter(g, hasRating), rating),
+            ra, CountRows(g)
+        ),
+        g
+    )
+);
+ClearCollect(
+    colFbDist,
+    {k: 5, n: CountRows(Filter(colFbRated, bin = 5))},
+    {k: 4, n: CountRows(Filter(colFbRated, bin = 4))},
+    {k: 3, n: CountRows(Filter(colFbRated, bin = 3))},
+    {k: 2, n: CountRows(Filter(colFbRated, bin = 2))},
+    {k: 1, n: CountRows(Filter(colFbRated, bin = 1))}
+);
+UpdateContext(
+    {
+        locKRated: CountRows(colFbRated),
+        locKSum: Sum(colFbRated, rating),
+        locKAcc: CountRows(colFbF),
+        locKText: CountRows(Filter(colFbF, !IsBlank(comment))),
+        locKComp: Sum(colFbStF, comp),
+        locKFlags: CountRows(Filter(colFbCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold))
+    }
+)
+
+// =============================================================================
+// fbTbl row OnSelect.OnSelect
+// =============================================================================
+UpdateContext({locSel: ThisItem, locPanel: true, locDetailBusy: true, locShowContact: false, locDetailError: ""});
+IfError(
+    UpdateContext({locDetail: LookUp('Master Deliveries', ID = ThisItem.id)}),
+    UpdateContext({locDetailError: "Forsendelsesdetaljer kunne ikke hentes. " & FirstError.Message})
+);
+UpdateContext({locDetailBusy: false})

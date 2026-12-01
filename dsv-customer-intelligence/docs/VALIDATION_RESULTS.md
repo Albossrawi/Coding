@@ -1,0 +1,57 @@
+# Validation results
+
+Date: 01/12/2026 · Environment: Linux build container (no Power Apps Studio, no access to the DSV tenant).
+
+This page separates **structural / code validation that was actually executed** from **runtime validation that
+still has to be done** in Power Apps Studio and Power Automate. Nothing below claims runtime behaviour.
+
+## 1. Executed
+
+| Check | Command | Result |
+|---|---|---|
+| Generate all screens | `python3 tools/build.py` | 7 screens generated (Dashboard 4,119 · Feedback 6,928 · Couriers 4,977 · Bonus 3,454 · SMS 5,179 · Reports 3,623 · Settings 4,606 YAML lines) |
+| YAML syntax | PyYAML `safe_load` with duplicate-key detection | 7/7 parse, no duplicate keys |
+| Source Code YAML shape | `tools/validate.py` | `Screens:` → 1 screen → `Properties` / `Children`; every control has `Control`, containers/galleries have `Variant` |
+| Control types & properties | `tools/validate.py` | Only supported classic controls; every property name in the known set for its type |
+| Unique control names | `tools/validate.py` | 1,601 controls, all names unique app-wide |
+| Formula form | `tools/validate.py` | 22,770 property formulas, all start with `=` |
+| Lexical Power Fx check | `tools/validate.py` | Balanced `()`, `{}`, `[]`, strings and quoted identifiers in every formula and in App_Formulas / App_OnStart / App_StartScreen |
+| References | `tools/validate.py` | No cross-screen control references; every referenced control exists on its screen; every `loc*` variable is assigned on its screen; every `var*` is `Set`; every `col*` is created; every `varT.*` token exists in both themes; every `Ico.*` icon exists |
+| Theme parity | `tools/validate.py` | `ThemeDark` and `ThemeLight` have identical token sets (46) |
+| Symbol review | manual scan of capitalised identifiers | All named formulas used by screens are defined; SharePoint column names match `DATABASE_SCHEMA.md` |
+| Business rules | `python3 reference/tests/test_survey_logic.py` | 8 test groups pass: all 10 spec SMS examples + 15 safety cases, phone normalisation, matching (early reply, duplicate, multiple occurrences, phone-only), rating bins, weighted average, the bonus table (20×5.00, 21×4.70, 21×4.71, 35×4.85, 40×4.69), raw-vs-displayed 4,70 edge cases, unknown route, incomplete data, monthly override, manual-rating validation |
+| Office Script parser | `node backend/office-scripts/test_parse.js` | 36/36 identical cases pass against the TypeScript port |
+| Office Script types | `tsc --noEmit --strict` (TypeScript 5.6.3, ExcelScript stub) | No errors |
+| PDF template | `node backend/pdf/render_sample.js <dir>` (Chromium) | Renders A4 with synthetic data; all placeholders replaced; layout reviewed visually |
+
+Final validator output:
+
+```
+Screens: 7  Controls: 1601  Formulas: 22770
+Named formulas: 16  Theme tokens: 46  Icons: 58
+RESULT: PASS
+```
+
+## 2. What static validation cannot prove
+
+* Power Fx **type checking** and function signatures (e.g. record-typed context variables, `GroupBy`/`AddColumns`
+  identifier syntax, `Text` format strings with `[$-en-US]`).
+* That Studio accepts the pinned control versions and every property on paste.
+* **Delegation**: that each `Filter` inside `ForAll`/`With` is delegated as intended (check Monitor).
+* Rendering: layout, wrapping, SVG charts, icons, contrast, both themes, all breakpoints.
+* Timer behaviour, refresh pausing, unsaved-change dialogs.
+* SharePoint schema compatibility with the live lists (internal names, column types).
+* Any Power Automate flow behaviour (no flow was built or run).
+
+## 3. Required runtime validation (owner: DSV Power Platform team)
+
+1. Paste the app into a new canvas app in a **test** environment connected to **test** lists (DEPLOYMENT.md).
+2. Fix any Studio-reported formula errors (expected: few, local) – keep fixes in `tools/` and rebuild.
+3. Execute `ACCEPTANCE_TESTS.md` (35 tests) and the benchmark in `PERFORMANCE_GUIDE.md` §6.
+4. Record results here:
+
+| Date | Tester | Scope | Result | Notes |
+|---|---|---|---|---|
+| | | Studio paste of 7 screens | | |
+| | | Acceptance tests 1–35 | | |
+| | | Monitor benchmark | | |

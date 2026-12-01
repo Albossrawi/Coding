@@ -1,0 +1,202 @@
+{
+ "parse": [
+  {
+   "msg": "5",
+   "status": "rating",
+   "rating": 5.0,
+   "comment": ""
+  },
+  {
+   "msg": "4",
+   "status": "rating",
+   "rating": 4.0,
+   "comment": ""
+  },
+  {
+   "msg": "4,5",
+   "status": "rating",
+   "rating": 4.5,
+   "comment": ""
+  },
+  {
+   "msg": "4.5",
+   "status": "rating",
+   "rating": 4.5,
+   "comment": ""
+  },
+  {
+   "msg": "4,75",
+   "status": "rating",
+   "rating": 4.75,
+   "comment": ""
+  },
+  {
+   "msg": "Jeg giver jer 5",
+   "status": "rating",
+   "rating": 5.0,
+   "comment": ""
+  },
+  {
+   "msg": "Det er en 4,8",
+   "status": "rating",
+   "rating": 4.8,
+   "comment": ""
+  },
+  {
+   "msg": "5, rigtig god service",
+   "status": "rating",
+   "rating": 5.0,
+   "comment": "rigtig god service"
+  },
+  {
+   "msg": "Fantastisk service",
+   "status": "comment_only",
+   "rating": null,
+   "comment": "Fantastisk service"
+  },
+  {
+   "msg": "Jeg fik 3 pakker, men giver jer 5",
+   "status": "rating",
+   "rating": 5.0,
+   "comment": "Jeg fik 3 pakker, men giver jer 5"
+  },
+  {
+   "msg": "5!",
+   "status": "rating",
+   "rating": 5.0,
+   "comment": ""
+  },
+  {
+   "msg": "  4,5  ",
+   "status": "rating",
+   "rating": 4.5,
+   "comment": ""
+  },
+  {
+   "msg": "5/5",
+   "status": "rating",
+   "rating": 5.0,
+   "comment": ""
+  },
+  {
+   "msg": "4 stjerner",
+   "status": "rating",
+   "rating": 4.0,
+   "comment": ""
+  },
+  {
+   "msg": "Kom kl. 14, men jeg giver 4",
+   "status": "rating",
+   "rating": 4.0,
+   "comment": "Kom kl. 14, men jeg giver 4"
+  },
+  {
+   "msg": "6",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "out_of_range"
+  },
+  {
+   "msg": "0",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "out_of_range"
+  },
+  {
+   "msg": "-3",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "negative_number"
+  },
+  {
+   "msg": "5,5",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "out_of_range"
+  },
+  {
+   "msg": "Jeg fik 3 pakker",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "ambiguous_numbers"
+  },
+  {
+   "msg": "2 og 5",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "ambiguous_numbers"
+  },
+  {
+   "msg": "4,125",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "too_many_decimals"
+  },
+  {
+   "msg": "",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "empty"
+  },
+  {
+   "msg": "!!!",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "no_rating_no_text"
+  },
+  {
+   "msg": "Jeg giver 4 og min mand giver 5",
+   "status": "needs_review",
+   "rating": null,
+   "reason": "multiple_rating_phrases"
+  },
+  {
+   "msg": "NAKD1-8S864",
+   "status": "comment_only",
+   "rating": null
+  },
+  {
+   "msg": "5 NAKD1-8S864",
+   "status": "rating",
+   "rating": 5.0
+  }
+ ],
+ "phone": [
+  {
+   "in": "+45 12 34 56 78",
+   "out": "+4512345678"
+  },
+  {
+   "in": "0045 12345678",
+   "out": "+4512345678"
+  },
+  {
+   "in": "12-34-56-78",
+   "out": "+4512345678"
+  },
+  {
+   "in": "4512345678",
+   "out": "+4512345678"
+  },
+  {
+   "in": "+46 70 123 45 67",
+   "out": "+46701234567"
+  },
+  {
+   "in": "0046701234567",
+   "out": "+46701234567"
+  },
+  {
+   "in": "123",
+   "out": ""
+  },
+  {
+   "in": "+45 1234567",
+   "out": ""
+  },
+  {
+   "in": "abc",
+   "out": ""
+  }
+ ]
+}

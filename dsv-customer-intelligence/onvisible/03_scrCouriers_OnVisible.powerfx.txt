@@ -1,0 +1,257 @@
+// =============================================================================
+// scrCouriers.OnVisible
+// Already included in screens/03_scrCouriers_Paste.yaml. Kept here for review and
+// for re-pasting into an existing screen.
+// =============================================================================
+UpdateContext({locActive: true, locShowLeave: false});
+If(
+    IsBlank(locInit),
+    UpdateContext(
+        {
+            locInit: true,
+            locFrom: Date(Year(Today()), Month(Today()), 1),
+            locTo: Today(),
+            locFDep: "Alle depoter",
+            locSort: "Flest stop",
+            locBusy: false,
+            locLoaded: false,
+            locIncomplete: false,
+            locError: "",
+            locDetailOpen: false,
+            locCommentsBusy: false,
+            locCommentsLoaded: false,
+            locCommentsIncomplete: false,
+            locRptBusy: false
+        }
+    )
+);
+If(
+    !locLoaded || IsBlank(locLastRefresh) ||
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    Select(vgnBtnLoad)
+)
+
+// =============================================================================
+// vgnBtnLoad.OnSelect — the screen's data loader (hidden button).
+// Called from OnVisible, the header refresh icon and vgnTimer.OnTimerEnd.
+// =============================================================================
+If(
+    !locBusy,
+    UpdateContext({locBusy: true, locError: ""});
+    With(
+        {wFrom: locFrom, wTo: locTo},
+        IfError(
+            Clear(colVgnRaw);
+            ForAll(
+                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                With(
+                    {
+                        pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                        pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                    },
+                    Collect(
+                        colVgnRaw,
+                        AddColumns(
+                            ShowColumns(
+                                Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                            ),
+                            pIdx, part.Value
+                        )
+                    )
+                )
+            );
+            ClearCollect(colVgnMeta, AddColumns(GroupBy(colVgnRaw, pIdx, pRows), pN, CountRows(pRows)));
+            ClearCollect(
+                colVgnStats,
+                ForAll(
+                    colVgnRaw,
+                    {
+                        d: StatisticsDate,
+                        dep: Coalesce(Depot, "Ukendt"),
+                        cc: Lower(Trim(CourierCompany)),
+                        ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
+                        rt: Coalesce(Trim(RouteNumber), ""),
+                        typ: Coalesce(DeliveryType, "Unknown"),
+                        tot: Coalesce(TotalStops, 0),
+                        comp: Coalesce(CompletedStops, 0),
+                        pend: Coalesce(PendingStops, 0),
+                        fDel: Coalesce(FailedDeliveries, 0),
+                        fPick: Coalesce(FailedPickups, 0),
+                        unk: Coalesce(UnknownStatusStops, 0),
+                        resp: Coalesce(SurveyResponses, 0),
+                        rated: Coalesce(RatedResponses, 0),
+                        rsum: Coalesce(RatingSum, 0),
+                        r1: Coalesce(Rating1, 0),
+                        r2: Coalesce(Rating2, 0),
+                        r3: Coalesce(Rating3, 0),
+                        r4: Coalesce(Rating4, 0),
+                        r5: Coalesce(Rating5, 0),
+                        comm: Coalesce(CommentCount, 0),
+                        calc: LastCalculated
+                    }
+                )
+            );
+            UpdateContext(
+                {
+                    locIncomplete: CountRows(Filter(colVgnMeta, pN >= RowLimit)) > 0,
+                    locLoaded: true,
+                    locLastRefresh: Now()
+                }
+            );
+            Select(vgnBtnApply),
+            UpdateContext({locError: FirstError.Message})
+        )
+    );
+    UpdateContext({locBusy: false})
+)
+
+// =============================================================================
+// vgnBtnApply.OnSelect
+// =============================================================================
+ClearCollect(
+    colVgnF,
+    Filter(colVgnStats, locFDep = "Alle depoter" || dep = locFDep)
+);
+ClearCollect(
+    colVgnList,
+    ForAll(
+        GroupBy(colVgnF, ccName, g) As grp,
+        {
+            ccName: grp.ccName,
+            codes: Concat(Distinct(grp.g, cc), Value, ","),
+            deps: Concat(Distinct(grp.g, dep), Value, ", "),
+            tt: Sum(grp.g, tot),
+            cp: Sum(grp.g, comp),
+            pd: Sum(grp.g, pend),
+            rn: Sum(grp.g, rated),
+            rs: Sum(grp.g, rsum)
+        }
+    )
+);
+// Active couriers from the mapping list without activity in the period are still listed
+ClearCollect(colVgnNames, ShowColumns(colVgnList, ccName));
+Collect(
+    colVgnList,
+    ForAll(
+        Filter(colCourierMap, active && !(name in colVgnNames.ccName) &&
+            (locFDep = "Alle depoter" || locFDep in depots)),
+        {ccName: name, codes: code, deps: depots, tt: 0, cp: 0, pd: 0, rn: 0, rs: 0}
+    )
+);
+If(locDetailOpen, Select(vgnBtnDetail))
+
+// =============================================================================
+// vgnBtnDetail.OnSelect
+// =============================================================================
+// Detail aggregates for the selected courier (local, no server calls)
+ClearCollect(colVgnD, Filter(colVgnF, ccName = locSelCc));
+ClearCollect(
+    colVgnDDaily,
+    SortByColumns(
+        DropColumns(AddColumns(GroupBy(colVgnD, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp)), g),
+        d
+    )
+);
+ClearCollect(
+    colVgnDRoutes,
+    SortByColumns(
+        DropColumns(
+            AddColumns(GroupBy(colVgnD, dep, rt, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
+            g
+        ),
+        tt,
+        SortOrder.Descending
+    )
+);
+ClearCollect(
+    colVgnDDist,
+    {k: 5, n: Sum(colVgnD, r5)},
+    {k: 4, n: Sum(colVgnD, r4)},
+    {k: 3, n: Sum(colVgnD, r3)},
+    {k: 2, n: Sum(colVgnD, r2)},
+    {k: 1, n: Sum(colVgnD, r1)}
+);
+ClearCollect(
+    colVgnDTypes,
+    {k: "Levering", n: Sum(Filter(colVgnD, typ = "Delivery"), tot)},
+    {k: "Afhentning", n: Sum(Filter(colVgnD, typ = "Pickup"), tot)},
+    {k: "Ombytning", n: Sum(Filter(colVgnD, typ = "Exchange"), tot)},
+    {k: "Ukendt", n: Sum(Filter(colVgnD, typ <> "Delivery" && typ <> "Pickup" && typ <> "Exchange"), tot)}
+);
+UpdateContext(
+    {
+        locDTot: Sum(colVgnD, tot),
+        locDComp: Sum(colVgnD, comp),
+        locDPend: Sum(colVgnD, pend),
+        locDRated: Sum(colVgnD, rated),
+        locDSum: Sum(colVgnD, rsum)
+    }
+)
+
+// =============================================================================
+// vgnDCmBtn (load comments).OnSelect
+// =============================================================================
+// On-demand: accepted responses for the selected courier, read from Master Deliveries per day and per courier code
+If(
+    !locCommentsBusy,
+    UpdateContext({locCommentsBusy: true});
+    IfError(
+        Clear(colVgnCmRaw);
+        ForAll(
+            Split(locSelCodes, ",") As cc1,
+            ForAll(
+                Sequence(DateDiff(locFrom, locTo, TimeUnit.Days) + 1, 0) As part,
+                With(
+                    {pA: DateAdd(locFrom, part.Value, TimeUnit.Days), pB: DateAdd(locFrom, part.Value + 1, TimeUnit.Days)},
+                    Collect(
+                        colVgnCmRaw,
+                        AddColumns(
+                            ShowColumns(
+                                Filter(
+                                    'Master Deliveries',
+                                    DeliveryDate >= pA && DeliveryDate < pB && SurveyStatus.Value = "Received" &&
+                                    CourierCompany = cc1.Value
+                                ),
+                                ID, ShipmentID, DeliveryDate, Depot, RouteNumber, DeliveryStatus, SurveyRating, SurveyComment, SurveyResponseDate
+                            ),
+                            pIdx, cc1.Value & "|" & part.Value
+                        )
+                    )
+                )
+            )
+        );
+        ClearCollect(
+            colVgnComments,
+            SortByColumns(
+                ForAll(
+                    Filter(
+                        colVgnCmRaw,
+                        (DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered") &&
+                        (locFDep = "Alle depoter" || Depot.Value = locFDep)
+                    ),
+                    {
+                        id: ID,
+                        ship: ShipmentID,
+                        d: DeliveryDate,
+                        dep: Depot.Value,
+                        rt: RouteNumber,
+                        rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
+                        comment: Coalesce(Trim(SurveyComment), ""),
+                        respAt: SurveyResponseDate
+                    }
+                ),
+                respAt,
+                SortOrder.Descending
+            )
+        );
+        UpdateContext(
+            {
+                locCommentsIncomplete: CountRows(Filter(AddColumns(GroupBy(colVgnCmRaw, pIdx, pRows), pN, CountRows(pRows)), pN >= RowLimit)) > 0,
+                locCommentsLoaded: true
+            }
+        ),
+        Notify("Kundekommentarer kunne ikke hentes: " & FirstError.Message, NotificationType.Error)
+    );
+    UpdateContext({locCommentsBusy: false})
+)

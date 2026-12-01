@@ -1,0 +1,369 @@
+"""
+Shared application shell and design components for DSV Customer Intelligence.
+
+Each screen calls build_screen(), which wraps its content in the floating
+sidebar + header shell. All shared visuals live here so that every screen
+renders identically.
+"""
+from pa import (Ctl, box, mbox, lbl, icon, spinner, dot, btn, ghost_overlay, gallery, hidden_button,
+                timer, sub, emit_screen, FONT, LABEL)
+
+NAV_SWITCH = (
+    "Switch({k},\n"
+    "    \"dash\", Navigate(scrDashboard, ScreenTransition.None),\n"
+    "    \"fb\", Navigate(scrFeedback, ScreenTransition.None),\n"
+    "    \"cc\", Navigate(scrCouriers, ScreenTransition.None),\n"
+    "    \"bonus\", Navigate(scrBonus, ScreenTransition.None),\n"
+    "    \"sms\", Navigate(scrSMS, ScreenTransition.None),\n"
+    "    \"rpt\", Navigate(scrReports, ScreenTransition.None),\n"
+    "    \"set\", Navigate(scrSettings, ScreenTransition.None)\n"
+    ")"
+)
+
+
+def nav_to(key_expr):
+    return NAV_SWITCH.replace("{k}", key_expr)
+
+
+# ---------------------------------------------------------------------------
+# Small components
+# ---------------------------------------------------------------------------
+def icon_tile(name, icon_key, color_hex="varT.hAccent", soft="varT.accentSoft", size=36, isize=18, **kw):
+    """Rounded square with a soft background and a centred outline icon."""
+    props = {"Width": str(size), "Height": str(size)}
+    props.update(kw)
+    return mbox(name, [
+        icon(name + "Ico", icon_key, color_hex, isize,
+             X=f"(Parent.Width - {isize}) / 2", Y=f"(Parent.Height - {isize}) / 2"),
+    ], fill=soft, radius=10, **props)
+
+
+def badge(name, text_expr, color_expr, soft_expr, width_expr=None, **kw):
+    """Pill badge. Width follows the text length unless given."""
+    w = width_expr or f"Len({text_expr}) * 6.6 + 22"
+    props = {"Width": w, "Height": "24"}
+    props.update(kw)
+    return mbox(name, [
+        lbl(name + "Txt", text_expr, color_expr, 11, "FontWeight.Semibold",
+            Align="Align.Center", X="0", Y="0", Width="Parent.Width", Height="Parent.Height"),
+    ], fill=soft_expr, radius=12, **props)
+
+
+def progress(name, pct_expr, color_expr, height=8, **kw):
+    """Progress bar built from two radius containers; the radius is in pixels so it never stretches.
+    The filled part is never narrower than its own height, keeping the rounded end circular."""
+    props = {"Height": str(height)}
+    props.update(kw)
+    return mbox(name, [
+        mbox(name + "Fill", fill=color_expr, radius=height // 2,
+             X="0", Y="0", Height="Parent.Height",
+             Width=f"With({{p: Min(1, Max(0, {pct_expr}))}}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))",
+             Visible=f"Min(1, Max(0, {pct_expr})) > 0"),
+    ], fill="varT.track", radius=height // 2, **props)
+
+
+def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip='""', loaded="locLoaded"):
+    hexc = {"accent": "varT.hAccent", "ok": "varT.hOk", "warn": "varT.hWarn", "err": "varT.hErr",
+            "info": "varT.hInfo"}[tone]
+    soft = {"accent": "varT.accentSoft", "ok": "varT.okSoft", "warn": "varT.warnSoft", "err": "varT.errSoft",
+            "info": "varT.infoSoft"}[tone]
+    return box(name, [
+        box(name + "Top", [
+            icon_tile(name + "Tile", icon_key, hexc, soft, AlignInContainer="AlignInContainer.Center"),
+            lbl(name + "Title", f'"{title}"', "varT.text2", 13, FillPortions="1", Height="36",
+                Tooltip=tooltip),
+        ], "Horizontal", gap=10, Height="36", FillPortions="0", align="LayoutAlignItems.Center"),
+        lbl(name + "Val", f'If(!{loaded}, "–", {value_expr})', "varT.text", 28, "FontWeight.Semibold",
+            Height="40", FillPortions="0"),
+        lbl(name + "Sub", f'If(!{loaded}, "Henter data…", {sub_expr})', "varT.muted", 11,
+            Height="18", FillPortions="0", Wrap="false"),
+    ], gap=8, pad=(16, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
+        FillPortions="1", LayoutMinWidth="200", Height="116", shadow="DropShadow.None")
+
+
+def card(name, title, icon_key, children, height, minw=None, actions=None, subtitle=None, **kw):
+    """Section card with icon header."""
+    header_children = [
+        icon(name + "HIco", icon_key, "varT.hAccent", 18, AlignInContainer="AlignInContainer.Center"),
+        lbl(name + "HTitle", f'"{title}"' if not title.startswith("=") else title[1:], "varT.text", 15,
+            "FontWeight.Semibold", FillPortions="1", Height="24"),
+    ]
+    if actions:
+        header_children += actions
+    hdr = box(name + "Hdr", header_children, "Horizontal", gap=10, Height="28", FillPortions="0",
+              align="LayoutAlignItems.Center")
+    kids = [hdr]
+    if subtitle:
+        kids.append(lbl(name + "HSub", subtitle, "varT.muted", 11, Height="16", FillPortions="0"))
+    kids += children
+    props = {"Height": str(height), "FillPortions": "0" if minw is None else "1"}
+    if minw:
+        props["LayoutMinWidth"] = str(minw)
+    props.update(kw)
+    return box(name, kids, gap=12, pad=(16, 16, 16, 16), fill="varT.cardA", radius=16,
+               border="varT.border", **props)
+
+
+def banner(name, visible, text_expr, tone="warn", icon_key="alert", action=None):
+    colors = {
+        "warn": ("varT.warn", "varT.hWarn", "varT.warnSoft"),
+        "err": ("varT.err", "varT.hErr", "varT.errSoft"),
+        "info": ("varT.info", "varT.hInfo", "varT.infoSoft"),
+        "ok": ("varT.ok", "varT.hOk", "varT.okSoft"),
+    }[tone]
+    kids = [
+        icon(name + "Ico", icon_key, colors[1], 18, AlignInContainer="AlignInContainer.Center"),
+        lbl(name + "Txt", text_expr, "varT.text", 12, FillPortions="1", Height="40", Wrap="true"),
+    ]
+    if action:
+        kids.append(action)
+    return box(name, kids, "Horizontal", gap=10, pad=(6, 12, 6, 12), fill=colors[2], radius=12,
+               border=colors[0], Height="48", FillPortions="0", Visible=visible,
+               align="LayoutAlignItems.Center")
+
+
+def loading_banner(name, visible, text_expr):
+    return box(name, [
+        spinner(name + "Spin", 18, AlignInContainer="AlignInContainer.Center"),
+        lbl(name + "Txt", text_expr, "varT.text2", 12, FillPortions="1", Height="32"),
+    ], "Horizontal", gap=10, pad=(6, 12, 6, 12), fill="varT.accentSoft", radius=12, border="varT.border",
+        Height="44", FillPortions="0", Visible=visible, align="LayoutAlignItems.Center")
+
+
+def empty_state(name, visible, title_expr, sub_expr, icon_key="inbox", **kw):
+    props = {"Visible": visible, "Height": "120", "FillPortions": "0"}
+    props.update(kw)
+    return box(name, [
+        icon(name + "Ico", icon_key, "varT.hMuted", 28, AlignInContainer="AlignInContainer.Center"),
+        lbl(name + "T", title_expr, "varT.text2", 13, "FontWeight.Semibold", Align="Align.Center",
+            Height="20", FillPortions="0"),
+        lbl(name + "S", sub_expr, "varT.muted", 11, Align="Align.Center", Height="32", Wrap="true",
+            FillPortions="0"),
+    ], gap=6, pad=(16, 16, 16, 16), align="LayoutAlignItems.Stretch", justify="LayoutJustifyContent.Center",
+        **props)
+
+
+def field_label(name, text):
+    return lbl(name, f'"{text}"', "varT.text2", 11, "FontWeight.Semibold", Height="16", FillPortions="0")
+
+
+def field(name, label_text, control, minw=150, width=None):
+    """Labelled input in a vertical stack (used in filter bars and forms)."""
+    props = {"Height": "56", "LayoutMinWidth": str(minw)}
+    if width:
+        props["FillPortions"] = "0"
+        props["Width"] = str(width)
+    else:
+        props["FillPortions"] = "1"
+    return box(name, [field_label(name + "L", label_text), control], gap=4, **props)
+
+
+def kv_row(name, key_text, value_expr, h=22):
+    return box(name, [
+        lbl(name + "K", f'"{key_text}"', "varT.muted", 12, Width="150", FillPortions="0", Height=str(h)),
+        lbl(name + "V", value_expr, "varT.text", 12, FillPortions="1", Height=str(h)),
+    ], "Horizontal", gap=8, Height=str(h), FillPortions="0")
+
+
+# ---------------------------------------------------------------------------
+# Sidebar
+# ---------------------------------------------------------------------------
+def sidebar(p, key, guard):
+    nav_onselect = (
+        f"If(ThisItem.key <> \"{key}\",\n"
+        f"    If({guard},\n"
+        "        UpdateContext({locLeaveTo: ThisItem.key, locShowLeave: true}),\n"
+        f"        {nav_to('ThisItem.key')}\n"
+        "    )\n"
+        ")"
+    )
+    nav_gallery = gallery(f"{p}Nav", "NavItems", 46, [
+        mbox(f"{p}NavBg", [], fill=f'If(ThisItem.key = "{key}", varT.sel, RGBA(0,0,0,0))', radius=10,
+             X="0", Y="3", Width="Parent.TemplateWidth", Height="40"),
+        mbox(f"{p}NavMark", [], fill="varT.accent", radius=2, X="0", Y="13", Width="3", Height="20",
+             Visible=f'ThisItem.key = "{key}"'),
+        Ctl(f"{p}NavIco", "Image@2.2.3", {
+            "Image": (
+                "\"data:image/svg+xml;utf8,\" & EncodeUrl(\"<svg xmlns='http://www.w3.org/2000/svg' width='24' "
+                "height='24' viewBox='0 0 24 24' fill='none' stroke='\" & "
+                f"If(ThisItem.key = \"{key}\", varT.hOnSel, varT.hText2) & \"' stroke-width='1.75' "
+                "stroke-linecap='round' stroke-linejoin='round'>\" & ThisItem.icon & \"</svg>\")"
+            ),
+            "ImagePosition": "ImagePosition.Fit",
+            "X": "If(varSideOpenEff, 14, (Parent.TemplateWidth - 20) / 2)",
+            "Y": "13",
+            "Width": "20",
+            "Height": "20",
+        }),
+        lbl(f"{p}NavLbl", "ThisItem.label", f'If(ThisItem.key = "{key}", varT.onSel, varT.text2)', 13,
+            f'If(ThisItem.key = "{key}", FontWeight.Semibold, FontWeight.Normal)',
+            X="46", Y="3", Width="Parent.TemplateWidth - 52", Height="40", Visible="varSideOpenEff"),
+        ghost_overlay(f"{p}NavHit", nav_onselect, "ThisItem.label", 10, Y="3", Height="40",
+                      Width="Parent.TemplateWidth"),
+    ], FillPortions="1", ShowScrollbar="false", TemplatePadding="0")
+
+    brand = box(f"{p}Brand", [
+        mbox(f"{p}Logo", [
+            lbl(f"{p}LogoTxt", '"DSV"', "RGBA(255,255,255,1)", 14, "FontWeight.Bold", Align="Align.Center",
+                X="0", Y="0", Width="Parent.Width", Height="Parent.Height"),
+        ], fill="varT.brand", radius=10, Width="40", Height="40", AlignInContainer="AlignInContainer.Center"),
+        box(f"{p}BrandTxt", [
+            lbl(f"{p}BrandT1", '"Customer Intelligence"', "varT.text", 13, "FontWeight.Semibold", Height="18"),
+            lbl(f"{p}BrandT2", '"Last Mile Operations"', "varT.muted", 11, Height="16"),
+        ], gap=0, FillPortions="1", Visible="varSideOpenEff", justify="LayoutJustifyContent.Center"),
+    ], "Horizontal", gap=10, pad=(4, 4, 4, 4), Height="52", FillPortions="0",
+        align="LayoutAlignItems.Center",
+        LayoutJustifyContent="If(varSideOpenEff, LayoutJustifyContent.Start, LayoutJustifyContent.Center)")
+
+    toggle_row = mbox(f"{p}SideTgl", [
+        icon(f"{p}SideTglIco", 'If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight)', "varT.hMuted", 18,
+             X="If(varSideOpenEff, 14, (Parent.Width - 18) / 2)", Y="11"),
+        lbl(f"{p}SideTglLbl", '"Skjul menu"', "varT.muted", 12, X="44", Y="0", Width="Parent.Width - 48",
+            Height="Parent.Height", Visible="varSideOpenEff"),
+        ghost_overlay(f"{p}SideTglHit", "Set(varSideOpen, !varSideOpen)",
+                      'If(varSideOpen, "Skjul menu", "Udvid menu")', 10),
+    ], Height="40", FillPortions="0", Visible="App.Width >= 768")
+
+    return box(f"{p}Side", [
+        brand,
+        Ctl(f"{p}SideSep", "Rectangle@2.3.0", {"Fill": "varT.border", "Height": "1", "FillPortions": "0"}),
+        nav_gallery,
+        toggle_row,
+    ], gap=10, pad=(14, 10, 12, 10), fill="varT.side", radius=18, border="varT.border",
+        Width="If(varSideOpenEff, 236, 68)", FillPortions="0", AlignInContainer="AlignInContainer.Stretch",
+        shadow="DropShadow.Light")
+
+
+# ---------------------------------------------------------------------------
+# Header
+# ---------------------------------------------------------------------------
+def header(p, title, busy_msg, pause_expr):
+    status_text = (
+        f'If(locBusy, {busy_msg}, !IsBlank(locError), "Seneste opdatering mislykkedes", '
+        'IsBlank(locLastRefresh), "Ikke indlæst endnu", "Opdateret " & Text(locLastRefresh, "hh:mm"))'
+    )
+    status_tip = (
+        'If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", '
+        '"Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))'
+    )
+    auto_on = f"varCfg.RefreshEnabled && !({pause_expr})"
+    auto_tip = (
+        f'If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", ({pause_expr}), '
+        '"Automatisk opdatering er sat på pause, mens du arbejder", '
+        '"Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")'
+    )
+    return box(f"{p}Hdr", [
+        mbox(f"{p}HdrLogo", [
+            lbl(f"{p}HdrLogoTxt", '"DSV"', "RGBA(255,255,255,1)", 12, "FontWeight.Bold", Align="Align.Center",
+                X="0", Y="0", Width="Parent.Width", Height="Parent.Height"),
+        ], fill="varT.brand", radius=8, Width="40", Height="28", Visible="!varSideOpenEff",
+            AlignInContainer="AlignInContainer.Center"),
+        box(f"{p}HdrTitles", [
+            lbl(f"{p}HdrCrumb", '"Customer Intelligence  ·  Last Mile Operations"', "varT.muted", 11,
+                Height="16", Visible="App.Width >= 600"),
+            lbl(f"{p}HdrTitle", f'"{title}"', "varT.text", "If(App.Width < 600, 18, 22)", "FontWeight.Semibold",
+                Height="30"),
+        ], gap=0, FillPortions="1", justify="LayoutJustifyContent.Center", LayoutMinWidth="120"),
+        box(f"{p}HdrStatus", [
+            spinner(f"{p}HdrSpin", 14, Visible="locBusy", AlignInContainer="AlignInContainer.Center"),
+            dot(f"{p}HdrDot", 'If(!IsBlank(locError), varT.hErr, locIncomplete, varT.hWarn, varT.hOk)', 8,
+                Visible="!locBusy && !IsBlank(locLastRefresh)", AlignInContainer="AlignInContainer.Center"),
+            lbl(f"{p}HdrStatusTxt", status_text, "varT.text2", 11, FillPortions="1", Height="28",
+                Tooltip=status_tip),
+        ], "Horizontal", gap=8, pad=(0, 12, 0, 12), fill="varT.card2", radius=14, border="varT.border",
+            Width="If(App.Width < 600, 132, 196)", Height="30", FillPortions="0",
+            align="LayoutAlignItems.Center", AlignInContainer="AlignInContainer.Center"),
+        mbox(f"{p}HdrAuto", [
+            icon(f"{p}HdrAutoIco", f'If({auto_on}, Ico.zap, Ico.pause)',
+                 f'If({auto_on}, varT.hOk, varT.hMuted)', 16, X="8", Y="8", Tooltip=auto_tip),
+        ], Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
+        mbox(f"{p}HdrRefresh", [
+            icon(f"{p}HdrRefreshIco", "refresh", "varT.hText2", 18, X="7", Y="7"),
+            ghost_overlay(f"{p}HdrRefreshHit", f"If(!locBusy, Select({p}BtnLoad))", '"Opdater nu"', 10,
+                          DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
+        ], Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
+        mbox(f"{p}HdrTheme", [
+            icon(f"{p}HdrThemeIco", "If(varDark, Ico.sun, Ico.moon)", "varT.hText2", 18, X="7", Y="7"),
+            ghost_overlay(f"{p}HdrThemeHit", "Set(varDark, !varDark); Set(varT, If(varDark, ThemeDark, ThemeLight))",
+                          'If(varDark, "Skift til lyst tema", "Skift til mørkt tema")', 10),
+        ], Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
+        Ctl(f"{p}HdrSep", "Rectangle@2.3.0", {"Fill": "varT.border", "Width": "1", "Height": "28",
+                                              "FillPortions": "0", "AlignInContainer": "AlignInContainer.Center",
+                                              "Visible": "App.Width >= 900"}),
+        lbl(f"{p}HdrUser", "varUserName", "varT.text2", 12, Align="Align.Right", Width="150", Height="32",
+            FillPortions="0", Visible="App.Width >= 900", Tooltip="varUserEmail"),
+        mbox(f"{p}HdrAvatar", [
+            lbl(f"{p}HdrAvatarTxt", "varUserInitials", "varT.onAccent", 11, "FontWeight.Semibold",
+                Align="Align.Center", X="0", Y="0", Width="Parent.Width", Height="Parent.Height",
+                Tooltip="varUserName"),
+        ], fill="varT.accent", radius=16, Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
+    ], "Horizontal", gap=10, pad=(10, 16, 10, 16), fill="varT.cardA", radius=16, border="varT.border",
+        Height="68", FillPortions="0", align="LayoutAlignItems.Center")
+
+
+def leave_dialog(p, on_leave_cleanup=""):
+    """Confirmation dialog shown when navigating away with unsaved work."""
+    leave = (
+        "UpdateContext({locShowLeave: false});\n"
+        f"{on_leave_cleanup}"
+        f"{nav_to('locLeaveTo')}"
+    )
+    return mbox(f"{p}Leave", [
+        Ctl(f"{p}LeaveScrim", "Rectangle@2.3.0", {"Fill": "varT.scrim", "X": "0", "Y": "0", "Width": "Parent.Width",
+                                                  "Height": "Parent.Height"}),
+        box(f"{p}LeaveCard", [
+            box(f"{p}LeaveTop", [
+                icon_tile(f"{p}LeaveTile", "alert", "varT.hWarn", "varT.warnSoft"),
+                lbl(f"{p}LeaveTitle", '"Ugemte ændringer"', "varT.text", 16, "FontWeight.Semibold",
+                    FillPortions="1", Height="36"),
+            ], "Horizontal", gap=12, Height="36", FillPortions="0", align="LayoutAlignItems.Center"),
+            lbl(f"{p}LeaveMsg", '"Du har ændringer, der ikke er gemt eller indsendt. Hvis du forlader siden, '
+                'går ændringerne tabt."', "varT.text2", 13, Wrap="true", Height="44", FillPortions="0"),
+            box(f"{p}LeaveBtns", [
+                btn(f"{p}LeaveStay", '"Bliv på siden"', "UpdateContext({locShowLeave: false})", "secondary",
+                    FillPortions="1"),
+                btn(f"{p}LeaveGo", '"Forlad uden at gemme"', leave, "danger", FillPortions="1"),
+            ], "Horizontal", gap=10, Height="36", FillPortions="0"),
+        ], gap=16, pad=(20, 20, 20, 20), fill="varT.card", radius=16, border="varT.border",
+            X="(Parent.Width - Self.Width) / 2", Y="(Parent.Height - Self.Height) / 2",
+            Width="Min(440, Parent.Width - 32)", Height="176", shadow="DropShadow.Bold"),
+    ], X="0", Y="0", Width="Parent.Width", Height="Parent.Height", Visible="locShowLeave")
+
+
+# ---------------------------------------------------------------------------
+# Screen assembly
+# ---------------------------------------------------------------------------
+def build_screen(name, p, key, title, busy_msg, body_children, overlays=(), onvisible="", load="",
+                 guard="false", pause="false", has_leave_dialog=False, leave_cleanup=""):
+    """Assemble a complete screen.
+
+    load       : formula for the hidden <p>BtnLoad button (the screen's data loader).
+    onvisible  : screen OnVisible formula.
+    guard      : expression that is true when leaving the screen would lose unsaved work.
+    pause      : expression that is true when automatic refresh must pause.
+    """
+    body = box(f"{p}Body", body_children, gap=16, pad=(2, 2, 24, 2), scroll=True, FillPortions="1")
+    main = box(f"{p}Main", [header(p, title, busy_msg, pause), body], gap=12, FillPortions="1",
+               LayoutMinWidth="280")
+    root = box(f"{p}Root", [sidebar(p, key, guard), main], "Horizontal", gap=12,
+               pad=("If(App.Width < 600, 8, 12)",) * 4, X="0", Y="0", Width="Parent.Width",
+               Height="Parent.Height")
+    tmr = timer(f"{p}Timer", "Max(1, Min(30, Coalesce(varCfg.RefreshMinutes, 5))) * 60000",
+                f"locActive && varCfg.RefreshEnabled && !locBusy && !({pause})",
+                f"If(!locBusy && !({pause}), Select({p}BtnLoad))")
+    children = [root] + list(overlays)
+    if has_leave_dialog:
+        children.append(leave_dialog(p, leave_cleanup))
+    children += [hidden_button(f"{p}BtnLoad", load), tmr]
+    props = {
+        "Fill": "varT.bg",
+        "OnVisible": onvisible,
+        "OnHidden": "UpdateContext({locActive: false})",
+    }
+    return name, props, children
+
+
+def render(name, props, children, p):
+    text = emit_screen(name, props, children)
+    text = text.replace("varSideOpenEff", "(varSideOpen && App.Width >= 768)")
+    return sub(text, p)

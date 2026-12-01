@@ -1,0 +1,348 @@
+"""scrDashboard — executive survey dashboard (aggregates from 'Delivery Statistics')."""
+from pa import box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, wrap_height, Ctl, IMAGE
+from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, badge,
+                   icon_tile)
+from fx import INT, AVG, PCT, DT, load_stats, area_chart, column_chart, RATING_TONE
+
+P = "dsh"
+
+ONVISIBLE = """UpdateContext({locActive: true, locShowLeave: false});
+If(
+    IsBlank(locInit),
+    UpdateContext(
+        {
+            locInit: true,
+            locFrom: Date(Year(Today()), Month(Today()), 1),
+            locTo: Today(),
+            locFDep: "Alle depoter",
+            locFCc: "Alle vognmænd",
+            locFRt: "Alle ruter",
+            locFTyp: "Alle typer",
+            locBusy: false,
+            locLoaded: false,
+            locIncomplete: false,
+            locError: ""
+        }
+    )
+);
+If(
+    !locLoaded || IsBlank(locLastRefresh) ||
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    Select(%P%BtnLoad)
+)"""
+
+LOAD = """If(
+    !locBusy,
+    UpdateContext({locBusy: true, locError: ""});
+    With(
+        {wFrom: locFrom, wTo: locTo},
+        IfError(
+            """ + load_stats("colDshRaw", "colDshMeta", "colDshStats", "wFrom", "wTo", 7).replace("\n", "\n            ") + """;
+            // Survey responses that still need a human (not date bound: the queue is small)
+            ClearCollect(
+                colDshReview,
+                ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "- Needs review"), ID, ReviewedRating)
+            );
+            ClearCollect(
+                colDshAwait,
+                ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "Awaiting D scan"), ID)
+            );
+            // Courier filter options from the loaded period
+            ClearCollect(colDshCcOpt, {Value: "Alle vognmænd"});
+            Collect(colDshCcOpt, Sort(Distinct(colDshStats, ccName), Value));
+            UpdateContext(
+                {
+                    locIncomplete: CountRows(Filter(colDshMeta, pN >= RowLimit)) > 0,
+                    locReviewCapped: CountRows(colDshReview) >= RowLimit,
+                    locLoaded: true,
+                    locLastRefresh: Now(),
+                    locStatsChanged: First(Sort(colDshStats, calc, SortOrder.Descending)).calc
+                }
+            );
+            Select(%P%BtnApply),
+            UpdateContext({locError: FirstError.Message})
+        )
+    );
+    UpdateContext({locBusy: false})
+)"""
+
+APPLY = """// Local filtering + aggregation of the already-loaded statistics (no server calls)
+With(
+    {wTyp: Coalesce(LookUp(DeliveryTypes, da = locFTyp).v, "")},
+    ClearCollect(
+        colDshF,
+        Filter(
+            colDshStats,
+            (locFDep = "Alle depoter" || dep = locFDep) &&
+            (locFCc = "Alle vognmænd" || ccName = locFCc) &&
+            (locFRt = "Alle ruter" || rt = locFRt) &&
+            (locFTyp = "Alle typer" || typ = wTyp)
+        )
+    )
+);
+ClearCollect(
+    colDshDaily,
+    SortByColumns(
+        DropColumns(
+            AddColumns(GroupBy(colDshF, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), rp, Sum(g, resp), cp, Sum(g, comp)),
+            g
+        ),
+        d
+    )
+);
+ClearCollect(
+    colDshDepot,
+    SortByColumns(
+        DropColumns(
+            AddColumns(GroupBy(colDshF, dep, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
+            g
+        ),
+        dep
+    )
+);
+ClearCollect(
+    colDshCc,
+    DropColumns(
+        AddColumns(GroupBy(colDshF, ccName, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
+        g
+    )
+);
+ClearCollect(
+    colDshDist,
+    {k: 5, n: Sum(colDshF, r5)},
+    {k: 4, n: Sum(colDshF, r4)},
+    {k: 3, n: Sum(colDshF, r3)},
+    {k: 2, n: Sum(colDshF, r2)},
+    {k: 1, n: Sum(colDshF, r1)}
+);
+UpdateContext(
+    {
+        locKRated: Sum(colDshF, rated),
+        locKSum: Sum(colDshF, rsum),
+        locKComp: Sum(colDshF, comp),
+        locKTot: Sum(colDshF, tot),
+        locKPend: Sum(colDshF, pend),
+        locKResp: Sum(colDshF, resp)
+    }
+)"""
+
+ANVEND = """With(
+    {nFrom: %P%DpFrom.SelectedDate, nTo: %P%DpTo.SelectedDate},
+    If(
+        IsBlank(nFrom) || IsBlank(nTo) || nFrom > nTo,
+        Notify("Vælg en gyldig periode: startdato skal ligge før eller på slutdato.", NotificationType.Warning),
+        DateDiff(nFrom, nTo, TimeUnit.Days) > 400,
+        Notify("Perioden må højst være 400 dage.", NotificationType.Warning),
+        UpdateContext(
+            {
+                locFDep: %P%DdDep.Selected.Value,
+                locFCc: %P%DdCc.Selected.Value,
+                locFRt: %P%DdRt.Selected.Value,
+                locFTyp: %P%DdTyp.Selected.Value
+            }
+        );
+        If(
+            nFrom <> locFrom || nTo <> locTo,
+            UpdateContext({locFrom: nFrom, locTo: nTo});
+            Select(%P%BtnLoad),
+            Select(%P%BtnApply)
+        )
+    )
+)"""
+
+NULSTIL = """UpdateContext(
+    {
+        locFrom: Date(Year(Today()), Month(Today()), 1),
+        locTo: Today(),
+        locFDep: "Alle depoter",
+        locFCc: "Alle vognmænd",
+        locFRt: "Alle ruter",
+        locFTyp: "Alle typer"
+    }
+);
+Reset(%P%DpFrom); Reset(%P%DpTo); Reset(%P%DdDep); Reset(%P%DdCc); Reset(%P%DdRt); Reset(%P%DdTyp);
+Select(%P%BtnLoad)"""
+
+
+def filter_bar():
+    return box(f"{P}Filters", [
+        box(f"{P}FiltersTop", [
+            icon(f"{P}FiltersIco", "filter", "varT.hAccent", 16, AlignInContainer="AlignInContainer.Center"),
+            lbl(f"{P}FiltersT", '"Filtre"', "varT.text", 14, "FontWeight.Semibold", FillPortions="1", Height="22"),
+            lbl(f"{P}FiltersScope",
+                '"Periode: " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy")',
+                "varT.muted", 11, Align="Align.Right", Width="260", FillPortions="0", Height="22",
+                Visible="App.Width >= 700"),
+        ], "Horizontal", gap=8, Height="22", FillPortions="0", align="LayoutAlignItems.Center"),
+        box(f"{P}FiltersRow", [
+            field(f"{P}FFrom", "Fra dato", datepicker(f"{P}DpFrom", "locFrom"), 140),
+            field(f"{P}FTo", "Til dato", datepicker(f"{P}DpTo", "locTo"), 140),
+            field(f"{P}FDep", "Depot", dropdown(f"{P}DdDep", "DepotOptions", "locFDep"), 140),
+            field(f"{P}FCc", "Vognmand", dropdown(f"{P}DdCc", "colDshCcOpt", "locFCc"), 170),
+            field(f"{P}FRt", "Rute", dropdown(
+                f"{P}DdRt",
+                'Ungroup(Table({t: ["Alle ruter"]}, {t: Sort(Distinct(Filter(colDshStats, (' + P + 'DdCc.Selected.Value = "Alle vognmænd" || ccName = ' + P + 'DdCc.Selected.Value) && !IsBlank(rt)), rt), Value)}), t)',
+                "locFRt"), 130),
+            field(f"{P}FTyp", "Leveringstype", dropdown(f"{P}DdTyp", "TypeOptions", "locFTyp"), 130),
+            box(f"{P}FBtns", [
+                btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
+                    DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
+                btn(f"{P}BtnNulstil", '"Nulstil"', NULSTIL, "secondary", FillPortions="1",
+                    DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
+            ], "Horizontal", gap=8, pad=(20, 0, 0, 0), Height="56", Width="200", FillPortions="0",
+                LayoutMinWidth="200"),
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(7, 150, 56)),
+    ], gap=12, pad=(14, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border", FillPortions="0",
+        Height=f"34 + 12 + 16 + {wrap_height(7, 150, 56).replace('Self.Width', '(Self.Width - 32)')}")
+
+
+def kpis():
+    avg = f'If(locKRated = 0, "Ingen vurderinger", {AVG("locKSum / locKRated")} & " / 5")'
+    return box(f"{P}Kpis", [
+        kpi_card(f"{P}K1", "star", "Gennemsnitlig vurdering", avg,
+                 f'"Baseret på " & {INT("locKRated")} & " vurderinger"', "accent",
+                 '"Sum af accepterede numeriske vurderinger / antal accepterede numeriske vurderinger"'),
+        kpi_card(f"{P}K2", "message", "Antal vurderinger", INT("locKRated"),
+                 f'{INT("locKResp")} & " accepterede SMS-svar i alt"', "info"),
+        kpi_card(f"{P}K3", "target", "Andel vurderede stop",
+                 f'If(locKComp = 0, "–", {PCT("locKRated / locKComp")})',
+                 f'If(locKComp = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop")', "ok",
+                 '"Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"'),
+        kpi_card(f"{P}K4", "check", "Gennemførte stop", INT("locKComp"),
+                 f'"af " & {INT("locKTot")} & " stop · " & {INT("locKPend")} & " afventer"', "info"),
+        kpi_card(f"{P}K5", "sms", "Kræver kontrol",
+                 INT('CountRows(Filter(colDshReview, IsBlank(ReviewedRating)))') + ' & If(locReviewCapped, "+", "")',
+                 f'{INT("CountRows(colDshAwait)")} & " afventer D-scan · " & '
+                 f'{INT("CountRows(Filter(colDshReview, !IsBlank(ReviewedRating)))")} & " indsendt"', "warn",
+                 '"SMS-svar med status Kræver kontrol (alle datoer)"'),
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 200, 116))
+
+
+def dist_card():
+    total = "Sum(colDshDist, n)"
+    row = [
+        lbl(f"{P}DistK", '"Karakter " & ThisItem.k', "varT.text2", 12, X="0", Y="0", Width="76", Height="28"),
+        progress(f"{P}DistBar", f"If({total} = 0, 0, ThisItem.n / {total})", RATING_TONE("ThisItem.k"), 10,
+                 X="84", Y="9", Width="Parent.TemplateWidth - 84 - 104"),
+        lbl(f"{P}DistN", f'{INT("ThisItem.n")} & "  ·  " & If({total} = 0, "0,0 %", {PCT(f"ThisItem.n / {total}")})',
+            "varT.text", 12, X="Parent.TemplateWidth - 100", Y="0", Width="100", Height="28", Align="Align.Right"),
+    ]
+    return card(f"{P}Dist", "Fordeling af vurderinger", "bars", [
+        gallery(f"{P}DistGal", "colDshDist", 36, row, FillPortions="1", ShowScrollbar="false",
+                Visible=f"{total} > 0"),
+        empty_state(f"{P}DistEmpty", f"locLoaded && {total} = 0", '"Ingen vurderinger"',
+                    '"Der er ingen accepterede vurderinger med de valgte filtre."', "bars"),
+        lbl(f"{P}DistNote", '"Kategori 5 = 4,5–5,0 · 4 = 3,5–4,49 · 3 = 2,5–3,49 · 2 = 1,5–2,49 · 1 = under 1,5"',
+            "varT.muted", 10, Height="16", FillPortions="0", Wrap="true"),
+    ], 300, minw=320)
+
+
+def trend_card():
+    return card(f"{P}Trend", "Kundetilfredshed over tid", "trend", [
+        Ctl(f"{P}TrendImg", IMAGE, {"Image": area_chart("colDshDaily"), "ImagePosition": "ImagePosition.Fit",
+                                     "FillPortions": "1", "Visible": "CountRows(Filter(colDshDaily, rn > 0)) > 0"}),
+        empty_state(f"{P}TrendEmpty", "locLoaded && CountRows(Filter(colDshDaily, rn > 0)) = 0",
+                    '"Ingen vurderinger i perioden"', '"Dage uden vurderinger vises ikke som 0."', "trend"),
+    ], 300, minw=420, FillPortions="2",
+        subtitle='"Daglig gennemsnitlig vurdering (1–5) · dage uden vurderinger udelades"')
+
+
+def perf_gallery(name, items, key_col, show_cov=True):
+    avg = "If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn)"
+    return gallery(name, items, 54, [
+        lbl(name + "Name", f"ThisItem.{key_col}", "varT.text", 13, "FontWeight.Semibold", X="0", Y="4",
+            Width="Parent.TemplateWidth - 110", Height="22"),
+        lbl(name + "Avg", f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text", 14, "FontWeight.Semibold",
+            X="Parent.TemplateWidth - 104", Y="4", Width="104", Height="22", Align="Align.Right"),
+        progress(name + "Bar", f"{avg} / 5", RATING_TONE(avg), 6, X="0", Y="32",
+                 Width="Parent.TemplateWidth * 0.55"),
+        lbl(name + "Meta",
+            f'{INT("ThisItem.rn")} & " vurd."' + (f' & If(ThisItem.cp = 0, "", " · " & {PCT("ThisItem.rn / ThisItem.cp")})' if show_cov else ""),
+            "varT.muted", 11, X="Parent.TemplateWidth * 0.55 + 10", Y="26", Width="Parent.TemplateWidth * 0.45 - 10",
+            Height="20", Align="Align.Right"),
+    ], FillPortions="1")
+
+
+def depot_card():
+    return card(f"{P}Dep", "Kundetilfredshed pr. depot", "warehouse", [
+        perf_gallery(f"{P}DepGal", "colDshDepot", "dep"),
+        empty_state(f"{P}DepEmpty", "locLoaded && CountRows(colDshDepot) = 0", '"Ingen data"',
+                    '"Ingen statistik for de valgte filtre."', "warehouse"),
+    ], 300, minw=320)
+
+
+def courier_card():
+    return card(f"{P}Cc", "Vognmandsperformance", "truck", [
+        perf_gallery(f"{P}CcGal",
+                     "FirstN(SortByColumns(AddColumns(Filter(colDshCc, rn > 0), av, rs / rn), av, SortOrder.Descending, rn, SortOrder.Descending), 8)",
+                     "ccName"),
+        empty_state(f"{P}CcEmpty", "locLoaded && CountRows(Filter(colDshCc, rn > 0)) = 0",
+                    '"Ingen vurderede vognmænd"', '"Ingen vognmænd har vurderinger med de valgte filtre."', "truck"),
+    ], 300, minw=320, subtitle='"Top 8 efter gennemsnit · kun vognmænd med vurderinger"')
+
+
+def volume_card():
+    return card(f"{P}Vol", "Svarvolumen over tid", "activity", [
+        Ctl(f"{P}VolImg", IMAGE, {"Image": column_chart("colDshDaily", "rp"), "ImagePosition": "ImagePosition.Fit",
+                                   "FillPortions": "1", "Visible": "Sum(colDshDaily, rp) > 0"}),
+        empty_state(f"{P}VolEmpty", "locLoaded && Sum(colDshDaily, rp) = 0", '"Ingen svar i perioden"',
+                    '"Der er ikke registreret accepterede SMS-svar."', "activity"),
+    ], 280, minw=420, FillPortions="2", subtitle='"Accepterede SMS-svar pr. leveringsdag"')
+
+
+def quality_card():
+    q = ("SortByColumns(AddColumns(Filter(colDshCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold),"
+         " av, rs / rn), av, SortOrder.Ascending)")
+    return card(f"{P}Q", "Kvalitetssignaler", "alert", [
+        lbl(f"{P}QRule", f'"Mindst " & varCfg.QualityMinReplies & " vurderinger og gennemsnit under " & '
+                         f'{AVG("varCfg.QualityThreshold")}', "varT.muted", 11, Height="16", FillPortions="0"),
+        gallery(f"{P}QGal", q, 44, [
+            icon(f"{P}QGalIco", "alert", "varT.hWarn", 16, X="0", Y="14"),
+            lbl(f"{P}QGalName", "ThisItem.ccName", "varT.text", 13, X="26", Y="0", Width="Parent.TemplateWidth - 140",
+                Height="44"),
+            lbl(f"{P}QGalVal", f'{AVG("ThisItem.av")} & " · " & ThisItem.rn & " vurd."', "varT.warn", 12,
+                "FontWeight.Semibold", X="Parent.TemplateWidth - 112", Y="0", Width="112", Height="44",
+                Align="Align.Right"),
+        ], FillPortions="1"),
+        empty_state(f"{P}QEmpty", f"locLoaded && CountRows({q}) = 0", '"Ingen kvalitetssignaler"',
+                    '"Ingen vognmænd ligger under tærsklen i perioden."', "check"),
+    ], 280, minw=300)
+
+
+def two_col(name, a, b, ha, hb, mina, minb):
+    return box(name, [a, b], "Horizontal", gap=16, wrap=True, FillPortions="0",
+               Height=f"If(Self.Width < {mina} + {minb} + 16, {ha} + {hb} + 16, Max({ha}, {hb}))")
+
+
+def freshness():
+    return box(f"{P}Fresh", [
+        icon(f"{P}FreshIco", "database", "varT.hMuted", 14, AlignInContainer="AlignInContainer.Center"),
+        lbl(f"{P}FreshTxt",
+            f'If(IsBlank(locStatsChanged), "Ingen statistik indlæst.", "Statistikgrundlag senest ændret: " & '
+            f'{DT("locStatsChanged")} & ". Tallene stammer fra den forudberegnede liste Delivery Statistics og kan '
+            f'halte efter nyeste behandlede svar (se Kundetilfredshed for live-data).")',
+            "varT.muted", 11, FillPortions="1", Height="32", Wrap="true"),
+    ], "Horizontal", gap=8, Height="36", FillPortions="0", align="LayoutAlignItems.Center")
+
+
+def build():
+    body = [
+        filter_bar(),
+        loading_banner(f"{P}Loading", "locBusy", '"Henter data…"'),
+        banner(f"{P}Err", "!IsBlank(locError)", '"Data kunne ikke hentes. " & locError', "err", "alertCircle",
+               btn(f"{P}ErrRetry", '"Prøv igen"', f"Select({P}BtnLoad)", "secondary", Width="100",
+                   AlignInContainer="AlignInContainer.Center")),
+        banner(f"{P}Inc", "locIncomplete",
+               '"Mindst én uge i perioden ramte grænsen på " & RowLimit & " rækker. Tallene kan være ufuldstændige '
+               '– indsnævr perioden eller filtrene."', "warn", "alert"),
+        kpis(),
+        two_col(f"{P}Row1", trend_card(), dist_card(), 300, 300, 420, 320),
+        two_col(f"{P}Row2", depot_card(), courier_card(), 300, 300, 320, 320),
+        two_col(f"{P}Row3", volume_card(), quality_card(), 280, 280, 420, 300),
+        freshness(),
+    ]
+    extra = [hidden_button(f"{P}BtnApply", APPLY)]
+    name, props, children = build_screen(
+        "scrDashboard", P, "dash", "Dashboard", '"Henter data…"', body,
+        overlays=extra, onvisible=ONVISIBLE, load=LOAD)
+    return name, props, children, ONVISIBLE, LOAD, {"BtnApply": APPLY}

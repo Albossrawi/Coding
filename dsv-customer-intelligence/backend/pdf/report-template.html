@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  DSV Customer Intelligence – PDF report template (A4, print).
+  Used by the flow "Generate DSV Report PDF" (see docs/PDF_FLOW_GUIDE.md).
+  The flow replaces every double-brace placeholder with values computed directly from SharePoint, writes the
+  result as a temporary .html file and converts it to PDF with the OneDrive for Business
+  "Convert file" action.
+
+  Constraints of the HTML->PDF converter: keep CSS simple (no flex/grid, no web fonts, no SVG,
+  no JavaScript). Bars are plain <div>s with percentage widths. Tables are used for layout.
+  Page numbers are not supported by the OneDrive converter; use the Word-template variant if
+  numbered pages are mandatory.
+
+  Privacy: no SMS texts, recipient names, addresses or phone numbers are ever placed in this template.
+-->
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>{{REPORT_TITLE}}</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #0D2855; font-size: 10.5pt; margin: 0; background: #FFFFFF; }
+  .bar-top { height: 6px; background: #0D2855; margin-bottom: 14px; }
+  table.head { width: 100%; border-collapse: collapse; }
+  .logo { background: #0D2855; color: #FFFFFF; font-weight: 700; font-size: 15pt; padding: 6px 12px; letter-spacing: 1px; }
+  .title { font-size: 19pt; font-weight: 600; margin: 0 0 2px 0; }
+  .subtitle { color: #64748B; font-size: 9.5pt; }
+  .draft { border: 1px solid #A16207; color: #A16207; font-size: 8.5pt; font-weight: 600; padding: 3px 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .meta { width: 100%; border-collapse: collapse; margin: 14px 0 16px 0; background: #F8FAFC; border: 1px solid #E2E8F0; }
+  .meta td { padding: 7px 10px; font-size: 9pt; color: #64748B; }
+  .meta b { color: #0D2855; font-weight: 600; }
+  h2 { font-size: 12.5pt; font-weight: 600; margin: 18px 0 8px 0; padding-bottom: 4px; border-bottom: 2px solid #E2E8F0; }
+  table.kpi { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 0 -6px; }
+  table.kpi td { width: 25%; border: 1px solid #E2E8F0; background: #FFFFFF; padding: 10px 12px; vertical-align: top; }
+  .kpi-label { font-size: 8.5pt; color: #64748B; }
+  .kpi-value { font-size: 17pt; font-weight: 600; margin-top: 2px; }
+  .kpi-sub { font-size: 8pt; color: #64748B; margin-top: 2px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  table.data th { text-align: left; background: #F1F5F9; color: #64748B; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #E2E8F0; }
+  table.data td { padding: 6px 8px; border-bottom: 1px solid #E2E8F0; }
+  table.data td.num, table.data th.num { text-align: right; }
+  .track { background: #E2E8F0; height: 8px; width: 100%; }
+  .fill { height: 8px; }
+  .c5 { background: #16865B; } .c4 { background: #305587; } .c3 { background: #A16207; } .c2 { background: #C2410C; } .c1 { background: #B91C1C; }
+  .note { font-size: 8.5pt; color: #64748B; margin-top: 6px; }
+  .two td.col { width: 50%; vertical-align: top; padding-right: 10px; }
+  .footer { margin-top: 22px; padding-top: 8px; border-top: 1px solid #E2E8F0; font-size: 8pt; color: #64748B; }
+</style>
+</head>
+<body>
+<div class="bar-top"></div>
+<table class="head">
+  <tr>
+    <td style="width:70px"><span class="logo">DSV</span></td>
+    <td>
+      <div class="title">{{REPORT_TITLE}}</div>
+      <div class="subtitle">Customer Intelligence · Last Mile Operations</div>
+    </td>
+    <td style="text-align:right"><span class="draft">Internt udkast</span></td>
+  </tr>
+</table>
+
+<table class="meta">
+  <tr>
+    <td>Periode<br><b>{{PERIOD}}</b></td>
+    <td>Omfang<br><b>{{SCOPE}}</b></td>
+    <td>Depoter<br><b>{{DEPOT_SCOPE}}</b></td>
+    <td>Genereret<br><b>{{GENERATED_AT}}</b></td>
+  </tr>
+</table>
+
+<h2>Nøgletal</h2>
+<table class="kpi">
+  <tr>
+    <td><div class="kpi-label">Stop i alt</div><div class="kpi-value">{{TOTAL_STOPS}}</div><div class="kpi-sub">Leveringer, afhentninger og ombytninger</div></td>
+    <td><div class="kpi-label">Gennemførte stop</div><div class="kpi-value">{{COMPLETED_STOPS}}</div><div class="kpi-sub">{{COMPLETED_PCT}} af alle stop</div></td>
+    <td><div class="kpi-label">Afventer bekræftelse</div><div class="kpi-value">{{PENDING_STOPS}}</div><div class="kpi-sub">Bekræftede afvigelser: {{EXCEPTIONS}}</div></td>
+    <td><div class="kpi-label">Kundetilfredshed</div><div class="kpi-value">{{AVG_RATING}}</div><div class="kpi-sub">{{RATED_COUNT}} gyldige vurderinger</div></td>
+  </tr>
+</table>
+
+<table class="two" style="width:100%; border-collapse:collapse; margin-top:4px">
+  <tr>
+    <td class="col">
+      <h2>Fordeling af vurderinger</h2>
+      <table class="data">
+        <tr><th style="width:70px">Karakter</th><th></th><th class="num" style="width:90px">Antal</th></tr>
+        {{DISTRIBUTION_ROWS}}
+      </table>
+      <div class="note">Kategorier: 5 = 4,5–5,0 · 4 = 3,5–4,49 · 3 = 2,5–3,49 · 2 = 1,5–2,49 · 1 = under 1,5. Gennemsnit beregnes af de oprindelige decimaltal.</div>
+    </td>
+    <td class="col">
+      <h2>Depoter</h2>
+      <table class="data">
+        <tr><th>Depot</th><th class="num">Stop</th><th class="num">Gennemført</th><th class="num">Snit</th></tr>
+        {{DEPOT_ROWS}}
+      </table>
+    </td>
+  </tr>
+</table>
+
+{{EXTRA_SECTION}}
+
+<h2>Udvikling i måneden</h2>
+<table class="data">
+  <tr><th>Uge</th><th class="num">Stop</th><th class="num">Gennemført</th><th class="num">Vurderinger</th><th class="num">Snit</th></tr>
+  {{WEEK_ROWS}}
+</table>
+
+<div class="footer">
+  {{SCOPE_NOTE}}<br>
+  Rapport-ID {{REQUEST_KEY}} · Anmodet af {{REQUESTED_BY}} · Datakilde: SharePoint (LastmileDrift2) · Internt udkast – må ikke videresendes uden godkendelse.
+</div>
+</body>
+</html>

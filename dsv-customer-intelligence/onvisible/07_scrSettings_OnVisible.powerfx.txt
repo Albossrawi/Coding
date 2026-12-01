@@ -1,0 +1,184 @@
+// =============================================================================
+// scrSettings.OnVisible
+// Already included in screens/07_scrSettings_Paste.yaml. Kept here for review and
+// for re-pasting into an existing screen.
+// =============================================================================
+UpdateContext({locActive: true, locShowLeave: false});
+If(
+    IsBlank(locInit),
+    UpdateContext(
+        {
+            locInit: true,
+            locBusy: false,
+            locLoaded: false,
+            locIncomplete: false,
+            locError: "",
+            locSaving: false,
+            locBMonthLabel: First(MonthOptions).Value,
+            locBMonthKey: First(MonthOptions).key,
+            locBMin: varCfg.BonusMinReplies,
+            locBThr: varCfg.BonusThreshold,
+            locBAmt: varCfg.BonusAmount,
+            locBExists: false
+        }
+    );
+    Select(setBtnLoad)
+)
+
+// =============================================================================
+// setBtnLoad.OnSelect — the screen's data loader (hidden button).
+// Called from OnVisible, the header refresh icon and setTimer.OnTimerEnd.
+// =============================================================================
+// Manual refresh only. Never overwrites unsaved input.
+If(
+    locBusy,
+    false,
+    ((setTglRefresh.Value <> varCfg.RefreshEnabled || Trim(setTxtMinutes.Text) <> Text(varCfg.RefreshMinutes)) || (Trim(setTxtQMin.Text) <> Text(varCfg.QualityMinReplies) || Trim(setTxtQThr.Text) <> Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK")) || (Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK"))),
+    Notify("Gem eller fortryd dine ændringer, før indstillingerne genindlæses.", NotificationType.Warning),
+    UpdateContext({locBusy: true, locError: ""});
+    IfError(
+        With(
+            {g: LookUp('DSV App Settings', Title = "Global")},
+            If(
+                IsBlank(g),
+                Set(varCfg, DefaultCfg);
+                Set(varCfgSource, "Standardværdier (ingen Global-post fundet)"),
+                Set(
+                    varCfg,
+                    {
+                        RefreshEnabled: Coalesce(g.RefreshEnabled, DefaultCfg.RefreshEnabled),
+                        RefreshMinutes: Max(1, Min(30, Coalesce(g.RefreshMinutes, DefaultCfg.RefreshMinutes))),
+                        QualityMinReplies: Max(1, Coalesce(g.QualityMinReplies, DefaultCfg.QualityMinReplies)),
+                        QualityThreshold: Coalesce(g.QualityThreshold, DefaultCfg.QualityThreshold),
+                        BonusMinReplies: Max(1, Coalesce(g.BonusMinReplies, DefaultCfg.BonusMinReplies)),
+                        BonusThreshold: Coalesce(g.BonusThreshold, DefaultCfg.BonusThreshold),
+                        BonusAmount: Coalesce(g.BonusAmount, DefaultCfg.BonusAmount)
+                    }
+                );
+                Set(varCfgSource, "SharePoint: DSV App Settings / Global")
+            );
+            Set(varCfgLoadedAt, Now());
+            Set(varCfgError, "")
+        );
+        Set(varCanEditSettings, DataSourceInfo('DSV App Settings', DataSourceInfo.EditPermission));
+        Set(varCanReview, DataSourceInfo('Survey Responses', DataSourceInfo.EditPermission));
+        Select(setBtnBonusLoad);
+        UpdateContext({locLoaded: true, locLastRefresh: Now()}),
+        UpdateContext({locError: FirstError.Message})
+    );
+    UpdateContext({locBusy: false})
+)
+
+// =============================================================================
+// setBtnBonusLoad.OnSelect
+// =============================================================================
+// Load the monthly override for the selected month (or show the Global/default rules)
+IfError(
+    With(
+        {m: LookUp('DSV App Settings', Title = "Bonus-" & locBMonthKey)},
+        UpdateContext(
+            {
+                locBExists: !IsBlank(m),
+                locBMin: Coalesce(m.BonusMinReplies, varCfg.BonusMinReplies),
+                locBThr: Coalesce(m.BonusThreshold, varCfg.BonusThreshold),
+                locBAmt: Coalesce(m.BonusAmount, varCfg.BonusAmount),
+                locBLoadedAt: Now()
+            }
+        )
+    );
+    Reset(setTxtBMin); Reset(setTxtBThr); Reset(setTxtBAmt),
+    Notify("Bonusregler kunne ikke hentes: " & FirstError.Message, NotificationType.Error)
+)
+
+// =============================================================================
+// setBtnSaveRef.OnSelect
+// =============================================================================
+If(
+    !varCanEditSettings,
+    Notify("Du har ikke rettighed til at ændre fælles indstillinger. Kontakt en administrator.", NotificationType.Error),
+    !(IsMatch(Trim(setTxtMinutes.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) <= 30),
+    Notify("Opdateringsinterval skal være et helt antal minutter mellem 1 og 30.", NotificationType.Warning),
+    UpdateContext({locSaving: true});
+    With(
+        {nEnabled: setTglRefresh.Value, nMinutes: IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank())},
+        IfError(
+            With(
+                {g: LookUp('DSV App Settings', Title = "Global")},
+                If(
+                    IsBlank(g),
+                    Patch('DSV App Settings', Defaults('DSV App Settings'), {Title: "Global", RefreshEnabled: nEnabled, RefreshMinutes: nMinutes}),
+                    Patch('DSV App Settings', g, {RefreshEnabled: nEnabled, RefreshMinutes: nMinutes})
+                )
+            ),
+            Notify("Indstillingen blev ikke gemt: " & FirstError.Message, NotificationType.Error),
+            // Only after SharePoint confirmed the write: apply to the running app (timers read varCfg)
+            Set(varCfg, Patch(varCfg, {RefreshEnabled: nEnabled, RefreshMinutes: nMinutes}));
+            Set(varCfgSource, "SharePoint: DSV App Settings / Global");
+            Notify("Automatisk opdatering er gemt og gælder nu for alle sider.", NotificationType.Success)
+        )
+    );
+    UpdateContext({locSaving: false})
+)
+
+// =============================================================================
+// setBtnSaveQ.OnSelect
+// =============================================================================
+If(
+    !varCanEditSettings,
+    Notify("Du har ikke rettighed til at ændre fælles indstillinger. Kontakt en administrator.", NotificationType.Error),
+    !(IsMatch(Trim(setTxtQMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) <= 1000),
+    Notify("Minimum antal vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+    !(IsMatch(Trim(setTxtQThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) <= 5),
+    Notify("Tærsklen skal være et tal mellem 1 og 5, fx 4,00.", NotificationType.Warning),
+    UpdateContext({locSaving: true});
+    With(
+        {nMin: IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()), nThr: IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank())},
+        IfError(
+            With(
+                {g: LookUp('DSV App Settings', Title = "Global")},
+                If(
+                    IsBlank(g),
+                    Patch('DSV App Settings', Defaults('DSV App Settings'), {Title: "Global", QualityMinReplies: nMin, QualityThreshold: nThr}),
+                    Patch('DSV App Settings', g, {QualityMinReplies: nMin, QualityThreshold: nThr})
+                )
+            ),
+            Notify("Kvalitetsreglerne blev ikke gemt: " & FirstError.Message, NotificationType.Error),
+            Set(varCfg, Patch(varCfg, {QualityMinReplies: nMin, QualityThreshold: nThr}));
+            Notify("Kvalitetsreglerne er gemt. Kvalitetssignaler beregnes nu med de nye regler.", NotificationType.Success)
+        )
+    );
+    UpdateContext({locSaving: false})
+)
+
+// =============================================================================
+// setBtnSaveB.OnSelect
+// =============================================================================
+If(
+    !varCanEditSettings,
+    Notify("Du har ikke rettighed til at ændre fælles indstillinger. Kontakt en administrator.", NotificationType.Error),
+    !(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000),
+    Notify("Minimum gyldige vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+    !(IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5),
+    Notify("Krævet gennemsnit skal være mindst 1 og under 5, fx 4,70.", NotificationType.Warning),
+    !(IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000),
+    Notify("Bonusbeløbet skal være et tal mellem 0 og 1.000.000 kr.", NotificationType.Warning),
+    UpdateContext({locSaving: true});
+    With(
+        {nMin: IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()), nThr: IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()), nAmt: IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()), nTitle: "Bonus-" & locBMonthKey},
+        IfError(
+            // Only the selected month's record is written; other months are never touched.
+            With(
+                {cur: LookUp('DSV App Settings', Title = nTitle)},
+                If(
+                    IsBlank(cur),
+                    Patch('DSV App Settings', Defaults('DSV App Settings'), {Title: nTitle, BonusMinReplies: nMin, BonusThreshold: nThr, BonusAmount: nAmt}),
+                    Patch('DSV App Settings', cur, {BonusMinReplies: nMin, BonusThreshold: nThr, BonusAmount: nAmt})
+                )
+            ),
+            Notify("Bonusreglerne blev ikke gemt: " & FirstError.Message, NotificationType.Error),
+            UpdateContext({locBExists: true, locBMin: nMin, locBThr: nThr, locBAmt: nAmt});
+            Notify("Bonusregler for " & locBMonthLabel & " er gemt (" & nTitle & ").", NotificationType.Success)
+        )
+    );
+    UpdateContext({locSaving: false})
+)
