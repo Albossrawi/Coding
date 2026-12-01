@@ -1,0 +1,111 @@
+# DSV tracking in Power Apps
+
+Shows the tracking milestones of a myDSV public shipment link inside our Power App.
+
+## Where the data comes from
+
+The public page `https://mydsv.com/new/tracking/shipment-details-public?id=<ID>`
+is an Angular app. It loads its data from this JSON endpoint (no login needed):
+
+```
+GET https://mydsv.com/app/search/shipment/<ID>?detailedMilestones=true
+```
+
+The tracking part of the response is the `milestones` array:
+
+```json
+{
+  "milestoneType": "In transit via",
+  "date": { "dateFrom": "2022-02-16T22:46:00", "dateEstimation": "ACTUAL" },
+  "location": { "place": "-", "countryCode": "DK", "code": "DKEBJ" },
+  "checked": true
+}
+```
+
+The endpoint sends no CORS headers (browser preflight returns 403), so the
+call must be made server-side: a Power Automate flow, not the app directly.
+
+> This is myDSV's internal endpoint, not a documented API. It can change without
+> notice. For production, ask DSV for access to the official Tracking API on
+> https://developer.dsv.com and swap the HTTP step below to that.
+
+## 1. Power Automate flow: `DSV-GetTracking`
+
+1. **Trigger:** *When Power Apps calls a flow (V2)*, text input `publicId`.
+2. **HTTP** (premium connector)
+   - Method: `GET`
+   - URI: `https://mydsv.com/app/search/shipment/@{triggerBody()['text']}?detailedMilestones=true`
+   - Headers: `Accept: application/json`
+3. **Select** (Data Operation), rename it `Milestones`
+   - From: `@{coalesce(body('HTTP')?['milestones'], json('[]'))}`
+   - Map (switch to text mode):
+     ```
+     {
+       "step":       "@{item()?['milestoneType']}",
+       "date":       "@{item()?['date']?['dateFrom']}",
+       "estimation": "@{item()?['date']?['dateEstimation']}",
+       "place":      "@{coalesce(item()?['location']?['place'], '')}",
+       "country":    "@{coalesce(item()?['location']?['countryCode'], '')}",
+       "done":       @{item()?['checked']}
+     }
+     ```
+4. **Response** (Request connector, premium)
+   - Status code: `200`
+   - Body:
+     ```
+     {
+       "shipmentId": "@{first(body('HTTP')?['calculatedShipmentId'])}",
+       "status": "@{body('HTTP')?['status']}",
+       "mode": "@{body('HTTP')?['modeOfTransport']}",
+       "from": "@{body('HTTP')?['shipper']?['formattedLocation']}, @{body('HTTP')?['shipper']?['countryCode']}",
+       "to": "@{body('HTTP')?['consignee']?['formattedLocation']}, @{body('HTTP')?['consignee']?['countryCode']}",
+       "milestones": @{body('Milestones')}
+     }
+     ```
+   - Advanced → Response Body JSON Schema: paste `response-schema.json`
+     (or "Generate from sample" with `sample-response.json`).
+
+The `Response` action (instead of *Respond to a PowerApp*) is what lets the app
+receive the milestones as a table.
+
+## 2. Power Apps (canvas)
+
+Add the flow to the app (Power Automate pane → Add flow → `DSV-GetTracking`).
+
+**Getting the ID.** Users can paste the full myDSV link; take what's after `id=`:
+
+```powerfx
+// Button "Track" OnSelect
+Set(
+    varDsvId,
+    If(
+        "id=" in txtDsvLink.Text,
+        First(Split(Last(Split(txtDsvLink.Text, "id=")).Value, "&")).Value,
+        Trim(txtDsvLink.Text)
+    )
+);
+Set(varTracking, 'DSV-GetTracking'.Run(varDsvId));
+ClearCollect(colTracking, varTracking.milestones)
+```
+
+**Header labels**
+
+```powerfx
+varTracking.shipmentId & "  ·  " & varTracking.status
+varTracking.from & "  →  " & varTracking.to
+```
+
+**Vertical gallery** `galTracking`, Items = `colTracking`
+
+| Control | Property | Formula |
+|---|---|---|
+| Circle | Fill | `If(ThisItem.done, ColorValue("#002664"), ColorValue("#C8C8C8"))` |
+| Label (step) | Text | `ThisItem.step` |
+| Label (date) | Text | `Text(DateTimeValue(ThisItem.date), "dd mmm yyyy hh:mm") & If(ThisItem.estimation = "REQUESTED", " (planned)", "")` |
+| Label (place) | Text | `Concatenate(ThisItem.place, If(!IsBlank(ThisItem.country), ", " & ThisItem.country, ""))` |
+
+## Power Pages instead of a canvas app?
+
+Same flow, but use the *When Power Pages calls a flow* trigger and call it from
+page JavaScript via `/_api/cloudflow/v1.0/trigger/<flow-guid>`. Calling mydsv.com
+straight from page JavaScript will not work (CORS).

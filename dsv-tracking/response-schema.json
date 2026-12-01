@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "shipmentId": { "type": "string" },
+    "status": { "type": "string" },
+    "mode": { "type": "string" },
+    "from": { "type": "string" },
+    "to": { "type": "string" },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": { "type": "string" },
+          "date": { "type": "string" },
+          "estimation": { "type": "string" },
+          "place": { "type": "string" },
+          "country": { "type": "string" },
+          "done": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
