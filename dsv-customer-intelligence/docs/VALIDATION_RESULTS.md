@@ -22,6 +22,7 @@ still has to be done** in Power Apps Studio and Power Automate. Nothing below cl
 | Business rules | `python3 reference/tests/test_survey_logic.py` | 8 test groups pass: all 10 spec SMS examples + 15 safety cases, phone normalisation, matching (early reply, duplicate, multiple occurrences, phone-only), rating bins, weighted average, the bonus table (20×5.00, 21×4.70, 21×4.71, 35×4.85, 40×4.69), raw-vs-displayed 4,70 edge cases, unknown route, incomplete data, monthly override, manual-rating validation |
 | Office Script parser | `node backend/office-scripts/test_parse.js` | 36/36 identical cases pass against the TypeScript port |
 | Office Script types | `tsc --noEmit --strict` (TypeScript 5.6.3, ExcelScript stub) | No errors |
+| KPI card / header fit | Found via the HTML preview: KPI card content (140 px) exceeded the 116 px card and the header overflowed below 480 px | Fixed in `tools/shell.py` (KPI 114 px; status pill/auto icon hidden on narrow screens) and rebuilt |
 | PDF template | `node backend/pdf/render_sample.js <dir>` (Chromium) | Renders A4 with synthetic data; all placeholders replaced; layout reviewed visually |
 
 Final validator output:

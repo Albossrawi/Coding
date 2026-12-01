@@ -454,7 +454,8 @@ Screens:
                               BorderThickness: =0
                               Width: =40
                               Height: =28
-                              Visible: =!(varSideOpen && App.Width >= 768)
+                              Visible: |-
+                                =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - vgnHdrLogoTxt:
@@ -557,6 +558,8 @@ Screens:
                               Width: =If(App.Width < 600, 132, 196)
                               Height: =30
                               FillPortions: =0
+                              Visible: |-
+                                =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - vgnHdrSpin:
@@ -613,6 +616,8 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              Visible: |-
+                                =App.Width >= 600
                             Children:
                               - vgnHdrAutoIco:
                                   Control: Image@2.2.3
@@ -2449,10 +2454,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2486,7 +2491,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - vgnDK1Tile:
@@ -2501,8 +2506,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK1TileIco:
@@ -2511,14 +2516,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hInfo & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.package & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - vgnDK1Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2535,9 +2540,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - vgnDK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2553,8 +2559,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - vgnDK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2570,7 +2577,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK2:
@@ -2580,10 +2587,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2617,7 +2624,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - vgnDK2Tile:
@@ -2632,8 +2639,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK2TileIco:
@@ -2642,14 +2649,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hOk & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.check & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - vgnDK2Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2666,9 +2673,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - vgnDK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2684,8 +2692,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - vgnDK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2701,7 +2710,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK3:
@@ -2711,10 +2720,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2748,7 +2757,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - vgnDK3Tile:
@@ -2763,8 +2772,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK3TileIco:
@@ -2773,14 +2782,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hWarn & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.clock & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - vgnDK3Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2797,9 +2806,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - vgnDK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2815,8 +2825,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - vgnDK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2832,7 +2843,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK4:
@@ -2842,10 +2853,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2879,7 +2890,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - vgnDK4Tile:
@@ -2894,8 +2905,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK4TileIco:
@@ -2904,14 +2915,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hAccent & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.star & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - vgnDK4Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2928,9 +2939,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - vgnDK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2946,8 +2958,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - vgnDK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2963,7 +2976,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK5:
@@ -2973,10 +2986,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -3010,7 +3023,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - vgnDK5Tile:
@@ -3025,8 +3038,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK5TileIco:
@@ -3035,14 +3048,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hInfo & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.target & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - vgnDK5Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3059,9 +3072,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - vgnDK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3077,8 +3091,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - vgnDK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3094,7 +3109,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                         - vgnDRow1:

@@ -448,7 +448,8 @@ Screens:
                               BorderThickness: =0
                               Width: =40
                               Height: =28
-                              Visible: =!(varSideOpen && App.Width >= 768)
+                              Visible: |-
+                                =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - setHdrLogoTxt:
@@ -551,6 +552,8 @@ Screens:
                               Width: =If(App.Width < 600, 132, 196)
                               Height: =30
                               FillPortions: =0
+                              Visible: |-
+                                =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - setHdrSpin:
@@ -607,6 +610,8 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              Visible: |-
+                                =App.Width >= 600
                             Children:
                               - setHdrAutoIco:
                                   Control: Image@2.2.3

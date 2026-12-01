@@ -69,15 +69,17 @@ def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip
             "info": "varT.infoSoft"}[tone]
     return box(name, [
         box(name + "Top", [
-            icon_tile(name + "Tile", icon_key, hexc, soft, AlignInContainer="AlignInContainer.Center"),
-            lbl(name + "Title", f'"{title}"', "varT.text2", 13, FillPortions="1", Height="36",
-                Tooltip=tooltip),
-        ], "Horizontal", gap=10, Height="36", FillPortions="0", align="LayoutAlignItems.Center"),
+            icon_tile(name + "Tile", icon_key, hexc, soft, size=32, isize=16,
+                      AlignInContainer="AlignInContainer.Center"),
+            lbl(name + "Title", f'"{title}"', "varT.text2", 13, FillPortions="1", Height="32",
+                Tooltip=tooltip, Wrap="false"),
+        ], "Horizontal", gap=10, Height="32", FillPortions="0", align="LayoutAlignItems.Center"),
+        # 12 + 32 + 4 + 34 + 4 + 16 + 12 = 114 <= 116 (card height)
         lbl(name + "Val", f'If(!{loaded}, "–", {value_expr})', "varT.text", 28, "FontWeight.Semibold",
-            Height="40", FillPortions="0"),
+            Height="34", FillPortions="0", Wrap="false"),
         lbl(name + "Sub", f'If(!{loaded}, "Henter data…", {sub_expr})', "varT.muted", 11,
-            Height="18", FillPortions="0", Wrap="false"),
-    ], gap=8, pad=(16, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
+            Height="16", FillPortions="0", Wrap="false"),
+    ], gap=4, pad=(12, 16, 12, 16), fill="varT.cardA", radius=16, border="varT.border",
         FillPortions="1", LayoutMinWidth="200", Height="116", shadow="DropShadow.None")
 
 
@@ -256,7 +258,7 @@ def header(p, title, busy_msg, pause_expr):
         mbox(f"{p}HdrLogo", [
             lbl(f"{p}HdrLogoTxt", '"DSV"', "RGBA(255,255,255,1)", 12, "FontWeight.Bold", Align="Align.Center",
                 X="0", Y="0", Width="Parent.Width", Height="Parent.Height"),
-        ], fill="varT.brand", radius=8, Width="40", Height="28", Visible="!varSideOpenEff",
+        ], fill="varT.brand", radius=8, Width="40", Height="28", Visible="!varSideOpenEff && App.Width >= 480",
             AlignInContainer="AlignInContainer.Center"),
         box(f"{p}HdrTitles", [
             lbl(f"{p}HdrCrumb", '"Customer Intelligence  ·  Last Mile Operations"', "varT.muted", 11,
@@ -271,12 +273,12 @@ def header(p, title, busy_msg, pause_expr):
             lbl(f"{p}HdrStatusTxt", status_text, "varT.text2", 11, FillPortions="1", Height="28",
                 Tooltip=status_tip),
         ], "Horizontal", gap=8, pad=(0, 12, 0, 12), fill="varT.card2", radius=14, border="varT.border",
-            Width="If(App.Width < 600, 132, 196)", Height="30", FillPortions="0",
+            Width="If(App.Width < 600, 132, 196)", Height="30", FillPortions="0", Visible="App.Width >= 480",
             align="LayoutAlignItems.Center", AlignInContainer="AlignInContainer.Center"),
         mbox(f"{p}HdrAuto", [
             icon(f"{p}HdrAutoIco", f'If({auto_on}, Ico.zap, Ico.pause)',
                  f'If({auto_on}, varT.hOk, varT.hMuted)', 16, X="8", Y="8", Tooltip=auto_tip),
-        ], Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
+        ], Width="32", Height="32", AlignInContainer="AlignInContainer.Center", Visible="App.Width >= 600"),
         mbox(f"{p}HdrRefresh", [
             icon(f"{p}HdrRefreshIco", "refresh", "varT.hText2", 18, X="7", Y="7"),
             ghost_overlay(f"{p}HdrRefreshHit", f"If(!locBusy, Select({p}BtnLoad))", '"Opdater nu"', 10,

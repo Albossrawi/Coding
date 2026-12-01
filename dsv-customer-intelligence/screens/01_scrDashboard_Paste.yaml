@@ -451,7 +451,8 @@ Screens:
                               BorderThickness: =0
                               Width: =40
                               Height: =28
-                              Visible: =!(varSideOpen && App.Width >= 768)
+                              Visible: |-
+                                =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - dshHdrLogoTxt:
@@ -554,6 +555,8 @@ Screens:
                               Width: =If(App.Width < 600, 132, 196)
                               Height: =30
                               FillPortions: =0
+                              Visible: |-
+                                =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - dshHdrSpin:
@@ -610,6 +613,8 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              Visible: |-
+                                =App.Width >= 600
                             Children:
                               - dshHdrAutoIco:
                                   Control: Image@2.2.3
@@ -1694,10 +1699,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -1731,7 +1736,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - dshK1Tile:
@@ -1746,8 +1751,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - dshK1TileIco:
@@ -1756,14 +1761,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hAccent & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.star & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - dshK1Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1780,9 +1785,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   ="Sum af accepterede numeriske vurderinger / antal accepterede numeriske vurderinger"
+                                                Wrap: =false
                                     - dshK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1798,8 +1804,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - dshK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1815,7 +1822,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK2:
@@ -1825,10 +1832,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -1862,7 +1869,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - dshK2Tile:
@@ -1877,8 +1884,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - dshK2TileIco:
@@ -1887,14 +1894,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hInfo & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.message & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - dshK2Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1911,9 +1918,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - dshK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1929,8 +1937,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - dshK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1946,7 +1955,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK3:
@@ -1956,10 +1965,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -1993,7 +2002,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - dshK3Tile:
@@ -2008,8 +2017,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - dshK3TileIco:
@@ -2018,14 +2027,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hOk & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.target & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - dshK3Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2042,9 +2051,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   ="Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"
+                                                Wrap: =false
                                     - dshK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2060,8 +2070,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - dshK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2077,7 +2088,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK4:
@@ -2087,10 +2098,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2124,7 +2135,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - dshK4Tile:
@@ -2139,8 +2150,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - dshK4TileIco:
@@ -2149,14 +2160,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hInfo & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.check & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - dshK4Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2173,9 +2184,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - dshK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2191,8 +2203,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - dshK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2208,7 +2221,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK5:
@@ -2218,10 +2231,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2255,7 +2268,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - dshK5Tile:
@@ -2270,8 +2283,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - dshK5TileIco:
@@ -2280,14 +2293,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hWarn & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.sms & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - dshK5Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2304,9 +2317,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   ="SMS-svar med status Kræver kontrol (alle datoer)"
+                                                Wrap: =false
                                     - dshK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2322,8 +2336,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - dshK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2339,7 +2354,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                         - dshRow1:

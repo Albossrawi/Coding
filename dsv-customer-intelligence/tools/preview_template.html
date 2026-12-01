@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSV Customer Intelligence – designdemo</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+.ribbon{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:90;background:var(--card2);border:1px solid var(--border);color:var(--text2);font-size:11px;padding:5px 12px;border-radius:12px;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.root{display:flex;gap:12px;padding:12px;height:100vh}
+@media (max-width:600px){.root{padding:8px;gap:8px}}
+/* Sidebar */
+.side{width:236px;flex:0 0 auto;background:var(--side);border:1px solid var(--border);border-radius:18px;padding:14px 10px 12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.side.compact{width:68px}
+.brand{display:flex;align-items:center;gap:10px;height:52px;padding:4px}
+.side.compact .brand{justify-content:center}
+.logo{background:var(--brand);color:#fff;font-weight:700;font-size:14px;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;letter-spacing:.5px}
+.brand .t1{font-weight:600;font-size:13px}.brand .t2{color:var(--muted);font-size:11px}
+.sep{height:1px;background:var(--border)}
+.nav{flex:1;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.navi{position:relative;height:40px;border-radius:10px;display:flex;align-items:center;gap:12px;padding-left:14px;color:var(--text2);cursor:pointer;border:0;background:transparent;font-size:13px;text-align:left;width:100%}
+.navi:hover{background:var(--overlayHover)}
+.navi.on{background:var(--sel);color:var(--onSel);font-weight:600}
+.navi.on:before{content:"";position:absolute;left:0;top:10px;width:3px;height:20px;border-radius:2px;background:var(--accent)}
+.side.compact .navi{justify-content:center;padding-left:0}
+.side.compact .navi span,.side.compact .brand .bt,.side.compact .tgl span{display:none}
+.tgl{height:40px;display:flex;align-items:center;gap:12px;padding-left:14px;color:var(--muted);cursor:pointer;border-radius:10px;border:0;background:transparent;font-size:12px}
+.tgl:hover{background:var(--overlayHover)}
+.side.compact .tgl{justify-content:center;padding-left:0}
+@media (max-width:767px){.tgl{display:none}}
+/* Main */
+.main{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px}
+.hdr{height:68px;flex:0 0 auto;background:var(--cardA);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.hdr .titles{flex:1;min-width:120px}
+.crumb{color:var(--muted);font-size:11px}
+.ptitle{font-size:22px;font-weight:600;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.crumb{display:none}.ptitle{font-size:18px}}
+.hlogo{background:var(--brand);color:#fff;font-weight:700;font-size:12px;border-radius:8px;width:40px;height:28px;display:none;align-items:center;justify-content:center}
+.side.compact ~ .main .hlogo{display:flex}
+.pill{height:30px;width:196px;background:var(--card2);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--text2);font-size:11px;flex:0 0 auto}
+@media (max-width:600px){.pill{width:132px}}
+.ib{width:32px;height:32px;border-radius:10px;border:0;background:transparent;color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.ib:hover{background:var(--overlayHover)}
+.vsep{width:1px;height:28px;background:var(--border)}
+.uname{width:150px;text-align:right;color:var(--text2);font-size:12px}
+@media (max-width:899px){.vsep,.uname{display:none}}
+.avatar{width:32px;height:32px;border-radius:16px;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:2px 2px 40px}
+.body>*{flex-shrink:0}
+@media (max-width:599px){.ib.auto{display:none}}
+@media (max-width:479px){.pill{display:none}.side.compact ~ .main .hlogo{display:none}.hdr{padding:10px 12px;gap:6px}}
+/* Components */
+.card{background:var(--cardA);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;container-type:inline-size;min-width:0}
+.ch{display:flex;align-items:center;gap:10px;min-height:28px}
+.ch h3{margin:0;font-size:15px;font-weight:600;flex:1}
+.csub{color:var(--muted);font-size:11px;margin-top:-6px}
+.ic{display:inline-flex;flex:0 0 auto}
+.tile{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.kpis{display:flex;flex-wrap:wrap;gap:12px}
+.kpi{flex:1 1 200px;height:116px;background:var(--cardA);border:1px solid var(--border);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;position:relative}
+.kpi.click{cursor:pointer}.kpi.click:hover{background:var(--card2)}
+.kpi .top{display:flex;align-items:center;gap:10px;height:32px;color:var(--text2);font-size:13px;white-space:nowrap;overflow:hidden}
+.kpi .val{font-size:28px;font-weight:600;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .sub{color:var(--muted);font-size:11px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.row>.card{flex:1 1 320px}.row>.card.w2{flex:2 1 420px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fld{flex:1 1 140px;display:flex;flex-direction:column;gap:4px;min-width:140px}
+.fld label{color:var(--text2);font-size:11px;font-weight:600}
+.inp,.sel{height:36px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:0 10px;font-size:12px;width:100%;outline:none}
+.inp:hover,.sel:hover,.inp:focus,.sel:focus{border-color:var(--accent)}
+.inp.bad{border-color:var(--err)}
+.sel option{background:var(--card);color:var(--text)}
+.btns{display:flex;gap:8px}
+.btn{height:36px;border-radius:10px;padding:0 14px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--onAccent);white-space:nowrap}
+.btn:hover{background:var(--accentHover)}
+.btn.sec{background:var(--card2);color:var(--text);border-color:var(--border)}.btn.sec:hover{background:var(--hover)}
+.btn.dan{background:var(--err);border-color:var(--err);color:var(--onAccent)}
+.btn:disabled{background:var(--card2);color:var(--muted);border-color:var(--border);cursor:default}
+.banner{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid;font-size:12px;min-height:44px}
+.badge{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 11px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
+.track{height:8px;border-radius:4px;background:var(--track);overflow:hidden;position:relative}
+.fill{height:100%;border-radius:inherit}
+.chart{flex:1;min-height:0;position:relative}
+.chart svg{position:absolute;inset:0}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);text-align:center;padding:16px}
+.empty b{color:var(--text2);font-size:13px}
+.empty small{font-size:11px}
+.list{display:flex;flex-direction:column;overflow:auto;flex:1;min-height:0}
+.lrow{padding:6px 0}
+.lrow .l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lrow .nm{font-weight:600}
+.lrow .l2{display:flex;align-items:center;gap:10px;margin-top:6px}
+.lrow .l2 .track{flex:0 0 55%;height:6px}
+.lrow .meta{color:var(--muted);font-size:11px;flex:1;text-align:right}
+.drow{display:grid;grid-template-columns:76px 1fr 110px;align-items:center;gap:8px;height:36px}
+.drow .n{text-align:right}
+.note{color:var(--muted);font-size:10.5px}
+/* Tables */
+.tbl{display:flex;flex-direction:column;min-height:0;flex:1}
+.thead,.trow{display:grid;align-items:center;gap:8px;padding:0 12px}
+.thead{background:var(--card2);border-radius:10px;height:32px;color:var(--muted);font-size:11px;font-weight:600}
+.tbody{overflow:auto;flex:1}
+.trow{min-height:48px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:10px}
+.trow:hover{background:var(--overlayHover)}
+.trow.selr{background:var(--accentSoft)}
+.trow>div,.thead>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r{text-align:right}.c{text-align:center}
+.strong{font-weight:600}
+.dim{color:var(--text2)}.mut{color:var(--muted)}
+.narrow{display:none}
+@container (max-width:760px){.thead{display:none}.trow{display:block;padding:8px 12px}.trow>div{display:none}.trow>.narrow{display:block;white-space:normal}}
+.scope{color:var(--muted);font-size:11px}
+.searchbox{display:flex;align-items:center;gap:6px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--input);padding:0 10px;flex:1 1 220px;color:var(--muted)}
+.searchbox input{border:0;background:transparent;color:var(--text);outline:none;flex:1;font-size:12px;height:100%}
+/* Overlays */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.sheet{position:fixed;top:0;right:0;height:100vh;width:min(480px,100vw);background:var(--card);border-left:1px solid var(--border);z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.35)}
+.sheet .sh{display:flex;align-items:center;gap:12px;padding:20px 20px 8px}
+.sheet .sb{flex:1;overflow:auto;padding:4px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.sheet .sf{padding:12px 20px 16px;display:flex;gap:8px}
+.sec{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.sec .st{display:flex;align-items:center;gap:8px;font-weight:600}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px;font-size:12px;min-height:22px;align-items:start}
+.kv .k{color:var(--muted)}
+.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;z-index:60;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.toasts{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--card);border:1px solid;border-radius:12px;padding:10px 14px;font-size:12px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:min(560px,90vw)}
+.seg{display:flex;gap:4px;padding:2px;background:var(--card2);border:1px solid var(--border);border-radius:10px;width:300px}
+.seg button{flex:1;height:36px;border:0;border-radius:8px;background:transparent;color:var(--text2);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:12px}
+.seg button.on{background:var(--sel);color:var(--onSel);font-weight:600}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;min-height:52px}
+.srow .tx{flex:1 1 220px}
+.srow .tx b{display:block;font-size:13px}.srow .tx small{color:var(--muted);font-size:11px}
+.switch{width:44px;height:24px;border-radius:12px;background:var(--border);position:relative;cursor:pointer;border:0}
+.switch.on{background:var(--accent)}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:9px;background:var(--card);transition:left .15s}
+.switch.on:after{left:23px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{flex:1 1 150px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text2);display:flex;align-items:center;gap:10px;padding-left:14px;cursor:pointer;font-size:13px}
+.tab.on{background:var(--sel);color:var(--onSel);font-weight:600}
+.spin{animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.hist{display:grid;grid-template-columns:36px 1fr auto 120px;gap:12px;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
+@container (max-width:620px){.hist{grid-template-columns:36px 1fr}.hist .badge,.hist .btn{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="root">
+  <aside class="side" id="side"></aside>
+  <div class="main"><header class="hdr" id="hdr"></header><div class="body" id="body"></div></div>
+</div>
+<div id="ov"></div>
+<div class="toasts" id="toasts"></div>
+<div class="ribbon">Designdemo · HTML-gengivelse af Power Apps-designet · syntetiske testdata</div>
+<script>
+const THEMES = __THEMES__;
+const ICO = __ICONS__;
+
+/* ------------------------------------------------------------------ helpers */
+const $ = id => document.getElementById(id);
+const ic = (n, s = 18, c = "currentColor") =>
+  `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICO[n] || ""}</svg>`;
+const spinner = (s = 16) => `<svg class="spin" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--border)" stroke-width="2.5"/><path d="M21 12a9 9 0 0 0-9-9" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nInt = n => Math.round(n).toLocaleString("da-DK");
+const nAvg = x => x.toLocaleString("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nPct = x => (x * 100).toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
+const nRat = r => r == null ? "–" : Number.isInteger(r) ? String(r) : r.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const nKr = x => Math.round(x).toLocaleString("da-DK") + " kr.";
+const pd = n => String(n).padStart(2, "0");
+const toD = s => new Date(s + "T00:00:00Z");
+const toS = d => d.toISOString().slice(0, 10);
+const addD = (s, n) => toS(new Date(toD(s).getTime() + n * 864e5));
+const fD = s => `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}`;
+const fDT = dt => `${fD(dt.slice(0, 10))} ${dt.slice(11, 16)}`;
+const parseD = t => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t.trim()); return m ? `${m[3]}-${pd(m[2])}-${pd(m[1])}` : null; };
+const dayDiff = (a, b) => Math.round((toD(b) - toD(a)) / 864e5);
+const isoWeek = s => { const d = toD(s); const day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3); const y = new Date(Date.UTC(d.getUTCFullYear(), 0, 4)); return 1 + Math.round(((d - y) / 864e5 - 3 + ((y.getUTCDay() + 6) % 7)) / 7); };
+const weekStart = s => addD(s, -((toD(s).getUTCDay() + 6) % 7));
+const toneVar = t => ({ accent: ["--accent", "--accentSoft"], ok: ["--ok", "--okSoft"], warn: ["--warn", "--warnSoft"], err: ["--err", "--errSoft"], info: ["--info", "--infoSoft"], muted: ["--muted", "--card2"] }[t]);
+const rTone = r => r >= 4.5 ? "ok" : r >= 3.5 ? "accent" : r >= 2.5 ? "warn" : "err";
+const bin = r => r < 1.5 ? 1 : r < 2.5 ? 2 : r < 3.5 ? 3 : r < 4.5 ? 4 : 5;
+
+/* ------------------------------------------------------------------ synthetic data */
+let seed = 20261201;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const pick = a => a[Math.floor(rnd() * a.length)];
+const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+const TODAY = "2026-12-01";
+const DEPOTS = ["Skanderborg", "Vejen", "Roskilde"];
+const COURIERS = [
+  ["ikast", "Ikast Flytteforretning", "Skanderborg", 4.86], ["ns", "N&S", "Vejen", 4.74], ["nsf", "N&S Forvogn", "Vejen", 4.68],
+  ["kron", "Kron Logistik", "Roskilde", 4.81], ["akl", "ALK Flyt", "Skanderborg", 4.62], ["dk", "D&K Transport", "Roskilde", 3.72],
+  ["nor", "NOR", "Skanderborg", 4.77], ["elite", "Elite", "Roskilde", 4.9], ["nin", "Ninja Flyt", "Vejen", 4.55],
+  ["web", "WeBrinq", "Roskilde", 4.7], ["wtrp", "W TRP", "Skanderborg", 4.66], ["zoo", "Zooz", "Vejen", 4.83], ["tai", "TAI", "Roskilde", 4.6]
+].map(([code, name, dep, mean]) => ({ code, name, dep, mean }));
+const CCMAP = Object.fromEntries(COURIERS.map(c => [c.code, c.name]));
+const ccName = c => !c ? "Ukendt vognmand" : CCMAP[c] || `Ukendt vognmand (${c})`;
+const SENDERS = ["Eksempel Møbler A/S", "Nordisk Hjem ApS", "Sengeland A/S", "Køkkenhuset ApS", "Hvidevare Direkte A/S", "Lampekompagniet", "Havestuen ApS"];
+const FIRST = ["Anne", "Mette", "Lars", "Peter", "Sofie", "Jens", "Camilla", "Mikkel", "Louise", "Henrik", "Ida", "Thomas"];
+const LAST = ["Jensen", "Nielsen", "Hansen", "Pedersen", "Andersen", "Larsen", "Sørensen", "Rasmussen"];
+const COMMENTS = ["Rigtig god service", "Venlig og hjælpsom chauffør", "Kom præcis i tidsvinduet", "Super flinke folk – tak!", "God advisering før levering",
+  "Varen blev båret helt ind, perfekt", "Lidt forsinket, men ellers fint", "Chaufføren ringede i forvejen, dejligt", "Pakken var lidt ridset", "Meget professionelt",
+  "Hurtig og effektiv", "Glemte at tage emballagen med", "Fantastisk service", "Kunne godt have ringet før"];
+const BAD = ["Kom to timer for sent uden besked", "Varen var beskadiget", "Uvenlig chauffør", "Ingen advisering"];
+
+const ROUTES = [];
+COURIERS.forEach((c, i) => {
+  const n = 2 + (i % 4);
+  for (let k = 0; k < n; k++) ROUTES.push({ cc: c.code, dep: c.dep, rt: `${c.dep[0]}${10 + i * 4 + k}`, resp: 0.05 + rnd() * 0.13, size: 9 + Math.floor(rnd() * 8) });
+});
+ROUTES.push({ cc: "nin", dep: "Vejen", rt: "", resp: 0.14, size: 8 });        // stop without route -> "Ukendt rute"
+ROUTES.push({ cc: "", dep: "Roskilde", rt: "R99", resp: 0.12, size: 7 });      // unknown courier
+
+const REC = []; let shipNo = 1000;
+for (let d = "2026-11-01"; d <= TODAY; d = addD(d, 1)) {
+  if (toD(d).getUTCDay() === 0) continue;
+  const lastDay = d >= "2026-11-30";
+  for (const r of ROUTES) {
+    const stops = r.size + Math.floor(rnd() * 6);
+    const mean = (COURIERS.find(c => c.code === r.cc) || { mean: 4.4 }).mean;
+    for (let s = 1; s <= stops; s++) {
+      const u = rnd();
+      const typ = u < .78 ? "Delivery" : u < .9 ? "Pickup" : u < .97 ? "Exchange" : "Unknown";
+      const done = d === TODAY ? false : lastDay ? rnd() < .55 : rnd() < .975;
+      const accepted = done && rnd() < r.resp;
+      let rating = null, comment = "";
+      if (accepted) {
+        if (rnd() < .9) {
+          let v = Math.max(1, Math.min(5, mean + gauss() * 0.55 + 0.2));
+          v = rnd() < .72 ? Math.round(v) : Math.round(v * 4) / 4;
+          rating = Math.max(1, Math.min(5, v));
+        }
+        if (rnd() < .45 || rating == null) comment = rating != null && rating < 3 ? pick(BAD) : pick(COMMENTS);
+      }
+      const ship = `${pick(["NAKD", "BKRT", "DSVX", "HJMS"])}${1 + Math.floor(rnd() * 9)}-${(shipNo++).toString(36).toUpperCase()}${Math.floor(rnd() * 90 + 10)}`;
+      const hh = 8 + Math.floor(rnd() * 9);
+      REC.push({ id: REC.length + 1, ship, d, dep: r.dep, cc: r.cc, ccName: ccName(r.cc), rt: r.rt, typ, done, accepted,
+        rating, hasRating: rating != null, comment, sender: pick(SENDERS), stop: s, loop: 1 + (s > 9 ? 1 : 0),
+        respAt: accepted ? `${addD(d, rnd() < .7 ? 0 : 1)}T${pd(Math.min(22, hh + 2 + Math.floor(rnd() * 4)))}:${pd(Math.floor(rnd() * 60))}` : null,
+        rcv: `${pick(FIRST)} ${pick(LAST)}`, postal: String(7000 + Math.floor(rnd() * 1800)), phone: `+45 ${20 + Math.floor(rnd() * 70)} ${pd(Math.floor(rnd() * 100))} ${pd(Math.floor(rnd() * 100))} ${pd(Math.floor(rnd() * 100))}`,
+        tw: `${pd(hh)}:00–${pd(hh + 3)}:00`, eta: `${pd(hh + 1)}:${pd(Math.floor(rnd() * 60))}`, begrund: rnd() < .06 ? "Kunde ikke hjemme ved første forsøg" : "" });
+    }
+  }
+}
+const STATS_CHANGED = "2026-12-01T06:42";
+
+/* SMS responses (synthetic) */
+const SMS = []; let smsId = 4100;
+const mkSms = (st, msg, rating, rec, notes, extra = {}) => {
+  const d = rec ? (rec.respAt ? rec.respAt.slice(0, 10) : rec.d) : addD(TODAY, -Math.floor(rnd() * 30));
+  SMS.push(Object.assign({ id: smsId++, ship: rec ? rec.ship : (rnd() < .5 ? "" : `XXXX${Math.floor(rnd() * 9)}-${Math.floor(rnd() * 9999)}`), phone: rec ? rec.phone : `+45 ${30 + Math.floor(rnd() * 60)} ${pd(Math.floor(rnd() * 100))} ${pd(Math.floor(rnd() * 100))} ${pd(Math.floor(rnd() * 100))}`,
+    rating, msg, recvAt: `${d}T${pd(9 + Math.floor(rnd() * 12))}:${pd(Math.floor(rnd() * 60))}`, st, mdId: rec ? rec.id : null, notes, reviewed: null, reviewedAt: null }, extra));
+};
+REC.filter(r => r.accepted).slice(-140).forEach(r => mkSms("Processed", r.hasRating ? (r.comment ? `${nRat(r.rating)}, ${r.comment.toLowerCase()}` : nRat(r.rating)) : r.comment, r.rating, r, "context_rating"));
+const reviewMsgs = [["Jeg fik 3 pakker", "ambiguous_numbers"], ["2 og 5", "ambiguous_numbers"], ["6", "out_of_range"], ["Jeg giver 4 og min mand giver 5", "multiple_rating_phrases"],
+  ["Chaufføren kom kl. 14 og var flink, 10 point herfra", "ambiguous_numbers"], ["0", "out_of_range"], ["Fik 2 kasser i stedet for 3 men super service", "ambiguous_numbers"],
+  ["5,5 stjerner!", "out_of_range"], ["Vi var 4 personer om at bære, giver 3", "multiple_rating_phrases"], ["10/10", "out_of_range"], ["Gode folk 4 eller 5", "ambiguous_numbers"], ["-1", "negative_number"]];
+const doneRecs = REC.filter(r => r.done && !r.accepted);
+reviewMsgs.forEach(([m, n], i) => mkSms("- Needs review", m, null, doneRecs[i * 37], n));
+mkSms("- Needs review", "Rigtig glad, 4 ud af 5 og 5 for chaufføren", null, doneRecs[500], "multiple_rating_phrases", { reviewed: 4.5 });
+mkSms("- Needs review", "3 pakker kom hele – 5", null, doneRecs[520], "ambiguous_numbers", { reviewed: 5 });
+REC.filter(r => r.d === "2026-11-30" && !r.done).slice(0, 9).forEach(r => mkSms("Awaiting D scan", pick(["5", "4,5", "5, super service", "Jeg giver jer 5", "4"]), pick([5, 4.5, 5, 5, 4]), r, "delivery_not_confirmed", { recvAt: `2026-11-30T${pd(17 + Math.floor(rnd() * 5))}:${pd(Math.floor(rnd() * 60))}` }));
+for (let i = 0; i < 5; i++) mkSms("Unmatched", pick(["5", "Tak for god service", "4"]), 5, null, "shipment_not_found");
+REC.filter(r => r.accepted).slice(10, 14).forEach(r => mkSms("Duplicate", nRat(r.rating ?? 5), r.rating, r, "survey_already_accepted"));
+mkSms("Pending", "5 – tusind tak", 5, REC.filter(r => r.done)[900], "");
+const PSTATUS = { "Pending": "Afventer behandling", "Processed": "Behandlet", "Unmatched": "Ikke matchet", "Duplicate": "Dublet", "- Needs review": "Kræver kontrol", "Awaiting D scan": "Afventer D-scan" };
+const uiSt = s => s.st === "- Needs review" && s.reviewed != null ? "Indsendt til flow" : PSTATUS[s.st];
+const stTone = t => ({ "Kræver kontrol": "warn", "Indsendt til flow": "info", "Afventer D-scan": "accent", "Behandlet": "ok", "Ikke matchet": "err", "Afventer behandling": "info" }[t] || "muted");
+
+/* Report history (synthetic) */
+const HIST = [
+  { key: "RPT-20261128-101522-a81c3f0e", kind: "Customer", sender: "Eksempel Møbler A/S", codes: "", dep: "Alle depoter", month: "2026-10-01", st: "Ready", url: "ok", by: "Demo Bruger", created: "2026-11-28T10:15", msg: "" },
+  { key: "RPT-20261125-140301-0c2b77d1", kind: "Courier", sender: "", codes: "ikast", dep: "Skanderborg", month: "2026-10-01", st: "Ready", url: "ok", by: "Demo Bruger", created: "2026-11-25T14:03", msg: "" },
+  { key: "RPT-20261120-091045-5d1e90aa", kind: "Internal", sender: "", codes: "", dep: "Alle depoter", month: "2026-10-01", st: "Failed", url: "", by: "Demo Bruger", created: "2026-11-20T09:10", msg: "Konvertering til PDF mislykkedes" },
+];
+const KINDS = { Customer: "Kunderapport", Courier: "Vognmandsrapport", Internal: "Intern rapport" };
+const RST = { Queued: ["I kø", "info"], Processing: ["Behandles", "accent"], Ready: ["Klar", "ok"], Failed: ["Mislykkedes", "err"] };
+
+/* ------------------------------------------------------------------ state */
+const CFG = { RefreshEnabled: true, RefreshMinutes: 5, QualityMinReplies: 6, QualityThreshold: 4, BonusMinReplies: 21, BonusThreshold: 4.7, BonusAmount: 2000 };
+const BONUS_RULES = {};  // "2026-11": {min, thr, amt}
+const S = {
+  screen: "dash", dark: true, side: true, busy: false, last: { }, panel: null, dialog: null,
+  dash: { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", cc: "Alle vognmænd", rt: "Alle ruter", typ: "Alle typer" },
+  fb: { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", cc: "Alle vognmænd", rating: "Alle karakterer", q: "" },
+  vgn: { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", sort: "Flest stop", detail: null, comments: 0 },
+  bn: { month: "2026-11", dep: "Alle depoter", cc: "Alle vognmænd", st: "Alle" },
+  sms: { from: addD(TODAY, -30), to: TODAY, status: "Kræver kontrol", q: "" },
+  rpt: { kind: "Customer", month: "2026-11", sender: "", senders: false, cc: "", dep: "Alle depoter", prev: null },
+  set: { bmonth: "2026-12" },
+};
+const NAV = [["dash", "Dashboard", "dash"], ["fb", "Kundetilfredshed", "smile"], ["cc", "Vognmænd", "truck"], ["bonus", "Bonusoversigt", "award"], ["sms", "SMS-kontrol", "sms"], ["rpt", "Kunderapporter", "report"], ["set", "Indstillinger", "settings"]];
+const TITLES = Object.fromEntries(NAV.map(n => [n[0], n[1]]));
+const MONTHS = Array.from({ length: 13 }, (_, i) => { const d = new Date(Date.UTC(2026, 11 - i, 1)); return { key: toS(d).slice(0, 7), label: d.toLocaleDateString("da-DK", { month: "long", year: "numeric", timeZone: "UTC" }) }; });
+
+/* ------------------------------------------------------------------ components */
+const tone = (t, fg = true) => `var(${toneVar(t)[fg ? 0 : 1]})`;
+const tile = (i, t = "accent", s = 36) => `<div class="tile" style="width:${s}px;height:${s}px;background:${tone(t, false)};color:${tone(t)}">${ic(i)}</div>`;
+const badge = (txt, t) => `<span class="badge" style="background:${tone(t, false)};color:${tone(t)}">${esc(txt)}</span>`;
+const bar = (p, color, h = 8, style = "") => { p = Math.max(0, Math.min(1, p || 0)); return `<div class="track" style="height:${h}px;${style}">${p > 0 ? `<div class="fill" style="width:${p * 100}%;min-width:${h}px;background:${color}"></div>` : ""}</div>`; };
+const kpi = (i, title, val, sub, t = "accent", attrs = "") => `<div class="kpi ${attrs ? "click" : ""}" ${attrs}><div class="top">${tile(i, t, 32)}<span>${title}</span></div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+const card = (title, i, inner, o = {}) => `<section class="card ${o.cls || ""}" style="${o.h ? `height:${o.h}px;` : ""}${o.style || ""}"><div class="ch"><span style="color:var(--accent)">${ic(i)}</span><h3>${title}</h3>${o.act || ""}</div>${o.sub ? `<div class="csub">${o.sub}</div>` : ""}${inner}</section>`;
+const banner = (t, i, txt, act = "") => `<div class="banner" style="background:${tone(t, false)};border-color:${tone(t)}"><span style="color:${tone(t)}">${ic(i)}</span><div style="flex:1">${txt}</div>${act}</div>`;
+const empty = (i, t, s) => `<div class="empty">${ic(i, 28)}<b>${t}</b><small>${s}</small></div>`;
+const sel = (id, opts, v, on = "") => `<select class="sel" id="${id}" ${on}>${opts.map(o => { const [val, lab] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${val === v ? "selected" : ""}>${esc(lab)}</option>`; }).join("")}</select>`;
+const fld = (label, ctl, min = 140) => `<div class="fld" style="min-width:${min}px"><label>${label}</label>${ctl}</div>`;
+const dateIn = (id, v) => `<input class="inp" id="${id}" value="${fD(v)}" placeholder="dd/mm/åååå">`;
+const distRows = dist => { const t = dist.reduce((a, b) => a + b, 0); return [5, 4, 3, 2, 1].map(k => `<div class="drow"><span class="dim">Karakter ${k}</span>${bar(t ? dist[k - 1] / t : 0, tone(rTone(k)), 10)}<span class="n">${nInt(dist[k - 1])} · ${nPct(t ? dist[k - 1] / t : 0)}</span></div>`).join(""); };
+const perfList = rows => `<div class="list">${rows.map(r => { const a = r.rn ? r.rs / r.rn : 0; return `<div class="lrow"><div class="l1"><span class="nm">${esc(r.key)}</span><span class="strong" style="font-size:14px">${r.rn ? nAvg(a) : "–"}</span></div><div class="l2">${bar(a / 5, tone(rTone(a)), 6)}<span class="meta">${nInt(r.rn)} vurd.${r.cp ? " · " + nPct(r.rn / r.cp) : ""}</span></div></div>`; }).join("")}</div>`;
+const header = () => {
+  const auto = CFG.RefreshEnabled && !(S.screen === "sms" && S.panel) && S.screen !== "set";
+  const last = S.last[S.screen];
+  return `<div class="hlogo">DSV</div><div class="titles"><div class="crumb">Customer Intelligence  ·  Last Mile Operations</div><div class="ptitle">${TITLES[S.screen]}</div></div>
+  <div class="pill">${S.busy ? spinner(14) : `<svg width="8" height="8"><circle cx="4" cy="4" r="4" fill="var(--ok)"/></svg>`}<span title="Seneste gennemførte indlæsning">${S.busy ? busyMsg() : last ? "Opdateret " + last : "Ikke indlæst endnu"}</span></div>
+  <button class="ib auto" title="${!CFG.RefreshEnabled ? "Automatisk opdatering er slået fra (Indstillinger)" : auto ? `Automatisk opdatering hvert ${CFG.RefreshMinutes}. minut` : "Automatisk opdatering er sat på pause, mens du arbejder"}">${ic(auto ? "zap" : "pause", 16, auto ? "var(--ok)" : "var(--muted)")}</button>
+  <button class="ib" title="Opdater nu" onclick="refresh()">${ic("refresh")}</button>
+  <button class="ib" title="${S.dark ? "Skift til lyst tema" : "Skift til mørkt tema"}" onclick="setTheme(!S.dark)">${ic(S.dark ? "sun" : "moon")}</button>
+  <div class="vsep"></div><div class="uname">Demo Bruger</div><div class="avatar" title="Demo Bruger">DB</div>`;
+};
+const busyMsg = () => ({ dash: "Henter data…", fb: "Opdaterer vurderinger…", cc: "Henter vognmandsstatistik…", bonus: "Beregner bonus…", sms: "Henter SMS-besvarelser…", rpt: "Henter rapporter…", set: "Henter indstillinger…" }[S.screen]);
+const sidebar = () => `<div class="brand"><div class="logo">DSV</div><div class="bt"><div class="t1">Customer Intelligence</div><div class="t2">Last Mile Operations</div></div></div><div class="sep"></div>
+  <nav class="nav">${NAV.map(([k, l, i]) => `<button class="navi ${S.screen === k ? "on" : ""}" title="${l}" onclick="go('${k}')">${ic(i, 20)}<span>${l}</span></button>`).join("")}</nav>
+  <button class="tgl" onclick="S.side=!S.side;render()" title="${S.side ? "Skjul menu" : "Udvid menu"}">${ic(S.side ? "chevronsLeft" : "chevronsRight")}<span>Skjul menu</span></button>`;
+
+/* ------------------------------------------------------------------ aggregation */
+const group = (rows, keyFn, init, add) => { const m = new Map(); rows.forEach(r => { const k = keyFn(r); if (!m.has(k)) m.set(k, init(k)); add(m.get(k), r); }); return [...m.values()]; };
+const agg = rows => group(rows, () => 1, () => ({}), () => 0) && rows.reduce((a, r) => { a.tot++; if (r.done) a.comp++; else a.pend++; if (r.accepted) { a.resp++; if (r.hasRating) { a.rn++; a.rs += r.rating; a.dist[bin(r.rating) - 1]++; } if (r.comment) a.text++; } return a; }, { tot: 0, comp: 0, pend: 0, resp: 0, rn: 0, rs: 0, text: 0, dist: [0, 0, 0, 0, 0] });
+const byKey = (rows, kf) => group(rows, kf, k => ({ key: k, tt: 0, cp: 0, pd: 0, rn: 0, rs: 0, ra: 0, codes: new Set(), deps: new Set() }), (a, r) => { a.tt++; if (r.done) a.cp++; else a.pd++; if (r.accepted) { a.ra++; if (r.hasRating) { a.rn++; a.rs += r.rating; } } a.codes.add(r.cc); a.deps.add(r.dep); });
+const typeOf = { "Alle typer": null, "Levering": "Delivery", "Afhentning": "Pickup", "Ombytning": "Exchange", "Ukendt": "Unknown" };
+const inRange = (r, f) => r.d >= f.from && r.d <= f.to;
+
+/* ------------------------------------------------------------------ charts */
+function areaSvg(pts, w, h) {
+  const pl = 34, pr = 16, pt = 14, pb = 28, iw = w - pl - pr, ih = h - pt - pb;
+  if (!pts.length) return "";
+  const d0 = pts[0].d, d1 = pts[pts.length - 1].d, span = Math.max(1, dayDiff(d0, d1));
+  const xy = pts.map(p => [pl + (pts.length === 1 ? iw / 2 : iw * dayDiff(d0, p.d) / span), pt + ih * (5 - p.v) / 4]);
+  let g = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".38"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`;
+  for (let i = 0; i < 5; i++) { const y = pt + ih * i / 4; g += `<line x1="${pl}" x2="${w - pr}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${pl - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${5 - i}</text>`; }
+  if (xy.length > 1) g += `<path d="M${xy[0][0]},${pt + ih} L${xy.map(p => p.join(",")).join(" L")} L${xy[xy.length - 1][0]},${pt + ih} Z" fill="url(#ga)"/><polyline points="${xy.map(p => p.join(",")).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`;
+  if (xy.length <= 40) g += xy.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>`).join("");
+  g += `<text x="${xy[0][0]}" y="${h - 8}" font-size="11" fill="var(--muted)" text-anchor="${xy.length === 1 ? "middle" : "start"}">${fD(d0).slice(0, 5)}</text>`;
+  if (xy.length > 1) g += `<text x="${xy[xy.length - 1][0]}" y="${h - 8}" font-size="11" fill="var(--muted)" text-anchor="end">${fD(d1).slice(0, 5)}</text>`;
+  return g;
+}
+function colSvg(pts, w, h, color = "var(--info)") {
+  const pl = 34, pr = 16, pt = 14, pb = 28, iw = w - pl - pr, ih = h - pt - pb;
+  if (!pts.length) return "";
+  const d0 = pts[0].d, d1 = pts[pts.length - 1].d, span = Math.max(1, dayDiff(d0, d1)), vmax = Math.max(1, ...pts.map(p => p.v));
+  const bw = Math.max(3, Math.min(22, iw / (span + 1) * .62));
+  let g = "";
+  for (let i = 0; i < 3; i++) { const y = pt + ih * i / 2; g += `<line x1="${pl}" x2="${w - pr}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${pl - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${nInt(vmax * (2 - i) / 2)}</text>`; }
+  g += pts.map(p => { const cx = pl + (pts.length === 1 ? iw / 2 : (iw - bw) * dayDiff(d0, p.d) / span + bw / 2), bh = ih * p.v / vmax; return `<rect x="${cx - bw / 2}" y="${pt + ih - bh}" width="${bw}" height="${bh}" rx="${Math.min(4, bw / 2)}" fill="${color}"/>`; }).join("");
+  g += `<text x="${pl}" y="${h - 8}" font-size="11" fill="var(--muted)">${fD(d0).slice(0, 5)}</text><text x="${w - pr}" y="${h - 8}" font-size="11" fill="var(--muted)" text-anchor="end">${fD(d1).slice(0, 5)}</text>`;
+  return g;
+}
+const CHARTS = {};
+const chart = (id, fn) => { if (fn) CHARTS[id] = fn; return `<div class="chart" id="${id}"></div>`; };
+function drawCharts() {
+  for (const [id, fn] of Object.entries(CHARTS)) {
+    const el = $(id); if (!el || typeof fn !== "function") continue;
+    const w = el.clientWidth, h = el.clientHeight;
+    if (w < 80 || h < 60) continue;
+    el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Segoe UI, sans-serif">${fn(w, h)}</svg>`;
+  }
+}
+const donut = sl => { const tot = sl.reduce((a, b) => a + b.v, 0); let before = 0; return `<svg viewBox="0 0 42 42" width="150" height="150"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--track)" stroke-width="5"/>${tot ? sl.map(s => { const p = s.v / tot * 100; const o = `<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${s.c}" stroke-width="5" stroke-dasharray="${p} ${100 - p}" stroke-dashoffset="${25 - before}"/>`; before += p; return s.v ? o : ""; }).join("") : ""}</svg>`; };
+
+/* ------------------------------------------------------------------ screens */
+function filterBtns(apply, reset) { return `<div class="btns" style="width:200px;flex:0 0 auto"><button class="btn" style="flex:1" onclick="${apply}">Anvend</button>${reset ? `<button class="btn sec" style="flex:1" onclick="${reset}">Nulstil</button>` : ""}</div>`; }
+function readRange(o, a, b) {
+  const f = parseD($(a).value), t = parseD($(b).value);
+  if (!f || !t || f > t) { toast("Vælg en gyldig periode: startdato skal ligge før eller på slutdato.", "warn"); return false; }
+  o.from = f; o.to = t; return true;
+}
+function qualityList(rows) {
+  const q = rows.filter(r => r.rn >= CFG.QualityMinReplies && r.rs / r.rn < CFG.QualityThreshold).sort((a, b) => a.rs / a.rn - b.rs / b.rn);
+  return `<div class="note">Mindst ${CFG.QualityMinReplies} vurderinger og gennemsnit under ${nAvg(CFG.QualityThreshold)}</div>` + (q.length ? `<div class="list">${q.map(r => `<div style="display:flex;align-items:center;gap:8px;height:44px"><span style="color:var(--warn)">${ic("alert", 16)}</span><span style="flex:1">${esc(r.key)}</span><span class="strong" style="color:var(--warn);font-size:12px">${nAvg(r.rs / r.rn)} · ${r.rn} vurd.</span></div>`).join("")}</div>` : empty("check", "Ingen kvalitetssignaler", "Ingen vognmænd ligger under tærsklen i perioden."));
+}
+
+function scrDash() {
+  const f = S.dash, typ = typeOf[f.typ];
+  const all = REC.filter(r => inRange(r, f));
+  const rows = all.filter(r => (f.dep === "Alle depoter" || r.dep === f.dep) && (f.cc === "Alle vognmænd" || r.ccName === f.cc) && (f.rt === "Alle ruter" || r.rt === f.rt) && (!typ || r.typ === typ));
+  const a = agg(rows);
+  const daily = byKey(rows, r => r.d).sort((x, y) => x.key < y.key ? -1 : 1);
+  const ccOpts = ["Alle vognmænd", ...[...new Set(all.map(r => r.ccName))].sort()];
+  const rtOpts = ["Alle ruter", ...[...new Set(all.filter(r => (f.cc === "Alle vognmænd" || r.ccName === f.cc) && r.rt).map(r => r.rt))].sort()];
+  const review = SMS.filter(s => s.st === "- Needs review");
+  const ccRows = byKey(rows, r => r.ccName);
+  CHARTS.dTrend = (w, h) => areaSvg(daily.filter(d => d.rn).map(d => ({ d: d.key, v: d.rs / d.rn })), w, h);
+  CHARTS.dVol = (w, h) => colSvg(daily.filter(d => d.ra).map(d => ({ d: d.key, v: d.ra })), w, h);
+  return `
+  <section class="card"><div class="ch"><span style="color:var(--accent)">${ic("filter", 16)}</span><h3 style="font-size:14px">Filtre</h3><span class="scope">Periode: ${fD(f.from)} – ${fD(f.to)}</span></div>
+   <div class="filters">${fld("Fra dato", dateIn("dFrom", f.from))}${fld("Til dato", dateIn("dTo", f.to))}${fld("Depot", sel("dDep", ["Alle depoter", ...DEPOTS], f.dep))}${fld("Vognmand", sel("dCc", ccOpts, f.cc), 170)}${fld("Rute", sel("dRt", rtOpts, f.rt), 130)}${fld("Leveringstype", sel("dTyp", Object.keys(typeOf), f.typ), 130)}${filterBtns("applyDash()", "resetDash()")}</div></section>
+  <div class="kpis">
+   ${kpi("star", "Gennemsnitlig vurdering", a.rn ? nAvg(a.rs / a.rn) + " / 5" : "Ingen vurderinger", `Baseret på ${nInt(a.rn)} vurderinger`)}
+   ${kpi("message", "Antal vurderinger", nInt(a.rn), `${nInt(a.resp)} accepterede SMS-svar i alt`, "info")}
+   ${kpi("target", "Andel vurderede stop", a.comp ? nPct(a.rn / a.comp) : "–", "Vurderinger pr. bekræftet stop", "ok")}
+   ${kpi("check", "Gennemførte stop", nInt(a.comp), `af ${nInt(a.tot)} stop · ${nInt(a.pend)} afventer`, "info")}
+   ${kpi("sms", "Kræver kontrol", nInt(review.filter(s => s.reviewed == null).length), `${SMS.filter(s => s.st === "Awaiting D scan").length} afventer D-scan · ${review.filter(s => s.reviewed != null).length} indsendt`, "warn", `onclick="go('sms')" title="Åbn SMS-kontrol"`)}
+  </div>
+  <div class="row">
+   ${card("Kundetilfredshed over tid", "trend", a.rn ? chart("dTrend") : empty("trend", "Ingen vurderinger i perioden", "Dage uden vurderinger vises ikke som 0."), { cls: "w2", h: 300, sub: "Daglig gennemsnitlig vurdering (1–5) · dage uden vurderinger udelades" })}
+   ${card("Fordeling af vurderinger", "bars", (a.rn ? `<div>${distRows(a.dist)}</div>` : empty("bars", "Ingen vurderinger", "Ingen accepterede vurderinger med de valgte filtre.")) + `<div class="note">Kategori 5 = 4,5–5,0 · 4 = 3,5–4,49 · 3 = 2,5–3,49 · 2 = 1,5–2,49 · 1 = under 1,5</div>`, { h: 300 })}
+  </div>
+  <div class="row">
+   ${card("Kundetilfredshed pr. depot", "warehouse", perfList(byKey(rows, r => r.dep).sort((x, y) => x.key < y.key ? -1 : 1)), { h: 300 })}
+   ${card("Vognmandsperformance", "truck", perfList(ccRows.filter(r => r.rn).sort((x, y) => y.rs / y.rn - x.rs / x.rn).slice(0, 8)), { h: 300, sub: "Top 8 efter gennemsnit · kun vognmænd med vurderinger" })}
+  </div>
+  <div class="row">
+   ${card("Svarvolumen over tid", "activity", chart("dVol"), { cls: "w2", h: 280, sub: "Accepterede SMS-svar pr. leveringsdag" })}
+   ${card("Kvalitetssignaler", "alert", qualityList(ccRows), { h: 280 })}
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px">${ic("database", 14)}<span>Statistikgrundlag senest ændret: ${fDT(STATS_CHANGED)}. Tallene stammer fra den forudberegnede liste Delivery Statistics og kan halte efter nyeste behandlede svar (se Kundetilfredshed for live-data).</span></div>`;
+}
+function applyDash() { if (!readRange(S.dash, "dFrom", "dTo")) return; Object.assign(S.dash, { dep: $("dDep").value, cc: $("dCc").value, rt: $("dRt").value, typ: $("dTyp").value }); load(); }
+function resetDash() { Object.assign(S.dash, { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", cc: "Alle vognmænd", rt: "Alle ruter", typ: "Alle typer" }); load(); }
+
+function scrFb() {
+  const f = S.fb;
+  const acc = REC.filter(r => r.accepted && inRange(r, f) && (f.dep === "Alle depoter" || r.dep === f.dep) && (f.cc === "Alle vognmænd" || r.ccName === f.cc));
+  const stops = REC.filter(r => inRange(r, f) && (f.dep === "Alle depoter" || r.dep === f.dep) && (f.cc === "Alle vognmænd" || r.ccName === f.cc));
+  const a = agg(acc), comp = stops.filter(r => r.done).length;
+  const ccRows = byKey(acc, r => r.ccName);
+  const daily = byKey(acc, r => r.d).sort((x, y) => x.key < y.key ? -1 : 1);
+  const weekly = byKey(acc.filter(r => r.hasRating), r => weekStart(r.d)).sort((x, y) => x.key < y.key ? 1 : -1);
+  const depRows = byKey(acc, r => r.dep).map(d => Object.assign(d, { cp: stops.filter(r => r.dep === d.key && r.done).length })).sort((x, y) => x.key < y.key ? -1 : 1);
+  const q = f.q.toLowerCase();
+  const tbl = acc.filter(r => (f.rating === "Alle karakterer" || (f.rating === "Uden karakter" && !r.hasRating) || (r.hasRating && String(bin(r.rating)) === f.rating)) && (!q || r.ship.toLowerCase().includes(q) || r.sender.toLowerCase().includes(q) || r.comment.toLowerCase().includes(q))).sort((x, y) => x.respAt < y.respAt ? 1 : -1);
+  CHARTS.fTrend = (w, h) => areaSvg(daily.filter(d => d.rn).map(d => ({ d: d.key, v: d.rs / d.rn })), w, h);
+  CHARTS.fVol = (w, h) => colSvg(daily.map(d => ({ d: d.key, v: d.ra })), w, h);
+  const cols = "13fr 9fr 12fr 13fr 9fr 6fr 7fr 21fr 10fr";
+  return `
+  <section class="card"><div class="filters">${fld("Fra dato", dateIn("fFrom", f.from))}${fld("Til dato", dateIn("fTo", f.to))}${fld("Depot", sel("fDep", ["Alle depoter", ...DEPOTS], f.dep))}${fld("Vognmand", sel("fCc", ["Alle vognmænd", ...COURIERS.map(c => c.name).sort()], f.cc), 170)}${filterBtns("applyFb()", "resetFb()")}</div></section>
+  <div class="kpis">
+   ${kpi("smile", "Kundetilfredshed", a.rn ? nAvg(a.rs / a.rn) + " / 5" : "Ingen vurderinger", "Live fra Master Deliveries")}
+   ${kpi("star", "Vurderinger", nInt(a.rn), "Gyldige numeriske vurderinger (1–5)", "info")}
+   ${kpi("check", "Accepterede svar", nInt(a.resp), `${nInt(a.resp - a.rn)} uden numerisk karakter`, "ok")}
+   ${kpi("target", "Svar pr. bekræftet stop", comp ? nPct(a.resp / comp) : "–", `af ${nInt(comp)} bekræftede stop`, "info")}
+   ${kpi("alert", "Kvalitetssignaler", nInt(ccRows.filter(r => r.rn >= CFG.QualityMinReplies && r.rs / r.rn < CFG.QualityThreshold).length), `Vognmænd med ≥ ${CFG.QualityMinReplies} vurd. og snit < ${nAvg(CFG.QualityThreshold)}`, "warn")}
+   ${kpi("message", "Svar med tekst", nInt(a.text), "Svar hvor parseren har udskilt en kommentar", "info")}
+  </div>
+  <div class="row">${card("Daglig tilfredshed", "trend", chart("fTrend"), { cls: "w2", h: 300, sub: "Gennemsnit pr. leveringsdag · live data" })}${card("Fordeling af vurderinger", "bars", `<div>${distRows(a.dist)}</div><div class="note">Kategorier bruges kun til visning – gennemsnit beregnes altid af de oprindelige decimaltal.</div>`, { h: 300 })}</div>
+  <div class="row">${card("Ugentlig udvikling", "calendar", `<div class="list">${weekly.map(w => `<div style="display:grid;grid-template-columns:70px 1fr 134px;gap:8px;align-items:center;height:44px"><span class="strong">Uge ${isoWeek(w.key)}</span>${bar(w.rs / w.rn / 5, tone(rTone(w.rs / w.rn)))}<span class="dim r" style="font-size:12px">${nAvg(w.rs / w.rn)}  ·  ${nInt(w.rn)} vurd.</span></div>`).join("")}</div>`, { h: 300, sub: "ISO-uger (mandag–søndag)" })}
+   ${card("Pr. depot", "warehouse", perfList(depRows), { h: 300, sub: "Gennemsnit · antal vurderinger · vurderinger pr. bekræftet stop" })}</div>
+  <div class="row">${card("Pr. vognmand", "truck", perfList(ccRows.filter(r => r.rn).sort((x, y) => y.rn - x.rn).map(r => Object.assign(r, { cp: 0 }))), { h: 300, sub: "Sorteret efter antal vurderinger" })}${card("Kvalitetssignaler", "alert", qualityList(ccRows) + `<div class="note">Automatiske advarsler (30 dages rullende vindue) er ikke en del af denne app.</div>`, { h: 300 })}</div>
+  ${card("Antal svar pr. dag", "activity", chart("fVol"), { h: 260, sub: "Accepterede svar (med og uden karakter) pr. leveringsdag" })}
+  ${card("Kundesvar", "message", `
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><div class="searchbox">${ic("search", 16)}<input id="fQ" placeholder="Søg i forsendelse, afsender eller kommentar" value="${esc(f.q)}" oninput="S.fb.q=this.value;rerenderKeepFocus('fQ')"></div>
+    <div style="width:180px">${sel("fRating", ["Alle karakterer", "5", "4", "3", "2", "1", "Uden karakter"], f.rating, `onchange="S.fb.rating=this.value;render()"`)}</div></div>
+    <div class="scope">Viser ${nInt(Math.min(tbl.length, 200))} af ${nInt(tbl.length)} svar (${nInt(acc.length)} indlæst for ${fD(f.from)} – ${fD(f.to)}). Søgning sker i de indlæste svar.</div>
+    <div class="tbl"><div class="thead" style="grid-template-columns:${cols}"><div>Forsendelse</div><div>Leveret</div><div>Afsender</div><div>Vognmand</div><div>Depot</div><div>Rute</div><div class="c">Karakter</div><div>Kommentar</div><div class="r">Svar modtaget</div></div>
+    <div class="tbody">${tbl.slice(0, 200).map(r => `<div class="trow ${S.panel && S.panel.id === r.id ? "selr" : ""}" style="grid-template-columns:${cols}" onclick="openFb(${r.id})">
+      <div class="strong">${r.ship}</div><div class="dim">${fD(r.d)}</div><div class="dim">${esc(r.sender)}</div><div class="dim">${esc(r.ccName)}</div><div class="dim">${r.dep}</div><div class="dim">${r.rt || "–"}</div>
+      <div class="c">${badge(nRat(r.rating), r.hasRating ? rTone(r.rating) : "muted")}</div><div class="dim" title="${esc(r.comment)}">${esc(r.comment) || "–"}</div><div class="r dim">${fDT(r.respAt)}</div>
+      <div class="narrow"><div class="strong">${r.ship} · ${nRat(r.rating)}${r.hasRating ? " / 5" : ""}</div><div class="dim" style="font-size:11px">${esc(r.ccName)} · ${r.dep} · ${fD(r.d)}</div><div class="mut" style="font-size:11px">${esc(r.comment) || "Ingen kommentar"}</div></div></div>`).join("") || empty("search", "Ingen svar fundet", "Prøv en anden søgning, karakter eller periode.")}</div></div>`, { h: 620, sub: "Seneste svar først · klik på en række for detaljer" })}`;
+}
+function applyFb() { if (!readRange(S.fb, "fFrom", "fTo")) return; Object.assign(S.fb, { dep: $("fDep").value, cc: $("fCc").value }); load(); }
+function resetFb() { Object.assign(S.fb, { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", cc: "Alle vognmænd", rating: "Alle karakterer", q: "" }); load(); }
+function openFb(id) { S.panel = { kind: "fb", id, contact: false }; render(); }
+const kv = (k, v) => `<div class="kv"><span class="k">${k}</span><span>${v}</span></div>`;
+const sec = (t, i, rows) => `<div class="sec"><div class="st"><span style="color:var(--accent)">${ic(i, 16)}</span>${t}</div>${rows}</div>`;
+function fbPanel() {
+  const r = REC.find(x => x.id === S.panel.id);
+  const ph = S.panel.contact ? r.phone : "•••• " + r.phone.slice(-2);
+  return `<div class="scrim" onclick="closePanel()"></div><aside class="sheet" style="width:min(460px,100vw)"><div class="sh">${tile("message")}<div style="flex:1"><div style="font-size:16px;font-weight:600">Kundesvar</div><div class="mut" style="font-size:11px">Forsendelse ${r.ship}</div></div><button class="ib" title="Luk" onclick="closePanel()">${ic("x")}</button></div>
+  <div class="sb">
+   <div style="display:flex;gap:12px;align-items:center"><div style="width:72px;height:64px;border-radius:14px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600">${nRat(r.rating)}</div><div><div class="strong">${r.hasRating ? "Accepteret vurdering (af 5)" : "Svar uden numerisk karakter"}</div><div class="mut" style="font-size:11px">Modtaget ${fDT(r.respAt)}</div></div></div>
+   <div class="sec"><span class="mut" style="font-size:11px;font-weight:600">Kundens kommentar</span><div style="font-size:13px">${esc(r.comment) || "Ingen kommentar."}</div></div>
+   ${sec("Forsendelse", "package", kv("Forsendelsesnr.", r.ship) + kv("Reference", "REF-" + (r.id * 7919 % 100000)) + kv("Afsender", esc(r.sender)) + kv("Leveringstype", { Delivery: "Levering", Pickup: "Afhentning", Exchange: "Ombytning", Unknown: "Ukendt" }[r.typ]) + kv("Status", r.done ? "Done" : "Pending"))}
+   ${sec("Levering", "truck", kv("Leveringsdato", fD(r.d)) + kv("Depot", r.dep) + kv("Vognmand", esc(r.ccName)) + kv("Rute / stop", `${r.rt || "–"} / ${r.stop}`) + kv("Loop", r.loop) + kv("Tidsvindue / ETA", `${r.tw} / ${r.eta}`))}
+   ${sec("Modtager", "user", kv("Navn", r.rcv) + kv("Postnummer", r.postal) + kv("Telefon", ph))}
+   <button class="btn sec" onclick="S.panel.contact=!S.panel.contact;render()">${S.panel.contact ? "Skjul telefonnummer" : "Vis telefonnummer"}</button>
+   ${sec("Registrerede bemærkninger", "info", kv("Begrundelse", r.begrund || "Ingen bemærkninger"))}
+  </div></aside>`;
+}
+
+function scrCc() {
+  const f = S.vgn;
+  const rows = REC.filter(r => inRange(r, f) && (f.dep === "Alle depoter" || r.dep === f.dep));
+  if (f.detail) return ccDetail(rows.filter(r => r.ccName === f.detail));
+  let list = byKey(rows, r => r.ccName);
+  COURIERS.filter(c => !list.some(l => l.key === c.name) && (f.dep === "Alle depoter" || c.dep === f.dep)).forEach(c => list.push({ key: c.name, tt: 0, cp: 0, pd: 0, rn: 0, rs: 0, deps: new Set([c.dep]) }));
+  const av = r => r.rn ? r.rs / r.rn : -1;
+  list.sort({ "Flest stop": (a, b) => b.tt - a.tt, "Højeste gennemsnit": (a, b) => av(b) - av(a), "Laveste gennemsnit": (a, b) => av(a) - av(b), "Flest vurderinger": (a, b) => b.rn - a.rn, "Navn": (a, b) => a.key.localeCompare(b.key) }[f.sort]);
+  if (f.sort === "Laveste gennemsnit") list = list.filter(r => r.rn);
+  const status = r => !r.rn || r.rn < CFG.QualityMinReplies ? [r.rn ? "For få svar" : "Ingen vurderinger", "muted"] : r.rs / r.rn < CFG.QualityThreshold ? ["Kvalitetssignal", "warn"] : r.rs / r.rn > CFG.BonusThreshold ? ["Stærk", "ok"] : ["Stabil", "accent"];
+  const cols = "25fr 9fr 11fr 9fr 10fr 8fr 15fr 13fr";
+  return `
+  <section class="card"><div class="filters">${fld("Fra dato", dateIn("vFrom", f.from))}${fld("Til dato", dateIn("vTo", f.to))}${fld("Depot", sel("vDep", ["Alle depoter", ...DEPOTS], f.dep))}${fld("Sortering", sel("vSort", ["Flest stop", "Højeste gennemsnit", "Laveste gennemsnit", "Flest vurderinger", "Navn"], f.sort, `onchange="S.vgn.sort=this.value;render()"`), 160)}<div class="btns" style="width:120px"><button class="btn" style="flex:1" onclick="applyCc()">Anvend</button></div></div></section>
+  ${card("Vognmænd", "truck", `<div class="scope">${list.length} vognmænd · ${fD(f.from)} – ${fD(f.to)} · klik for detaljer</div>
+   <div class="tbl"><div class="thead" style="grid-template-columns:${cols}"><div>Vognmand</div><div class="r">Stop</div><div class="r">Gennemført</div><div class="r">Afventer</div><div class="r">Vurderinger</div><div class="r">Snit</div><div>Dækning</div><div class="c">Status</div></div>
+   <div class="tbody">${list.map(r => { const [st, t] = status(r); const cov = r.cp ? r.rn / r.cp : 0; return `<div class="trow" style="grid-template-columns:${cols};min-height:60px" onclick="S.vgn.detail='${esc(r.key).replace(/'/g, "\\'")}';S.vgn.comments=0;load()">
+     <div style="display:flex;gap:10px;align-items:center">${tile("truck")}<div style="min-width:0"><div class="strong" style="overflow:hidden;text-overflow:ellipsis">${esc(r.key)}</div><div class="mut" style="font-size:11px">${[...r.deps].join(", ")}</div></div></div>
+     <div class="r">${nInt(r.tt)}</div><div class="r">${nInt(r.cp)}</div><div class="r" style="color:${r.pd ? "var(--warn)" : "var(--text2)"}">${nInt(r.pd)}</div><div class="r">${nInt(r.rn)}</div><div class="r strong" style="font-size:14px">${r.rn ? nAvg(r.rs / r.rn) : "–"}</div>
+     <div style="display:flex;align-items:center;gap:8px">${bar(cov, "var(--info)", 6, "flex:1")}<span class="dim" style="font-size:11px;width:44px;text-align:right">${r.cp ? nPct(cov) : "–"}</span></div><div class="c">${badge(st, t)}</div>
+     <div class="narrow"><div class="strong">${esc(r.key)}</div><div class="dim" style="font-size:11px">${nInt(r.tt)} stop · ${nInt(r.rn)} vurd. · snit ${r.rn ? nAvg(r.rs / r.rn) : "–"}</div></div></div>`; }).join("")}</div></div>`, { h: Math.max(320, Math.min(760, 150 + list.length * 62)) })}`;
+}
+function applyCc() { if (!readRange(S.vgn, "vFrom", "vTo")) return; S.vgn.dep = $("vDep").value; load(); }
+function ccDetail(rows) {
+  const f = S.vgn, a = agg(rows), c = COURIERS.find(x => x.name === f.detail);
+  const daily = byKey(rows, r => r.d).sort((x, y) => x.key < y.key ? -1 : 1);
+  const routes = byKey(rows, r => r.dep + "|" + r.rt).sort((x, y) => y.tt - x.tt);
+  const types = [["Levering", "Delivery", "var(--accent)"], ["Afhentning", "Pickup", "var(--ok)"], ["Ombytning", "Exchange", "var(--violet)"], ["Ukendt", "Unknown", "var(--muted)"]].map(([k, v, col]) => ({ k, v: rows.filter(r => r.typ === v).length, c: col }));
+  CHARTS.cDay = (w, h) => areaSvg(daily.filter(d => d.rn).map(d => ({ d: d.key, v: d.rs / d.rn })), w, h);
+  const quality = a.rn >= CFG.QualityMinReplies && a.rs / a.rn < CFG.QualityThreshold;
+  const cm = rows.filter(r => r.accepted).sort((x, y) => x.respAt < y.respAt ? 1 : -1);
+  return `
+  <section class="card" style="flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap"><button class="ib" style="border:1px solid var(--border);background:var(--card2);width:36px;height:36px" title="Tilbage til oversigten" onclick="S.vgn.detail=null;render()">${ic("chevronLeft")}</button>${tile("truck", "accent", 44)}
+   <div style="flex:1;min-width:200px"><div style="font-size:20px;font-weight:600">${esc(f.detail)}</div><div class="mut" style="font-size:11px">Depoter: ${[...new Set(rows.map(r => r.dep))].join(", ") || "–"}  ·  Koder: ${c ? c.code : "–"}  ·  ${fD(f.from)} – ${fD(f.to)}</div></div>
+   <button class="btn" style="width:140px" title="Anmod om en månedlig vognmandsrapport. Rapporten sendes ikke automatisk." onclick="requestReport('Courier','','${c ? c.code : ""}',S.vgn.dep,'2026-11-01')">Opret PDF</button></section>
+  ${quality ? banner("warn", "alert", `Kvalitetssignal: gennemsnittet ligger under ${nAvg(CFG.QualityThreshold)} med mindst ${CFG.QualityMinReplies} vurderinger i perioden.`) : ""}
+  <div class="kpis">${kpi("package", "Stop i alt", nInt(a.tot), "Leveringer, afhentninger og ombytninger", "info")}${kpi("check", "Gennemførte stop", nInt(a.comp), a.tot ? nPct(a.comp / a.tot) + " af alle stop" : "–", "ok")}${kpi("clock", "Afventer bekræftelse", nInt(a.pend), "Ikke bekræftet af D-scan endnu", "warn")}${kpi("star", "Gennemsnit", a.rn ? nAvg(a.rs / a.rn) + " / 5" : "–", nInt(a.rn) + " gyldige vurderinger")}${kpi("target", "Vurderingsdækning", a.comp ? nPct(a.rn / a.comp) : "–", "Vurderinger pr. bekræftet stop", "info")}</div>
+  <div class="row">${card("Stop pr. leveringstype", "pie", `<div style="display:flex;align-items:center;gap:16px;flex:1">${donut(types)}<div style="flex:1">${types.map(t => `<div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:10px;height:10px;border-radius:3px;background:${t.c}"></span><span class="dim" style="flex:1">${t.k}</span><span class="strong">${nInt(t.v)}</span></div>`).join("")}</div></div>`, { h: 240 })}
+   ${card("Fordeling af vurderinger", "bars", `<div>${distRows(a.dist)}</div>`, { h: 240 })}</div>
+  <div class="row">${card("Daglig tilfredshed", "trend", chart("cDay"), { cls: "w2", h: 280, sub: "Kilde: Delivery Statistics" })}
+   ${card("Ruteperformance", "route", `<div class="list">${routes.map(r => { const [dep, rt] = r.key.split("|"); const av = r.rn ? r.rs / r.rn : 0; return `<div class="lrow"><div class="l1"><span class="nm">${rt ? "Rute " + rt : "Ukendt rute"} · ${dep}</span><span class="strong">${r.rn ? nAvg(av) : "–"}</span></div><div class="l2">${bar(av / 5, tone(rTone(av)), 6, "flex:0 0 50%")}<span class="meta">${nInt(r.tt)} stop · ${nInt(r.cp)} gennemf. · ${nInt(r.rn)} vurd.</span></div></div>`; }).join("")}</div>`, { h: 280 })}</div>
+  ${card("Bonusforløb (foreløbigt)", "award", `<div class="note" style="font-size:11px">Rutegrupper i den valgte periode mod de globale regler: mindst ${CFG.BonusMinReplies} vurderinger og snit over ${nAvg(CFG.BonusThreshold)}. Ruter er ikke køretøjer – se Bonusoversigt for månedsregler. Ikke en godkendt udbetaling.</div>
+   <div class="list">${routes.filter(r => r.key.split("|")[1]).map(r => { const ok = r.rn >= CFG.BonusMinReplies && r.rs / r.rn > CFG.BonusThreshold; return `<div style="display:grid;grid-template-columns:150px 1fr 114px;gap:8px;align-items:center;height:44px"><span>Rute ${r.key.split("|")[1]} · ${r.key.split("|")[0]}</span>${bar(r.rn / CFG.BonusMinReplies, ok ? "var(--ok)" : r.rn >= CFG.BonusMinReplies ? "var(--warn)" : "var(--accent)")}<span class="dim r" style="font-size:11px">${r.rn} / ${CFG.BonusMinReplies} vurd.</span></div>`; }).join("")}</div>`, { h: 280 })}
+  ${card("Kundefeedback", "message", `<div style="display:flex;gap:12px;align-items:center"><span class="dim" style="flex:1;font-size:12px">${S.vgn.comments === 2 ? `${cm.length} accepterede svar hentet direkte fra Master Deliveries.` : "Kommentarer hentes først, når du beder om det, for at holde siden hurtig."}</span>
+   <button class="btn sec" style="width:190px" ${S.vgn.comments === 1 ? "disabled" : ""} onclick="loadComments()">${S.vgn.comments === 1 ? "Henter…" : S.vgn.comments === 2 ? "Hent igen" : "Hent kundekommentarer"}</button></div>
+   ${S.vgn.comments === 1 ? `<div class="banner" style="background:var(--accentSoft);border-color:var(--border)">${spinner(18)}<span class="dim">Henter kundekommentarer…</span></div>` : ""}
+   ${S.vgn.comments === 2 ? `<div class="list">${cm.map(r => `<div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)"><div style="width:44px;height:44px;border-radius:10px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:0 0 auto">${nRat(r.rating)}</div><div><div style="font-size:12px;color:${r.comment ? "var(--text)" : "var(--muted)"}">${esc(r.comment) || "Ingen kommentar"}</div><div class="mut" style="font-size:11px">${r.ship} · ${fD(r.d)} · ${r.dep} · rute ${r.rt || "–"}</div></div></div>`).join("")}</div>` : ""}`, { h: S.vgn.comments === 2 ? 460 : 150 })}`;
+}
+function loadComments() { S.vgn.comments = 1; render(); setTimeout(() => { S.vgn.comments = 2; render(); }, 900); }
+
+function scrBonus() {
+  const f = S.bn, rule = BONUS_RULES[f.month] ? Object.assign({ src: `Månedsregel Bonus-${f.month}` }, BONUS_RULES[f.month]) : { min: CFG.BonusMinReplies, thr: CFG.BonusThreshold, amt: CFG.BonusAmount, src: `Globale regler (ingen månedsregel for ${MONTHS.find(m => m.key === f.month).label})` };
+  const end = f.month === "2026-12" ? TODAY : addD(f.month + "-01", new Date(Date.UTC(+f.month.slice(0, 4), +f.month.slice(5), 0)).getUTCDate() - 1);
+  const rated = REC.filter(r => r.accepted && r.hasRating && r.d.slice(0, 7) === f.month);
+  const ccOpts = ["Alle vognmænd", ...[...new Set(rated.map(r => r.ccName))].sort()];
+  let groups = byKey(rated.filter(r => (f.dep === "Alle depoter" || r.dep === f.dep) && (f.cc === "Alle vognmænd" || r.ccName === f.cc)), r => [r.dep, r.ccName, r.rt].join("|")).map(g => {
+    const [dep, cc, rt] = g.key.split("|"), av = g.rs / g.rn, unknown = !rt || cc.startsWith("Ukendt vognmand");
+    return { dep, cc, rt, rn: g.rn, av, need: Math.max(0, rule.min - g.rn), state: unknown ? "Ukendt rute" : g.rn < rule.min ? "Mangler vurderinger" : av <= rule.thr ? "Under gennemsnitskrav" : "Opfylder foreløbigt" };
+  });
+  const count = s => groups.filter(g => g.state === s).length;
+  const shown = groups.filter(g => f.st === "Alle" || g.state === f.st).sort((a, b) => b.rn - a.rn);
+  const stT = { "Opfylder foreløbigt": "ok", "Mangler vurderinger": "accent", "Under gennemsnitskrav": "warn", "Ukendt rute": "muted" };
+  const barC = g => g.state === "Opfylder foreløbigt" ? "var(--ok)" : g.rn >= rule.min ? "var(--warn)" : "var(--accent)";
+  const cols = "20fr 10fr 7fr 10fr 6fr 8fr 8fr 13fr 16fr";
+  const chip = (i, l, v) => `<div style="flex:1 1 ${l === "Regelkilde" ? 300 : 180}px;display:flex;align-items:center;gap:10px;height:44px">${tile(i, "accent", 32)}<div><div class="mut" style="font-size:11px">${l}</div><div class="strong" style="font-size:15px">${v}</div></div></div>`;
+  return `
+  <section class="card"><div class="filters">${fld("Måned", sel("bMonth", MONTHS.map(m => [m.key, m.label]), f.month), 160)}${fld("Depot", sel("bDep", ["Alle depoter", ...DEPOTS], f.dep))}${fld("Vognmand", sel("bCc", ccOpts, f.cc), 170)}${fld("Status", sel("bSt", ["Alle", "Opfylder foreløbigt", "Mangler vurderinger", "Under gennemsnitskrav", "Ukendt rute"], f.st, `onchange="S.bn.st=this.value;render()"`), 170)}<div class="btns" style="width:120px"><button class="btn" style="flex:1" onclick="applyBn()">Anvend</button></div></div></section>
+  ${banner("info", "info", "Foreløbig analyse pr. rutegruppe. Ruter er ikke køretøjer – chauffører kan skifte rute. Resultatet er ikke en godkendt udbetaling, og der udbetales intet fra denne side.")}
+  <section class="card" style="flex-direction:row;flex-wrap:wrap;gap:16px">${chip("coins", "Bonusbeløb pr. køretøj", nKr(rule.amt))}${chip("hash", "Minimum gyldige vurderinger", rule.min + " vurderinger")}${chip("target", "Krævet gennemsnit", "Over " + nAvg(rule.thr))}${chip("settings", "Regelkilde", rule.src)}</section>
+  <div class="kpis">${kpi("route", "Rutegrupper", nInt(groups.length), "Depot × vognmand × rute med vurderinger", "info")}${kpi("award", "Opfylder foreløbigt", nInt(count("Opfylder foreløbigt")), "Foreløbig – ikke godkendt udbetaling", "ok")}${kpi("clock", "Mangler vurderinger", nInt(count("Mangler vurderinger")), `Under ${rule.min} gyldige vurderinger`, "accent")}${kpi("alert", "Under gennemsnitskrav", nInt(count("Under gennemsnitskrav")), "Snit på eller under " + nAvg(rule.thr), "warn")}${kpi("unlink", "Ukendt rute", nInt(count("Ukendt rute")), "Kan ikke kvalificere", "err")}</div>
+  ${card("Rutegrupper", "route", `<div class="scope">Data: ${fD(f.month + "-01")} – ${fD(end)} · gyldige vurderinger på bekræftede leveringer · sorteret efter antal vurderinger</div>
+   <div class="tbl"><div class="thead" style="grid-template-columns:${cols}"><div>Vognmand</div><div>Depot</div><div>Rute</div><div class="r">Vurderinger</div><div class="r">Krav</div><div class="r">Snit</div><div class="r">Mangler</div><div>Fremdrift</div><div class="c">Status</div></div>
+   <div class="tbody">${shown.map(g => `<div class="trow" style="grid-template-columns:${cols};min-height:56px;cursor:default"><div class="strong">${esc(g.cc)}</div><div class="dim">${g.dep}</div><div class="dim">${g.rt || "Ukendt"}</div><div class="r">${g.rn}</div><div class="r mut">${rule.min}</div>
+    <div class="r strong" title="Råt gennemsnit: ${g.av.toLocaleString("da-DK", { minimumFractionDigits: 4, maximumFractionDigits: 4 })}">${g.av.toLocaleString("da-DK", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</div><div class="r">${g.need || "–"}</div><div>${bar(g.rn / rule.min, barC(g))}</div><div class="c">${badge(g.state, stT[g.state])}</div>
+    <div class="narrow"><div class="strong">${esc(g.cc)} · rute ${g.rt || "ukendt"}</div><div class="dim" style="font-size:11px;margin:2px 0 6px">${g.dep} · ${g.rn} / ${rule.min} vurd. · snit ${g.av.toLocaleString("da-DK", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} · ${g.state}</div>${bar(g.rn / rule.min, barC(g), 6)}</div></div>`).join("") || empty("route", "Ingen rutegrupper", "Ingen gyldige vurderinger for de valgte filtre i måneden.")}</div></div>`, { h: 640 })}`;
+}
+function applyBn() { const m = $("bMonth").value; Object.assign(S.bn, { dep: $("bDep").value, cc: m !== S.bn.month ? "Alle vognmænd" : $("bCc").value, month: m }); load(); }
+
+function scrSms() {
+  const f = S.sms, q = f.q.toLowerCase().replace(/\s/g, "");
+  const loaded = SMS.filter(s => s.recvAt.slice(0, 10) >= f.from && s.recvAt.slice(0, 10) <= f.to);
+  const shown = loaded.filter(s => (f.status === "Alle" || uiSt(s) === f.status) && (!q || s.ship.toLowerCase().includes(q) || s.phone.replace(/\s/g, "").includes(q) || s.msg.toLowerCase().replace(/\s/g, "").includes(q))).sort((a, b) => a.recvAt < b.recvAt ? 1 : -1);
+  const c = st => loaded.filter(s => uiSt(s) === st).length;
+  const k = (i, t, st, tn) => kpi(i, t, nInt(c(st)), "Klik for at vise", tn, `onclick="S.sms.status='${st}';render()"`);
+  const cols = "13fr 16fr 14fr 11fr 34fr 12fr";
+  return `
+  <section class="card"><div class="filters">${fld("Modtaget fra", dateIn("sFrom", f.from))}${fld("Modtaget til", dateIn("sTo", f.to))}${fld("Behandlingsstatus", sel("sSt", ["Kræver kontrol", "Indsendt til flow", "Afventer D-scan", "Ikke matchet", "Afventer behandling", "Behandlet", "Dublet", "Alle"], f.status, `onchange="S.sms.status=this.value;render()"`), 170)}
+   <div class="fld" style="flex:2 1 220px"><label>Søg</label><div class="searchbox" style="height:36px;flex:0 0 auto">${ic("search", 16)}<input id="sQ" placeholder="Forsendelse, telefon eller beskedtekst" value="${esc(f.q)}" oninput="S.sms.q=this.value;rerenderKeepFocus('sQ')"></div></div>
+   <div class="btns" style="width:120px"><button class="btn" style="flex:1" onclick="applySms()">Anvend</button></div></div></section>
+  <div class="kpis">${kpi("inbox", "Indlæste svar", nInt(loaded.length), `Modtaget ${fD(f.from).slice(0, 5)} – ${fD(f.to).slice(0, 5)}`, "info")}${k("alert", "Kræver kontrol", "Kræver kontrol", "warn")}${k("scan", "Afventer D-scan", "Afventer D-scan", "accent")}${k("check", "Behandlet", "Behandlet", "ok")}${k("send", "Indsendt til flow", "Indsendt til flow", "info")}${k("unlink", "Ikke matchet", "Ikke matchet", "err")}${k("copy", "Dublet", "Dublet", "info")}</div>
+  ${card("Svarkø", "sms", `<div class="scope">Viser ${nInt(shown.length)} af ${nInt(loaded.length)} svar modtaget ${fD(f.from)} – ${fD(f.to)}. Søgning og statusfilter virker på de indlæste svar.</div>
+   <div class="tbl"><div class="thead" style="grid-template-columns:${cols}"><div>Modtaget</div><div class="c">Status</div><div>Forsendelse</div><div>Telefon</div><div>Besked</div><div class="c">Auto-karakter</div></div>
+   <div class="tbody">${shown.map(s => `<div class="trow ${S.panel && S.panel.id === s.id ? "selr" : ""}" style="grid-template-columns:${cols};min-height:52px" onclick="openSms(${s.id})"><div class="dim">${fDT(s.recvAt)}</div><div class="c">${badge(uiSt(s), stTone(uiSt(s)))}</div><div class="strong">${s.ship || "Ukendt"}</div><div class="dim">•••• ${s.phone.replace(/\s/g, "").slice(-4)}</div><div title="${esc(s.msg)}">${esc(s.msg)}</div><div class="c strong">${nRat(s.rating)}</div>
+    <div class="narrow">${badge(uiSt(s), stTone(uiSt(s)))}<div class="dim" style="font-size:11px;margin-top:6px">${s.ship || "Ukendt"} · ${fDT(s.recvAt)}</div><div style="font-size:12px">${esc(s.msg)}</div></div></div>`).join("") || empty("check", f.status === "Kræver kontrol" ? "Ingen svar kræver kontrol" : "Ingen svar fundet", "Ingen svar matcher status, søgning og periode.")}</div></div>`, { h: 640 })}`;
+}
+function applySms() { if (!readRange(S.sms, "sFrom", "sTo")) return; S.sms.status = $("sSt").value; load(); }
+function openSms(id) { S.panel = { kind: "sms", id, text: "", submitting: false, submitted: false }; render(); }
+const validRating = t => /^[0-9]+([.,][0-9]+)?$/.test(t.trim()) && +t.trim().replace(",", ".") >= 1 && +t.trim().replace(",", ".") <= 5;
+function smsPanel() {
+  const P = S.panel, s = SMS.find(x => x.id === P.id), st = uiSt(s);
+  const canEdit = s.st === "- Needs review" && s.reviewed == null && !P.submitting && !P.submitted;
+  const t = P.text.trim(), valid = validRating(t);
+  const vmsg = !t ? "Indtast 1–5. Decimaler med komma eller punktum er tilladt (fx 4,5)." : !/^[0-9]+([.,][0-9]+)?$/.test(t) ? "Ugyldig værdi – kun tal er tilladt." : !valid ? "Karakteren skal være mellem 1 og 5." : `Gyldig karakter: ${nRat(+t.replace(",", "."))} / 5`;
+  const m = s.mdId ? [REC[s.mdId - 1]] : REC.filter(r => r.ship === s.ship).slice(0, 10);
+  const lock = P.submitted ? `Indsendt: ${nRat(P.value)} / 5. Afventer flowets behandling – brug Tjek status.` : s.st !== "- Needs review" ? "Svaret kræver ikke kontrol og kan ikke ændres her." : s.reviewed != null ? "Der er allerede indsendt en karakter for dette svar." : "";
+  return `<div class="scrim"></div><aside class="sheet"><div class="sh">${tile("sms", "warn")}<div style="flex:1"><div style="font-size:16px;font-weight:600">Kontrol af SMS-svar</div><div class="mut" style="font-size:11px">Svar-ID ${s.id}</div></div><button class="ib" title="Luk kontrol" onclick="closeSms()">${ic("x")}</button></div>
+  <div class="sb">
+   <div style="display:flex;align-items:center;gap:8px">${badge(st, stTone(st))}<span class="mut" style="flex:1;text-align:right;font-size:11px">Modtaget ${fDT(s.recvAt)}</span></div>
+   <div class="sec"><div class="st"><span style="color:var(--accent)">${ic("message", 16)}</span>Original SMS (uændret)</div><div style="font-size:14px">${esc(s.msg) || "(tom besked)"}</div></div>
+   <div class="sec">${kv("Forsendelse", s.ship || "Ikke fundet i SMS")}${kv("Afsender", s.phone)}${kv("Auto-karakter", s.rating == null ? "Ingen sikker karakter fundet" : nRat(s.rating) + " / 5")}${kv("Indsendt karakter", s.reviewed == null ? "–" : nRat(s.reviewed) + " / 5")}${kv("Behandlingsnoter", s.notes || "–")}</div>
+   <div class="sec"><div class="st"><span style="color:var(--accent)">${ic("package", 16)}</span>${s.mdId ? "Matchet forsendelse" : `Mulige forsendelser (${m.length})`}</div>
+    ${m.length ? m.map(r => `<div style="padding:6px 0;border-bottom:1px solid var(--border)"><div class="strong" style="font-size:12px">${r.ship} · ${fD(r.d)}</div><div class="dim" style="font-size:11px">${r.dep} · ${esc(r.ccName)} · rute ${r.rt || "–"}</div><div class="mut" style="font-size:11px">Levering: ${r.done ? "Done" : "Pending"} · Survey: ${r.accepted ? "Received (" + nRat(r.rating) + ")" : "Not received"}</div></div>`).join("") : `<span class="mut" style="font-size:12px">Ingen forsendelse fundet med dette forsendelsesnummer.</span>`}</div>
+   <div class="sec" style="border-color:var(--warn)"><div class="st"><span style="color:var(--warn)">${ic("star", 16)}</span>Kontrolleret karakter</div>
+    ${canEdit ? `<input class="inp ${t && !valid ? "bad" : ""}" id="rIn" style="height:40px;font-size:15px" placeholder="Fx 5 eller 4,5" value="${esc(P.text)}" oninput="S.panel.text=this.value;rerenderKeepFocus('rIn')"><div style="font-size:11px;color:${!t ? "var(--muted)" : valid ? "var(--ok)" : "var(--err)"}">${vmsg}</div>` : `<div class="dim" style="font-size:12px">${lock}</div>`}
+    <div class="btns"><button class="btn" style="flex:1" ${canEdit && valid ? "" : "disabled"} onclick="submitRating()">${P.submitting ? "Indsender…" : "Indsend karakter"}</button><button class="btn sec" style="width:110px" onclick="toast('Status hentet: ' + uiSt(SMS.find(x=>x.id===${s.id})),'info')">Tjek status</button></div></div>
+  </div><div class="sf"><button class="btn sec" style="flex:1" onclick="closeSms()">Luk kontrol</button></div></aside>
+  ${S.dialog === "discard" ? `<div class="scrim" style="z-index:59"></div><div class="dialog" style="width:min(360px,calc(100vw - 32px))"><div style="font-size:15px;font-weight:600">Kassér indtastet karakter?</div><div class="dim">Karakteren er ikke indsendt. Hvis du lukker, går indtastningen tabt.</div><div class="btns"><button class="btn sec" style="flex:1" onclick="S.dialog=null;render()">Fortsæt kontrol</button><button class="btn dan" style="flex:1" onclick="S.dialog=null;S.panel=null;render()">Kassér og luk</button></div></div>` : ""}`;
+}
+function closeSms() { if (S.panel.text.trim() && !S.panel.submitted) { S.dialog = "discard"; render(); } else { S.panel = null; render(); } }
+function submitRating() {
+  const P = S.panel, s = SMS.find(x => x.id === P.id), v = +P.text.trim().replace(",", ".");
+  P.submitting = true; render();
+  setTimeout(() => {
+    if (s.st !== "- Needs review" || s.reviewed != null) { toast("Svaret kræver ikke længere kontrol. Intet er ændret.", "warn"); P.submitting = false; render(); return; }
+    s.reviewed = v; P.submitting = false; P.submitted = true; P.value = v; P.text = "";
+    toast("Karakteren er indsendt til flowet. Svaret markeres først som behandlet, når flowet har godkendt den.", "ok"); render();
+    setTimeout(() => { s.st = "Processed"; s.reviewedAt = TODAY; toast(`Flowet har behandlet svar ${s.id} (demo).`, "info"); render(); }, 5000);
+  }, 700);
+}
+
+function scrRpt() {
+  const f = S.rpt;
+  const month = MONTHS.find(m => m.key === f.month);
+  const senders = [...new Set(REC.filter(r => r.d.slice(0, 7) === f.month).map(r => r.sender))].sort();
+  const p = f.prev;
+  return `
+  ${banner("info", "info", "Rapporter oprettes kun på anmodning og sendes aldrig automatisk. PDF-filer gemmes i det begrænsede bibliotek DSV Reports og markeres som internt udkast.")}
+  ${card("Opret rapport", "filePlus", `
+   <div class="tabs">${[["Customer", "Kunderapport", "users"], ["Courier", "Vognmandsrapport", "truck"], ["Internal", "Intern rapport", "shield"]].map(([k, l, i]) => `<button class="tab ${f.kind === k ? "on" : ""}" onclick="S.rpt.kind='${k}';S.rpt.prev=null;render()">${ic(i, 16)}${l}</button>`).join("")}</div>
+   <div class="filters">${fld("Måned", sel("rMonth", MONTHS.map(m => [m.key, m.label]), f.month, `onchange="S.rpt.month=this.value;S.rpt.senders=false;S.rpt.sender='';S.rpt.prev=null;render()"`), 160)}
+    ${f.kind === "Customer" ? fld("Kunde (afsender)", f.senders ? sel("rSender", ["", ...senders].map(x => [x, x || "Vælg kunde…"]), f.sender, `onchange="S.rpt.sender=this.value;S.rpt.prev=null;render()"`) : `<button class="btn sec" onclick="loadSenders()">${f.senders === null ? "Henter kunder…" : "Hent kunder for " + month.label}</button>`, 200) : ""}
+    ${f.kind === "Courier" ? fld("Vognmand", sel("rCc", ["", ...COURIERS.map(c => c.name).sort()].map(x => [x, x || "Vælg vognmand…"]), f.cc, `onchange="S.rpt.cc=this.value;S.rpt.prev=null;render()"`), 200) : ""}
+    ${fld("Depot", sel("rDep", ["Alle depoter", ...DEPOTS], f.dep, `onchange="S.rpt.dep=this.value;S.rpt.prev=null"`), 150)}</div>
+   <div class="note" style="font-size:11px">${{ Customer: "Kun leveringer fra den valgte afsender medtages. Ingen SMS-kommentarer, adresser eller telefonnumre i rapporten.", Courier: "Månedlig performance for vognmanden. Foreløbige rutebonusser vises ikke som godkendte udbetalinger.", Internal: "Samlet leveringsperformance, kundetilfredshed, depotfordeling og kvalitetssignaler (intern brug)." }[f.kind]}</div>
+   <div class="btns">${(() => { const dis = (f.kind === "Customer" && !f.sender) || (f.kind === "Courier" && !f.cc) ? "disabled" : ""; return `<button class="btn sec" style="width:140px" ${dis} onclick="preview()">Forhåndsvis</button><button class="btn" style="width:140px" ${dis} onclick="createRpt()">Opret PDF</button>`; })()}</div>`)}
+  ${card("Forhåndsvisning", "eye", `<div class="scope">${p ? esc(p.scope) + " · vejledende tal – PDF beregnes af backend" : "Vælg rapporttype, måned og omfang, og klik Forhåndsvis."}</div>
+   ${p ? `<div class="kpis">${kpi("package", "Stop i alt", nInt(p.a.tot), "I perioden", "info")}${kpi("check", "Gennemførte stop", nInt(p.a.comp), (p.a.tot ? nPct(p.a.comp / p.a.tot) : "–") + " gennemført", "ok")}${kpi("clock", "Afventer bekræftelse", nInt(p.a.pend), "Bekræftede afvigelser: ikke tilgængelige endnu", "warn")}${kpi("star", "Kundetilfredshed", p.a.rn ? nAvg(p.a.rs / p.a.rn) + " / 5" : "–", nInt(p.a.rn) + " gyldige vurderinger")}</div>
+    <div class="row" style="gap:24px"><div style="flex:1 1 280px"><div class="strong" style="margin-bottom:6px">Fordeling af vurderinger</div>${distRows(p.a.dist)}</div><div style="flex:1 1 280px"><div class="strong" style="margin-bottom:6px">Depoter</div>${p.deps.map(d => `<div style="display:flex;justify-content:space-between;height:30px;align-items:center"><span class="dim">${d.key}</span><span>${nInt(d.tt)} stop · ${d.rn ? nAvg(d.rs / d.rn) : "–"}</span></div>`).join("")}</div></div>` : ""}`)}
+  ${card("Rapporthistorik", "history", `<div class="scope">Seneste 90 dage · ${HIST.length} anmodninger · status opdateres automatisk, mens rapporter er i kø eller behandles</div>
+   <div>${HIST.map((h, i) => { const [stl, stt] = RST[h.st]; return `<div class="hist">${tile("report")}<div style="min-width:0"><div class="strong">${KINDS[h.kind]} · ${MONTHS.find(m => m.key === h.month.slice(0, 7))?.label || h.month}</div><div class="dim" style="font-size:11px">${h.kind === "Customer" ? esc(h.sender) : h.kind === "Courier" ? "Vognmand: " + h.codes : "Alle"} · ${h.dep}</div><div style="font-size:11px;color:${h.st === "Failed" ? "var(--err)" : "var(--muted)"}">${fDT(h.created)} · ${h.by} · ${h.key}${h.st === "Failed" ? " · Fejl: " + h.msg : ""}</div></div>
+     ${badge(stl, stt)}${h.st === "Ready" ? `<button class="btn" onclick="toast('Åbner PDF fra DSV Reports (kun i den rigtige app).','info')">Åbn PDF</button>` : h.st === "Failed" ? `<button class="btn sec" onclick="requestReport('${h.kind}','${esc(h.sender)}','${h.codes}','${h.dep}','${h.month}')">Prøv igen</button>` : `<span style="display:flex;justify-content:center">${spinner(18)}</span>`}</div>`; }).join("")}</div>`)}`;
+}
+function loadSenders() { S.rpt.senders = null; render(); setTimeout(() => { S.rpt.senders = true; render(); }, 900); }
+function preview() {
+  const f = S.rpt, rows = REC.filter(r => r.d.slice(0, 7) === f.month && (f.dep === "Alle depoter" || r.dep === f.dep) && (f.kind !== "Customer" || r.sender === f.sender) && (f.kind !== "Courier" || r.ccName === f.cc));
+  f.prev = { a: agg(rows), deps: byKey(rows, r => r.dep).sort((a, b) => b.tt - a.tt), scope: `${f.kind === "Customer" ? f.sender : f.kind === "Courier" ? f.cc : "Alle kunder og vognmænd"} · ${f.dep} · ${MONTHS.find(m => m.key === f.month).label}` };
+  render();
+}
+function createRpt() { const f = S.rpt; requestReport(f.kind, f.kind === "Customer" ? f.sender : "", f.kind === "Courier" ? (COURIERS.find(c => c.name === f.cc) || {}).code : "", f.dep, f.month + "-01"); }
+function requestReport(kind, sender, codes, dep, month) {
+  if (HIST.some(h => h.kind === kind && h.sender === sender && h.codes === codes && h.dep === dep && h.month === month && (h.st === "Queued" || h.st === "Processing"))) { toast("Der findes allerede en igangværende anmodning for denne rapport.", "info"); return; }
+  const now = new Date(), key = `RPT-${now.toISOString().slice(0, 10).replace(/-/g, "")}-${pd(now.getHours())}${pd(now.getMinutes())}${pd(now.getSeconds())}-${Math.random().toString(16).slice(2, 10)}`;
+  const h = { key, kind, sender, codes, dep, month, st: "Queued", by: "Demo Bruger", created: `${TODAY}T${pd(now.getHours())}:${pd(now.getMinutes())}`, msg: "" };
+  HIST.unshift(h); toast(`Rapportanmodning ${key} er sat i kø. Følg status under Kunderapporter.`, "ok"); render();
+  setTimeout(() => { h.st = "Processing"; render(); }, 2500); setTimeout(() => { h.st = "Ready"; h.url = "ok"; render(); }, 6000);
+}
+
+function scrSet() {
+  const st = S.set.form || (S.set.form = formFromCfg());
+  const b = st.b, okRef = /^[0-9]+$/.test(st.min) && +st.min >= 1 && +st.min <= 30;
+  const isDec = x => /^[0-9]+([.,][0-9]+)?$/.test(x.trim()), num = x => +x.trim().replace(",", ".");
+  const okQ = /^[0-9]+$/.test(st.qmin) && +st.qmin >= 1 && isDec(st.qthr) && num(st.qthr) >= 1 && num(st.qthr) <= 5;
+  const okB = /^[0-9]+$/.test(b.min) && +b.min >= 1 && isDec(b.thr) && num(b.thr) >= 1 && num(b.thr) < 5 && isDec(b.amt);
+  const dirty = isDirty();
+  const section = (t, i, sub, inner, shared = true, act = "") => `<section class="card" style="gap:14px"><div class="ch">${tile(i)}<div style="flex:1"><div style="font-size:15px;font-weight:600">${t}</div><div class="mut" style="font-size:11px">${sub}</div></div>${shared ? badge("Fælles indstilling", "info") : ""}</div>${inner}${act ? `<div class="btns" style="justify-content:flex-end">${act}</div>` : ""}</section>`;
+  const srow = (l, d, ctl) => `<div class="srow"><div class="tx"><b>${l}</b><small>${d}</small></div>${ctl}</div>`;
+  const inp = (k, v, ok, sub = "") => `<input class="inp ${ok ? "" : "bad"}" style="width:120px" value="${esc(v)}" oninput="S.set.form${sub}.${k}=this.value;rerenderKeepFocus(this.id)" id="in_${sub.replace(".", "")}${k}">`;
+  return `
+  ${dirty ? `<div class="banner" style="background:var(--warnSoft);border-color:var(--warn)"><span style="color:var(--warn)">${ic("alert")}</span><div style="flex:1">Du har ugemte ændringer.</div><button class="btn sec" onclick="S.set.form=null;render()">Fortryd ændringer</button></div>` : ""}
+  <div class="row" style="align-items:flex-start">
+   <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
+    ${section("Udseende", "palette", "Personlige præferencer – gælder for denne session", srow("Tema", "Mørkt tema er standard. Kan også skiftes fra sidehovedet.", `<div class="seg"><button class="${S.dark ? "on" : ""}" onclick="setTheme(true)">${ic("moon", 16)}Mørkt</button><button class="${S.dark ? "" : "on"}" onclick="setTheme(false)">${ic("sun", 16)}Lyst</button></div>`) + srow("Sidemenu", "Udvidet viser ikoner og tekst. Kompakt viser kun ikoner med værktøjstip.", `<div class="seg"><button class="${S.side ? "on" : ""}" onclick="S.side=true;render()">${ic("layout", 16)}Udvidet</button><button class="${S.side ? "" : "on"}" onclick="S.side=false;render()">${ic("chevronsLeft", 16)}Kompakt</button></div>`) + `<div class="note" style="font-size:11px">Personlige præferencer gemmes kun for den aktuelle session, fordi der endnu ikke er en godkendt lagerplads til brugerindstillinger.</div>`, false)}
+    ${section("Automatisk opdatering", "refresh", "Gælder alle sider og alle brugere", srow("Automatisk opdatering", "Når den er slået fra, opdateres data kun manuelt.", `<button class="switch ${st.on ? "on" : ""}" onclick="S.set.form.on=!S.set.form.on;render()"></button>`) + srow("Interval (minutter)", "Mellem 1 og 30 minutter. Standard er 5.", inp("min", st.min, okRef)) + `<div style="font-size:11px;color:${okRef ? "var(--muted)" : "var(--err)"}">${okRef ? "Gyldigt interval." : "Indtast et helt tal mellem 1 og 30."}</div>`, true, `<button class="btn" ${okRef && (st.on !== CFG.RefreshEnabled || st.min !== String(CFG.RefreshMinutes)) ? "" : "disabled"} onclick="saveRef()">Gem opdatering</button>`)}
+    ${section("Kvalitetsregler", "alert", "Styrer kvalitetssignaler på Dashboard, Kundetilfredshed og Vognmænd", srow("Minimum antal vurderinger", "Et kvalitetssignal kræver mindst dette antal gyldige vurderinger.", inp("qmin", st.qmin, /^[0-9]+$/.test(st.qmin) && +st.qmin >= 1)) + srow("Lavt gennemsnit (under)", "Signal vises, når gennemsnittet er strengt under tærsklen.", inp("qthr", st.qthr, isDec(st.qthr) && num(st.qthr) >= 1 && num(st.qthr) <= 5)) + `<div style="font-size:11px;color:${okQ ? "var(--muted)" : "var(--err)"}">${okQ ? "Gyldige værdier." : "Minimum: helt tal 1–1.000. Tærskel: 1–5 (komma eller punktum)."}</div><div class="note" style="font-size:11px">Automatiske advarsler over 30 dage kræver et separat flow og er ikke implementeret.</div>`, true, `<button class="btn" ${okQ ? "" : "disabled"} onclick="saveQ()">Gem kvalitetsregler</button>`)}
+   </div>
+   <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
+    ${section("Bonusregler pr. måned", "award", "Ændringer gælder kun den valgte måned", srow("Måned", "Vælg måneden, reglerne gælder for.", `<div style="width:200px">${sel("setM", MONTHS.map(m => [m.key, m.label]), S.set.bmonth, `onchange="S.set.bmonth=this.value;S.set.form=null;render()"`)}</div>`) +
+      `<div class="banner" style="background:${BONUS_RULES[S.set.bmonth] ? "var(--okSoft)" : "var(--infoSoft)"};border-color:transparent;min-height:40px"><span style="color:${BONUS_RULES[S.set.bmonth] ? "var(--ok)" : "var(--info)"}">${ic(BONUS_RULES[S.set.bmonth] ? "check" : "info", 16)}</span><div class="dim">${BONUS_RULES[S.set.bmonth] ? `Der findes en månedsregel (Bonus-${S.set.bmonth}). Ændringer opdaterer kun den.` : `Ingen månedsregel – viser globale/standard regler. Gem for at oprette Bonus-${S.set.bmonth}.`}</div></div>` +
+      srow("Minimum gyldige vurderinger", "Standard: 21.", inp("min", b.min, /^[0-9]+$/.test(b.min), ".b")) + srow("Krævet gennemsnit (strengt over)", "Standard: 4,70. Et gennemsnit på præcis 4,70 kvalificerer ikke.", inp("thr", b.thr, isDec(b.thr) && num(b.thr) >= 1 && num(b.thr) < 5, ".b")) + srow("Bonusbeløb pr. køretøj (kr.)", "Standard: 2.000 kr. Bruges kun til visning – ingen udbetaling.", inp("amt", b.amt, isDec(b.amt), ".b")) +
+      `<div style="font-size:11px;color:${okB ? "var(--muted)" : "var(--err)"}">${okB ? "Gyldige værdier." : "Vurderinger: helt tal 1–1.000. Gennemsnit: 1 til under 5. Beløb: 0–1.000.000."}</div>`, true, `<button class="btn" ${okB ? "" : "disabled"} onclick="saveB()">Gem månedsregel</button>`)}
+    ${section("Systeminformation", "database", "Kun visning", [["Applikationsversion", "DSV Customer Intelligence 1.0.0"], ["Bruger", "Demo Bruger (demo@eksempel.dk)"], ["SharePoint-websted", "https://dsvcorp.sharepoint.com/teams/LastmileDrift2"], ["Datakilder", "Master Deliveries, Survey Responses, Delivery Statistics, Courier Companies, DSV App Settings, DSV Report Requests"], ["Indstillinger indlæst fra", "SharePoint: DSV App Settings / Global · 01/12/2026 08:02"], ["Forbindelse", "Seneste læsning af DSV App Settings lykkedes"], ["Vognmandskoder", COURIERS.length + " koder indlæst fra Courier Companies"], ["Rettigheder", "Fælles indstillinger: må redigere · SMS-kontrol: må indsende karakterer"], ["Rækkegrænse", "Data row limit forventes at være 2000 (File > Settings)"], ["Automatisk opdatering", CFG.RefreshEnabled ? `Til · hvert ${CFG.RefreshMinutes}. minut` : "Fra"]].map(([k, v]) => kv(k, esc(v))).join("") + `<div class="note" style="font-size:11px">Rettighederne er et hint fra SharePoint (DataSourceInfo). Den egentlige adgangskontrol håndhæves af SharePoint-tilladelserne på listerne.</div>`, false)}
+   </div></div>`;
+}
+function formFromCfg() { const r = BONUS_RULES[S.set.bmonth] || { min: CFG.BonusMinReplies, thr: CFG.BonusThreshold, amt: CFG.BonusAmount }; return { on: CFG.RefreshEnabled, min: String(CFG.RefreshMinutes), qmin: String(CFG.QualityMinReplies), qthr: nAvg(CFG.QualityThreshold), b: { min: String(r.min), thr: nAvg(r.thr), amt: String(r.amt) } }; }
+function isDirty() { const a = S.set.form, b = formFromCfg(); return a && JSON.stringify(a) !== JSON.stringify(b); }
+function saveRef() { const f = S.set.form; setTimeout(() => { CFG.RefreshEnabled = f.on; CFG.RefreshMinutes = +f.min; S.set.form = null; toast("Automatisk opdatering er gemt og gælder nu for alle sider.", "ok"); render(); }, 500); }
+function saveQ() { const f = S.set.form; setTimeout(() => { CFG.QualityMinReplies = +f.qmin; CFG.QualityThreshold = +f.qthr.replace(",", "."); S.set.form = null; toast("Kvalitetsreglerne er gemt. Kvalitetssignaler beregnes nu med de nye regler.", "ok"); render(); }, 500); }
+function saveB() { const b = S.set.form.b, m = S.set.bmonth; setTimeout(() => { BONUS_RULES[m] = { min: +b.min, thr: +b.thr.replace(",", "."), amt: +b.amt.replace(",", ".") }; S.set.form = null; toast(`Bonusregler for ${MONTHS.find(x => x.key === m).label} er gemt (Bonus-${m}).`, "ok"); render(); }, 500); }
+
+/* ------------------------------------------------------------------ shell */
+function setTheme(dark) {
+  S.dark = dark; const t = THEMES[dark ? "dark" : "light"], r = document.documentElement.style;
+  for (const [k, v] of Object.entries(t)) if (!k.startsWith("h") || k === "hover") r.setProperty("--" + k, v);
+  r.setProperty("--grid", t.hGrid); r.setProperty("--violet", t.hViolet); r.setProperty("color-scheme", dark ? "dark" : "light");
+  render();
+}
+function guard() { return (S.screen === "sms" && S.panel && S.panel.text && S.panel.text.trim() && !S.panel.submitted) || (S.screen === "set" && isDirty()); }
+function go(k) {
+  if (k === S.screen) return;
+  if (guard()) { S.dialog = { leave: k }; render(); return; }
+  S.screen = k; S.panel = null; S.dialog = null; if (!S.last[k]) load(); else render();
+  $("body").scrollTop = 0;
+}
+function leaveDialog() { return `<div class="scrim" style="z-index:59"></div><div class="dialog"><div style="display:flex;align-items:center;gap:12px">${tile("alert", "warn")}<div style="font-size:16px;font-weight:600">Ugemte ændringer</div></div><div class="dim">Du har ændringer, der ikke er gemt eller indsendt. Hvis du forlader siden, går ændringerne tabt.</div><div class="btns"><button class="btn sec" style="flex:1" onclick="S.dialog=null;render()">Bliv på siden</button><button class="btn dan" style="flex:1" onclick="const k=S.dialog.leave;S.dialog=null;S.panel=null;S.set.form=null;S.screen=k;load()">Forlad uden at gemme</button></div></div>`; }
+function load() { S.busy = true; render(); setTimeout(() => { S.busy = false; const n = new Date(); S.last[S.screen] = `${pd(n.getHours())}:${pd(n.getMinutes())}`; render(); }, 650); }
+function refresh() { if (!S.busy) load(); }
+function closePanel() { S.panel = null; render(); }
+function toast(msg, t = "ok") { const el = document.createElement("div"); el.className = "toast"; el.style.borderColor = tone(t); el.innerHTML = `<span style="color:${tone(t)}">${ic(t === "ok" ? "check" : t === "err" ? "alertCircle" : t === "warn" ? "alert" : "info", 16)}</span><span>${esc(msg)}</span>`; $("toasts").appendChild(el); setTimeout(() => el.remove(), 4200); }
+function rerenderKeepFocus(id) { const el = $(id), pos = el ? el.selectionStart : null; render(); const n = $(id); if (n) { n.focus(); if (pos != null) n.setSelectionRange(pos, pos); } }
+function render() {
+  const side = $("side"), compact = !S.side || innerWidth < 768;
+  side.className = "side" + (compact ? " compact" : ""); side.innerHTML = sidebar();
+  $("hdr").innerHTML = header();
+  const scr = { dash: scrDash, fb: scrFb, cc: scrCc, bonus: scrBonus, sms: scrSms, rpt: scrRpt, set: scrSet }[S.screen];
+  const loading = S.busy && !S.last[S.screen];
+  const body = $("body"), top = body.scrollTop;
+  body.innerHTML = (S.busy ? `<div class="banner" style="background:var(--accentSoft);border-color:var(--border)">${spinner(18)}<span class="dim">${busyMsg()}</span></div>` : "") + (loading ? skeleton() : scr());
+  body.scrollTop = top;
+  $("ov").innerHTML = (S.panel ? (S.panel.kind === "fb" ? fbPanel() : smsPanel()) : "") + (S.dialog && S.dialog.leave ? leaveDialog() : "");
+  requestAnimationFrame(drawCharts);
+}
+const skeleton = () => `<div class="kpis">${Array.from({ length: 5 }, () => kpi("activity", "&nbsp;", "–", "Henter data…", "muted")).join("")}</div>`;
+addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(render, 120); });
+setTheme(true); load();
+</script>
+</body>
+</html>

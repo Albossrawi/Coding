@@ -452,7 +452,8 @@ Screens:
                               BorderThickness: =0
                               Width: =40
                               Height: =28
-                              Visible: =!(varSideOpen && App.Width >= 768)
+                              Visible: |-
+                                =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - fbHdrLogoTxt:
@@ -555,6 +556,8 @@ Screens:
                               Width: =If(App.Width < 600, 132, 196)
                               Height: =30
                               FillPortions: =0
+                              Visible: |-
+                                =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                             Children:
                               - fbHdrSpin:
@@ -611,6 +614,8 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              Visible: |-
+                                =App.Width >= 600
                             Children:
                               - fbHdrAutoIco:
                                   Control: Image@2.2.3
@@ -1458,10 +1463,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -1495,7 +1500,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - fbK1Tile:
@@ -1510,8 +1515,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - fbK1TileIco:
@@ -1520,14 +1525,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hAccent & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.smile & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - fbK1Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1544,9 +1549,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - fbK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1562,8 +1568,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - fbK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1579,7 +1586,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK2:
@@ -1589,10 +1596,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -1626,7 +1633,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - fbK2Tile:
@@ -1641,8 +1648,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - fbK2TileIco:
@@ -1651,14 +1658,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hInfo & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.star & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - fbK2Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1675,9 +1682,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - fbK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1693,8 +1701,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - fbK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1710,7 +1719,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK3:
@@ -1720,10 +1729,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -1757,7 +1766,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - fbK3Tile:
@@ -1772,8 +1781,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - fbK3TileIco:
@@ -1782,14 +1791,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hOk & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.check & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - fbK3Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1806,9 +1815,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - fbK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1824,8 +1834,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - fbK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1841,7 +1852,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK4:
@@ -1851,10 +1862,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -1888,7 +1899,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - fbK4Tile:
@@ -1903,8 +1914,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - fbK4TileIco:
@@ -1913,14 +1924,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hInfo & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.target & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - fbK4Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1937,9 +1948,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   ="Accepterede svar / bekræftede gennemførte stop fra Delivery Statistics"
+                                                Wrap: =false
                                     - fbK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1955,8 +1967,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - fbK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1972,7 +1985,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK5:
@@ -1982,10 +1995,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2019,7 +2032,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - fbK5Tile:
@@ -2034,8 +2047,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - fbK5TileIco:
@@ -2044,14 +2057,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hWarn & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.alert & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - fbK5Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2068,9 +2081,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - fbK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2086,8 +2100,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - fbK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2103,7 +2118,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK6:
@@ -2113,10 +2128,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =8
-                                    PaddingTop: =16
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =16
-                                    PaddingBottom: =14
+                                    PaddingBottom: =12
                                     PaddingLeft: =16
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2150,7 +2165,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =36
+                                          Height: =32
                                           FillPortions: =0
                                         Children:
                                           - fbK6Tile:
@@ -2165,8 +2180,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =36
-                                                Height: =36
+                                                Width: =32
+                                                Height: =32
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - fbK6TileIco:
@@ -2175,14 +2190,14 @@ Screens:
                                                       Image: |-
                                                         ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hInfo & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.message & "</svg>")
                                                       ImagePosition: =ImagePosition.Fit
-                                                      Width: =18
-                                                      Height: =18
+                                                      Width: =16
+                                                      Height: =16
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
-                                                      X: =(Parent.Width - 18) / 2
-                                                      Y: =(Parent.Height - 18) / 2
+                                                      X: =(Parent.Width - 16) / 2
+                                                      Y: =(Parent.Height - 16) / 2
                                           - fbK6Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2199,9 +2214,10 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =36
+                                                Height: =32
                                                 Tooltip: |-
                                                   =""
+                                                Wrap: =false
                                     - fbK6Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2217,8 +2233,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =40
+                                          Height: =34
                                           FillPortions: =0
+                                          Wrap: =false
                                     - fbK6Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2234,7 +2251,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =18
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                         - fbRow1:
