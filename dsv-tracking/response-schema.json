@@ -1,6 +1,7 @@
 {
   "type": "object",
   "properties": {
+    "error": { "type": "string" },
     "shipmentId": { "type": "string" },
     "status": { "type": "string" },
     "mode": { "type": "string" },

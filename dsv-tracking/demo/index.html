@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSV Tracking Demo</title>
+<style>
+  :root { --dsv: #002664; --muted: #6b7280; --line: #c8c8c8; --bg: #f4f6f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: #111; }
+  header { background: var(--dsv); color: #fff; padding: 14px 20px; font-weight: 600; letter-spacing: .3px; }
+  main { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 20px; margin-bottom: 16px; }
+  .row { display: flex; gap: 8px; }
+  input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; font: inherit; min-width: 0; }
+  button { background: var(--dsv); color: #fff; border: 0; border-radius: 4px; padding: 0 18px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .head1 { font-size: 18px; font-weight: 600; }
+  .head2 { color: var(--muted); margin-top: 4px; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #e6ecf5; color: var(--dsv); margin-left: 6px; vertical-align: middle; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding-bottom: 18px; position: relative; }
+  li:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 22px; bottom: 0; width: 2px; background: var(--line); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--line); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .done .dot { background: var(--dsv); box-shadow: 0 0 0 1px var(--dsv); }
+  .step { font-weight: 600; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .error { color: #b42318; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>DSV Shipment Tracking — demo of the Power App screen</header>
+<main>
+  <div class="card">
+    <label for="link">Paste a myDSV tracking link or shipment ID</label>
+    <div class="row" style="margin-top:8px">
+      <input id="link" value="https://mydsv.com/new/tracking/shipment-details-public?id=39198b33-fde1-368b-b5d2-c60afe087a50">
+      <button id="track">Track</button>
+    </div>
+  </div>
+  <div id="result" class="card hidden"></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Same format as Power Fx Text(DateTimeValue(date), "dd mmm yyyy hh:mm")
+  // Planned (REQUESTED) dates carry no real time, so show the date only.
+  function fmt(iso, planned) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const mon = d.toLocaleString('en-GB', { month: 'short' });
+    const p = (n) => String(n).padStart(2, '0');
+    const day = `${p(d.getDate())} ${mon} ${d.getFullYear()}`;
+    return planned ? day : `${day} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  const messages = { NOT_FOUND: 'No shipment found for this link.', INVALID_ID: 'That does not look like a myDSV tracking link or ID.' };
+
+  async function track() {
+    const out = $('result');
+    $('track').disabled = true;
+    out.className = 'card';
+    out.textContent = 'Loading…';
+    try {
+      const res = await fetch('/api/tracking?link=' + encodeURIComponent($('link').value));
+      const t = await res.json();
+      if (t.error) {
+        out.innerHTML = `<div class="error" data-testid="error">${esc(messages[t.error] || 'Could not load tracking (' + t.error + ').')}</div>`;
+        return;
+      }
+      const items = t.milestones.map((m) => `
+        <li class="${m.done ? 'done' : ''}" data-testid="milestone">
+          <span class="dot"></span>
+          <div>
+            <div class="step">${esc(m.step)}</div>
+            <div class="meta">${esc(fmt(m.date, m.estimation === 'REQUESTED'))}${m.estimation === 'REQUESTED' ? ' (planned)' : ''}</div>
+            ${m.place || m.country ? `<div class="meta">${esc([m.place, m.country].filter(Boolean).join(', '))}</div>` : ''}
+          </div>
+        </li>`).join('');
+      out.innerHTML = `
+        <div class="head1" data-testid="header">${esc(t.shipmentId)}<span class="badge">${esc(t.status)}</span><span class="badge">${esc(t.mode)}</span></div>
+        <div class="head2">${esc(t.from)} → ${esc(t.to)}</div>
+        <hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+        <ol>${items}</ol>`;
+    } catch (e) {
+      out.innerHTML = `<div class="error" data-testid="error">Could not reach the tracking service.</div>`;
+    } finally {
+      $('track').disabled = false;
+    }
+  }
+  $('track').addEventListener('click', track);
+  $('link').addEventListener('keydown', (e) => { if (e.key === 'Enter') track(); });
+</script>
+</body>
+</html>

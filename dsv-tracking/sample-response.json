@@ -7,7 +7,7 @@
   "milestones": [
     { "step": "Booked",         "date": "2022-02-16T10:50:00", "estimation": "ACTUAL",    "place": "",       "country": "",   "done": true  },
     { "step": "Pickup",         "date": "2022-02-16T00:00:00", "estimation": "REQUESTED", "place": "KØGE",   "country": "DK", "done": false },
-    { "step": "In transit via", "date": "2022-02-16T22:46:00", "estimation": "ACTUAL",    "place": "-",      "country": "DK", "done": true  },
+    { "step": "In transit via", "date": "2022-02-16T22:46:00", "estimation": "ACTUAL",    "place": "",       "country": "DK", "done": true  },
     { "step": "Delivered",      "date": "2022-02-17T00:00:00", "estimation": "REQUESTED", "place": "RANDERS","country": "DK", "done": false }
   ]
 }
