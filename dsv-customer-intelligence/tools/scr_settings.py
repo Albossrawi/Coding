@@ -255,10 +255,10 @@ def validation(name, valid_expr, ok_text, bad_text):
 
 def appearance():
     return section(f"{P}App", "Udseende", "palette", "Personlige præferencer – gælder for denne session", [
-        setting_row(f"{P}AppTheme", "Tema", "Mørkt tema er standard. Kan også skiftes fra sidehovedet.",
+        setting_row(f"{P}AppTheme", "Tema", "DSV-temaet (lyst) er standard. Kan også skiftes fra sidehovedet.",
                     seg(f"{P}SegTheme", [
+                        ("DSV lyst", "!varDark", "Set(varDark, false); Set(varT, ThemeLight)", "sun"),
                         ("Mørkt", "varDark", "Set(varDark, true); Set(varT, ThemeDark)", "moon"),
-                        ("Lyst", "!varDark", "Set(varDark, false); Set(varT, ThemeLight)", "sun"),
                     ]), 300),
         setting_row(f"{P}AppSide", "Sidemenu", "Udvidet viser ikoner og tekst. Kompakt viser kun ikoner med værktøjstip.",
                     seg(f"{P}SegSide", [

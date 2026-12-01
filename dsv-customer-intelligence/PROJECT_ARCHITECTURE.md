@@ -55,7 +55,7 @@ another screen (enforced by `tools/validate.py`). Shared state is limited to sma
 
 | Global | Purpose |
 |---|---|
-| `varT`, `varDark` | Active theme record / flag |
+| `varT`, `varDark` | Active theme record / flag (DSV light theme is the default) |
 | `varSideOpen` | Sidebar expanded/collapsed (kept across navigation) |
 | `varCfg`, `varCfgSource`, `varCfgLoadedAt`, `varCfgError` | Shared settings record from *DSV App Settings / Global* |
 | `varCanEditSettings`, `varCanReview` | Permission **hints** (`DataSourceInfo`) |

@@ -18,4 +18,4 @@ Rebuild after changing the template or the design tokens:
 python3 tools/build_preview.py
 ```
 
-`screenshots/` contains 2× screenshots of every screen (dark theme, light theme and a 390 px phone width).
+`screenshots/` contains 2× screenshots of every screen (DSV light theme, the navy dark theme and a 390 px phone width).

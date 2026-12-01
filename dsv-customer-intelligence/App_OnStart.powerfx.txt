@@ -9,8 +9,8 @@
 // =============================================================================
 
 // --- Session UI state --------------------------------------------------------
-Set(varDark, true);                       // dark is the default theme
-Set(varT, ThemeDark);                     // active design tokens (record)
+Set(varDark, false);                      // DSV light brand theme is the default
+Set(varT, ThemeLight);                    // active design tokens (record)
 Set(varSideOpen, true);                   // sidebar expanded on desktop
 Set(varUserName, User().FullName);
 Set(varUserEmail, User().Email);

@@ -294,29 +294,29 @@ def list_card():
     avg = "If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn)"
     cov = "If(ThisItem.cp = 0, 0, ThisItem.rn / ThisItem.cp)"
     cells = [
-        icon_tile(f"{P}LstTile", "truck", X="12", Y="12", Visible=wide),
-        lbl(f"{P}LstName", "ThisItem.ccName", "varT.text", 13, "FontWeight.Semibold", X="56", Y="10",
+        icon_tile(f"{P}LstTile", "truck", X="12", Y="10", size=32, isize=16, Visible=wide),
+        lbl(f"{P}LstName", "ThisItem.ccName", "varT.text", 13, "FontWeight.Semibold", X="54", Y="7",
             Width=f"{W(0.25)} - 44", Height="20"),
-        lbl(f"{P}LstDeps", 'If(IsBlank(ThisItem.deps), "–", ThisItem.deps)', "varT.muted", 11, X="56", Y="30",
+        lbl(f"{P}LstDeps", 'If(IsBlank(ThisItem.deps), "–", ThisItem.deps)', "varT.muted", 11, X="54", Y="27",
             Width=f"{W(0.25)} - 44", Height="18"),
-        lbl(f"{P}LstTt", INT("ThisItem.tt"), "varT.text", 13, X=X(0.25), Y="0", Width=W(0.09), Height="60",
+        lbl(f"{P}LstTt", INT("ThisItem.tt"), "varT.text", 13, X=X(0.25), Y="0", Width=W(0.09), Height="52",
             Align="Align.Right", Visible=wide),
-        lbl(f"{P}LstCp", INT("ThisItem.cp"), "varT.text", 13, X=X(0.34), Y="0", Width=W(0.11), Height="60",
+        lbl(f"{P}LstCp", INT("ThisItem.cp"), "varT.text", 13, X=X(0.34), Y="0", Width=W(0.11), Height="52",
             Align="Align.Right", Visible=wide),
         lbl(f"{P}LstPd", INT("ThisItem.pd"), "If(ThisItem.pd > 0, varT.warn, varT.text2)", 13, X=X(0.45), Y="0",
-            Width=W(0.09), Height="60", Align="Align.Right", Visible=wide),
-        lbl(f"{P}LstRn", INT("ThisItem.rn"), "varT.text", 13, X=X(0.54), Y="0", Width=W(0.10), Height="60",
+            Width=W(0.09), Height="52", Align="Align.Right", Visible=wide),
+        lbl(f"{P}LstRn", INT("ThisItem.rn"), "varT.text", 13, X=X(0.54), Y="0", Width=W(0.10), Height="52",
             Align="Align.Right", Visible=wide),
         lbl(f"{P}LstAv", f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text", 14, "FontWeight.Semibold",
-            X=X(0.64), Y="0", Width=W(0.08), Height="60", Align="Align.Right", Visible=wide),
-        progress(f"{P}LstCov", cov, "varT.info", 6, X=X(0.74), Y="27", Width=f"{W(0.13)} - 44", Visible=wide),
+            X=X(0.64), Y="0", Width=W(0.08), Height="52", Align="Align.Right", Visible=wide),
+        progress(f"{P}LstCov", cov, "varT.info", 6, X=X(0.74), Y="23", Width=f"{W(0.13)} - 44", Visible=wide),
         lbl(f"{P}LstCovT", f'If(ThisItem.cp = 0, "–", {PCT(cov)})', "varT.text2", 11,
-            X=f"{X(0.74)} + {W(0.13)} - 40", Y="0", Width="48", Height="60", Align="Align.Right", Visible=wide),
+            X=f"{X(0.74)} + {W(0.13)} - 40", Y="0", Width="48", Height="52", Align="Align.Right", Visible=wide),
         badge(f"{P}LstSt", STATUS_TEXT, STATUS_COLOR, STATUS_SOFT, width_expr=f"Min({W(0.12)}, 120)",
-              X=f"{X(0.88)} + ({W(0.12)} - Self.Width) / 2", Y="18", Visible=wide),
+              X=f"{X(0.88)} + ({W(0.12)} - Self.Width) / 2", Y="14", Visible=wide),
         # Narrow layout (phone / small tablet)
         lbl(f"{P}LstNar", f'{INT("ThisItem.tt")} & " stop · " & {INT("ThisItem.rn")} & " vurd. · snit " & '
-                          f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text2", 11, X="56", Y="48",
+                          f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text2", 11, X="54", Y="44",
             Width="Parent.TemplateWidth - 68", Height="18", Visible=f"!({wide})"),
         Ctl(f"{P}LstSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",
                                               "Width": "Parent.TemplateWidth - 24", "Height": "1"}),
@@ -329,10 +329,10 @@ def list_card():
             Height="16", FillPortions="0"),
         mbox(f"{P}LstHead", hdr, fill="varT.card2", radius=10, Height="32", FillPortions="0",
              Visible=f"{P}LstGal.Width >= 820"),
-        gallery(f"{P}LstGal", LIST_ITEMS, "If(Self.Width >= 820, 60, 72)", cells, FillPortions="1"),
+        gallery(f"{P}LstGal", LIST_ITEMS, "If(Self.Width >= 820, 52, 66)", cells, FillPortions="1"),
         empty_state(f"{P}LstEmpty", "locLoaded && CountRows(colVgnList) = 0", '"Ingen vognmænd"',
                     '"Der er ingen statistik eller aktive vognmænd for de valgte filtre."', "truck"),
-    ], "Max(320, Min(760, 150 + CountRows(colVgnList) * 62))", Visible="!locDetailOpen")
+    ], "Max(320, Min(760, 150 + CountRows(colVgnList) * 54))", Visible="!locDetailOpen")
 
 
 # ----------------------------------------------------------------------------- detail view
@@ -373,7 +373,7 @@ def detail_kpis():
                  f'{INT("locDRated")} & " gyldige vurderinger"', "accent"),
         kpi_card(f"{P}DK5", "target", "Vurderingsdækning", f'If(locDComp = 0, "–", {PCT("locDRated / locDComp")})',
                  '"Vurderinger pr. bekræftet stop"', "info"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 200, 116), Visible="locDetailOpen")
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 190, 96), Visible="locDetailOpen")
 
 
 def types_card():

@@ -71,20 +71,20 @@ Screens:
                   LayoutDirection: =LayoutDirection.Vertical
                   LayoutAlignItems: =LayoutAlignItems.Stretch
                   LayoutJustifyContent: =LayoutJustifyContent.Start
-                  LayoutGap: =10
-                  PaddingTop: =14
+                  LayoutGap: =8
+                  PaddingTop: =12
                   PaddingRight: =10
-                  PaddingBottom: =12
+                  PaddingBottom: =10
                   PaddingLeft: =10
                   Fill: =varT.side
                   DropShadow: =DropShadow.Light
-                  RadiusTopLeft: =18
-                  RadiusTopRight: =18
-                  RadiusBottomLeft: =18
-                  RadiusBottomRight: =18
-                  BorderColor: =varT.border
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  BorderColor: =varT.sideBorder
                   BorderThickness: =1
-                  Width: =If((varSideOpen && App.Width >= 768), 236, 68)
+                  Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
@@ -132,7 +132,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.brandText
                                     Size: =14
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -175,7 +175,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Customer Intelligence"
-                                    Color: =varT.text
+                                    Color: =varT.sideText
                                     Size: =13
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -191,7 +191,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Last Mile Operations"
-                                    Color: =varT.muted
+                                    Color: =varT.sideMuted
                                     Size: =11
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -205,7 +205,7 @@ Screens:
                   - rptSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
-                        Fill: =varT.border
+                        Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
                   - rptNav:
@@ -213,7 +213,7 @@ Screens:
                       Variant: Vertical
                       Properties:
                         Items: =NavItems
-                        TemplateSize: =46
+                        TemplateSize: =42
                         TemplatePadding: =0
                         TemplateFill: =RGBA(0,0,0,0)
                         ShowScrollbar: =false
@@ -227,7 +227,7 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
-                                =If(ThisItem.key = "rpt", varT.sel, RGBA(0,0,0,0))
+                                =If(ThisItem.key = "rpt", varT.sideSel, RGBA(0,0,0,0))
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =10
                               RadiusTopRight: =10
@@ -236,14 +236,14 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                         - rptNavMark:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.accent
+                              Fill: =varT.sideMark
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =2
                               RadiusTopRight: =2
@@ -252,7 +252,7 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =13
+                              Y: =11
                               Width: =3
                               Height: =20
                               Visible: |-
@@ -261,10 +261,10 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "rpt", varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "rpt", varT.hSideOnSel, varT.hSideText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.TemplateWidth - 20) / 2)
-                              Y: =13
+                              Y: =11
                               Width: =20
                               Height: =20
                         - rptNavLbl:
@@ -272,7 +272,7 @@ Screens:
                             Properties:
                               Text: =ThisItem.label
                               Color: |-
-                                =If(ThisItem.key = "rpt", varT.onSel, varT.text2)
+                                =If(ThisItem.key = "rpt", varT.sideOnSel, varT.sideText2)
                               Size: =13
                               Font: |-
                                 =Font.'Segoe UI'
@@ -284,9 +284,9 @@ Screens:
                               PaddingTop: =0
                               PaddingBottom: =0
                               X: =46
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth - 52
-                              Height: =40
+                              Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                         - rptNavHit:
                             Control: Classic/Button@2.2.0
@@ -310,8 +310,8 @@ Screens:
                                 )
                               Tooltip: =ThisItem.label
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -322,9 +322,9 @@ Screens:
                               RadiusBottomLeft: =10
                               RadiusBottomRight: =10
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                   - rptSideTgl:
                       Control: GroupContainer@1.3.0
                       Variant: ManualLayout
@@ -337,7 +337,7 @@ Screens:
                         RadiusBottomRight: =0
                         BorderColor: =RGBA(0,0,0,0)
                         BorderThickness: =0
-                        Height: =40
+                        Height: =38
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
@@ -346,7 +346,7 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hSideMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               Width: =18
                               Height: =18
@@ -355,13 +355,13 @@ Screens:
                               PaddingLeft: =0
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
-                              Y: =11
+                              Y: =10
                         - rptSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
                               Text: |-
                                 ="Skjul menu"
-                              Color: =varT.muted
+                              Color: =varT.sideMuted
                               Size: =12
                               Font: |-
                                 =Font.'Segoe UI'
@@ -385,8 +385,8 @@ Screens:
                               Tooltip: |-
                                 =If(varSideOpen, "Skjul menu", "Udvid menu")
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -431,26 +431,26 @@ Screens:
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutJustifyContent: =LayoutJustifyContent.Start
                         LayoutGap: =10
-                        PaddingTop: =10
+                        PaddingTop: =8
                         PaddingRight: =16
-                        PaddingBottom: =10
+                        PaddingBottom: =8
                         PaddingLeft: =16
                         Fill: =varT.cardA
                         DropShadow: =DropShadow.None
-                        RadiusTopLeft: =16
-                        RadiusTopRight: =16
-                        RadiusBottomLeft: =16
-                        RadiusBottomRight: =16
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
                         BorderColor: =varT.border
                         BorderThickness: =1
-                        Height: =68
+                        Height: =60
                         FillPortions: =0
                       Children:
                         - rptHdrLogo:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.brand
+                              Fill: =varT.hdrLogo
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =8
                               RadiusTopRight: =8
@@ -469,7 +469,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.hdrLogoText
                                     Size: =12
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -825,7 +825,7 @@ Screens:
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutJustifyContent: =LayoutJustifyContent.Start
-                        LayoutGap: =16
+                        LayoutGap: =12
                         PaddingTop: =2
                         PaddingRight: =2
                         PaddingBottom: =24
@@ -1041,17 +1041,17 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
-                              LayoutGap: =12
-                              PaddingTop: =16
-                              PaddingRight: =16
-                              PaddingBottom: =16
-                              PaddingLeft: =16
+                              LayoutGap: =10
+                              PaddingTop: =14
+                              PaddingRight: =14
+                              PaddingBottom: =14
+                              PaddingLeft: =14
                               Fill: =varT.cardA
                               DropShadow: =DropShadow.None
-                              RadiusTopLeft: =16
-                              RadiusTopRight: =16
-                              RadiusBottomLeft: =16
-                              RadiusBottomRight: =16
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
                               Height: |-
@@ -2100,21 +2100,21 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
-                              LayoutGap: =12
-                              PaddingTop: =16
-                              PaddingRight: =16
-                              PaddingBottom: =16
-                              PaddingLeft: =16
+                              LayoutGap: =10
+                              PaddingTop: =14
+                              PaddingRight: =14
+                              PaddingBottom: =14
+                              PaddingLeft: =14
                               Fill: =varT.cardA
                               DropShadow: =DropShadow.None
-                              RadiusTopLeft: =16
-                              RadiusTopRight: =16
-                              RadiusBottomLeft: =16
-                              RadiusBottomRight: =16
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
                               Height: |-
-                                =16 + 28 + 12 + 16 + 12 + If(locPrevReady && locPrevIncomplete, 60, 0) + With({per: Max(1, Min(4, RoundDown(((Self.Width - 32) + 12) / (200 + 12), 0)))}, RoundUp(4 / per, 0) * 116 + (RoundUp(4 / per, 0) - 1) * 12) + If(locPrevReady, 12 + If(Self.Width - 32 < 584, 380, 180), 0) + 16
+                                =16 + 28 + 12 + 16 + 12 + If(locPrevReady && locPrevIncomplete, 60, 0) + With({per: Max(1, Min(4, RoundDown(((Self.Width - 32) + 12) / (190 + 12), 0)))}, RoundUp(4 / per, 0) * 96 + (RoundUp(4 / per, 0) - 1) * 12) + If(locPrevReady, 12 + If(Self.Width - 32 < 584, 380, 180), 0) + 16
                               FillPortions: =0
                             Children:
                               - rptPrevHdr:
@@ -2265,7 +2265,7 @@ Screens:
                                     LayoutWrap: =true
                                     FillPortions: =0
                                     Height: |-
-                                      =With({per: Max(1, Min(4, RoundDown((Self.Width + 12) / (200 + 12), 0)))}, RoundUp(4 / per, 0) * 116 + (RoundUp(4 / per, 0) - 1) * 12)
+                                      =With({per: Max(1, Min(4, RoundDown((Self.Width + 12) / (190 + 12), 0)))}, RoundUp(4 / per, 0) * 96 + (RoundUp(4 / per, 0) - 1) * 12)
                                   Children:
                                     - rptPK1:
                                         Control: GroupContainer@1.3.0
@@ -2274,22 +2274,22 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           FillPortions: =1
-                                          LayoutMinWidth: =200
-                                          Height: =116
+                                          LayoutMinWidth: =190
+                                          Height: =96
                                         Children:
                                           - rptPK1Top:
                                               Control: GroupContainer@1.3.0
@@ -2298,7 +2298,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2311,7 +2311,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK1Tile:
@@ -2326,8 +2326,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - rptPK1TileIco:
@@ -2350,7 +2350,7 @@ Screens:
                                                       Text: |-
                                                         ="Stop i alt"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2360,7 +2360,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2370,7 +2370,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locPrevReady, "–", Text(locPTot, "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2379,7 +2379,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - rptPK1Sub:
@@ -2397,7 +2397,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - rptPK2:
@@ -2407,22 +2407,22 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           FillPortions: =1
-                                          LayoutMinWidth: =200
-                                          Height: =116
+                                          LayoutMinWidth: =190
+                                          Height: =96
                                         Children:
                                           - rptPK2Top:
                                               Control: GroupContainer@1.3.0
@@ -2431,7 +2431,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2444,7 +2444,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK2Tile:
@@ -2459,8 +2459,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - rptPK2TileIco:
@@ -2483,7 +2483,7 @@ Screens:
                                                       Text: |-
                                                         ="Gennemførte stop"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2493,7 +2493,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2503,7 +2503,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locPrevReady, "–", Text(locPComp, "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2512,7 +2512,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - rptPK2Sub:
@@ -2530,7 +2530,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - rptPK3:
@@ -2540,22 +2540,22 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           FillPortions: =1
-                                          LayoutMinWidth: =200
-                                          Height: =116
+                                          LayoutMinWidth: =190
+                                          Height: =96
                                         Children:
                                           - rptPK3Top:
                                               Control: GroupContainer@1.3.0
@@ -2564,7 +2564,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2577,7 +2577,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK3Tile:
@@ -2592,8 +2592,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - rptPK3TileIco:
@@ -2616,7 +2616,7 @@ Screens:
                                                       Text: |-
                                                         ="Afventer bekræftelse"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2626,7 +2626,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2636,7 +2636,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locPrevReady, "–", Text(locPPend, "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2645,7 +2645,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - rptPK3Sub:
@@ -2663,7 +2663,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - rptPK4:
@@ -2673,22 +2673,22 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           FillPortions: =1
-                                          LayoutMinWidth: =200
-                                          Height: =116
+                                          LayoutMinWidth: =190
+                                          Height: =96
                                         Children:
                                           - rptPK4Top:
                                               Control: GroupContainer@1.3.0
@@ -2697,7 +2697,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2710,7 +2710,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK4Tile:
@@ -2725,8 +2725,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - rptPK4TileIco:
@@ -2749,7 +2749,7 @@ Screens:
                                                       Text: |-
                                                         ="Kundetilfredshed"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2759,7 +2759,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2769,7 +2769,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locPrevReady, "–", If(locPRated = 0, "–", Text(locPSum / locPRated, "[$-en-US]0.00", "da-DK") & " / 5"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2778,7 +2778,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - rptPK4Sub:
@@ -2796,7 +2796,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                               - rptPrevRow:
@@ -3053,17 +3053,17 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
-                              LayoutGap: =12
-                              PaddingTop: =16
-                              PaddingRight: =16
-                              PaddingBottom: =16
-                              PaddingLeft: =16
+                              LayoutGap: =10
+                              PaddingTop: =14
+                              PaddingRight: =14
+                              PaddingBottom: =14
+                              PaddingLeft: =14
                               Fill: =varT.cardA
                               DropShadow: =DropShadow.None
-                              RadiusTopLeft: =16
-                              RadiusTopRight: =16
-                              RadiusBottomLeft: =16
-                              RadiusBottomRight: =16
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
                               Height: =560

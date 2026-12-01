@@ -215,7 +215,7 @@ def kpis():
                  f'{INT("CountRows(colDshAwait)")} & " afventer D-scan · " & '
                  f'{INT("CountRows(Filter(colDshReview, !IsBlank(ReviewedRating)))")} & " indsendt"', "warn",
                  '"SMS-svar med status Kræver kontrol (alle datoer)"'),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 200, 116))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 190, 96))
 
 
 def dist_card():

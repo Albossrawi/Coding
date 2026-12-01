@@ -283,10 +283,10 @@ def kpis():
             c,
             ghost_overlay(c.name + "Hit", f'UpdateContext({{locFStatus: "{st}"}}); Reset({P}DdStatus)',
                           f'"Vis kun: {st}"', 16),
-        ], FillPortions="1", LayoutMinWidth="180", Height="116"))
+        ], FillPortions="1", LayoutMinWidth="180", Height="96"))
     cards = wrapped
     return box(f"{P}Kpis", cards, "Horizontal", gap=12, wrap=True, FillPortions="0",
-               Height=wrap_height(7, 180, 116))
+               Height=wrap_height(7, 180, 96))
 
 
 def filter_bar():
@@ -333,17 +333,17 @@ def queue_card():
                Y="0", Width=f"(Parent.Width - 32) * {w}", Height="32", Align=f"Align.{a}")
            for i, (h, s, w, a) in enumerate(COLS)]
     cells = [
-        lbl(f"{P}QRecv", DT("ThisItem.recvAt"), "varT.text2", 12, X=X(0), Y="0", Width=W(0.13), Height="52",
+        lbl(f"{P}QRecv", DT("ThisItem.recvAt"), "varT.text2", 12, X=X(0), Y="0", Width=W(0.13), Height="44",
             Visible=wide),
         badge(f"{P}QSt", "ThisItem.uiSt", tone_color("ThisItem.uiSt"), tone_soft("ThisItem.uiSt"),
-              width_expr=f"Min({W(0.16)}, 150)", X=f"{X(0.13)} + ({W(0.16)} - Self.Width) / 2", Y="14", Visible=wide),
+              width_expr=f"Min({W(0.16)}, 150)", X=f"{X(0.13)} + ({W(0.16)} - Self.Width) / 2", Y="10", Visible=wide),
         lbl(f"{P}QShip", 'If(IsBlank(ThisItem.ship), "Ukendt", ThisItem.ship)', "varT.text", 12, "FontWeight.Semibold",
-            X=X(0.29), Y="0", Width=W(0.14), Height="52", Visible=wide),
-        lbl(f"{P}QPhone", masked, "varT.text2", 12, X=X(0.43), Y="0", Width=W(0.11), Height="52", Visible=wide),
-        lbl(f"{P}QMsg", "ThisItem.msg", "varT.text", 12, X=X(0.54), Y="0", Width=W(0.34), Height="52", Visible=wide,
+            X=X(0.29), Y="0", Width=W(0.14), Height="44", Visible=wide),
+        lbl(f"{P}QPhone", masked, "varT.text2", 12, X=X(0.43), Y="0", Width=W(0.11), Height="44", Visible=wide),
+        lbl(f"{P}QMsg", "ThisItem.msg", "varT.text", 12, X=X(0.54), Y="0", Width=W(0.34), Height="44", Visible=wide,
             Wrap="false", Tooltip="ThisItem.msg"),
         lbl(f"{P}QRate", RATING("ThisItem.rating"), "varT.text", 13, "FontWeight.Semibold", X=X(0.88), Y="0",
-            Width=W(0.12), Height="52", Align="Align.Center", Visible=wide),
+            Width=W(0.12), Height="44", Align="Align.Center", Visible=wide),
         # narrow
         badge(f"{P}QNSt", "ThisItem.uiSt", tone_color("ThisItem.uiSt"), tone_soft("ThisItem.uiSt"), X="12", Y="8",
               Visible=f"!({wide})"),
@@ -363,7 +363,7 @@ def queue_card():
             '". Søgning og statusfilter virker på de indlæste svar."', "varT.muted", 11, Height="16", FillPortions="0"),
         mbox(f"{P}QHead", hdr, fill="varT.card2", radius=10, Height="32", FillPortions="0",
              Visible=f"{P}QGal.Width >= 820"),
-        gallery(f"{P}QGal", ITEMS, "If(Self.Width >= 820, 52, 84)", cells, FillPortions="1"),
+        gallery(f"{P}QGal", ITEMS, "If(Self.Width >= 820, 44, 80)", cells, FillPortions="1"),
         empty_state(f"{P}QEmpty", f"locLoaded && CountRows({P}QGal.AllItems) = 0",
                     'If(locFStatus = "Kræver kontrol", "Ingen svar kræver kontrol", "Ingen svar fundet")',
                     '"Ingen svar matcher status, søgning og periode."', "check"),

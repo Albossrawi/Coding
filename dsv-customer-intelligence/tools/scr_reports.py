@@ -349,7 +349,7 @@ def preview_card():
             kpi_card(f"{P}PK4", "star", "Kundetilfredshed",
                      f'If(locPRated = 0, "–", {AVG("locPSum / locPRated")} & " / 5")',
                      f'{INT("locPRated")} & " gyldige vurderinger"', "accent", loaded="locPrevReady"),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(4, 200, 116)),
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(4, 190, 96)),
         box(f"{P}PrevRow", [
             box(f"{P}PrevDist", [
                 lbl(f"{P}PrevDistT", '"Fordeling af vurderinger"', "varT.text", 13, "FontWeight.Semibold", Height="20",
@@ -377,7 +377,7 @@ def preview_card():
         ], "Horizontal", gap=24, wrap=True, FillPortions="0", Height="If(Self.Width < 584, 380, 180)",
             Visible="locPrevReady"),
     ], f"16 + 28 + 12 + 16 + 12 + If(locPrevReady && locPrevIncomplete, 60, 0) + "
-       f"{wrap_height(4, 200, 116).replace('Self.Width', '(Self.Width - 32)')} + "
+       f"{wrap_height(4, 190, 96).replace('Self.Width', '(Self.Width - 32)')} + "
        f"If(locPrevReady, 12 + If(Self.Width - 32 < 584, 380, 180), 0) + 16")
 
 

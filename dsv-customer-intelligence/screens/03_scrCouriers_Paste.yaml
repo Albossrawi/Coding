@@ -65,20 +65,20 @@ Screens:
                   LayoutDirection: =LayoutDirection.Vertical
                   LayoutAlignItems: =LayoutAlignItems.Stretch
                   LayoutJustifyContent: =LayoutJustifyContent.Start
-                  LayoutGap: =10
-                  PaddingTop: =14
+                  LayoutGap: =8
+                  PaddingTop: =12
                   PaddingRight: =10
-                  PaddingBottom: =12
+                  PaddingBottom: =10
                   PaddingLeft: =10
                   Fill: =varT.side
                   DropShadow: =DropShadow.Light
-                  RadiusTopLeft: =18
-                  RadiusTopRight: =18
-                  RadiusBottomLeft: =18
-                  RadiusBottomRight: =18
-                  BorderColor: =varT.border
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  BorderColor: =varT.sideBorder
                   BorderThickness: =1
-                  Width: =If((varSideOpen && App.Width >= 768), 236, 68)
+                  Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
@@ -126,7 +126,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.brandText
                                     Size: =14
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -169,7 +169,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Customer Intelligence"
-                                    Color: =varT.text
+                                    Color: =varT.sideText
                                     Size: =13
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -185,7 +185,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Last Mile Operations"
-                                    Color: =varT.muted
+                                    Color: =varT.sideMuted
                                     Size: =11
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -199,7 +199,7 @@ Screens:
                   - vgnSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
-                        Fill: =varT.border
+                        Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
                   - vgnNav:
@@ -207,7 +207,7 @@ Screens:
                       Variant: Vertical
                       Properties:
                         Items: =NavItems
-                        TemplateSize: =46
+                        TemplateSize: =42
                         TemplatePadding: =0
                         TemplateFill: =RGBA(0,0,0,0)
                         ShowScrollbar: =false
@@ -221,7 +221,7 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
-                                =If(ThisItem.key = "cc", varT.sel, RGBA(0,0,0,0))
+                                =If(ThisItem.key = "cc", varT.sideSel, RGBA(0,0,0,0))
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =10
                               RadiusTopRight: =10
@@ -230,14 +230,14 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                         - vgnNavMark:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.accent
+                              Fill: =varT.sideMark
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =2
                               RadiusTopRight: =2
@@ -246,7 +246,7 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =13
+                              Y: =11
                               Width: =3
                               Height: =20
                               Visible: |-
@@ -255,10 +255,10 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "cc", varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "cc", varT.hSideOnSel, varT.hSideText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.TemplateWidth - 20) / 2)
-                              Y: =13
+                              Y: =11
                               Width: =20
                               Height: =20
                         - vgnNavLbl:
@@ -266,7 +266,7 @@ Screens:
                             Properties:
                               Text: =ThisItem.label
                               Color: |-
-                                =If(ThisItem.key = "cc", varT.onSel, varT.text2)
+                                =If(ThisItem.key = "cc", varT.sideOnSel, varT.sideText2)
                               Size: =13
                               Font: |-
                                 =Font.'Segoe UI'
@@ -278,9 +278,9 @@ Screens:
                               PaddingTop: =0
                               PaddingBottom: =0
                               X: =46
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth - 52
-                              Height: =40
+                              Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                         - vgnNavHit:
                             Control: Classic/Button@2.2.0
@@ -304,8 +304,8 @@ Screens:
                                 )
                               Tooltip: =ThisItem.label
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -316,9 +316,9 @@ Screens:
                               RadiusBottomLeft: =10
                               RadiusBottomRight: =10
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                   - vgnSideTgl:
                       Control: GroupContainer@1.3.0
                       Variant: ManualLayout
@@ -331,7 +331,7 @@ Screens:
                         RadiusBottomRight: =0
                         BorderColor: =RGBA(0,0,0,0)
                         BorderThickness: =0
-                        Height: =40
+                        Height: =38
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
@@ -340,7 +340,7 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hSideMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               Width: =18
                               Height: =18
@@ -349,13 +349,13 @@ Screens:
                               PaddingLeft: =0
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
-                              Y: =11
+                              Y: =10
                         - vgnSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
                               Text: |-
                                 ="Skjul menu"
-                              Color: =varT.muted
+                              Color: =varT.sideMuted
                               Size: =12
                               Font: |-
                                 =Font.'Segoe UI'
@@ -379,8 +379,8 @@ Screens:
                               Tooltip: |-
                                 =If(varSideOpen, "Skjul menu", "Udvid menu")
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -425,26 +425,26 @@ Screens:
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutJustifyContent: =LayoutJustifyContent.Start
                         LayoutGap: =10
-                        PaddingTop: =10
+                        PaddingTop: =8
                         PaddingRight: =16
-                        PaddingBottom: =10
+                        PaddingBottom: =8
                         PaddingLeft: =16
                         Fill: =varT.cardA
                         DropShadow: =DropShadow.None
-                        RadiusTopLeft: =16
-                        RadiusTopRight: =16
-                        RadiusBottomLeft: =16
-                        RadiusBottomRight: =16
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
                         BorderColor: =varT.border
                         BorderThickness: =1
-                        Height: =68
+                        Height: =60
                         FillPortions: =0
                       Children:
                         - vgnHdrLogo:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.brand
+                              Fill: =varT.hdrLogo
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =8
                               RadiusTopRight: =8
@@ -463,7 +463,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.hdrLogoText
                                     Size: =12
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -819,7 +819,7 @@ Screens:
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutJustifyContent: =LayoutJustifyContent.Start
-                        LayoutGap: =16
+                        LayoutGap: =12
                         PaddingTop: =2
                         PaddingRight: =2
                         PaddingBottom: =24
@@ -1401,20 +1401,20 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
-                              LayoutGap: =12
-                              PaddingTop: =16
-                              PaddingRight: =16
-                              PaddingBottom: =16
-                              PaddingLeft: =16
+                              LayoutGap: =10
+                              PaddingTop: =14
+                              PaddingRight: =14
+                              PaddingBottom: =14
+                              PaddingLeft: =14
                               Fill: =varT.cardA
                               DropShadow: =DropShadow.None
-                              RadiusTopLeft: =16
-                              RadiusTopRight: =16
-                              RadiusBottomLeft: =16
-                              RadiusBottomRight: =16
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
-                              Height: =Max(320, Min(760, 150 + CountRows(colVgnList) * 62))
+                              Height: =Max(320, Min(760, 150 + CountRows(colVgnList) * 54))
                               FillPortions: =0
                               Visible: =!locDetailOpen
                             Children:
@@ -1682,7 +1682,7 @@ Screens:
                                           )
                                       )
                                     TemplateSize: |-
-                                      =If(Self.Width >= 820, 60, 72)
+                                      =If(Self.Width >= 820, 52, 66)
                                     TemplatePadding: =0
                                     TemplateFill: =RGBA(0,0,0,0)
                                     ShowScrollbar: =true
@@ -1703,10 +1703,10 @@ Screens:
                                           RadiusBottomRight: =10
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Width: =36
-                                          Height: =36
+                                          Width: =32
+                                          Height: =32
                                           X: =12
-                                          Y: =12
+                                          Y: =10
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                         Children:
@@ -1716,14 +1716,14 @@ Screens:
                                                 Image: |-
                                                   ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hAccent & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.truck & "</svg>")
                                                 ImagePosition: =ImagePosition.Fit
-                                                Width: =18
-                                                Height: =18
+                                                Width: =16
+                                                Height: =16
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
-                                                X: =(Parent.Width - 18) / 2
-                                                Y: =(Parent.Height - 18) / 2
+                                                X: =(Parent.Width - 16) / 2
+                                                Y: =(Parent.Height - 16) / 2
                                     - vgnLstName:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1738,8 +1738,8 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =56
-                                          Y: =10
+                                          X: =54
+                                          Y: =7
                                           Width: =(Parent.TemplateWidth - 24) * 0.25 - 8 - 44
                                           Height: =20
                                     - vgnLstDeps:
@@ -1757,8 +1757,8 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =56
-                                          Y: =30
+                                          X: =54
+                                          Y: =27
                                           Width: =(Parent.TemplateWidth - 24) * 0.25 - 8 - 44
                                           Height: =18
                                     - vgnLstTt:
@@ -1779,7 +1779,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.25
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.09 - 8
-                                          Height: =60
+                                          Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -1801,7 +1801,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.34
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.11 - 8
-                                          Height: =60
+                                          Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -1823,7 +1823,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.45
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.09 - 8
-                                          Height: =60
+                                          Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -1845,7 +1845,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.54
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.1 - 8
-                                          Height: =60
+                                          Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -1867,7 +1867,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.64
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.08 - 8
-                                          Height: =60
+                                          Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -1885,7 +1885,7 @@ Screens:
                                           BorderThickness: =0
                                           Height: =6
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.74
-                                          Y: =27
+                                          Y: =23
                                           Width: =(Parent.TemplateWidth - 24) * 0.13 - 8 - 44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -1927,7 +1927,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.74 + (Parent.TemplateWidth - 24) * 0.13 - 8 - 40
                                           Y: =0
                                           Width: =48
-                                          Height: =60
+                                          Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -1947,7 +1947,7 @@ Screens:
                                           Width: =Min((Parent.TemplateWidth - 24) * 0.12 - 8, 120)
                                           Height: =24
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.88 + ((Parent.TemplateWidth - 24) * 0.12 - 8 - Self.Width) / 2
-                                          Y: =18
+                                          Y: =14
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                         Children:
@@ -1987,8 +1987,8 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =56
-                                          Y: =48
+                                          X: =54
+                                          Y: =44
                                           Width: =Parent.TemplateWidth - 68
                                           Height: =18
                                           Visible: |-
@@ -2444,7 +2444,7 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: |-
-                                =With({per: Max(1, Min(5, RoundDown((Self.Width + 12) / (200 + 12), 0)))}, RoundUp(5 / per, 0) * 116 + (RoundUp(5 / per, 0) - 1) * 12)
+                                =With({per: Max(1, Min(5, RoundDown((Self.Width + 12) / (190 + 12), 0)))}, RoundUp(5 / per, 0) * 96 + (RoundUp(5 / per, 0) - 1) * 12)
                               Visible: =locDetailOpen
                             Children:
                               - vgnDK1:
@@ -2454,22 +2454,22 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =4
-                                    PaddingTop: =12
-                                    PaddingRight: =16
-                                    PaddingBottom: =12
-                                    PaddingLeft: =16
+                                    LayoutGap: =2
+                                    PaddingTop: =10
+                                    PaddingRight: =14
+                                    PaddingBottom: =10
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     FillPortions: =1
-                                    LayoutMinWidth: =200
-                                    Height: =116
+                                    LayoutMinWidth: =190
+                                    Height: =96
                                   Children:
                                     - vgnDK1Top:
                                         Control: GroupContainer@1.3.0
@@ -2478,7 +2478,7 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =10
+                                          LayoutGap: =8
                                           PaddingTop: =0
                                           PaddingRight: =0
                                           PaddingBottom: =0
@@ -2491,7 +2491,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =32
+                                          Height: =28
                                           FillPortions: =0
                                         Children:
                                           - vgnDK1Tile:
@@ -2506,8 +2506,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =32
-                                                Height: =32
+                                                Width: =28
+                                                Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK1TileIco:
@@ -2530,7 +2530,7 @@ Screens:
                                                 Text: |-
                                                   ="Stop i alt"
                                                 Color: =varT.text2
-                                                Size: =13
+                                                Size: =12
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -2540,7 +2540,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =32
+                                                Height: =28
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
@@ -2550,7 +2550,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", Text(locDTot, "[$-en-US]#,##0", "da-DK"))
                                           Color: =varT.text
-                                          Size: =28
+                                          Size: =24
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2559,7 +2559,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =34
+                                          Height: =30
                                           FillPortions: =0
                                           Wrap: =false
                                     - vgnDK1Sub:
@@ -2577,7 +2577,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =16
+                                          Height: =14
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK2:
@@ -2587,22 +2587,22 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =4
-                                    PaddingTop: =12
-                                    PaddingRight: =16
-                                    PaddingBottom: =12
-                                    PaddingLeft: =16
+                                    LayoutGap: =2
+                                    PaddingTop: =10
+                                    PaddingRight: =14
+                                    PaddingBottom: =10
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     FillPortions: =1
-                                    LayoutMinWidth: =200
-                                    Height: =116
+                                    LayoutMinWidth: =190
+                                    Height: =96
                                   Children:
                                     - vgnDK2Top:
                                         Control: GroupContainer@1.3.0
@@ -2611,7 +2611,7 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =10
+                                          LayoutGap: =8
                                           PaddingTop: =0
                                           PaddingRight: =0
                                           PaddingBottom: =0
@@ -2624,7 +2624,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =32
+                                          Height: =28
                                           FillPortions: =0
                                         Children:
                                           - vgnDK2Tile:
@@ -2639,8 +2639,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =32
-                                                Height: =32
+                                                Width: =28
+                                                Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK2TileIco:
@@ -2663,7 +2663,7 @@ Screens:
                                                 Text: |-
                                                   ="Gennemførte stop"
                                                 Color: =varT.text2
-                                                Size: =13
+                                                Size: =12
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -2673,7 +2673,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =32
+                                                Height: =28
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
@@ -2683,7 +2683,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", Text(locDComp, "[$-en-US]#,##0", "da-DK"))
                                           Color: =varT.text
-                                          Size: =28
+                                          Size: =24
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2692,7 +2692,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =34
+                                          Height: =30
                                           FillPortions: =0
                                           Wrap: =false
                                     - vgnDK2Sub:
@@ -2710,7 +2710,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =16
+                                          Height: =14
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK3:
@@ -2720,22 +2720,22 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =4
-                                    PaddingTop: =12
-                                    PaddingRight: =16
-                                    PaddingBottom: =12
-                                    PaddingLeft: =16
+                                    LayoutGap: =2
+                                    PaddingTop: =10
+                                    PaddingRight: =14
+                                    PaddingBottom: =10
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     FillPortions: =1
-                                    LayoutMinWidth: =200
-                                    Height: =116
+                                    LayoutMinWidth: =190
+                                    Height: =96
                                   Children:
                                     - vgnDK3Top:
                                         Control: GroupContainer@1.3.0
@@ -2744,7 +2744,7 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =10
+                                          LayoutGap: =8
                                           PaddingTop: =0
                                           PaddingRight: =0
                                           PaddingBottom: =0
@@ -2757,7 +2757,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =32
+                                          Height: =28
                                           FillPortions: =0
                                         Children:
                                           - vgnDK3Tile:
@@ -2772,8 +2772,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =32
-                                                Height: =32
+                                                Width: =28
+                                                Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK3TileIco:
@@ -2796,7 +2796,7 @@ Screens:
                                                 Text: |-
                                                   ="Afventer bekræftelse"
                                                 Color: =varT.text2
-                                                Size: =13
+                                                Size: =12
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -2806,7 +2806,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =32
+                                                Height: =28
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
@@ -2816,7 +2816,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", Text(locDPend, "[$-en-US]#,##0", "da-DK"))
                                           Color: =varT.text
-                                          Size: =28
+                                          Size: =24
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2825,7 +2825,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =34
+                                          Height: =30
                                           FillPortions: =0
                                           Wrap: =false
                                     - vgnDK3Sub:
@@ -2843,7 +2843,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =16
+                                          Height: =14
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK4:
@@ -2853,22 +2853,22 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =4
-                                    PaddingTop: =12
-                                    PaddingRight: =16
-                                    PaddingBottom: =12
-                                    PaddingLeft: =16
+                                    LayoutGap: =2
+                                    PaddingTop: =10
+                                    PaddingRight: =14
+                                    PaddingBottom: =10
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     FillPortions: =1
-                                    LayoutMinWidth: =200
-                                    Height: =116
+                                    LayoutMinWidth: =190
+                                    Height: =96
                                   Children:
                                     - vgnDK4Top:
                                         Control: GroupContainer@1.3.0
@@ -2877,7 +2877,7 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =10
+                                          LayoutGap: =8
                                           PaddingTop: =0
                                           PaddingRight: =0
                                           PaddingBottom: =0
@@ -2890,7 +2890,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =32
+                                          Height: =28
                                           FillPortions: =0
                                         Children:
                                           - vgnDK4Tile:
@@ -2905,8 +2905,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =32
-                                                Height: =32
+                                                Width: =28
+                                                Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK4TileIco:
@@ -2929,7 +2929,7 @@ Screens:
                                                 Text: |-
                                                   ="Gennemsnit"
                                                 Color: =varT.text2
-                                                Size: =13
+                                                Size: =12
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -2939,7 +2939,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =32
+                                                Height: =28
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
@@ -2949,7 +2949,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", If(locDRated = 0, "–", Text(locDSum / locDRated, "[$-en-US]0.00", "da-DK") & " / 5"))
                                           Color: =varT.text
-                                          Size: =28
+                                          Size: =24
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2958,7 +2958,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =34
+                                          Height: =30
                                           FillPortions: =0
                                           Wrap: =false
                                     - vgnDK4Sub:
@@ -2976,7 +2976,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =16
+                                          Height: =14
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK5:
@@ -2986,22 +2986,22 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =4
-                                    PaddingTop: =12
-                                    PaddingRight: =16
-                                    PaddingBottom: =12
-                                    PaddingLeft: =16
+                                    LayoutGap: =2
+                                    PaddingTop: =10
+                                    PaddingRight: =14
+                                    PaddingBottom: =10
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     FillPortions: =1
-                                    LayoutMinWidth: =200
-                                    Height: =116
+                                    LayoutMinWidth: =190
+                                    Height: =96
                                   Children:
                                     - vgnDK5Top:
                                         Control: GroupContainer@1.3.0
@@ -3010,7 +3010,7 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =10
+                                          LayoutGap: =8
                                           PaddingTop: =0
                                           PaddingRight: =0
                                           PaddingBottom: =0
@@ -3023,7 +3023,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =32
+                                          Height: =28
                                           FillPortions: =0
                                         Children:
                                           - vgnDK5Tile:
@@ -3038,8 +3038,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =32
-                                                Height: =32
+                                                Width: =28
+                                                Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - vgnDK5TileIco:
@@ -3062,7 +3062,7 @@ Screens:
                                                 Text: |-
                                                   ="Vurderingsdækning"
                                                 Color: =varT.text2
-                                                Size: =13
+                                                Size: =12
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3072,7 +3072,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =32
+                                                Height: =28
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
@@ -3082,7 +3082,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", If(locDComp = 0, "–", Text((locDRated / locDComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
                                           Color: =varT.text
-                                          Size: =28
+                                          Size: =24
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -3091,7 +3091,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =34
+                                          Height: =30
                                           FillPortions: =0
                                           Wrap: =false
                                     - vgnDK5Sub:
@@ -3109,7 +3109,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =16
+                                          Height: =14
                                           FillPortions: =0
                                           Wrap: =false
                         - vgnDRow1:
@@ -3144,17 +3144,17 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =12
-                                    PaddingTop: =16
-                                    PaddingRight: =16
-                                    PaddingBottom: =16
-                                    PaddingLeft: =16
+                                    LayoutGap: =10
+                                    PaddingTop: =14
+                                    PaddingRight: =14
+                                    PaddingBottom: =14
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     Height: =240
@@ -3338,17 +3338,17 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =12
-                                    PaddingTop: =16
-                                    PaddingRight: =16
-                                    PaddingBottom: =16
-                                    PaddingLeft: =16
+                                    LayoutGap: =10
+                                    PaddingTop: =14
+                                    PaddingRight: =14
+                                    PaddingBottom: =14
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     Height: =240
@@ -3606,17 +3606,17 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =12
-                                    PaddingTop: =16
-                                    PaddingRight: =16
-                                    PaddingBottom: =16
-                                    PaddingLeft: =16
+                                    LayoutGap: =10
+                                    PaddingTop: =14
+                                    PaddingRight: =14
+                                    PaddingBottom: =14
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     Height: =280
@@ -3828,17 +3828,17 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =12
-                                    PaddingTop: =16
-                                    PaddingRight: =16
-                                    PaddingBottom: =16
-                                    PaddingLeft: =16
+                                    LayoutGap: =10
+                                    PaddingTop: =14
+                                    PaddingRight: =14
+                                    PaddingBottom: =14
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     Height: =280
@@ -4114,17 +4114,17 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =12
-                                    PaddingTop: =16
-                                    PaddingRight: =16
-                                    PaddingBottom: =16
-                                    PaddingLeft: =16
+                                    LayoutGap: =10
+                                    PaddingTop: =14
+                                    PaddingRight: =14
+                                    PaddingBottom: =14
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     Height: =280
@@ -4322,17 +4322,17 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =12
-                                    PaddingTop: =16
-                                    PaddingRight: =16
-                                    PaddingBottom: =16
-                                    PaddingLeft: =16
+                                    LayoutGap: =10
+                                    PaddingTop: =14
+                                    PaddingRight: =14
+                                    PaddingBottom: =14
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     Height: =If(locCommentsLoaded, 460, 150)

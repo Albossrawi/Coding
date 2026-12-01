@@ -13,32 +13,32 @@ button,input,select{font-family:inherit}
 .root{display:flex;gap:12px;padding:12px;height:100vh}
 @media (max-width:600px){.root{padding:8px;gap:8px}}
 /* Sidebar */
-.side{width:236px;flex:0 0 auto;background:var(--side);border:1px solid var(--border);border-radius:18px;padding:14px 10px 12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
-.side.compact{width:68px}
+.side{width:228px;flex:0 0 auto;background:var(--side);border:1px solid var(--sideBorder);border-radius:16px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 18px rgba(0,20,60,.18)}
+.side.compact{width:64px}
 .brand{display:flex;align-items:center;gap:10px;height:52px;padding:4px}
 .side.compact .brand{justify-content:center}
-.logo{background:var(--brand);color:#fff;font-weight:700;font-size:14px;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;letter-spacing:.5px}
-.brand .t1{font-weight:600;font-size:13px}.brand .t2{color:var(--muted);font-size:11px}
-.sep{height:1px;background:var(--border)}
-.nav{flex:1;display:flex;flex-direction:column;gap:6px;overflow:auto}
-.navi{position:relative;height:40px;border-radius:10px;display:flex;align-items:center;gap:12px;padding-left:14px;color:var(--text2);cursor:pointer;border:0;background:transparent;font-size:13px;text-align:left;width:100%}
-.navi:hover{background:var(--overlayHover)}
-.navi.on{background:var(--sel);color:var(--onSel);font-weight:600}
-.navi.on:before{content:"";position:absolute;left:0;top:10px;width:3px;height:20px;border-radius:2px;background:var(--accent)}
+.logo{background:var(--brand);color:var(--brandText);font-weight:700;font-size:14px;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;letter-spacing:.5px}
+.brand .t1{font-weight:600;font-size:13px;color:var(--sideText)}.brand .t2{color:var(--sideMuted);font-size:11px}
+.sep{height:1px;background:var(--sideBorder)}
+.nav{flex:1;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.navi{position:relative;height:38px;border-radius:10px;display:flex;align-items:center;gap:12px;padding-left:14px;color:var(--sideText2);cursor:pointer;border:0;background:transparent;font-size:13px;text-align:left;width:100%}
+.navi:hover{background:var(--sideHover)}
+.navi.on{background:var(--sideSel);color:var(--sideOnSel);font-weight:600}
+.navi.on:before{content:"";position:absolute;left:0;top:9px;width:3px;height:20px;border-radius:2px;background:var(--sideMark)}
 .side.compact .navi{justify-content:center;padding-left:0}
 .side.compact .navi span,.side.compact .brand .bt,.side.compact .tgl span{display:none}
-.tgl{height:40px;display:flex;align-items:center;gap:12px;padding-left:14px;color:var(--muted);cursor:pointer;border-radius:10px;border:0;background:transparent;font-size:12px}
-.tgl:hover{background:var(--overlayHover)}
+.tgl{height:38px;display:flex;align-items:center;gap:12px;padding-left:14px;color:var(--sideMuted);cursor:pointer;border-radius:10px;border:0;background:transparent;font-size:12px}
+.tgl:hover{background:var(--sideHover)}
 .side.compact .tgl{justify-content:center;padding-left:0}
 @media (max-width:767px){.tgl{display:none}}
 /* Main */
 .main{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px}
-.hdr{height:68px;flex:0 0 auto;background:var(--cardA);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.hdr{height:60px;flex:0 0 auto;background:var(--cardA);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px 16px}
 .hdr .titles{flex:1;min-width:120px}
 .crumb{color:var(--muted);font-size:11px}
 .ptitle{font-size:22px;font-weight:600;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.crumb{display:none}.ptitle{font-size:18px}}
-.hlogo{background:var(--brand);color:#fff;font-weight:700;font-size:12px;border-radius:8px;width:40px;height:28px;display:none;align-items:center;justify-content:center}
+.hlogo{background:var(--hdrLogo);color:var(--hdrLogoText);font-weight:700;font-size:12px;border-radius:8px;width:40px;height:28px;display:none;align-items:center;justify-content:center}
 .side.compact ~ .main .hlogo{display:flex}
 .pill{height:30px;width:196px;background:var(--card2);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--text2);font-size:11px;flex:0 0 auto}
 @media (max-width:600px){.pill{width:132px}}
@@ -48,24 +48,24 @@ button,input,select{font-family:inherit}
 .uname{width:150px;text-align:right;color:var(--text2);font-size:12px}
 @media (max-width:899px){.vsep,.uname{display:none}}
 .avatar{width:32px;height:32px;border-radius:16px;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:2px 2px 40px}
+.body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:2px 2px 40px}
 .body>*{flex-shrink:0}
 @media (max-width:599px){.ib.auto{display:none}}
 @media (max-width:479px){.pill{display:none}.side.compact ~ .main .hlogo{display:none}.hdr{padding:10px 12px;gap:6px}}
 /* Components */
-.card{background:var(--cardA);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;container-type:inline-size;min-width:0}
+.card{background:var(--cardA);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;container-type:inline-size;min-width:0}
 .ch{display:flex;align-items:center;gap:10px;min-height:28px}
 .ch h3{margin:0;font-size:15px;font-weight:600;flex:1}
 .csub{color:var(--muted);font-size:11px;margin-top:-6px}
 .ic{display:inline-flex;flex:0 0 auto}
 .tile{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.kpis{display:flex;flex-wrap:wrap;gap:12px}
-.kpi{flex:1 1 200px;height:116px;background:var(--cardA);border:1px solid var(--border);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;position:relative}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 190px;height:96px;background:var(--cardA);border:1px solid var(--border);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;position:relative}
 .kpi.click{cursor:pointer}.kpi.click:hover{background:var(--card2)}
-.kpi .top{display:flex;align-items:center;gap:10px;height:32px;color:var(--text2);font-size:13px;white-space:nowrap;overflow:hidden}
-.kpi .val{font-size:28px;font-weight:600;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .sub{color:var(--muted);font-size:11px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row{display:flex;flex-wrap:wrap;gap:16px}
+.kpi .top{display:flex;align-items:center;gap:8px;height:28px;color:var(--text2);font-size:12px;white-space:nowrap;overflow:hidden}
+.kpi .val{font-size:24px;font-weight:600;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .sub{color:var(--muted);font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;flex-wrap:wrap;gap:12px}
 .row>.card{flex:1 1 320px}.row>.card.w2{flex:2 1 420px}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 .fld{flex:1 1 140px;display:flex;flex-direction:column;gap:4px;min-width:140px}
@@ -104,7 +104,7 @@ button,input,select{font-family:inherit}
 .thead,.trow{display:grid;align-items:center;gap:8px;padding:0 12px}
 .thead{background:var(--card2);border-radius:10px;height:32px;color:var(--muted);font-size:11px;font-weight:600}
 .tbody{overflow:auto;flex:1}
-.trow{min-height:48px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:10px}
+.trow{min-height:40px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:10px}
 .trow:hover{background:var(--overlayHover)}
 .trow.selr{background:var(--accentSoft)}
 .trow>div,.thead>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -284,7 +284,7 @@ const RST = { Queued: ["I kø", "info"], Processing: ["Behandles", "accent"], Re
 const CFG = { RefreshEnabled: true, RefreshMinutes: 5, QualityMinReplies: 6, QualityThreshold: 4, BonusMinReplies: 21, BonusThreshold: 4.7, BonusAmount: 2000 };
 const BONUS_RULES = {};  // "2026-11": {min, thr, amt}
 const S = {
-  screen: "dash", dark: true, side: true, busy: false, last: { }, panel: null, dialog: null,
+  screen: "dash", dark: false, side: true, busy: false, last: { }, panel: null, dialog: null,
   dash: { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", cc: "Alle vognmænd", rt: "Alle ruter", typ: "Alle typer" },
   fb: { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", cc: "Alle vognmænd", rating: "Alle karakterer", q: "" },
   vgn: { from: "2026-11-01", to: "2026-11-30", dep: "Alle depoter", sort: "Flest stop", detail: null, comments: 0 },
@@ -302,7 +302,7 @@ const tone = (t, fg = true) => `var(${toneVar(t)[fg ? 0 : 1]})`;
 const tile = (i, t = "accent", s = 36) => `<div class="tile" style="width:${s}px;height:${s}px;background:${tone(t, false)};color:${tone(t)}">${ic(i)}</div>`;
 const badge = (txt, t) => `<span class="badge" style="background:${tone(t, false)};color:${tone(t)}">${esc(txt)}</span>`;
 const bar = (p, color, h = 8, style = "") => { p = Math.max(0, Math.min(1, p || 0)); return `<div class="track" style="height:${h}px;${style}">${p > 0 ? `<div class="fill" style="width:${p * 100}%;min-width:${h}px;background:${color}"></div>` : ""}</div>`; };
-const kpi = (i, title, val, sub, t = "accent", attrs = "") => `<div class="kpi ${attrs ? "click" : ""}" ${attrs}><div class="top">${tile(i, t, 32)}<span>${title}</span></div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+const kpi = (i, title, val, sub, t = "accent", attrs = "") => `<div class="kpi ${attrs ? "click" : ""}" ${attrs}><div class="top">${tile(i, t, 28)}<span>${title}</span></div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
 const card = (title, i, inner, o = {}) => `<section class="card ${o.cls || ""}" style="${o.h ? `height:${o.h}px;` : ""}${o.style || ""}"><div class="ch"><span style="color:var(--accent)">${ic(i)}</span><h3>${title}</h3>${o.act || ""}</div>${o.sub ? `<div class="csub">${o.sub}</div>` : ""}${inner}</section>`;
 const banner = (t, i, txt, act = "") => `<div class="banner" style="background:${tone(t, false)};border-color:${tone(t)}"><span style="color:${tone(t)}">${ic(i)}</span><div style="flex:1">${txt}</div>${act}</div>`;
 const empty = (i, t, s) => `<div class="empty">${ic(i, 28)}<b>${t}</b><small>${s}</small></div>`;
@@ -495,7 +495,7 @@ function scrCc() {
   <section class="card"><div class="filters">${fld("Fra dato", dateIn("vFrom", f.from))}${fld("Til dato", dateIn("vTo", f.to))}${fld("Depot", sel("vDep", ["Alle depoter", ...DEPOTS], f.dep))}${fld("Sortering", sel("vSort", ["Flest stop", "Højeste gennemsnit", "Laveste gennemsnit", "Flest vurderinger", "Navn"], f.sort, `onchange="S.vgn.sort=this.value;render()"`), 160)}<div class="btns" style="width:120px"><button class="btn" style="flex:1" onclick="applyCc()">Anvend</button></div></div></section>
   ${card("Vognmænd", "truck", `<div class="scope">${list.length} vognmænd · ${fD(f.from)} – ${fD(f.to)} · klik for detaljer</div>
    <div class="tbl"><div class="thead" style="grid-template-columns:${cols}"><div>Vognmand</div><div class="r">Stop</div><div class="r">Gennemført</div><div class="r">Afventer</div><div class="r">Vurderinger</div><div class="r">Snit</div><div>Dækning</div><div class="c">Status</div></div>
-   <div class="tbody">${list.map(r => { const [st, t] = status(r); const cov = r.cp ? r.rn / r.cp : 0; return `<div class="trow" style="grid-template-columns:${cols};min-height:60px" onclick="S.vgn.detail='${esc(r.key).replace(/'/g, "\\'")}';S.vgn.comments=0;load()">
+   <div class="tbody">${list.map(r => { const [st, t] = status(r); const cov = r.cp ? r.rn / r.cp : 0; return `<div class="trow" style="grid-template-columns:${cols};min-height:52px" onclick="S.vgn.detail='${esc(r.key).replace(/'/g, "\\'")}';S.vgn.comments=0;load()">
      <div style="display:flex;gap:10px;align-items:center">${tile("truck")}<div style="min-width:0"><div class="strong" style="overflow:hidden;text-overflow:ellipsis">${esc(r.key)}</div><div class="mut" style="font-size:11px">${[...r.deps].join(", ")}</div></div></div>
      <div class="r">${nInt(r.tt)}</div><div class="r">${nInt(r.cp)}</div><div class="r" style="color:${r.pd ? "var(--warn)" : "var(--text2)"}">${nInt(r.pd)}</div><div class="r">${nInt(r.rn)}</div><div class="r strong" style="font-size:14px">${r.rn ? nAvg(r.rs / r.rn) : "–"}</div>
      <div style="display:flex;align-items:center;gap:8px">${bar(cov, "var(--info)", 6, "flex:1")}<span class="dim" style="font-size:11px;width:44px;text-align:right">${r.cp ? nPct(cov) : "–"}</span></div><div class="c">${badge(st, t)}</div>
@@ -551,7 +551,7 @@ function scrBonus() {
   <div class="kpis">${kpi("route", "Rutegrupper", nInt(groups.length), "Depot × vognmand × rute med vurderinger", "info")}${kpi("award", "Opfylder foreløbigt", nInt(count("Opfylder foreløbigt")), "Foreløbig – ikke godkendt udbetaling", "ok")}${kpi("clock", "Mangler vurderinger", nInt(count("Mangler vurderinger")), `Under ${rule.min} gyldige vurderinger`, "accent")}${kpi("alert", "Under gennemsnitskrav", nInt(count("Under gennemsnitskrav")), "Snit på eller under " + nAvg(rule.thr), "warn")}${kpi("unlink", "Ukendt rute", nInt(count("Ukendt rute")), "Kan ikke kvalificere", "err")}</div>
   ${card("Rutegrupper", "route", `<div class="scope">Data: ${fD(f.month + "-01")} – ${fD(end)} · gyldige vurderinger på bekræftede leveringer · sorteret efter antal vurderinger</div>
    <div class="tbl"><div class="thead" style="grid-template-columns:${cols}"><div>Vognmand</div><div>Depot</div><div>Rute</div><div class="r">Vurderinger</div><div class="r">Krav</div><div class="r">Snit</div><div class="r">Mangler</div><div>Fremdrift</div><div class="c">Status</div></div>
-   <div class="tbody">${shown.map(g => `<div class="trow" style="grid-template-columns:${cols};min-height:56px;cursor:default"><div class="strong">${esc(g.cc)}</div><div class="dim">${g.dep}</div><div class="dim">${g.rt || "Ukendt"}</div><div class="r">${g.rn}</div><div class="r mut">${rule.min}</div>
+   <div class="tbody">${shown.map(g => `<div class="trow" style="grid-template-columns:${cols};min-height:46px;cursor:default"><div class="strong">${esc(g.cc)}</div><div class="dim">${g.dep}</div><div class="dim">${g.rt || "Ukendt"}</div><div class="r">${g.rn}</div><div class="r mut">${rule.min}</div>
     <div class="r strong" title="Råt gennemsnit: ${g.av.toLocaleString("da-DK", { minimumFractionDigits: 4, maximumFractionDigits: 4 })}">${g.av.toLocaleString("da-DK", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</div><div class="r">${g.need || "–"}</div><div>${bar(g.rn / rule.min, barC(g))}</div><div class="c">${badge(g.state, stT[g.state])}</div>
     <div class="narrow"><div class="strong">${esc(g.cc)} · rute ${g.rt || "ukendt"}</div><div class="dim" style="font-size:11px;margin:2px 0 6px">${g.dep} · ${g.rn} / ${rule.min} vurd. · snit ${g.av.toLocaleString("da-DK", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} · ${g.state}</div>${bar(g.rn / rule.min, barC(g), 6)}</div></div>`).join("") || empty("route", "Ingen rutegrupper", "Ingen gyldige vurderinger for de valgte filtre i måneden.")}</div></div>`, { h: 640 })}`;
 }
@@ -571,7 +571,7 @@ function scrSms() {
   <div class="kpis">${kpi("inbox", "Indlæste svar", nInt(loaded.length), `Modtaget ${fD(f.from).slice(0, 5)} – ${fD(f.to).slice(0, 5)}`, "info")}${k("alert", "Kræver kontrol", "Kræver kontrol", "warn")}${k("scan", "Afventer D-scan", "Afventer D-scan", "accent")}${k("check", "Behandlet", "Behandlet", "ok")}${k("send", "Indsendt til flow", "Indsendt til flow", "info")}${k("unlink", "Ikke matchet", "Ikke matchet", "err")}${k("copy", "Dublet", "Dublet", "info")}</div>
   ${card("Svarkø", "sms", `<div class="scope">Viser ${nInt(shown.length)} af ${nInt(loaded.length)} svar modtaget ${fD(f.from)} – ${fD(f.to)}. Søgning og statusfilter virker på de indlæste svar.</div>
    <div class="tbl"><div class="thead" style="grid-template-columns:${cols}"><div>Modtaget</div><div class="c">Status</div><div>Forsendelse</div><div>Telefon</div><div>Besked</div><div class="c">Auto-karakter</div></div>
-   <div class="tbody">${shown.map(s => `<div class="trow ${S.panel && S.panel.id === s.id ? "selr" : ""}" style="grid-template-columns:${cols};min-height:52px" onclick="openSms(${s.id})"><div class="dim">${fDT(s.recvAt)}</div><div class="c">${badge(uiSt(s), stTone(uiSt(s)))}</div><div class="strong">${s.ship || "Ukendt"}</div><div class="dim">•••• ${s.phone.replace(/\s/g, "").slice(-4)}</div><div title="${esc(s.msg)}">${esc(s.msg)}</div><div class="c strong">${nRat(s.rating)}</div>
+   <div class="tbody">${shown.map(s => `<div class="trow ${S.panel && S.panel.id === s.id ? "selr" : ""}" style="grid-template-columns:${cols};min-height:44px" onclick="openSms(${s.id})"><div class="dim">${fDT(s.recvAt)}</div><div class="c">${badge(uiSt(s), stTone(uiSt(s)))}</div><div class="strong">${s.ship || "Ukendt"}</div><div class="dim">•••• ${s.phone.replace(/\s/g, "").slice(-4)}</div><div title="${esc(s.msg)}">${esc(s.msg)}</div><div class="c strong">${nRat(s.rating)}</div>
     <div class="narrow">${badge(uiSt(s), stTone(uiSt(s)))}<div class="dim" style="font-size:11px;margin-top:6px">${s.ship || "Ukendt"} · ${fDT(s.recvAt)}</div><div style="font-size:12px">${esc(s.msg)}</div></div></div>`).join("") || empty("check", f.status === "Kræver kontrol" ? "Ingen svar kræver kontrol" : "Ingen svar fundet", "Ingen svar matcher status, søgning og periode.")}</div></div>`, { h: 640 })}`;
 }
 function applySms() { if (!readRange(S.sms, "sFrom", "sTo")) return; S.sms.status = $("sSt").value; load(); }
@@ -660,7 +660,7 @@ function scrSet() {
   ${dirty ? `<div class="banner" style="background:var(--warnSoft);border-color:var(--warn)"><span style="color:var(--warn)">${ic("alert")}</span><div style="flex:1">Du har ugemte ændringer.</div><button class="btn sec" onclick="S.set.form=null;render()">Fortryd ændringer</button></div>` : ""}
   <div class="row" style="align-items:flex-start">
    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
-    ${section("Udseende", "palette", "Personlige præferencer – gælder for denne session", srow("Tema", "Mørkt tema er standard. Kan også skiftes fra sidehovedet.", `<div class="seg"><button class="${S.dark ? "on" : ""}" onclick="setTheme(true)">${ic("moon", 16)}Mørkt</button><button class="${S.dark ? "" : "on"}" onclick="setTheme(false)">${ic("sun", 16)}Lyst</button></div>`) + srow("Sidemenu", "Udvidet viser ikoner og tekst. Kompakt viser kun ikoner med værktøjstip.", `<div class="seg"><button class="${S.side ? "on" : ""}" onclick="S.side=true;render()">${ic("layout", 16)}Udvidet</button><button class="${S.side ? "" : "on"}" onclick="S.side=false;render()">${ic("chevronsLeft", 16)}Kompakt</button></div>`) + `<div class="note" style="font-size:11px">Personlige præferencer gemmes kun for den aktuelle session, fordi der endnu ikke er en godkendt lagerplads til brugerindstillinger.</div>`, false)}
+    ${section("Udseende", "palette", "Personlige præferencer – gælder for denne session", srow("Tema", "DSV-temaet (lyst) er standard. Kan også skiftes fra sidehovedet.", `<div class="seg"><button class="${S.dark ? "" : "on"}" onclick="setTheme(false)">${ic("sun", 16)}DSV lyst</button><button class="${S.dark ? "on" : ""}" onclick="setTheme(true)">${ic("moon", 16)}Mørkt</button></div>`) + srow("Sidemenu", "Udvidet viser ikoner og tekst. Kompakt viser kun ikoner med værktøjstip.", `<div class="seg"><button class="${S.side ? "on" : ""}" onclick="S.side=true;render()">${ic("layout", 16)}Udvidet</button><button class="${S.side ? "" : "on"}" onclick="S.side=false;render()">${ic("chevronsLeft", 16)}Kompakt</button></div>`) + `<div class="note" style="font-size:11px">Personlige præferencer gemmes kun for den aktuelle session, fordi der endnu ikke er en godkendt lagerplads til brugerindstillinger.</div>`, false)}
     ${section("Automatisk opdatering", "refresh", "Gælder alle sider og alle brugere", srow("Automatisk opdatering", "Når den er slået fra, opdateres data kun manuelt.", `<button class="switch ${st.on ? "on" : ""}" onclick="S.set.form.on=!S.set.form.on;render()"></button>`) + srow("Interval (minutter)", "Mellem 1 og 30 minutter. Standard er 5.", inp("min", st.min, okRef)) + `<div style="font-size:11px;color:${okRef ? "var(--muted)" : "var(--err)"}">${okRef ? "Gyldigt interval." : "Indtast et helt tal mellem 1 og 30."}</div>`, true, `<button class="btn" ${okRef && (st.on !== CFG.RefreshEnabled || st.min !== String(CFG.RefreshMinutes)) ? "" : "disabled"} onclick="saveRef()">Gem opdatering</button>`)}
     ${section("Kvalitetsregler", "alert", "Styrer kvalitetssignaler på Dashboard, Kundetilfredshed og Vognmænd", srow("Minimum antal vurderinger", "Et kvalitetssignal kræver mindst dette antal gyldige vurderinger.", inp("qmin", st.qmin, /^[0-9]+$/.test(st.qmin) && +st.qmin >= 1)) + srow("Lavt gennemsnit (under)", "Signal vises, når gennemsnittet er strengt under tærsklen.", inp("qthr", st.qthr, isDec(st.qthr) && num(st.qthr) >= 1 && num(st.qthr) <= 5)) + `<div style="font-size:11px;color:${okQ ? "var(--muted)" : "var(--err)"}">${okQ ? "Gyldige værdier." : "Minimum: helt tal 1–1.000. Tærskel: 1–5 (komma eller punktum)."}</div><div class="note" style="font-size:11px">Automatiske advarsler over 30 dage kræver et separat flow og er ikke implementeret.</div>`, true, `<button class="btn" ${okQ ? "" : "disabled"} onclick="saveQ()">Gem kvalitetsregler</button>`)}
    </div>
@@ -681,7 +681,7 @@ function saveB() { const b = S.set.form.b, m = S.set.bmonth; setTimeout(() => { 
 /* ------------------------------------------------------------------ shell */
 function setTheme(dark) {
   S.dark = dark; const t = THEMES[dark ? "dark" : "light"], r = document.documentElement.style;
-  for (const [k, v] of Object.entries(t)) if (!k.startsWith("h") || k === "hover") r.setProperty("--" + k, v);
+  for (const [k, v] of Object.entries(t)) if (!/^h[A-Z]/.test(k)) r.setProperty("--" + k, v);
   r.setProperty("--grid", t.hGrid); r.setProperty("--violet", t.hViolet); r.setProperty("color-scheme", dark ? "dark" : "light");
   render();
 }
@@ -712,7 +712,7 @@ function render() {
 }
 const skeleton = () => `<div class="kpis">${Array.from({ length: 5 }, () => kpi("activity", "&nbsp;", "–", "Henter data…", "muted")).join("")}</div>`;
 addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(render, 120); });
-setTheme(true); load();
+setTheme(false); load();
 </script>
 </body>
 </html>

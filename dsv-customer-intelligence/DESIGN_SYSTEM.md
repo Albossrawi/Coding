@@ -1,37 +1,40 @@
 # Design system — DSV Customer Intelligence
 
-A dark-first enterprise SaaS look (floating sidebar, glass-tinted cards, compact analytics) built only from
-**native canvas controls** so it renders reliably and fast: auto-layout containers, classic labels/inputs,
-and Image controls showing inline SVG for icons and charts. No unsupported browser effects are required;
-"glass" is approximated with semi-transparent card colours (`#162235E6`) over the deep background.
+The **DSV brand look**: white surfaces, a deep DSV navy for the sidebar, primary actions and charts, and very
+little extra colour — semantic colours (green/amber/red) are used only for status. A navy "night" theme is
+available as an alternative. Everything is built from **native canvas controls** (auto-layout containers,
+classic labels/inputs, Image controls with inline SVG for icons and charts), so it renders reliably and fast.
 
-All tokens live in `App_Formulas.powerfx.txt` (`ThemeDark`, `ThemeLight`). Controls reference the active
-record `varT` — never a hard-coded colour. Switching theme is one `Set(varT, …)`.
+All tokens live in `App_Formulas.powerfx.txt` (`ThemeLight` = DSV default, `ThemeDark`). Controls reference the
+active record `varT` — never a hard-coded colour. Switching theme is one `Set(varT, …)`.
+
+> **Brand check.** `#002664` is the DSV navy most consistently cited by public brand sources, but it has not been
+> confirmed against DSV's own brand portal (dsv.com was not reachable from the build environment). Confirm the
+> official values with DSV Marketing and replace them in `App_Formulas.powerfx.txt` (`accent`, `side`, `hdrLogo`,
+> `brandText`, `hAccent`, `hOnSel`); then run `python3 tools/build_preview.py` to refresh the preview.
 
 ## 1. Colour tokens
 
-| Token | Dark | Light | Use |
+| Token | DSV (light, default) | Dark (navy night) | Use |
 |---|---|---|---|
-| `bg` | #0A1120 | #F1F5F9 | Screen background |
-| `bg2` | #101A2B | #F8FAFC | Secondary background |
-| `card` | #162235 | #FFFFFF | Sheets, dialogs |
-| `cardA` | #162235 @ 90 % | #FFFFFF @ 95 % | Cards (glass tint) |
-| `card2` | #1E2D43 | #F8FAFC | Elevated / inner surfaces, table headers |
-| `side` | #121C2E @ 95 % | #FFFFFF | Sidebar |
-| `border` | #293950 | #E2E8F0 | 1 px borders, separators |
-| `text` | #F8FAFC | #0D2855 | Primary text |
-| `text2` | #A9B7CC | #64748B | Secondary text |
-| `muted` | #64748B | #74839A | Supporting labels |
-| `accent` | #60A5FA | #305587 | Primary actions, focus, charts |
-| `sel` | #315B9E | #E3ECF8 | Selected navigation item |
-| `ok` | #6EE7B7 | #16865B | Success |
-| `warn` | #FBBF24 | #A16207 | Warning |
-| `err` | #FB7185 | #B91C1C | Error |
-| `info` | #93C5FD | #1D4ED8 | Information |
-| `*Soft` | 12–15 % alpha of the semantic colour | 8–10 % alpha | Badge / banner / icon-tile backgrounds |
-| `track` | #293950 | #E2E8F0 | Progress-bar track |
-| `scrim` | #050A14 @ 70 % | #0D2855 @ 40 % | Behind side panels and dialogs |
-| `brand` | #1E4C8F | #0D2855 | DSV wordmark tile |
+| `bg` | #F2F4F7 | #00112E | Screen background |
+| `card` / `cardA` | #FFFFFF | #04224F (@ 90 %) | Cards, sheets, dialogs |
+| `card2` | #F5F7FA | #0B2E63 | Inner surfaces, table headers |
+| `border` | #DCE2EA | #1B3B6F | 1 px borders, separators |
+| `text` | #0B1F3A | #F4F7FB | Primary text |
+| `text2` | #4F5F75 | #B3C2D8 | Secondary text |
+| `muted` | #6E7C90 | #7C8FAD | Supporting labels |
+| `accent` | **#002664** (DSV navy) | #8DB8F2 | Primary buttons, focus, charts |
+| `info` | #2F67B3 | #93C5FD | Secondary chart series, info states |
+| `ok` / `warn` / `err` | #1B7F4C / #B05E00 / #C4262E | #6EE7B7 / #FBBF24 / #FB7185 | Status only |
+| `*Soft` | 7–8 % alpha of the semantic colour | 12–15 % alpha | Badge / banner / icon-tile backgrounds |
+| `side` | **#002664** | #001A45 | Sidebar (navy in both themes) |
+| `sideText` / `sideText2` / `sideMuted` | #FFFFFF / #C9D4E5 / #8FA3C2 | #F4F7FB / #B3C2D8 / #7C8FAD | Sidebar text and icons |
+| `sideSel` / `sideMark` | #1A3F7D / #FFFFFF | #1E4C8F / #8DB8F2 | Active navigation item / marker |
+| `brand` / `brandText` | #FFFFFF / #002664 | #FFFFFF / #002664 | DSV wordmark tile on the navy sidebar |
+| `hdrLogo` / `hdrLogoText` | #002664 / #FFFFFF | #FFFFFF / #002664 | Wordmark in the header (collapsed sidebar) |
+| `track` | #E3E8EF | #1B3B6F | Progress-bar track |
+| `scrim` | navy @ 60 % | navy @ 70 % | Behind side panels and dialogs |
 | `h*` | hex strings of the above | | Used inside SVG markup |
 
 Semantic rules: green (`ok`) only for a fully met success condition; a bonus progress bar is green **only**
@@ -44,18 +47,19 @@ when every preliminary criterion is met. Rating colour scale: ≥4.5 ok, ≥3.5 
 | Page title (header) | 22 (18 on phones) | Semibold |
 | Section heading (card title) | 15 | Semibold |
 | Card heading / KPI label | 13 | Normal |
-| KPI value | 28 | Semibold |
+| KPI value | 24 | Semibold |
 | Body / table text | 12–13 | Normal |
 | Supporting labels, captions | 11 | Normal |
 | Micro notes | 10 | Normal |
 
 Bold is reserved for the DSV wordmark. Numbers are right-aligned in tables.
 
-## 3. Spacing and shape
+## 3. Spacing and shape (compact density)
 
-Spacing scale: **4, 8, 12, 16, 20, 24, 32**. Card padding 16; gaps 12 (KPI rows) / 16 (sections).
-Corner radii: cards 16, sidebar 18, inputs/buttons 10, badges 12, icon tiles 10. Borders 1 px.
-Rows: tables 48–60 px, list rows 44–54 px, header 68 px, KPI cards 116 px.
+Spacing scale: **4, 8, 10, 12, 14, 16, 24**. Card padding 14; gaps 10 (KPI rows) / 12 (sections and body).
+Corner radii: cards 14, sidebar 16, inputs/buttons 10, badges 12, icon tiles 10. Borders 1 px.
+Heights: header 60, navigation rows 38, KPI cards 96, table rows 40–52 (feedback 40, SMS 44, bonus 46,
+couriers 52), list rows 44–54.
 
 ## 4. Localisation and number format
 
@@ -97,9 +101,9 @@ Implemented once in `tools/shell.py` and generated identically onto every screen
 
 | Component | Builder | Specification |
 |---|---|---|
-| Floating sidebar | `sidebar()` | 236 px expanded / 68 px collapsed, radius 18, `side` fill, 1 px border, light shadow. Brand tile (DSV wordmark) + "Customer Intelligence / Last Mile Operations". Nav gallery from `NavItems`: 40 px rows, active row `sel` fill + 3 px accent marker + semibold label, tooltips in collapsed mode. Collapse toggle at the bottom (hidden < 768 px, where the sidebar is always compact). |
-| Header | `header()` | 68 px card. Wordmark only when the sidebar is collapsed (no duplicated branding). Breadcrumb + page title; status pill (spinner while loading, coloured dot + "Opdateret hh:mm" after success, error/warn colour on failure/incomplete data); automatic refresh indicator (zap = running, pause = paused/disabled, tooltip explains); refresh button; theme toggle; user name (≥ 900 px) and initials avatar. |
-| KPI card | `kpi_card()` | 116 px, min 200 px wide, radius 16. Icon tile (36 px, soft semantic fill) + label, 28 pt value, 11 pt caption. Shows "–" / *Henter data…* until loaded. |
+| Floating sidebar | `sidebar()` | 228 px expanded / 64 px collapsed, radius 16, DSV-navy `side` fill, 1 px border, light shadow. Brand tile (DSV wordmark) + "Customer Intelligence / Last Mile Operations". Nav gallery from `NavItems`: 38 px rows, active row `sideSel` fill + 3 px `sideMark` marker + semibold label, tooltips in collapsed mode. Collapse toggle at the bottom (hidden < 768 px, where the sidebar is always compact). |
+| Header | `header()` | 60 px card. Wordmark only when the sidebar is collapsed (no duplicated branding). Breadcrumb + page title; status pill (spinner while loading, coloured dot + "Opdateret hh:mm" after success, error/warn colour on failure/incomplete data); automatic refresh indicator (zap = running, pause = paused/disabled, tooltip explains); refresh button; theme toggle; user name (≥ 900 px) and initials avatar. |
+| KPI card | `kpi_card()` | 96 px, min 190 px wide, radius 14. Icon tile (28 px, soft semantic fill) + 12 pt label, 24 pt value, 11 pt caption. Shows "–" / *Henter data…* until loaded. |
 | Section card | `card()` | Icon + 15 pt title (+ optional caption) header, content below, radius 16. |
 | Badge | `badge()` | 24 px pill, soft semantic fill + semantic text, width from text length. |
 | Progress bar | `progress()` | Two radius containers (track + fill); radius in **pixels** = height/2, so corners never stretch; the fill uses the real container width, is capped at 100 % and is never narrower than its height (keeps a circular end). |

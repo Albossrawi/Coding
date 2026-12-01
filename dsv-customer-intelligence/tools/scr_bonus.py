@@ -213,7 +213,7 @@ def kpis():
                  '"Snit på eller under " & ' + AVG("locRules.thr"), "warn"),
         kpi_card(f"{P}K5", "unlink", "Ukendt rute", INT("locKUnknown"),
                  '"Kan ikke kvalificere"', "err"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 200, 116))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 190, 96))
 
 
 def table_card():
@@ -232,22 +232,22 @@ def table_card():
     raw_tip = '"Råt gennemsnit: " & Text(ThisItem.av, "[$-en-US]0.0000", "da-DK")'
     cells = [
         lbl(f"{P}TblCc", "ThisItem.ccName", "varT.text", 13, "FontWeight.Semibold", X=X(0), Y="0", Width=W(0.20),
-            Height="56", Visible=wide),
-        lbl(f"{P}TblDep", "ThisItem.dep", "varT.text2", 12, X=X(0.20), Y="0", Width=W(0.10), Height="56", Visible=wide),
+            Height="46", Visible=wide),
+        lbl(f"{P}TblDep", "ThisItem.dep", "varT.text2", 12, X=X(0.20), Y="0", Width=W(0.10), Height="46", Visible=wide),
         lbl(f"{P}TblRt", 'If(IsBlank(ThisItem.rt), "Ukendt", ThisItem.rt)', "varT.text2", 12, X=X(0.30), Y="0",
-            Width=W(0.07), Height="56", Visible=wide),
-        lbl(f"{P}TblRn", INT("ThisItem.rn"), "varT.text", 13, X=X(0.37), Y="0", Width=W(0.10), Height="56",
+            Width=W(0.07), Height="46", Visible=wide),
+        lbl(f"{P}TblRn", INT("ThisItem.rn"), "varT.text", 13, X=X(0.37), Y="0", Width=W(0.10), Height="46",
             Align="Align.Right", Visible=wide),
-        lbl(f"{P}TblMin", "locRules.minR", "varT.muted", 12, X=X(0.47), Y="0", Width=W(0.06), Height="56",
+        lbl(f"{P}TblMin", "locRules.minR", "varT.muted", 12, X=X(0.47), Y="0", Width=W(0.06), Height="46",
             Align="Align.Right", Visible=wide),
         lbl(f"{P}TblAv", 'Text(ThisItem.av, "[$-en-US]0.000", "da-DK")', "varT.text", 13, "FontWeight.Semibold",
-            X=X(0.53), Y="0", Width=W(0.08), Height="56", Align="Align.Right", Visible=wide, Tooltip=raw_tip),
+            X=X(0.53), Y="0", Width=W(0.08), Height="46", Align="Align.Right", Visible=wide, Tooltip=raw_tip),
         lbl(f"{P}TblNeed", 'If(ThisItem.need = 0, "–", ThisItem.need)', "If(ThisItem.need = 0, varT.muted, varT.text)",
-            12, X=X(0.61), Y="0", Width=W(0.08), Height="56", Align="Align.Right", Visible=wide),
-        progress(f"{P}TblBar", "ThisItem.rn / locRules.minR", BAR_COLOR, 8, X=X(0.70), Y="24", Width=W(0.13),
+            12, X=X(0.61), Y="0", Width=W(0.08), Height="46", Align="Align.Right", Visible=wide),
+        progress(f"{P}TblBar", "ThisItem.rn / locRules.minR", BAR_COLOR, 8, X=X(0.70), Y="19", Width=W(0.13),
                  Visible=wide),
         badge(f"{P}TblSt", "ThisItem.state", STATE_COLOR, STATE_SOFT, width_expr=f"Min({W(0.16)}, 160)",
-              X=f"{X(0.84)} + ({W(0.16)} - Self.Width) / 2", Y="16", Visible=wide),
+              X=f"{X(0.84)} + ({W(0.16)} - Self.Width) / 2", Y="11", Visible=wide),
         # narrow
         lbl(f"{P}TblN1", 'ThisItem.ccName & " · rute " & If(IsBlank(ThisItem.rt), "ukendt", ThisItem.rt)', "varT.text",
             13, "FontWeight.Semibold", X="12", Y="6", Width="Parent.TemplateWidth - 24", Height="20",
@@ -255,7 +255,7 @@ def table_card():
         lbl(f"{P}TblN2", 'ThisItem.dep & " · " & ThisItem.rn & " / " & locRules.minR & " vurd. · snit " & '
                          'Text(ThisItem.av, "[$-en-US]0.000", "da-DK") & " · " & ThisItem.state', "varT.text2", 11,
             X="12", Y="28", Width="Parent.TemplateWidth - 24", Height="18", Visible=f"!({wide})"),
-        progress(f"{P}TblN3", "ThisItem.rn / locRules.minR", BAR_COLOR, 6, X="12", Y="54",
+        progress(f"{P}TblN3", "ThisItem.rn / locRules.minR", BAR_COLOR, 6, X="12", Y="52",
                  Width="Parent.TemplateWidth - 24", Visible=f"!({wide})"),
         Ctl(f"{P}TblSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",
                                               "Width": "Parent.TemplateWidth - 24", "Height": "1"}),
@@ -267,7 +267,7 @@ def table_card():
             FillPortions="0"),
         mbox(f"{P}TblHead", hdr, fill="varT.card2", radius=10, Height="32", FillPortions="0",
              Visible=f"{P}TblGal.Width >= 860"),
-        gallery(f"{P}TblGal", ITEMS, "If(Self.Width >= 860, 56, 70)", cells, FillPortions="1"),
+        gallery(f"{P}TblGal", ITEMS, "If(Self.Width >= 860, 46, 66)", cells, FillPortions="1"),
         empty_state(f"{P}TblEmpty", f"locLoaded && CountRows({P}TblGal.AllItems) = 0", '"Ingen rutegrupper"',
                     '"Ingen gyldige vurderinger for de valgte filtre i måneden."', "route"),
     ], 640)

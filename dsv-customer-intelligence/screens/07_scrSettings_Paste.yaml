@@ -59,20 +59,20 @@ Screens:
                   LayoutDirection: =LayoutDirection.Vertical
                   LayoutAlignItems: =LayoutAlignItems.Stretch
                   LayoutJustifyContent: =LayoutJustifyContent.Start
-                  LayoutGap: =10
-                  PaddingTop: =14
+                  LayoutGap: =8
+                  PaddingTop: =12
                   PaddingRight: =10
-                  PaddingBottom: =12
+                  PaddingBottom: =10
                   PaddingLeft: =10
                   Fill: =varT.side
                   DropShadow: =DropShadow.Light
-                  RadiusTopLeft: =18
-                  RadiusTopRight: =18
-                  RadiusBottomLeft: =18
-                  RadiusBottomRight: =18
-                  BorderColor: =varT.border
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  BorderColor: =varT.sideBorder
                   BorderThickness: =1
-                  Width: =If((varSideOpen && App.Width >= 768), 236, 68)
+                  Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
@@ -120,7 +120,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.brandText
                                     Size: =14
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -163,7 +163,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Customer Intelligence"
-                                    Color: =varT.text
+                                    Color: =varT.sideText
                                     Size: =13
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -179,7 +179,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Last Mile Operations"
-                                    Color: =varT.muted
+                                    Color: =varT.sideMuted
                                     Size: =11
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -193,7 +193,7 @@ Screens:
                   - setSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
-                        Fill: =varT.border
+                        Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
                   - setNav:
@@ -201,7 +201,7 @@ Screens:
                       Variant: Vertical
                       Properties:
                         Items: =NavItems
-                        TemplateSize: =46
+                        TemplateSize: =42
                         TemplatePadding: =0
                         TemplateFill: =RGBA(0,0,0,0)
                         ShowScrollbar: =false
@@ -215,7 +215,7 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
-                                =If(ThisItem.key = "set", varT.sel, RGBA(0,0,0,0))
+                                =If(ThisItem.key = "set", varT.sideSel, RGBA(0,0,0,0))
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =10
                               RadiusTopRight: =10
@@ -224,14 +224,14 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                         - setNavMark:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.accent
+                              Fill: =varT.sideMark
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =2
                               RadiusTopRight: =2
@@ -240,7 +240,7 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =13
+                              Y: =11
                               Width: =3
                               Height: =20
                               Visible: |-
@@ -249,10 +249,10 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "set", varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "set", varT.hSideOnSel, varT.hSideText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.TemplateWidth - 20) / 2)
-                              Y: =13
+                              Y: =11
                               Width: =20
                               Height: =20
                         - setNavLbl:
@@ -260,7 +260,7 @@ Screens:
                             Properties:
                               Text: =ThisItem.label
                               Color: |-
-                                =If(ThisItem.key = "set", varT.onSel, varT.text2)
+                                =If(ThisItem.key = "set", varT.sideOnSel, varT.sideText2)
                               Size: =13
                               Font: |-
                                 =Font.'Segoe UI'
@@ -272,9 +272,9 @@ Screens:
                               PaddingTop: =0
                               PaddingBottom: =0
                               X: =46
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth - 52
-                              Height: =40
+                              Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                         - setNavHit:
                             Control: Classic/Button@2.2.0
@@ -298,8 +298,8 @@ Screens:
                                 )
                               Tooltip: =ThisItem.label
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -310,9 +310,9 @@ Screens:
                               RadiusBottomLeft: =10
                               RadiusBottomRight: =10
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                   - setSideTgl:
                       Control: GroupContainer@1.3.0
                       Variant: ManualLayout
@@ -325,7 +325,7 @@ Screens:
                         RadiusBottomRight: =0
                         BorderColor: =RGBA(0,0,0,0)
                         BorderThickness: =0
-                        Height: =40
+                        Height: =38
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
@@ -334,7 +334,7 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hSideMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               Width: =18
                               Height: =18
@@ -343,13 +343,13 @@ Screens:
                               PaddingLeft: =0
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
-                              Y: =11
+                              Y: =10
                         - setSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
                               Text: |-
                                 ="Skjul menu"
-                              Color: =varT.muted
+                              Color: =varT.sideMuted
                               Size: =12
                               Font: |-
                                 =Font.'Segoe UI'
@@ -373,8 +373,8 @@ Screens:
                               Tooltip: |-
                                 =If(varSideOpen, "Skjul menu", "Udvid menu")
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -419,26 +419,26 @@ Screens:
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutJustifyContent: =LayoutJustifyContent.Start
                         LayoutGap: =10
-                        PaddingTop: =10
+                        PaddingTop: =8
                         PaddingRight: =16
-                        PaddingBottom: =10
+                        PaddingBottom: =8
                         PaddingLeft: =16
                         Fill: =varT.cardA
                         DropShadow: =DropShadow.None
-                        RadiusTopLeft: =16
-                        RadiusTopRight: =16
-                        RadiusBottomLeft: =16
-                        RadiusBottomRight: =16
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
                         BorderColor: =varT.border
                         BorderThickness: =1
-                        Height: =68
+                        Height: =60
                         FillPortions: =0
                       Children:
                         - setHdrLogo:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.brand
+                              Fill: =varT.hdrLogo
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =8
                               RadiusTopRight: =8
@@ -457,7 +457,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.hdrLogoText
                                     Size: =12
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -813,7 +813,7 @@ Screens:
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutJustifyContent: =LayoutJustifyContent.Start
-                        LayoutGap: =16
+                        LayoutGap: =12
                         PaddingTop: =2
                         PaddingRight: =2
                         PaddingBottom: =24
@@ -1323,7 +1323,7 @@ Screens:
                                                           Control: Label@2.5.1
                                                           Properties:
                                                             Text: |-
-                                                              ="Mørkt tema er standard. Kan også skiftes fra sidehovedet."
+                                                              ="DSV-temaet (lyst) er standard. Kan også skiftes fra sidehovedet."
                                                             Color: =varT.muted
                                                             Size: =11
                                                             Font: |-
@@ -1364,7 +1364,7 @@ Screens:
                                                           Control: GroupContainer@1.3.0
                                                           Variant: ManualLayout
                                                           Properties:
-                                                            Fill: =If(varDark, varT.sel, RGBA(0,0,0,0))
+                                                            Fill: =If(!varDark, varT.sel, RGBA(0,0,0,0))
                                                             DropShadow: =DropShadow.None
                                                             RadiusTopLeft: =8
                                                             RadiusTopRight: =8
@@ -1379,7 +1379,7 @@ Screens:
                                                                 Control: Image@2.2.3
                                                                 Properties:
                                                                   Image: |-
-                                                                    ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(varDark, varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.moon & "</svg>")
+                                                                    ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(!varDark, varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.sun & "</svg>")
                                                                   ImagePosition: =ImagePosition.Fit
                                                                   Width: =16
                                                                   Height: =16
@@ -1393,12 +1393,12 @@ Screens:
                                                                 Control: Label@2.5.1
                                                                 Properties:
                                                                   Text: |-
-                                                                    ="Mørkt"
-                                                                  Color: =If(varDark, varT.onSel, varT.text2)
+                                                                    ="DSV lyst"
+                                                                  Color: =If(!varDark, varT.onSel, varT.text2)
                                                                   Size: =12
                                                                   Font: |-
                                                                     =Font.'Segoe UI'
-                                                                  FontWeight: =If(varDark, FontWeight.Semibold, FontWeight.Normal)
+                                                                  FontWeight: =If(!varDark, FontWeight.Semibold, FontWeight.Normal)
                                                                   VerticalAlign: =VerticalAlign.Middle
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
@@ -1414,9 +1414,9 @@ Screens:
                                                                   Text: |-
                                                                     =""
                                                                   OnSelect: |-
-                                                                    =Set(varDark, true); Set(varT, ThemeDark)
+                                                                    =Set(varDark, false); Set(varT, ThemeLight)
                                                                   Tooltip: |-
-                                                                    ="Mørkt"
+                                                                    ="DSV lyst"
                                                                   Fill: =RGBA(0,0,0,0)
                                                                   HoverFill: =varT.overlayHover
                                                                   PressedFill: =varT.overlayHover
@@ -1437,7 +1437,7 @@ Screens:
                                                           Control: GroupContainer@1.3.0
                                                           Variant: ManualLayout
                                                           Properties:
-                                                            Fill: =If(!varDark, varT.sel, RGBA(0,0,0,0))
+                                                            Fill: =If(varDark, varT.sel, RGBA(0,0,0,0))
                                                             DropShadow: =DropShadow.None
                                                             RadiusTopLeft: =8
                                                             RadiusTopRight: =8
@@ -1452,7 +1452,7 @@ Screens:
                                                                 Control: Image@2.2.3
                                                                 Properties:
                                                                   Image: |-
-                                                                    ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(!varDark, varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.sun & "</svg>")
+                                                                    ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(varDark, varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.moon & "</svg>")
                                                                   ImagePosition: =ImagePosition.Fit
                                                                   Width: =16
                                                                   Height: =16
@@ -1466,12 +1466,12 @@ Screens:
                                                                 Control: Label@2.5.1
                                                                 Properties:
                                                                   Text: |-
-                                                                    ="Lyst"
-                                                                  Color: =If(!varDark, varT.onSel, varT.text2)
+                                                                    ="Mørkt"
+                                                                  Color: =If(varDark, varT.onSel, varT.text2)
                                                                   Size: =12
                                                                   Font: |-
                                                                     =Font.'Segoe UI'
-                                                                  FontWeight: =If(!varDark, FontWeight.Semibold, FontWeight.Normal)
+                                                                  FontWeight: =If(varDark, FontWeight.Semibold, FontWeight.Normal)
                                                                   VerticalAlign: =VerticalAlign.Middle
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
@@ -1487,9 +1487,9 @@ Screens:
                                                                   Text: |-
                                                                     =""
                                                                   OnSelect: |-
-                                                                    =Set(varDark, false); Set(varT, ThemeLight)
+                                                                    =Set(varDark, true); Set(varT, ThemeDark)
                                                                   Tooltip: |-
-                                                                    ="Lyst"
+                                                                    ="Mørkt"
                                                                   Fill: =RGBA(0,0,0,0)
                                                                   HoverFill: =varT.overlayHover
                                                                   PressedFill: =varT.overlayHover

@@ -66,20 +66,20 @@ Screens:
                   LayoutDirection: =LayoutDirection.Vertical
                   LayoutAlignItems: =LayoutAlignItems.Stretch
                   LayoutJustifyContent: =LayoutJustifyContent.Start
-                  LayoutGap: =10
-                  PaddingTop: =14
+                  LayoutGap: =8
+                  PaddingTop: =12
                   PaddingRight: =10
-                  PaddingBottom: =12
+                  PaddingBottom: =10
                   PaddingLeft: =10
                   Fill: =varT.side
                   DropShadow: =DropShadow.Light
-                  RadiusTopLeft: =18
-                  RadiusTopRight: =18
-                  RadiusBottomLeft: =18
-                  RadiusBottomRight: =18
-                  BorderColor: =varT.border
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  BorderColor: =varT.sideBorder
                   BorderThickness: =1
-                  Width: =If((varSideOpen && App.Width >= 768), 236, 68)
+                  Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
@@ -127,7 +127,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.brandText
                                     Size: =14
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -170,7 +170,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Customer Intelligence"
-                                    Color: =varT.text
+                                    Color: =varT.sideText
                                     Size: =13
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -186,7 +186,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Last Mile Operations"
-                                    Color: =varT.muted
+                                    Color: =varT.sideMuted
                                     Size: =11
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -200,7 +200,7 @@ Screens:
                   - smsSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
-                        Fill: =varT.border
+                        Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
                   - smsNav:
@@ -208,7 +208,7 @@ Screens:
                       Variant: Vertical
                       Properties:
                         Items: =NavItems
-                        TemplateSize: =46
+                        TemplateSize: =42
                         TemplatePadding: =0
                         TemplateFill: =RGBA(0,0,0,0)
                         ShowScrollbar: =false
@@ -222,7 +222,7 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
-                                =If(ThisItem.key = "sms", varT.sel, RGBA(0,0,0,0))
+                                =If(ThisItem.key = "sms", varT.sideSel, RGBA(0,0,0,0))
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =10
                               RadiusTopRight: =10
@@ -231,14 +231,14 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                         - smsNavMark:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.accent
+                              Fill: =varT.sideMark
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =2
                               RadiusTopRight: =2
@@ -247,7 +247,7 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               X: =0
-                              Y: =13
+                              Y: =11
                               Width: =3
                               Height: =20
                               Visible: |-
@@ -256,10 +256,10 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "sms", varT.hOnSel, varT.hText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.key = "sms", varT.hSideOnSel, varT.hSideText2) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & ThisItem.icon & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.TemplateWidth - 20) / 2)
-                              Y: =13
+                              Y: =11
                               Width: =20
                               Height: =20
                         - smsNavLbl:
@@ -267,7 +267,7 @@ Screens:
                             Properties:
                               Text: =ThisItem.label
                               Color: |-
-                                =If(ThisItem.key = "sms", varT.onSel, varT.text2)
+                                =If(ThisItem.key = "sms", varT.sideOnSel, varT.sideText2)
                               Size: =13
                               Font: |-
                                 =Font.'Segoe UI'
@@ -279,9 +279,9 @@ Screens:
                               PaddingTop: =0
                               PaddingBottom: =0
                               X: =46
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth - 52
-                              Height: =40
+                              Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                         - smsNavHit:
                             Control: Classic/Button@2.2.0
@@ -305,8 +305,8 @@ Screens:
                                 )
                               Tooltip: =ThisItem.label
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -317,9 +317,9 @@ Screens:
                               RadiusBottomLeft: =10
                               RadiusBottomRight: =10
                               X: =0
-                              Y: =3
+                              Y: =2
                               Width: =Parent.TemplateWidth
-                              Height: =40
+                              Height: =38
                   - smsSideTgl:
                       Control: GroupContainer@1.3.0
                       Variant: ManualLayout
@@ -332,7 +332,7 @@ Screens:
                         RadiusBottomRight: =0
                         BorderColor: =RGBA(0,0,0,0)
                         BorderThickness: =0
-                        Height: =40
+                        Height: =38
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
@@ -341,7 +341,7 @@ Screens:
                             Control: Image@2.2.3
                             Properties:
                               Image: |-
-                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
+                                ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hSideMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight) & "</svg>")
                               ImagePosition: =ImagePosition.Fit
                               Width: =18
                               Height: =18
@@ -350,13 +350,13 @@ Screens:
                               PaddingLeft: =0
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
-                              Y: =11
+                              Y: =10
                         - smsSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
                               Text: |-
                                 ="Skjul menu"
-                              Color: =varT.muted
+                              Color: =varT.sideMuted
                               Size: =12
                               Font: |-
                                 =Font.'Segoe UI'
@@ -380,8 +380,8 @@ Screens:
                               Tooltip: |-
                                 =If(varSideOpen, "Skjul menu", "Udvid menu")
                               Fill: =RGBA(0,0,0,0)
-                              HoverFill: =varT.overlayHover
-                              PressedFill: =varT.overlayHover
+                              HoverFill: =varT.sideHover
+                              PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
                               FocusedBorderColor: =varT.accent
@@ -426,26 +426,26 @@ Screens:
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutJustifyContent: =LayoutJustifyContent.Start
                         LayoutGap: =10
-                        PaddingTop: =10
+                        PaddingTop: =8
                         PaddingRight: =16
-                        PaddingBottom: =10
+                        PaddingBottom: =8
                         PaddingLeft: =16
                         Fill: =varT.cardA
                         DropShadow: =DropShadow.None
-                        RadiusTopLeft: =16
-                        RadiusTopRight: =16
-                        RadiusBottomLeft: =16
-                        RadiusBottomRight: =16
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
                         BorderColor: =varT.border
                         BorderThickness: =1
-                        Height: =68
+                        Height: =60
                         FillPortions: =0
                       Children:
                         - smsHdrLogo:
                             Control: GroupContainer@1.3.0
                             Variant: ManualLayout
                             Properties:
-                              Fill: =varT.brand
+                              Fill: =varT.hdrLogo
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =8
                               RadiusTopRight: =8
@@ -464,7 +464,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="DSV"
-                                    Color: =RGBA(255,255,255,1)
+                                    Color: =varT.hdrLogoText
                                     Size: =12
                                     Font: |-
                                       =Font.'Segoe UI'
@@ -820,7 +820,7 @@ Screens:
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutJustifyContent: =LayoutJustifyContent.Start
-                        LayoutGap: =16
+                        LayoutGap: =12
                         PaddingTop: =2
                         PaddingRight: =2
                         PaddingBottom: =24
@@ -1508,7 +1508,7 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: |-
-                                =With({per: Max(1, Min(7, RoundDown((Self.Width + 12) / (180 + 12), 0)))}, RoundUp(7 / per, 0) * 116 + (RoundUp(7 / per, 0) - 1) * 12)
+                                =With({per: Max(1, Min(7, RoundDown((Self.Width + 12) / (180 + 12), 0)))}, RoundUp(7 / per, 0) * 96 + (RoundUp(7 / per, 0) - 1) * 12)
                             Children:
                               - smsK0:
                                   Control: GroupContainer@1.3.0
@@ -1517,22 +1517,22 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =4
-                                    PaddingTop: =12
-                                    PaddingRight: =16
-                                    PaddingBottom: =12
-                                    PaddingLeft: =16
+                                    LayoutGap: =2
+                                    PaddingTop: =10
+                                    PaddingRight: =14
+                                    PaddingBottom: =10
+                                    PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     FillPortions: =1
-                                    LayoutMinWidth: =200
-                                    Height: =116
+                                    LayoutMinWidth: =190
+                                    Height: =96
                                   Children:
                                     - smsK0Top:
                                         Control: GroupContainer@1.3.0
@@ -1541,7 +1541,7 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =10
+                                          LayoutGap: =8
                                           PaddingTop: =0
                                           PaddingRight: =0
                                           PaddingBottom: =0
@@ -1554,7 +1554,7 @@ Screens:
                                           RadiusBottomRight: =0
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Height: =32
+                                          Height: =28
                                           FillPortions: =0
                                         Children:
                                           - smsK0Tile:
@@ -1569,8 +1569,8 @@ Screens:
                                                 RadiusBottomRight: =10
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Width: =32
-                                                Height: =32
+                                                Width: =28
+                                                Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                               Children:
                                                 - smsK0TileIco:
@@ -1593,7 +1593,7 @@ Screens:
                                                 Text: |-
                                                   ="Indlæste svar"
                                                 Color: =varT.text2
-                                                Size: =13
+                                                Size: =12
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -1603,7 +1603,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 FillPortions: =1
-                                                Height: =32
+                                                Height: =28
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
@@ -1613,7 +1613,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", Text(CountRows(colSms), "[$-en-US]#,##0", "da-DK"))
                                           Color: =varT.text
-                                          Size: =28
+                                          Size: =24
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1622,7 +1622,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =34
+                                          Height: =30
                                           FillPortions: =0
                                           Wrap: =false
                                     - smsK0Sub:
@@ -1640,7 +1640,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =16
+                                          Height: =14
                                           FillPortions: =0
                                           Wrap: =false
                               - smsK1Wrap:
@@ -1657,7 +1657,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =180
-                                    Height: =116
+                                    Height: =96
                                   Children:
                                     - smsK1:
                                         Control: GroupContainer@1.3.0
@@ -1666,17 +1666,17 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           Height: =Parent.Height
@@ -1691,7 +1691,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -1704,7 +1704,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - smsK1Tile:
@@ -1719,8 +1719,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - smsK1TileIco:
@@ -1743,7 +1743,7 @@ Screens:
                                                       Text: |-
                                                         ="Kræver kontrol"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -1753,7 +1753,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -1763,7 +1763,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locLoaded, "–", Text(CountRows(Filter(colSms, uiSt = "Kræver kontrol")), "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -1772,7 +1772,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - smsK1Sub:
@@ -1790,7 +1790,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - smsK1Hit:
@@ -1832,7 +1832,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =180
-                                    Height: =116
+                                    Height: =96
                                   Children:
                                     - smsK2:
                                         Control: GroupContainer@1.3.0
@@ -1841,17 +1841,17 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           Height: =Parent.Height
@@ -1866,7 +1866,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -1879,7 +1879,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - smsK2Tile:
@@ -1894,8 +1894,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - smsK2TileIco:
@@ -1918,7 +1918,7 @@ Screens:
                                                       Text: |-
                                                         ="Afventer D-scan"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -1928,7 +1928,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -1938,7 +1938,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locLoaded, "–", Text(CountRows(Filter(colSms, uiSt = "Afventer D-scan")), "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -1947,7 +1947,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - smsK2Sub:
@@ -1965,7 +1965,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - smsK2Hit:
@@ -2007,7 +2007,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =180
-                                    Height: =116
+                                    Height: =96
                                   Children:
                                     - smsK3:
                                         Control: GroupContainer@1.3.0
@@ -2016,17 +2016,17 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           Height: =Parent.Height
@@ -2041,7 +2041,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2054,7 +2054,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - smsK3Tile:
@@ -2069,8 +2069,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - smsK3TileIco:
@@ -2093,7 +2093,7 @@ Screens:
                                                       Text: |-
                                                         ="Behandlet"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2103,7 +2103,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2113,7 +2113,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locLoaded, "–", Text(CountRows(Filter(colSms, uiSt = "Behandlet")), "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2122,7 +2122,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - smsK3Sub:
@@ -2140,7 +2140,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - smsK3Hit:
@@ -2182,7 +2182,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =180
-                                    Height: =116
+                                    Height: =96
                                   Children:
                                     - smsK4:
                                         Control: GroupContainer@1.3.0
@@ -2191,17 +2191,17 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           Height: =Parent.Height
@@ -2216,7 +2216,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2229,7 +2229,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - smsK4Tile:
@@ -2244,8 +2244,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - smsK4TileIco:
@@ -2268,7 +2268,7 @@ Screens:
                                                       Text: |-
                                                         ="Indsendt til flow"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2278,7 +2278,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2288,7 +2288,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locLoaded, "–", Text(CountRows(Filter(colSms, uiSt = "Indsendt til flow")), "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2297,7 +2297,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - smsK4Sub:
@@ -2315,7 +2315,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - smsK4Hit:
@@ -2357,7 +2357,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =180
-                                    Height: =116
+                                    Height: =96
                                   Children:
                                     - smsK5:
                                         Control: GroupContainer@1.3.0
@@ -2366,17 +2366,17 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           Height: =Parent.Height
@@ -2391,7 +2391,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2404,7 +2404,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - smsK5Tile:
@@ -2419,8 +2419,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - smsK5TileIco:
@@ -2443,7 +2443,7 @@ Screens:
                                                       Text: |-
                                                         ="Ikke matchet"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2453,7 +2453,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2463,7 +2463,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locLoaded, "–", Text(CountRows(Filter(colSms, uiSt = "Ikke matchet")), "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2472,7 +2472,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - smsK5Sub:
@@ -2490,7 +2490,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - smsK5Hit:
@@ -2532,7 +2532,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =180
-                                    Height: =116
+                                    Height: =96
                                   Children:
                                     - smsK6:
                                         Control: GroupContainer@1.3.0
@@ -2541,17 +2541,17 @@ Screens:
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutJustifyContent: =LayoutJustifyContent.Start
-                                          LayoutGap: =4
-                                          PaddingTop: =12
-                                          PaddingRight: =16
-                                          PaddingBottom: =12
-                                          PaddingLeft: =16
+                                          LayoutGap: =2
+                                          PaddingTop: =10
+                                          PaddingRight: =14
+                                          PaddingBottom: =10
+                                          PaddingLeft: =14
                                           Fill: =varT.cardA
                                           DropShadow: =DropShadow.None
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =14
+                                          RadiusTopRight: =14
+                                          RadiusBottomLeft: =14
+                                          RadiusBottomRight: =14
                                           BorderColor: =varT.border
                                           BorderThickness: =1
                                           Height: =Parent.Height
@@ -2566,7 +2566,7 @@ Screens:
                                                 LayoutDirection: =LayoutDirection.Horizontal
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
-                                                LayoutGap: =10
+                                                LayoutGap: =8
                                                 PaddingTop: =0
                                                 PaddingRight: =0
                                                 PaddingBottom: =0
@@ -2579,7 +2579,7 @@ Screens:
                                                 RadiusBottomRight: =0
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
-                                                Height: =32
+                                                Height: =28
                                                 FillPortions: =0
                                               Children:
                                                 - smsK6Tile:
@@ -2594,8 +2594,8 @@ Screens:
                                                       RadiusBottomRight: =10
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
-                                                      Width: =32
-                                                      Height: =32
+                                                      Width: =28
+                                                      Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                     Children:
                                                       - smsK6TileIco:
@@ -2618,7 +2618,7 @@ Screens:
                                                       Text: |-
                                                         ="Dublet"
                                                       Color: =varT.text2
-                                                      Size: =13
+                                                      Size: =12
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -2628,7 +2628,7 @@ Screens:
                                                       PaddingTop: =0
                                                       PaddingBottom: =0
                                                       FillPortions: =1
-                                                      Height: =32
+                                                      Height: =28
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
@@ -2638,7 +2638,7 @@ Screens:
                                                 Text: |-
                                                   =If(!locLoaded, "–", Text(CountRows(Filter(colSms, uiSt = "Dublet")), "[$-en-US]#,##0", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =28
+                                                Size: =24
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2647,7 +2647,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =34
+                                                Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
                                           - smsK6Sub:
@@ -2665,7 +2665,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                Height: =16
+                                                Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - smsK6Hit:
@@ -2700,17 +2700,17 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
-                              LayoutGap: =12
-                              PaddingTop: =16
-                              PaddingRight: =16
-                              PaddingBottom: =16
-                              PaddingLeft: =16
+                              LayoutGap: =10
+                              PaddingTop: =14
+                              PaddingRight: =14
+                              PaddingBottom: =14
+                              PaddingLeft: =14
                               Fill: =varT.cardA
                               DropShadow: =DropShadow.None
-                              RadiusTopLeft: =16
-                              RadiusTopRight: =16
-                              RadiusBottomLeft: =16
-                              RadiusBottomRight: =16
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
                               Height: =640
@@ -2941,7 +2941,7 @@ Screens:
                                           SortOrder.Descending
                                       )
                                     TemplateSize: |-
-                                      =If(Self.Width >= 820, 52, 84)
+                                      =If(Self.Width >= 820, 44, 80)
                                     TemplatePadding: =0
                                     TemplateFill: =RGBA(0,0,0,0)
                                     ShowScrollbar: =true
@@ -2968,7 +2968,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.13 - 8
-                                          Height: =52
+                                          Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                     - smsQSt:
@@ -2987,7 +2987,7 @@ Screens:
                                           Width: =Min((Parent.TemplateWidth - 24) * 0.16 - 8, 150)
                                           Height: =24
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.13 + ((Parent.TemplateWidth - 24) * 0.16 - 8 - Self.Width) / 2
-                                          Y: =14
+                                          Y: =10
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                         Children:
@@ -3029,7 +3029,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.29
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.14 - 8
-                                          Height: =52
+                                          Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                     - smsQPhone:
@@ -3050,7 +3050,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.43
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.11 - 8
-                                          Height: =52
+                                          Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                     - smsQMsg:
@@ -3070,7 +3070,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.54
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.34 - 8
-                                          Height: =52
+                                          Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           Wrap: =false
@@ -3093,7 +3093,7 @@ Screens:
                                           X: =12 + (Parent.TemplateWidth - 24) * 0.88
                                           Y: =0
                                           Width: =(Parent.TemplateWidth - 24) * 0.12 - 8
-                                          Height: =52
+                                          Height: =44
                                           Align: =Align.Center
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820

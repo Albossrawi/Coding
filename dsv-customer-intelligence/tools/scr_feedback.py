@@ -245,7 +245,7 @@ def kpis():
                  "warn"),
         kpi_card(f"{P}K6", "message", "Svar med tekst", INT("locKText"),
                  '"Svar hvor parseren har udskilt en kommentar"', "info"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(6, 200, 116))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(6, 190, 96))
 
 
 def dist_card():
@@ -333,14 +333,14 @@ def table_card():
     row_cells = []
     for i, (h, v, s, w, a) in enumerate(COLS):
         props = dict(X=f"12 + (Parent.TemplateWidth - 24) * {s}", Y="0",
-                     Width=f"(Parent.TemplateWidth - 24) * {w} - 6", Height="48", Align=f"Align.{a}", Visible=wide,
+                     Width=f"(Parent.TemplateWidth - 24) * {w} - 6", Height="40", Align=f"Align.{a}", Visible=wide,
                      Wrap="false", Tooltip=v)
         if h == "Karakter":
             row_cells.append(badge(f"{P}TblC{i}", v,
                                    f'If(ThisItem.hasRating, {RATING_TONE("ThisItem.rating")}, varT.muted)',
                                    'If(ThisItem.hasRating, varT.accentSoft, varT.card2)', width_expr="44",
                                    X=f"12 + (Parent.TemplateWidth - 24) * {s} + ((Parent.TemplateWidth - 24) * {w} - 44) / 2",
-                                   Y="12", Visible=wide))
+                                   Y="8", Visible=wide))
         else:
             color = "varT.text" if h in ("Forsendelse",) else "varT.text2"
             weight = "FontWeight.Semibold" if h == "Forsendelse" else "FontWeight.Normal"
@@ -354,7 +354,7 @@ def table_card():
         lbl(f"{P}TblN3", 'If(IsBlank(ThisItem.comment), "Ingen kommentar", ThisItem.comment)', "varT.muted", 11,
             X="12", Y="48", Width="Parent.TemplateWidth - 24", Height="20", Visible=f"!({wide})", Wrap="false"),
     ]
-    gal = gallery(f"{P}Tbl", TABLE_ITEMS, "If(Self.Width >= 760, 48, 76)", [
+    gal = gallery(f"{P}Tbl", TABLE_ITEMS, "If(Self.Width >= 760, 40, 70)", [
         mbox(f"{P}TblRowBg", [], fill='If(ThisItem.IsSelected && locPanel, varT.accentSoft, RGBA(0,0,0,0))', radius=10,
              X="4", Y="2", Width="Parent.TemplateWidth - 8", Height="Parent.TemplateHeight - 4"),
         Ctl(f"{P}TblSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",

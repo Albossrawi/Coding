@@ -69,18 +69,18 @@ def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip
             "info": "varT.infoSoft"}[tone]
     return box(name, [
         box(name + "Top", [
-            icon_tile(name + "Tile", icon_key, hexc, soft, size=32, isize=16,
+            icon_tile(name + "Tile", icon_key, hexc, soft, size=28, isize=16,
                       AlignInContainer="AlignInContainer.Center"),
-            lbl(name + "Title", f'"{title}"', "varT.text2", 13, FillPortions="1", Height="32",
+            lbl(name + "Title", f'"{title}"', "varT.text2", 12, FillPortions="1", Height="28",
                 Tooltip=tooltip, Wrap="false"),
-        ], "Horizontal", gap=10, Height="32", FillPortions="0", align="LayoutAlignItems.Center"),
-        # 12 + 32 + 4 + 34 + 4 + 16 + 12 = 114 <= 116 (card height)
-        lbl(name + "Val", f'If(!{loaded}, "–", {value_expr})', "varT.text", 28, "FontWeight.Semibold",
-            Height="34", FillPortions="0", Wrap="false"),
+        ], "Horizontal", gap=8, Height="28", FillPortions="0", align="LayoutAlignItems.Center"),
+        # compact: 10 + 28 + 2 + 30 + 2 + 14 + 10 = 96 (card height)
+        lbl(name + "Val", f'If(!{loaded}, "–", {value_expr})', "varT.text", 24, "FontWeight.Semibold",
+            Height="30", FillPortions="0", Wrap="false"),
         lbl(name + "Sub", f'If(!{loaded}, "Henter data…", {sub_expr})', "varT.muted", 11,
-            Height="16", FillPortions="0", Wrap="false"),
-    ], gap=4, pad=(12, 16, 12, 16), fill="varT.cardA", radius=16, border="varT.border",
-        FillPortions="1", LayoutMinWidth="200", Height="116", shadow="DropShadow.None")
+            Height="14", FillPortions="0", Wrap="false"),
+    ], gap=2, pad=(10, 14, 10, 14), fill="varT.cardA", radius=14, border="varT.border",
+        FillPortions="1", LayoutMinWidth="190", Height="96", shadow="DropShadow.None")
 
 
 def card(name, title, icon_key, children, height, minw=None, actions=None, subtitle=None, **kw):
@@ -102,7 +102,7 @@ def card(name, title, icon_key, children, height, minw=None, actions=None, subti
     if minw:
         props["LayoutMinWidth"] = str(minw)
     props.update(kw)
-    return box(name, kids, gap=12, pad=(16, 16, 16, 16), fill="varT.cardA", radius=16,
+    return box(name, kids, gap=10, pad=(14, 14, 14, 14), fill="varT.cardA", radius=14,
                border="varT.border", **props)
 
 
@@ -179,60 +179,62 @@ def sidebar(p, key, guard):
         "    )\n"
         ")"
     )
-    nav_gallery = gallery(f"{p}Nav", "NavItems", 46, [
-        mbox(f"{p}NavBg", [], fill=f'If(ThisItem.key = "{key}", varT.sel, RGBA(0,0,0,0))', radius=10,
-             X="0", Y="3", Width="Parent.TemplateWidth", Height="40"),
-        mbox(f"{p}NavMark", [], fill="varT.accent", radius=2, X="0", Y="13", Width="3", Height="20",
+    # Navy DSV sidebar: uses the side* tokens (white/light text on DSV navy). Compact 38 px rows.
+    nav_gallery = gallery(f"{p}Nav", "NavItems", 42, [
+        mbox(f"{p}NavBg", [], fill=f'If(ThisItem.key = "{key}", varT.sideSel, RGBA(0,0,0,0))', radius=10,
+             X="0", Y="2", Width="Parent.TemplateWidth", Height="38"),
+        mbox(f"{p}NavMark", [], fill="varT.sideMark", radius=2, X="0", Y="11", Width="3", Height="20",
              Visible=f'ThisItem.key = "{key}"'),
         Ctl(f"{p}NavIco", "Image@2.2.3", {
             "Image": (
                 "\"data:image/svg+xml;utf8,\" & EncodeUrl(\"<svg xmlns='http://www.w3.org/2000/svg' width='24' "
                 "height='24' viewBox='0 0 24 24' fill='none' stroke='\" & "
-                f"If(ThisItem.key = \"{key}\", varT.hOnSel, varT.hText2) & \"' stroke-width='1.75' "
+                f"If(ThisItem.key = \"{key}\", varT.hSideOnSel, varT.hSideText2) & \"' stroke-width='1.75' "
                 "stroke-linecap='round' stroke-linejoin='round'>\" & ThisItem.icon & \"</svg>\")"
             ),
             "ImagePosition": "ImagePosition.Fit",
             "X": "If(varSideOpenEff, 14, (Parent.TemplateWidth - 20) / 2)",
-            "Y": "13",
+            "Y": "11",
             "Width": "20",
             "Height": "20",
         }),
-        lbl(f"{p}NavLbl", "ThisItem.label", f'If(ThisItem.key = "{key}", varT.onSel, varT.text2)', 13,
+        lbl(f"{p}NavLbl", "ThisItem.label", f'If(ThisItem.key = "{key}", varT.sideOnSel, varT.sideText2)', 13,
             f'If(ThisItem.key = "{key}", FontWeight.Semibold, FontWeight.Normal)',
-            X="46", Y="3", Width="Parent.TemplateWidth - 52", Height="40", Visible="varSideOpenEff"),
-        ghost_overlay(f"{p}NavHit", nav_onselect, "ThisItem.label", 10, Y="3", Height="40",
-                      Width="Parent.TemplateWidth"),
+            X="46", Y="2", Width="Parent.TemplateWidth - 52", Height="38", Visible="varSideOpenEff"),
+        ghost_overlay(f"{p}NavHit", nav_onselect, "ThisItem.label", 10, Y="2", Height="38",
+                      Width="Parent.TemplateWidth", HoverFill="varT.sideHover", PressedFill="varT.sideHover"),
     ], FillPortions="1", ShowScrollbar="false", TemplatePadding="0")
 
     brand = box(f"{p}Brand", [
         mbox(f"{p}Logo", [
-            lbl(f"{p}LogoTxt", '"DSV"', "RGBA(255,255,255,1)", 14, "FontWeight.Bold", Align="Align.Center",
+            lbl(f"{p}LogoTxt", '"DSV"', "varT.brandText", 14, "FontWeight.Bold", Align="Align.Center",
                 X="0", Y="0", Width="Parent.Width", Height="Parent.Height"),
         ], fill="varT.brand", radius=10, Width="40", Height="40", AlignInContainer="AlignInContainer.Center"),
         box(f"{p}BrandTxt", [
-            lbl(f"{p}BrandT1", '"Customer Intelligence"', "varT.text", 13, "FontWeight.Semibold", Height="18"),
-            lbl(f"{p}BrandT2", '"Last Mile Operations"', "varT.muted", 11, Height="16"),
+            lbl(f"{p}BrandT1", '"Customer Intelligence"', "varT.sideText", 13, "FontWeight.Semibold", Height="18"),
+            lbl(f"{p}BrandT2", '"Last Mile Operations"', "varT.sideMuted", 11, Height="16"),
         ], gap=0, FillPortions="1", Visible="varSideOpenEff", justify="LayoutJustifyContent.Center"),
     ], "Horizontal", gap=10, pad=(4, 4, 4, 4), Height="52", FillPortions="0",
         align="LayoutAlignItems.Center",
         LayoutJustifyContent="If(varSideOpenEff, LayoutJustifyContent.Start, LayoutJustifyContent.Center)")
 
     toggle_row = mbox(f"{p}SideTgl", [
-        icon(f"{p}SideTglIco", 'If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight)', "varT.hMuted", 18,
-             X="If(varSideOpenEff, 14, (Parent.Width - 18) / 2)", Y="11"),
-        lbl(f"{p}SideTglLbl", '"Skjul menu"', "varT.muted", 12, X="44", Y="0", Width="Parent.Width - 48",
+        icon(f"{p}SideTglIco", 'If(varSideOpen, Ico.chevronsLeft, Ico.chevronsRight)', "varT.hSideMuted", 18,
+             X="If(varSideOpenEff, 14, (Parent.Width - 18) / 2)", Y="10"),
+        lbl(f"{p}SideTglLbl", '"Skjul menu"', "varT.sideMuted", 12, X="44", Y="0", Width="Parent.Width - 48",
             Height="Parent.Height", Visible="varSideOpenEff"),
         ghost_overlay(f"{p}SideTglHit", "Set(varSideOpen, !varSideOpen)",
-                      'If(varSideOpen, "Skjul menu", "Udvid menu")', 10),
-    ], Height="40", FillPortions="0", Visible="App.Width >= 768")
+                      'If(varSideOpen, "Skjul menu", "Udvid menu")', 10, HoverFill="varT.sideHover",
+                      PressedFill="varT.sideHover"),
+    ], Height="38", FillPortions="0", Visible="App.Width >= 768")
 
     return box(f"{p}Side", [
         brand,
-        Ctl(f"{p}SideSep", "Rectangle@2.3.0", {"Fill": "varT.border", "Height": "1", "FillPortions": "0"}),
+        Ctl(f"{p}SideSep", "Rectangle@2.3.0", {"Fill": "varT.sideBorder", "Height": "1", "FillPortions": "0"}),
         nav_gallery,
         toggle_row,
-    ], gap=10, pad=(14, 10, 12, 10), fill="varT.side", radius=18, border="varT.border",
-        Width="If(varSideOpenEff, 236, 68)", FillPortions="0", AlignInContainer="AlignInContainer.Stretch",
+    ], gap=8, pad=(12, 10, 10, 10), fill="varT.side", radius=16, border="varT.sideBorder",
+        Width="If(varSideOpenEff, 228, 64)", FillPortions="0", AlignInContainer="AlignInContainer.Stretch",
         shadow="DropShadow.Light")
 
 
@@ -256,9 +258,9 @@ def header(p, title, busy_msg, pause_expr):
     )
     return box(f"{p}Hdr", [
         mbox(f"{p}HdrLogo", [
-            lbl(f"{p}HdrLogoTxt", '"DSV"', "RGBA(255,255,255,1)", 12, "FontWeight.Bold", Align="Align.Center",
+            lbl(f"{p}HdrLogoTxt", '"DSV"', "varT.hdrLogoText", 12, "FontWeight.Bold", Align="Align.Center",
                 X="0", Y="0", Width="Parent.Width", Height="Parent.Height"),
-        ], fill="varT.brand", radius=8, Width="40", Height="28", Visible="!varSideOpenEff && App.Width >= 480",
+        ], fill="varT.hdrLogo", radius=8, Width="40", Height="28", Visible="!varSideOpenEff && App.Width >= 480",
             AlignInContainer="AlignInContainer.Center"),
         box(f"{p}HdrTitles", [
             lbl(f"{p}HdrCrumb", '"Customer Intelligence  ·  Last Mile Operations"', "varT.muted", 11,
@@ -299,8 +301,8 @@ def header(p, title, busy_msg, pause_expr):
                 Align="Align.Center", X="0", Y="0", Width="Parent.Width", Height="Parent.Height",
                 Tooltip="varUserName"),
         ], fill="varT.accent", radius=16, Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
-    ], "Horizontal", gap=10, pad=(10, 16, 10, 16), fill="varT.cardA", radius=16, border="varT.border",
-        Height="68", FillPortions="0", align="LayoutAlignItems.Center")
+    ], "Horizontal", gap=10, pad=(8, 16, 8, 16), fill="varT.cardA", radius=14, border="varT.border",
+        Height="60", FillPortions="0", align="LayoutAlignItems.Center")
 
 
 def leave_dialog(p, on_leave_cleanup=""):
@@ -344,7 +346,7 @@ def build_screen(name, p, key, title, busy_msg, body_children, overlays=(), onvi
     guard      : expression that is true when leaving the screen would lose unsaved work.
     pause      : expression that is true when automatic refresh must pause.
     """
-    body = box(f"{p}Body", body_children, gap=16, pad=(2, 2, 24, 2), scroll=True, FillPortions="1")
+    body = box(f"{p}Body", body_children, gap=12, pad=(2, 2, 24, 2), scroll=True, FillPortions="1")
     main = box(f"{p}Main", [header(p, title, busy_msg, pause), body], gap=12, FillPortions="1",
                LayoutMinWidth="280")
     root = box(f"{p}Root", [sidebar(p, key, guard), main], "Horizontal", gap=12,
