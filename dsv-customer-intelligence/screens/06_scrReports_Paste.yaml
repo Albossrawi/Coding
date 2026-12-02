@@ -4146,6 +4146,8 @@ Screens:
                   !locBusy,
                   UpdateContext({locBusy: true, locError: ""});
                   IfError(
+                      // Bypass Power Apps' data cache, otherwise the status poller can keep showing an old status
+                      Refresh('DSV Report Requests');
                       ClearCollect(
                           colRptHist,
                           ForAll(
