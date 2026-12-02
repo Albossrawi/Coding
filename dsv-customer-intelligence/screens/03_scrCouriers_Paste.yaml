@@ -4428,7 +4428,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(IsBlank(ThisItem.rt), "Ukendt rute", "Rute " & ThisItem.rt) & " · " & ThisItem.dep
+                                                  =With({wRt: With({wRk: Coalesce(Trim(ThisItem.rt), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt)) & " · " & ThisItem.dep
                                                 Color: =varT.text
                                                 Size: =11
                                                 Font: |-
@@ -4774,7 +4774,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Rute " & ThisItem.rt & " · " & ThisItem.dep
+                                                  =With({wRt: With({wRk: Coalesce(Trim(ThisItem.rt), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt)) & " · " & ThisItem.dep
                                                 Color: =varT.text
                                                 Size: =10.2
                                                 Font: |-
@@ -4787,7 +4787,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =0
                                                 Y: =0
-                                                Width: =150
+                                                Wrap: =false
+                                                Width: =220
                                                 Height: =44
                                                 TabIndex: =-1
                                           - vgnDBonBar:
@@ -4803,9 +4804,9 @@ Screens:
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 BorderThickness: =0
                                                 Height: =8
-                                                X: =156
+                                                X: =226
                                                 Y: =18
-                                                Width: =(Parent.TemplateWidth - 12) - 156 - 120
+                                                Width: =(Parent.TemplateWidth - 12) - 226 - 120
                                               Children:
                                                 - vgnDBonBarFill:
                                                     Control: GroupContainer@1.5.0
@@ -5058,7 +5059,7 @@ Screens:
                                                                           ship: ShipmentID,
                                                                           d: DeliveryDate,
                                                                           dep: Depot.Value,
-                                                                          rt: Title,
+                                                                          rt: With({wRk: Coalesce(Trim(Title), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
                                                                           rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
                                                                           comment: Coalesce(Trim(SurveyComment), ""),
                                                                           respAt: SurveyResponseDate
@@ -5320,7 +5321,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =ThisItem.ship & " · " & Text(ThisItem.d, "[$-en-US]dd/mm/yyyy") & " · " & ThisItem.dep & " · rute " & ThisItem.rt
+                                                  =ThisItem.ship & " · " & Text(ThisItem.d, "[$-en-US]dd/mm/yyyy") & " · " & ThisItem.dep & " · " & With({wRt: With({wRk: Coalesce(Trim(ThisItem.rt), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt))
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -5564,7 +5565,7 @@ Screens:
                                       dep: Coalesce(Depot.Value, "Ukendt"),
                                       cc: Lower(Trim(CourierCompany)),
                                       ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
-                                      rt: Coalesce(Trim(RouteNumber), ""),
+                                      rt: With({wRk: Coalesce(Trim(RouteNumber), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
                                       typ: Coalesce(DeliveryType.Value, "Unknown"),
                                       tot: Coalesce(TotalStops, 0),
                                       comp: Coalesce(CompletedStops, 0),

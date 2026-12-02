@@ -3,7 +3,7 @@ from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, d
                 ghost_overlay)
 from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    badge)
-from fx import (INT, AVG, PCT, DATE, DT, RATING, load_stats, area_chart, donut, RATING_TONE, report_request)
+from fx import (ROUTE, INT, AVG, PCT, DATE, DT, RATING, load_stats, area_chart, donut, RATING_TONE, report_request)
 from scr_dashboard import two_col
 
 P = "vgn"
@@ -195,7 +195,7 @@ If(
                         ship: ShipmentID,
                         d: DeliveryDate,
                         dep: Depot.Value,
-                        rt: Title,
+                        rt: With({wRk: Coalesce(Trim(Title), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
                         rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
                         comment: Coalesce(Trim(SurveyComment), ""),
                         respAt: SurveyResponseDate
@@ -428,7 +428,7 @@ def routes_card():
     avg = "If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn)"
     return card(f"{P}DRt", "Ruteperformance", "route", [
         gallery(f"{P}DRtGal", "colVgnDRoutes", 52, [
-            lbl(f"{P}DRtName", 'If(IsBlank(ThisItem.rt), "Ukendt rute", "Rute " & ThisItem.rt) & " · " & ThisItem.dep',
+            lbl(f"{P}DRtName", ROUTE("ThisItem.rt") + ' & " · " & ThisItem.dep',
                 "varT.text", 13, "FontWeight.Semibold", X="0", Y="4", Width="Parent.TemplateWidth - 100", Height="22"),
             lbl(f"{P}DRtAvg", f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text", 13, "FontWeight.Semibold",
                 X="Parent.TemplateWidth - 96", Y="4", Width="96", Height="22", Align="Align.Right"),
@@ -451,11 +451,11 @@ def bonus_card():
             '". Ruter er ikke køretøjer – se Bonusoversigt for månedsregler. Ikke en godkendt udbetaling."',
             "varT.muted", 11, Height="32", FillPortions="0", Wrap="true"),
         gallery(f"{P}DBonGal", items, 44, [
-            lbl(f"{P}DBonRt", '"Rute " & ThisItem.rt & " · " & ThisItem.dep', "varT.text", 12, X="0", Y="0",
-                Width="150", Height="44"),
+            lbl(f"{P}DBonRt", ROUTE("ThisItem.rt") + ' & " · " & ThisItem.dep', "varT.text", 12, X="0", Y="0", Wrap="false",
+                Width="220", Height="44"),
             progress(f"{P}DBonBar", "ThisItem.rn / varCfg.BonusMinReplies",
                      "If(ThisItem.rn >= varCfg.BonusMinReplies && ThisItem.rs / ThisItem.rn > varCfg.BonusThreshold, varT.ok, varT.accent)",
-                     8, X="156", Y="18", Width="Parent.TemplateWidth - 156 - 120"),
+                     8, X="226", Y="18", Width="Parent.TemplateWidth - 226 - 120"),
             lbl(f"{P}DBonVal", 'ThisItem.rn & " / " & varCfg.BonusMinReplies & " vurd."', "varT.text2", 11,
                 X="Parent.TemplateWidth - 114", Y="0", Width="114", Height="44", Align="Align.Right"),
         ], FillPortions="1"),
@@ -484,7 +484,7 @@ def comments_card():
             lbl(f"{P}DCmTxt", 'If(IsBlank(ThisItem.comment), "Ingen kommentar", ThisItem.comment)',
                 'If(IsBlank(ThisItem.comment), varT.muted, varT.text)', 12, X="56", Y="6",
                 Width="Parent.TemplateWidth - 56", Height="34", Wrap="true", VerticalAlign="VerticalAlign.Top"),
-            lbl(f"{P}DCmMeta", f'ThisItem.ship & " · " & {DATE("ThisItem.d")} & " · " & ThisItem.dep & " · rute " & ThisItem.rt',
+            lbl(f"{P}DCmMeta", f'ThisItem.ship & " · " & {DATE("ThisItem.d")} & " · " & ThisItem.dep & " · " & ' + ROUTE("ThisItem.rt") + '',
                 "varT.muted", 11, X="56", Y="40", Width="Parent.TemplateWidth - 56", Height="18"),
         ], FillPortions="1", Visible="locCommentsLoaded"),
         empty_state(f"{P}DCmEmpty", "locCommentsLoaded && CountRows(colVgnComments) = 0", '"Ingen svar"',

@@ -4840,7 +4840,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =ThisItem.Depot.Value & " · " & With({wCc: Lower(Trim(ThisItem.CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))) & " · rute " & ThisItem.Title
+                                                  =ThisItem.Depot.Value & " · " & With({wCc: Lower(Trim(ThisItem.CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))) & " · " & With({wRt: With({wRk: Coalesce(Trim(ThisItem.Title), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt))
                                                 Color: =varT.text2
                                                 Size: =9.3
                                                 Font: |-

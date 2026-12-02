@@ -3,7 +3,7 @@ from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, d
                 ghost_overlay)
 from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, icon_tile, kv_row,
                    badge)
-from fx import INT, DATE, DT, RATING, TYPE_DA, CCNAME
+from fx import ROUTE, INT, DATE, DT, RATING, TYPE_DA, CCNAME
 
 P = "sms"
 
@@ -387,7 +387,7 @@ def panel():
     match_gal = gallery(f"{P}MGal", "colSmsMatch", 64, [
         lbl(f"{P}MG1", f'ThisItem.ShipmentID & " · " & {DATE("ThisItem.DeliveryDate")}', "varT.text", 12,
             "FontWeight.Semibold", X="0", Y="4", Width="Parent.TemplateWidth", Height="20"),
-        lbl(f"{P}MG2", f'ThisItem.Depot.Value & " · " & {CCNAME("ThisItem.CourierCompany")} & " · rute " & ThisItem.Title',
+        lbl(f"{P}MG2", f'ThisItem.Depot.Value & " · " & {CCNAME("ThisItem.CourierCompany")} & " · " & ' + ROUTE("ThisItem.Title") + '',
             "varT.text2", 11, X="0", Y="24", Width="Parent.TemplateWidth", Height="18"),
         lbl(f"{P}MG3", '"Levering: " & ThisItem.DeliveryStatus.Value & " · Survey: " & ThisItem.SurveyStatus.Value & '
                        'If(IsBlank(ThisItem.SurveyRating), "", " (" & Text(ThisItem.SurveyRating, "[$-en-US]0.0#", "da-DK") & ")")',

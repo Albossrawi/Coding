@@ -76,7 +76,7 @@ If(
                         dep: Coalesce(Depot.Value, "Ukendt"),
                         cc: Lower(Trim(CourierCompany)),
                         ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
-                        rt: Coalesce(Trim(RouteNumber), ""),
+                        rt: With({wRk: Coalesce(Trim(RouteNumber), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
                         typ: Coalesce(DeliveryType.Value, "Unknown"),
                         tot: Coalesce(TotalStops, 0),
                         comp: Coalesce(CompletedStops, 0),
@@ -240,7 +240,7 @@ If(
                         ship: ShipmentID,
                         d: DeliveryDate,
                         dep: Depot.Value,
-                        rt: Title,
+                        rt: With({wRk: Coalesce(Trim(Title), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
                         rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
                         comment: Coalesce(Trim(SurveyComment), ""),
                         respAt: SurveyResponseDate

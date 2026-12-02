@@ -130,7 +130,7 @@ function buildReport(
       if (!inMonth(raw.d) || !depotOk(raw.dep || "Ukendt")) { continue; }
       if (kind === "Courier" && codes.indexOf((raw.cc || "").trim().toLowerCase()) < 0) { continue; }
       units.push({ d: raw.d.substring(0, 10), dep: raw.dep || "Ukendt", cc: (raw.cc || "").trim().toLowerCase(),
-                   rt: (raw.rt || "").trim(), tot: num(raw.tot), comp: num(raw.comp), pend: num(raw.pend),
+                   rt: routeKey(raw.rt), tot: num(raw.tot), comp: num(raw.comp), pend: num(raw.pend),
                    rated: num(raw.rated), rsum: num(raw.rsum),
                    dist: [num(raw.r1), num(raw.r2), num(raw.r3), num(raw.r4), num(raw.r5)] });
     }
@@ -169,7 +169,7 @@ function buildReport(
     extra = section("Ruter (top 15 efter antal stop)",
       table(["Rute", "Depot", "Stop", "Gennemført", "Vurderinger", "Snit"], routes.map(a => {
         const parts = a.key.split("|");
-        return [esc(parts[1] === "Ukendt" ? "Ukendt rute" : "Rute " + parts[1]), esc(parts[0]), int(a.tot), int(a.comp),
+        return [esc(routeLabel(parts[1])), esc(parts[0]), int(a.tot), int(a.comp),
                 int(a.rated), a.rated ? dec(a.rsum / a.rated, 2) : "–"];
       }), [false, false, true, true, true, true]));
   } else if (kind === "Internal") {
@@ -247,6 +247,20 @@ function aggregate(items: { key: string; u: { tot: number; comp: number; pend: n
     for (let i = 0; i < 5; i++) { a.dist[i] += it.u.dist[i]; }
   }
   return order.map(k => map[k]);
+}
+
+/** Route name without the date suffix: "Skanikast7 - 02-12" -> "Skanikast7" (same rule as the app's RT_KEY). */
+function routeKey(rt: string): string {
+  const v = (rt || "").trim();
+  const i = v.indexOf(" - ");
+  return (i > 0 ? v.substring(0, i) : v).trim();
+}
+
+/** Display: the route name as is; only a bare number gets "Rute " ("7" -> "Rute 7"); blank -> "Ukendt rute". */
+function routeLabel(rt: string): string {
+  const v = routeKey(rt);
+  if (!v || v === "Ukendt") { return "Ukendt rute"; }
+  return /^\d+$/.test(v) ? "Rute " + v : v;
 }
 
 function bin(r: number): number { return r < 1.5 ? 1 : r < 2.5 ? 2 : r < 3.5 ? 3 : r < 4.5 ? 4 : 5; }

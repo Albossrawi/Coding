@@ -3,7 +3,7 @@ from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, d
                 Ctl, IMAGE, ghost_overlay)
 from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    kv_row, badge)
-from fx import (INT, AVG, PCT, DATE, DT, RATING, CCNAME, TYPE_DA, load_accepted, load_stats, area_chart,
+from fx import (ROUTE, INT, AVG, PCT, DATE, DT, RATING, CCNAME, TYPE_DA, load_accepted, load_stats, area_chart,
                 column_chart, RATING_TONE)
 from scr_dashboard import perf_gallery, two_col
 
@@ -205,7 +205,7 @@ COLS = [
     ("Afsender", "ThisItem.sender", 0.22, 0.12, "Left"),
     ("Vognmand", "ThisItem.ccName", 0.34, 0.13, "Left"),
     ("Depot", "ThisItem.dep", 0.47, 0.09, "Left"),
-    ("Rute", "ThisItem.rt", 0.56, 0.06, "Left"),
+    ("Rute", ROUTE("ThisItem.rt"), 0.56, 0.06, "Left"),
     ("Karakter", RATING("ThisItem.rating"), 0.62, 0.07, "Center"),
     ("Kommentar", 'If(IsBlank(ThisItem.comment), "–", ThisItem.comment)', 0.69, 0.21, "Left"),
     ("Svar modtaget", DT("ThisItem.respAt"), 0.90, 0.10, "Right"),
@@ -438,7 +438,7 @@ def side_panel():
             kv_row(f"{P}PnlR6", "Leveringsdato", DATE("locSel.d")),
             kv_row(f"{P}PnlR7", "Depot", "locSel.dep"),
             kv_row(f"{P}PnlR8", "Vognmand", "locSel.ccName"),
-            kv_row(f"{P}PnlR9", "Rute / stop", f'Coalesce(locSel.rt, "–") & " / " & Coalesce(Text({d}.StopNumber), "–")'),
+            kv_row(f"{P}PnlR9", "Rute / stop", ROUTE("locSel.rt") + f' & " / stop " & Coalesce(Text({d}.StopNumber), "–")'),
             kv_row(f"{P}PnlR10", "Loop", f'Coalesce(Text({d}.LoopNumber), "–")'),
             kv_row(f"{P}PnlR11", "Tidsvindue / ETA", f'Coalesce({d}.TimeWindow, "–") & " / " & Coalesce({d}.ETA, "–")'),
         ]),

@@ -3351,7 +3351,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(IsBlank(ThisItem.rt), "Ukendt", ThisItem.rt)
+                                            =With({wRt: With({wRk: Coalesce(Trim(ThisItem.rt), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt))
                                           Color: =varT.text2
                                           Size: =10.2
                                           Font: |-
@@ -3547,7 +3547,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =ThisItem.ccName & " · rute " & If(IsBlank(ThisItem.rt), "ukendt", ThisItem.rt)
+                                            =ThisItem.ccName & " · " & With({wRt: With({wRk: Coalesce(Trim(ThisItem.rt), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt))
                                           Color: =varT.text
                                           Size: =11
                                           Font: |-
@@ -3855,7 +3855,7 @@ Screens:
                                           cc: Lower(Trim(CourierCompany)),
                                           ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
                                           // Master Deliveries.RouteNumber is the renamed Title column: in a collection the field is Title
-                                          rt: Coalesce(Trim(Title), ""),
+                                          rt: With({wRk: Coalesce(Trim(Title), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
                                           typ: Coalesce(DeliveryType.Value, "Unknown"),
                                           sender: Coalesce(Sender, ""),
                                           rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),

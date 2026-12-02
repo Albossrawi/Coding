@@ -2,7 +2,7 @@
 from pa import box, mbox, lbl, icon, btn, gallery, hidden_button, dropdown, wrap_height, Ctl, ghost_overlay
 from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    badge)
-from fx import INT, AVG, DKK, load_accepted
+from fx import ROUTE, INT, AVG, DKK, load_accepted
 
 P = "bn"
 
@@ -234,7 +234,7 @@ def table_card():
         lbl(f"{P}TblCc", "ThisItem.ccName", "varT.text", 13, "FontWeight.Semibold", X=X(0), Y="0", Width=W(0.20),
             Height="46", Visible=wide),
         lbl(f"{P}TblDep", "ThisItem.dep", "varT.text2", 12, X=X(0.20), Y="0", Width=W(0.10), Height="46", Visible=wide),
-        lbl(f"{P}TblRt", 'If(IsBlank(ThisItem.rt), "Ukendt", ThisItem.rt)', "varT.text2", 12, X=X(0.30), Y="0",
+        lbl(f"{P}TblRt", ROUTE("ThisItem.rt"), "varT.text2", 12, X=X(0.30), Y="0",
             Width=W(0.07), Height="46", Visible=wide),
         lbl(f"{P}TblRn", INT("ThisItem.rn"), "varT.text", 13, X=X(0.37), Y="0", Width=W(0.10), Height="46",
             Align="Align.Right", Visible=wide),
@@ -249,7 +249,7 @@ def table_card():
         badge(f"{P}TblSt", "ThisItem.state", STATE_COLOR, STATE_SOFT, width_expr=f"Min({W(0.16)}, 160)",
               X=f"{X(0.84)} + ({W(0.16)} - Self.Width) / 2", Y="11", Visible=wide),
         # narrow
-        lbl(f"{P}TblN1", 'ThisItem.ccName & " · rute " & If(IsBlank(ThisItem.rt), "ukendt", ThisItem.rt)', "varT.text",
+        lbl(f"{P}TblN1", 'ThisItem.ccName & " · " & ' + ROUTE("ThisItem.rt"), "varT.text",
             13, "FontWeight.Semibold", X="12", Y="6", Width="Parent.TemplateWidth - 24", Height="20",
             Visible=f"!({wide})"),
         lbl(f"{P}TblN2", 'ThisItem.dep & " · " & ThisItem.rn & " / " & locRules.minR & " vurd. · snit " & '

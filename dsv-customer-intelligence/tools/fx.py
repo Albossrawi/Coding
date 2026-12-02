@@ -55,6 +55,19 @@ def CCNAME(code_expr):
     )
 
 
+def RT_KEY(expr):
+    """Route key without the date suffix: "Skanikast7 - 02-12" -> "Skanikast7" (DSV route naming, 02/12/2026).
+    Applied when rows are loaded so the same route on different days groups together (bonus, route tables)."""
+    return (f'With({{wRk: Coalesce(Trim({expr}), "")}}, '
+            f'Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))')
+
+
+def ROUTE(expr):
+    """Route label: the route name without date suffix ("Skanikast7"). Only a bare number gets "Rute " in front
+    ("7" -> "Rute 7"); names are shown as they are, so "Rute 7" never becomes "Rute Rute 7"."""
+    return (f'With({{wRt: {RT_KEY(expr)}}}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt))')
+
+
 def TYPE_DA(v):
     return f'Coalesce(LookUp(DeliveryTypes, v = {v}).da, "Ukendt")'
 
@@ -109,7 +122,7 @@ ClearCollect(
             dep: Coalesce(Depot.Value, "Ukendt"),
             cc: Lower(Trim(CourierCompany)),
             ccName: {CCNAME('CourierCompany')},
-            rt: Coalesce(Trim(RouteNumber), ""),
+            rt: {RT_KEY('RouteNumber')},
             typ: Coalesce(DeliveryType.Value, "Unknown"),
             tot: Coalesce(TotalStops, 0),
             comp: Coalesce(CompletedStops, 0),
@@ -176,7 +189,7 @@ ClearCollect(
             cc: Lower(Trim(CourierCompany)),
             ccName: {CCNAME('CourierCompany')},
             // Master Deliveries.RouteNumber is the renamed Title column: in a collection the field is Title
-            rt: Coalesce(Trim(Title), ""),
+            rt: {RT_KEY('Title')},
             typ: Coalesce(DeliveryType.Value, "Unknown"),
             sender: Coalesce(Sender, ""),
             rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),

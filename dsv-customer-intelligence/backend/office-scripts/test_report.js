@@ -51,7 +51,7 @@ for (let day = 2; day <= 28; day++) {
 r = run({ ...req, kind: "Courier", sender: "", codes: "ikast", key: "RPT-TEST-2" }, stats);
 check("courier ok", r.ok, true);
 check("courier only own rows", /Stop i alt<\/div><div class="kpi-value">756</.test(r.html), true);   // 27 days * 2 routes * 14
-check("courier routes section", r.html.includes("Rute S10") && !r.html.includes("Rute R20"), true);
+check("courier routes section", r.html.includes(">S10<") && !r.html.includes(">R20<"), true);
 check("courier no bonus wording as payout", r.html.includes("ikke godkendte udbetalinger"), true);
 fs.writeFileSync(path.join(out, "report-courier.html"), r.html);
 
@@ -75,6 +75,15 @@ check("refuses bad month", run({ ...req, monthStart: "2026-11-15" }, cust).ok, f
 check("refuses unknown depot", run({ ...req, depot: "Odense" }, cust).ok, false);
 const empty = run({ ...req, key: "RPT-EMPTY" }, []);
 check("empty month still a valid report", empty.ok && empty.html.includes("Der er ingen data for perioden"), true);
+
+// route labels: values that already contain "Rute" must not become "Rute Rute 7"
+// route names: the date suffix is dropped and the same route on different days is one row
+const routed = stats.map(x => ({ ...x, rt: x.rt === "S10" ? "Skanikast7 - " + x.d.substring(8, 10) + "-" + x.d.substring(5, 7)
+                                       : x.rt === "S11" ? "7" : x.rt }));
+r = run({ ...req, kind: "Courier", sender: "", codes: "ikast", key: "RPT-ROUTE" }, routed);
+check("date suffix dropped", r.html.includes(">Skanikast7<") && !r.html.includes("Skanikast7 - "), true);
+check("one row per route", (r.html.match(/>Skanikast7</g) || []).length, 1);
+check("bare number gets prefix", r.html.includes("Rute 7") && !r.html.includes("Rute Rute"), true);
 
 console.log(fails ? `${fails} FAILED` : "all report tests passed");
 process.exit(fails ? 1 : 0);

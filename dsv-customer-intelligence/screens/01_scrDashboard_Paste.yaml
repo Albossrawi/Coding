@@ -4623,7 +4623,7 @@ Screens:
                                       dep: Coalesce(Depot.Value, "Ukendt"),
                                       cc: Lower(Trim(CourierCompany)),
                                       ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
-                                      rt: Coalesce(Trim(RouteNumber), ""),
+                                      rt: With({wRk: Coalesce(Trim(RouteNumber), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
                                       typ: Coalesce(DeliveryType.Value, "Unknown"),
                                       tot: Coalesce(TotalStops, 0),
                                       comp: Coalesce(CompletedStops, 0),
