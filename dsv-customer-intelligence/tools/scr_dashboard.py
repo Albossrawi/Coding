@@ -189,7 +189,7 @@ def filter_bar():
                     DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
                 btn(f"{P}BtnNulstil", '"Nulstil"', NULSTIL, "secondary", FillPortions="1",
                     DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-            ], "Horizontal", gap=8, pad=(20, 0, 0, 0), Height="56", Width="200", FillPortions="0",
+            ], "Horizontal", gap=8, Height="36", AlignInContainer="AlignInContainer.End", Width="200", FillPortions="0",
                 LayoutMinWidth="200"),
         ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(7, 150, 56)),
     ], gap=12, pad=(14, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border", FillPortions="0",
@@ -215,7 +215,7 @@ def kpis():
                  f'{INT("CountRows(colDshAwait)")} & " afventer D-scan · " & '
                  f'{INT("CountRows(Filter(colDshReview, !IsBlank(ReviewedRating)))")} & " indsendt"', "warn",
                  '"SMS-svar med status Kræver kontrol (alle datoer)"'),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 190, 96))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 150, 96))
 
 
 def dist_card():

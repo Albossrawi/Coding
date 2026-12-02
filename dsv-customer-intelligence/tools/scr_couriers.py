@@ -277,7 +277,7 @@ def filter_bar():
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", gap=8, pad=(20, 0, 0, 0), Height="56", Width="120", FillPortions="0", LayoutMinWidth="120"),
+        ], "Horizontal", gap=8, Height="36", AlignInContainer="AlignInContainer.End", Width="120", FillPortions="0", LayoutMinWidth="120"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
         FillPortions="0", Height=f"28 + {wrap_height(5, 150, 56).replace('Self.Width', '(Self.Width - 32)')}",
         Visible="!locDetailOpen")
@@ -378,7 +378,7 @@ def detail_kpis():
                  f'{INT("locDRated")} & " gyldige vurderinger"', "accent"),
         kpi_card(f"{P}DK5", "target", "Vurderingsdækning", f'If(Coalesce(locDComp, 0) = 0, "–", {PCT("locDRated / locDComp")})',
                  '"Vurderinger pr. bekræftet stop"', "info"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 190, 96), Visible="locDetailOpen")
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 150, 96), Visible="locDetailOpen")
 
 
 def types_card():

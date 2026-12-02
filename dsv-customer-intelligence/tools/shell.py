@@ -80,7 +80,7 @@ def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip
         lbl(name + "Sub", f'If(!{loaded}, "Henter data…", {sub_expr})', "varT.muted", 11,
             Height="14", FillPortions="0", Wrap="false"),
     ], gap=2, pad=(10, 14, 10, 14), fill="varT.cardA", radius=14, border="varT.border",
-        FillPortions="1", LayoutMinWidth="190", Height="96", shadow="DropShadow.None")
+        FillPortions="1", LayoutMinWidth="150", Height="96", shadow="DropShadow.None")
 
 
 def card(name, title, icon_key, children, height, minw=None, actions=None, subtitle=None, **kw):
@@ -272,7 +272,7 @@ def header(p, title, busy_msg, pause_expr):
             spinner(f"{p}HdrSpin", 14, Visible="locBusy", AlignInContainer="AlignInContainer.Center"),
             dot(f"{p}HdrDot", 'If(!IsBlank(locError), varT.hErr, locIncomplete, varT.hWarn, varT.hOk)', 8,
                 Visible="!locBusy && !IsBlank(locLastRefresh)", AlignInContainer="AlignInContainer.Center"),
-            lbl(f"{p}HdrStatusTxt", status_text, "varT.text2", 11, FillPortions="1", Height="28",
+            lbl(f"{p}HdrStatusTxt", status_text, "varT.text2", 11, FillPortions="1", Height="28", Wrap="false",
                 Tooltip=status_tip),
         ], "Horizontal", gap=8, pad=(0, 12, 0, 12), fill="varT.card2", radius=14, border="varT.border",
             Width="If(App.Width < 600, 132, 196)", Height="30", FillPortions="0", Visible="App.Width >= 480",
@@ -294,7 +294,7 @@ def header(p, title, busy_msg, pause_expr):
         Ctl(f"{p}HdrSep", "Rectangle@2.3.0", {"Fill": "varT.border", "Width": "1", "Height": "28",
                                               "FillPortions": "0", "AlignInContainer": "AlignInContainer.Center",
                                               "Visible": "App.Width >= 900"}),
-        lbl(f"{p}HdrUser", "varUserName", "varT.text2", 12, Align="Align.Right", Width="150", Height="32",
+        lbl(f"{p}HdrUser", "varUserName", "varT.text2", 12, Align="Align.Right", Width="220", Height="32", Wrap="false",
             FillPortions="0", Visible="App.Width >= 900", Tooltip="varUserEmail"),
         mbox(f"{p}HdrAvatar", [
             lbl(f"{p}HdrAvatarTxt", "varUserInitials", "varT.onAccent", 11, "FontWeight.Semibold",
@@ -302,7 +302,7 @@ def header(p, title, busy_msg, pause_expr):
                 Tooltip="varUserName"),
         ], fill="varT.accent", radius=16, Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
     ], "Horizontal", gap=10, pad=(8, 16, 8, 16), fill="varT.cardA", radius=14, border="varT.border",
-        Height="60", FillPortions="0", align="LayoutAlignItems.Center")
+        Height="64", FillPortions="0", align="LayoutAlignItems.Center")  # 8 + 16 crumb + 30 title + 8 = 62
 
 
 def leave_dialog(p, on_leave_cleanup=""):

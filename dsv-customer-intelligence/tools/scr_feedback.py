@@ -223,7 +223,7 @@ def filter_bar():
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
             btn(f"{P}BtnNulstil", '"Nulstil"', NULSTIL, "secondary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", gap=8, pad=(20, 0, 0, 0), Height="56", Width="200", FillPortions="0", LayoutMinWidth="200"),
+        ], "Horizontal", gap=8, Height="36", AlignInContainer="AlignInContainer.End", Width="200", FillPortions="0", LayoutMinWidth="200"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
         FillPortions="0", Height=f"28 + {wrap_height(5, 150, 56).replace('Self.Width', '(Self.Width - 32)')}")
 
@@ -245,7 +245,7 @@ def kpis():
                  "warn"),
         kpi_card(f"{P}K6", "message", "Svar med tekst", INT("locKText"),
                  '"Svar hvor parseren har udskilt en kommentar"', "info"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(6, 190, 96))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(6, 150, 96))
 
 
 def dist_card():

@@ -283,10 +283,10 @@ def kpis():
             c,
             ghost_overlay(c.name + "Hit", f'UpdateContext({{locFStatus: "{st}"}}); Reset({P}DdStatus)',
                           f'"Vis kun: {st}"', 16),
-        ], FillPortions="1", LayoutMinWidth="180", Height="96"))
+        ], FillPortions="1", LayoutMinWidth="150", Height="96"))
     cards = wrapped
     return box(f"{P}Kpis", cards, "Horizontal", gap=12, wrap=True, FillPortions="0",
-               Height=wrap_height(7, 180, 96))
+               Height=wrap_height(7, 150, 96))
 
 
 def filter_bar():
@@ -309,7 +309,7 @@ def filter_bar():
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", pad=(20, 0, 0, 0), Height="56", Width="120", FillPortions="0", LayoutMinWidth="120"),
+        ], "Horizontal", Height="36", AlignInContainer="AlignInContainer.End", Width="120", FillPortions="0", LayoutMinWidth="120"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
         FillPortions="0", Height=f"28 + {wrap_height(5, 160, 56).replace('Self.Width', '(Self.Width - 32)')}")
 

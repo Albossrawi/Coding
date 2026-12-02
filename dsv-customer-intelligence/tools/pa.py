@@ -106,7 +106,25 @@ def fix_fx(text):
         i = k
 
 
+PT_PER_PX = 0.75  # Power Apps font Size is in points; the design (and the HTML preview) is specified in px.
+
+
+def px_to_pt(value):
+    """Convert a design font size in px to Power Apps points. Handles plain numbers and the header's
+    responsive If(App.Width < n, a, b) form."""
+    v = str(value).strip()
+    conv = lambda m: f"{round(float(m) * PT_PER_PX, 1):g}"
+    if re.fullmatch(r"\d+(\.\d+)?", v):
+        return conv(v)
+    m = re.fullmatch(r"If\(App\.Width < (\d+), (\d+(?:\.\d+)?), (\d+(?:\.\d+)?)\)", v)
+    if m:
+        return f"If(App.Width < {m.group(1)}, {conv(m.group(2))}, {conv(m.group(3))})"
+    return v
+
+
 def _emit_value(key, value, ind):
+    if key == "Size":
+        value = px_to_pt(value)
     s = "=" + fix_fx(str(value).strip("\n"))
     pad = " " * ind
     if "\n" not in s and _SAFE_PLAIN.match(s) and ": " not in s and not s.endswith(":"):
@@ -327,6 +345,8 @@ def ghost_overlay(name, onselect, tooltip='""', radius=10, **kw):
         "FocusedBorderColor": "varT.accent",
         "FocusedBorderThickness": "1",
         "BorderThickness": "0",
+        "DisabledFill": "RGBA(0,0,0,0)",
+        "DisabledBorderColor": "RGBA(0,0,0,0)",
         "RadiusTopLeft": str(radius),
         "RadiusTopRight": str(radius),
         "RadiusBottomLeft": str(radius),
