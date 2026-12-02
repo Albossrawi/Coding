@@ -114,11 +114,11 @@ If(
                     colFbStRaw,
                     {
                         d: StatisticsDate,
-                        dep: Coalesce(Depot, "Ukendt"),
+                        dep: Coalesce(Depot.Value, "Ukendt"),
                         cc: Lower(Trim(CourierCompany)),
                         ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
                         rt: Coalesce(Trim(RouteNumber), ""),
-                        typ: Coalesce(DeliveryType, "Unknown"),
+                        typ: Coalesce(DeliveryType.Value, "Unknown"),
                         tot: Coalesce(TotalStops, 0),
                         comp: Coalesce(CompletedStops, 0),
                         pend: Coalesce(PendingStops, 0),

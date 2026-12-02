@@ -7,9 +7,10 @@ small number of **loader formulas** (see `PROJECT_ARCHITECTURE.md` → *Data acc
 SharePoint records into plain app collections. This keeps the UI independent of the storage technology and
 makes a later move to Dataverse or SQL a change to the loaders only.
 
-> **Verify before go-live.** The column names below are the names the formulas use (Power Apps uses
-> **display names**). Where the existing list differs, change the loader in `tools/fx.py` (or the screen
-> module) and run `python3 tools/build.py`. Known internal-name differences are listed per list.
+> **Verified 02/12/2026** against the real lists, using the metadata in a skeleton `.msapp` exported from
+> Studio: all 75 columns the formulas use exist with the expected types (`python3 tools/check_schema.py
+> <app.msapp>`). Re-run the check after any list change. Choice *values* are not stored in the `.msapp` and
+> must still be checked by hand (see the choice columns below).
 
 Legend: **Idx** = must be indexed · **Uniq** = enforce unique values · **App** = read (R) / written (W) by the app
 
@@ -68,7 +69,7 @@ The only column the app writes is `ReviewedRating`.
 | SenderPhone | Single line text | ✓ | | R | Store the **normalised** form (`+45XXXXXXXX`). |
 | SurveyRating | Number (decimal) | | | R | Parser's automatically detected rating (may be blank). |
 | SurveyComment | Multiline text (plain) | | | R | **Full original SMS text** (assumption – see below). Never edited. |
-| ReceivedDate | Date and time | ✓ | | R | Original receipt time; partition key of SMS-kontrol. |
+| ReceivedDate | Date and time | ✓ | | R | Original receipt time; partition key of SMS-kontrol. **The live list currently has this as Date only** – change it to Date and time (existing values become 00:00), otherwise the receipt time is lost. The app works with either. |
 | ProcessingStatus | Choice | ✓ | | R | Exact values: `Pending`, `Processed`, `Unmatched`, `Duplicate`, `- Needs review` (leading hyphen!), `Awaiting D scan`. |
 | MasterDeliveryID | Number | ✓ | | R | Link to the accepted/candidate Master Deliveries row. |
 | EmailMessageID | Single line text | ✓ | ✓ | – | Idempotency key for incoming e-mails. |
@@ -92,10 +93,10 @@ Grain: **StatisticsDate × Depot × CourierCompany × RouteNumber × DeliveryTyp
 | Title | Single line text | | | Free / same as key |
 | StatisticsKey | Single line text | ✓ | ✓ | `yyyy-MM-dd|Depot|courier|route|type` |
 | StatisticsDate | Date only | ✓ | | Partition key (weekly partitions in the app) |
-| Depot | **Single line text** | | | *Assumption.* If it is a Choice column, change `Coalesce(Depot, "Ukendt")` to `Coalesce(Depot.Value, "Ukendt")` in `tools/fx.py → load_stats`. |
+| Depot | Choice | | | Confirmed Choice (read as `Depot.Value`). |
 | CourierCompany | Single line text | | | Courier code |
 | RouteNumber | Single line text | | | |
-| DeliveryType | **Single line text** | | | Same assumption as Depot. Blank → `Unknown`. |
+| DeliveryType | Choice | | | Confirmed Choice (`DeliveryType.Value`). Blank → `Unknown`. |
 | TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops | Number | | | |
 | SurveyResponses | Number | | | Accepted responses (with or without numeric rating) |
 | RatedResponses | Number | | | Accepted **numeric** ratings |

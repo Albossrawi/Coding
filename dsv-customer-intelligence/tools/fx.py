@@ -106,11 +106,11 @@ ClearCollect(
         {raw},
         {{
             d: StatisticsDate,
-            dep: Coalesce(Depot, "Ukendt"),
+            dep: Coalesce(Depot.Value, "Ukendt"),
             cc: Lower(Trim(CourierCompany)),
             ccName: {CCNAME('CourierCompany')},
             rt: Coalesce(Trim(RouteNumber), ""),
-            typ: Coalesce(DeliveryType, "Unknown"),
+            typ: Coalesce(DeliveryType.Value, "Unknown"),
             tot: Coalesce(TotalStops, 0),
             comp: Coalesce(CompletedStops, 0),
             pend: Coalesce(PendingStops, 0),

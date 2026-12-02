@@ -9,12 +9,12 @@
   `tools/pa.py` and rebuild – Studio then uses its current version.
 * No `.msapp` file is produced (no supported packaging tool available here). The app is assembled by pasting.
 
-## Data model assumptions (verify, adjust in `tools/`, rebuild)
-* Delivery Statistics `Depot`/`DeliveryType` are text columns.
-* Survey Responses `SurveyComment` contains the full original SMS text.
-* Courier Companies `Depot` is a multi-select choice; `CourierCompany` in the data contains courier **codes**.
-* Master Deliveries has `LoopNumber`; `RouteNumber` is the renamed Title column.
-* `ReportUrl` is a text column.
+## Data model (checked against the live list schemas on 02/12/2026 with `tools/check_schema.py`)
+* Confirmed: all columns and types, including Delivery Statistics `Depot`/`DeliveryType` as Choice,
+  Courier Companies `Depot` as multi-choice, `LoopNumber`, `RouteNumber` = Title, `StopKey` = StopKey1, text `ReportUrl`.
+* Open: Survey Responses `ReceivedDate` is Date only in the live list (receipt time not stored) – change to Date and time.
+* Not checkable from the schema: choice *values* (e.g. `- Needs review` with the leading hyphen), whether
+  `SurveyComment` on Survey Responses holds the full original SMS, and whether `CourierCompany` holds courier codes.
 
 ## Functional limitations
 * **Vehicle identity:** bonus is evaluated per route group (depot × courier × route), labelled preliminary.
