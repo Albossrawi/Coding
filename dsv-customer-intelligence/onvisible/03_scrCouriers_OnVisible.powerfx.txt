@@ -150,7 +150,7 @@ ClearCollect(
     colVgnDDaily,
     SortByColumns(
         DropColumns(AddColumns(GroupBy(colVgnD, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp)), g),
-        d
+        "d"
     )
 );
 ClearCollect(
@@ -160,7 +160,7 @@ ClearCollect(
             AddColumns(GroupBy(colVgnD, dep, rt, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
             g
         ),
-        tt,
+        "tt",
         SortOrder.Descending
     )
 );
@@ -235,13 +235,13 @@ If(
                         ship: ShipmentID,
                         d: DeliveryDate,
                         dep: Depot.Value,
-                        rt: RouteNumber,
+                        rt: Title,
                         rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
                         comment: Coalesce(Trim(SurveyComment), ""),
                         respAt: SurveyResponseDate
                     }
                 ),
-                respAt,
+                "respAt",
                 SortOrder.Descending
             )
         );

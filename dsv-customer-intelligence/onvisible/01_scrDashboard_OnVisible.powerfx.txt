@@ -141,7 +141,7 @@ ClearCollect(
             AddColumns(GroupBy(colDshF, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), rp, Sum(g, resp), cp, Sum(g, comp)),
             g
         ),
-        d
+        "d"
     )
 );
 ClearCollect(
@@ -151,7 +151,7 @@ ClearCollect(
             AddColumns(GroupBy(colDshF, dep, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
             g
         ),
-        dep
+        "dep"
     )
 );
 ClearCollect(

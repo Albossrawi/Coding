@@ -51,8 +51,63 @@ def sub(text, p):
 _SAFE_PLAIN = re.compile(r"^=[A-Za-z0-9_.()+\-*/<>!&|, ]*$")
 
 
+def _split_top(args):
+    parts, depth, cur, i, q = [], 0, "", 0, False
+    while i < len(args):
+        ch = args[i]
+        if ch == '"':
+            q = not q
+        elif not q and ch in "({[":
+            depth += 1
+        elif not q and ch in ")}]":
+            depth -= 1
+        if ch == "," and depth == 0 and not q:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+        i += 1
+    parts.append(cur)
+    return parts
+
+
+def fix_fx(text):
+    """Studio-confirmed fix-ups applied to every emitted formula.
+
+    SortByColumns only accepts column names as text ("col"), even where AddColumns/GroupBy/ShowColumns
+    accept bare identifiers (Studio error PA ErrInvalidName, 02/12/2026). Bare column-name arguments are
+    therefore quoted; SortOrder.* arguments are left alone."""
+    out, i = [], 0
+    key = "SortByColumns("
+    while True:
+        j = text.find(key, i)
+        if j < 0:
+            out.append(text[i:])
+            return "".join(out)
+        out.append(text[i:j + len(key)])
+        k, depth, q = j + len(key), 1, False
+        while depth:
+            ch = text[k]
+            if ch == '"':
+                q = not q
+            elif not q and ch in "({[":
+                depth += 1
+            elif not q and ch in ")}]":
+                depth -= 1
+            k += 1
+        args = _split_top(text[j + len(key):k - 1])
+        fixed = [fix_fx(args[0])]
+        for a in args[1:]:
+            m = re.fullmatch(r"(\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*)", a)
+            if m and not m.group(2).startswith("SortOrder"):
+                a = f'{m.group(1)}"{m.group(2)}"{m.group(3)}'
+            fixed.append(a)
+        out.append(",".join(fixed) + ")")
+        i = k
+
+
 def _emit_value(key, value, ind):
-    s = "=" + str(value).strip("\n")
+    s = "=" + fix_fx(str(value).strip("\n"))
     pad = " " * ind
     if "\n" not in s and _SAFE_PLAIN.match(s) and ": " not in s and not s.endswith(":"):
         return [f"{pad}{key}: {s}"]

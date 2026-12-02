@@ -2371,7 +2371,7 @@ Screens:
                                         Properties:
                                           Image: |-
                                             =With(
-                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colFbDaily, rn > 0), d)},
+                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colFbDaily, rn > 0), "d")},
                                                 With(
                                                     {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, pl: 34, pr: 16, pt: 14, pb: 28},
                                                     With(
@@ -3437,7 +3437,8 @@ Screens:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
                                         Properties:
-                                          Items: =SortByColumns(Filter(colFbCc, rn > 0), rn, SortOrder.Descending)
+                                          Items: |-
+                                            =SortByColumns(Filter(colFbCc, rn > 0), "rn", SortOrder.Descending)
                                           TemplateSize: =54
                                           TemplatePadding: =0
                                           TemplateFill: =RGBA(0,0,0,0)
@@ -3716,7 +3717,7 @@ Screens:
                                         Variant: Vertical
                                         Properties:
                                           Items: |-
-                                            =SortByColumns(AddColumns(Filter(colFbCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), av, SortOrder.Ascending)
+                                            =SortByColumns(AddColumns(Filter(colFbCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), "av", SortOrder.Ascending)
                                           TemplateSize: =44
                                           TemplatePadding: =0
                                           TemplateFill: =RGBA(0,0,0,0)
@@ -3799,7 +3800,7 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           Visible: |-
-                                            =locLoaded && CountRows(SortByColumns(AddColumns(Filter(colFbCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), av, SortOrder.Ascending)) = 0
+                                            =locLoaded && CountRows(SortByColumns(AddColumns(Filter(colFbCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), "av", SortOrder.Ascending)) = 0
                                           Height: =120
                                           FillPortions: =0
                                         Children:
@@ -3969,7 +3970,7 @@ Screens:
                                   Properties:
                                     Image: |-
                                       =With(
-                                          {w: Self.Width, h: Self.Height, pts: SortByColumns(colFbDaily, d)},
+                                          {w: Self.Width, h: Self.Height, pts: SortByColumns(colFbDaily, "d")},
                                           With(
                                               {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, vmax: Max(1, Max(pts, rp)), pl: 34, pr: 16, pt: 14, pb: 28},
                                               With(
@@ -4544,7 +4545,7 @@ Screens:
                                               (IsBlank(fbTxtSearch.Text) ||
                                                   fbTxtSearch.Text in ship || fbTxtSearch.Text in sender || fbTxtSearch.Text in comment)
                                           ),
-                                          respAt,
+                                          "respAt",
                                           SortOrder.Descending
                                       )
                                     TemplateSize: |-
@@ -6729,14 +6730,14 @@ Screens:
                   colFbDaily,
                   SortByColumns(
                       DropColumns(AddColumns(GroupBy(colFbF, d, g), rn, CountRows(Filter(g, hasRating)), rs, Sum(Filter(g, hasRating), rating), rp, CountRows(g)), g),
-                      d
+                      "d"
                   )
               );
               ClearCollect(
                   colFbWeekly,
                   SortByColumns(
                       DropColumns(AddColumns(GroupBy(colFbRated, wk, g), rn, CountRows(g), rs, Sum(g, rating)), g),
-                      wk,
+                      "wk",
                       SortOrder.Descending
                   )
               );
@@ -6754,7 +6755,7 @@ Screens:
                               cp: Sum(Filter(colFbStF, dep = grp.dep), comp)
                           }
                       ),
-                      dep
+                      "dep"
                   )
               );
               ClearCollect(
@@ -6841,7 +6842,8 @@ Screens:
                                       dep: Coalesce(Depot.Value, "Ukendt"),
                                       cc: Lower(Trim(CourierCompany)),
                                       ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
-                                      rt: Coalesce(Trim(RouteNumber), ""),
+                                      // Master Deliveries.RouteNumber is the renamed Title column: in a collection the field is Title
+                                      rt: Coalesce(Trim(Title), ""),
                                       typ: Coalesce(DeliveryType.Value, "Unknown"),
                                       sender: Coalesce(Sender, ""),
                                       rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),

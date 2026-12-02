@@ -2474,7 +2474,7 @@ Screens:
                                         Properties:
                                           Image: |-
                                             =With(
-                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colDshDaily, rn > 0), d)},
+                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colDshDaily, rn > 0), "d")},
                                                 With(
                                                     {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, pl: 34, pr: 16, pt: 14, pb: 28},
                                                     With(
@@ -3241,7 +3241,8 @@ Screens:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
                                         Properties:
-                                          Items: =FirstN(SortByColumns(AddColumns(Filter(colDshCc, rn > 0), av, rs / rn), av, SortOrder.Descending, rn, SortOrder.Descending), 8)
+                                          Items: |-
+                                            =FirstN(SortByColumns(AddColumns(Filter(colDshCc, rn > 0), av, rs / rn), "av", SortOrder.Descending, "rn", SortOrder.Descending), 8)
                                           TemplateSize: =54
                                           TemplatePadding: =0
                                           TemplateFill: =RGBA(0,0,0,0)
@@ -3544,7 +3545,7 @@ Screens:
                                         Properties:
                                           Image: |-
                                             =With(
-                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(colDshDaily, d)},
+                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(colDshDaily, "d")},
                                                 With(
                                                     {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, vmax: Max(1, Max(pts, rp)), pl: 34, pr: 16, pt: 14, pb: 28},
                                                     With(
@@ -3757,7 +3758,7 @@ Screens:
                                         Variant: Vertical
                                         Properties:
                                           Items: |-
-                                            =SortByColumns(AddColumns(Filter(colDshCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), av, SortOrder.Ascending)
+                                            =SortByColumns(AddColumns(Filter(colDshCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), "av", SortOrder.Ascending)
                                           TemplateSize: =44
                                           TemplatePadding: =0
                                           TemplateFill: =RGBA(0,0,0,0)
@@ -3840,7 +3841,7 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           Visible: |-
-                                            =locLoaded && CountRows(SortByColumns(AddColumns(Filter(colDshCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), av, SortOrder.Ascending)) = 0
+                                            =locLoaded && CountRows(SortByColumns(AddColumns(Filter(colDshCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), "av", SortOrder.Ascending)) = 0
                                           Height: =120
                                           FillPortions: =0
                                         Children:
@@ -3975,7 +3976,7 @@ Screens:
                           AddColumns(GroupBy(colDshF, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), rp, Sum(g, resp), cp, Sum(g, comp)),
                           g
                       ),
-                      d
+                      "d"
                   )
               );
               ClearCollect(
@@ -3985,7 +3986,7 @@ Screens:
                           AddColumns(GroupBy(colDshF, dep, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
                           g
                       ),
-                      dep
+                      "dep"
                   )
               );
               ClearCollect(

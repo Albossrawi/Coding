@@ -16,6 +16,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from shell import render  # noqa: E402
+from pa import fix_fx  # noqa: E402
 
 SCREENS = [
     ("01", "scrDashboard", "scr_dashboard"),
@@ -54,17 +55,17 @@ def main(only=None):
             f.write(f"// Already included in screens/{num}_{scr}_Paste.yaml. Kept here for review and\n")
             f.write(f"// for re-pasting into an existing screen.\n")
             f.write(f"// =============================================================================\n")
-            f.write(onvisible.replace("%P%", p) + "\n\n")
+            f.write(fix_fx(onvisible.replace("%P%", p)) + "\n\n")
             f.write(f"// =============================================================================\n")
             f.write(f"// {p}BtnLoad.OnSelect — the screen's data loader (hidden button).\n")
             f.write(f"// Called from OnVisible, the header refresh icon and {p}Timer.OnTimerEnd.\n")
             f.write(f"// =============================================================================\n")
-            f.write(load.replace("%P%", p) + "\n")
+            f.write(fix_fx(load.replace("%P%", p)) + "\n")
             for key, formula in (extra or {}).items():
                 f.write(f"\n// =============================================================================\n")
                 f.write(f"// {p}{key}.OnSelect\n")
                 f.write(f"// =============================================================================\n")
-                f.write(formula.replace("%P%", p) + "\n")
+                f.write(fix_fx(formula.replace("%P%", p)) + "\n")
         print(f"built {scr}: {yaml_text.count(chr(10))} lines")
 
 

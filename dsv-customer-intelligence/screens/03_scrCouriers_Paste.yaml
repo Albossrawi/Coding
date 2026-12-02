@@ -1668,11 +1668,11 @@ Screens:
                                           {wl: AddColumns(colVgnList, av, If(rn = 0, -1, rs / rn))},
                                           Switch(
                                               locSort,
-                                              "Flest stop", SortByColumns(wl, tt, SortOrder.Descending),
-                                              "Højeste gennemsnit", SortByColumns(wl, av, SortOrder.Descending),
-                                              "Laveste gennemsnit", SortByColumns(Filter(wl, rn > 0), av, SortOrder.Ascending),
-                                              "Flest vurderinger", SortByColumns(wl, rn, SortOrder.Descending),
-                                              SortByColumns(wl, ccName)
+                                              "Flest stop", SortByColumns(wl, "tt", SortOrder.Descending),
+                                              "Højeste gennemsnit", SortByColumns(wl, "av", SortOrder.Descending),
+                                              "Laveste gennemsnit", SortByColumns(Filter(wl, rn > 0), "av", SortOrder.Ascending),
+                                              "Flest vurderinger", SortByColumns(wl, "rn", SortOrder.Descending),
+                                              SortByColumns(wl, "ccName")
                                           )
                                       )
                                     TemplateSize: |-
@@ -3692,7 +3692,7 @@ Screens:
                                         Properties:
                                           Image: |-
                                             =With(
-                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colVgnDDaily, rn > 0), d)},
+                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colVgnDDaily, rn > 0), "d")},
                                                 With(
                                                     {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, pl: 34, pr: 16, pt: 14, pb: 28},
                                                     With(
@@ -4200,7 +4200,8 @@ Screens:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
                                         Properties:
-                                          Items: =SortByColumns(Filter(colVgnDRoutes, !IsBlank(rt)), rn, SortOrder.Descending)
+                                          Items: |-
+                                            =SortByColumns(Filter(colVgnDRoutes, !IsBlank(rt)), "rn", SortOrder.Descending)
                                           TemplateSize: =44
                                           TemplatePadding: =0
                                           TemplateFill: =RGBA(0,0,0,0)
@@ -4475,13 +4476,13 @@ Screens:
                                                                           ship: ShipmentID,
                                                                           d: DeliveryDate,
                                                                           dep: Depot.Value,
-                                                                          rt: RouteNumber,
+                                                                          rt: Title,
                                                                           rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
                                                                           comment: Coalesce(Trim(SurveyComment), ""),
                                                                           respAt: SurveyResponseDate
                                                                       }
                                                                   ),
-                                                                  respAt,
+                                                                  "respAt",
                                                                   SortOrder.Descending
                                                               )
                                                           );
@@ -4847,7 +4848,7 @@ Screens:
                   colVgnDDaily,
                   SortByColumns(
                       DropColumns(AddColumns(GroupBy(colVgnD, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp)), g),
-                      d
+                      "d"
                   )
               );
               ClearCollect(
@@ -4857,7 +4858,7 @@ Screens:
                           AddColumns(GroupBy(colVgnD, dep, rt, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
                           g
                       ),
-                      tt,
+                      "tt",
                       SortOrder.Descending
                   )
               );

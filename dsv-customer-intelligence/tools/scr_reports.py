@@ -111,7 +111,8 @@ If(
                     locSendersIncomplete: CountRows(Filter(AddColumns(GroupBy(colRptSendRaw, pIdx, pRows), pN, CountRows(pRows)), pN >= RowLimit)) > 0
                 }
             );
-            Clear(colRptSendRaw),
+            Clear(colRptSendRaw);
+            true,
             Notify("Kundelisten kunne ikke hentes: " & FirstError.Message, NotificationType.Error)
         )
     );

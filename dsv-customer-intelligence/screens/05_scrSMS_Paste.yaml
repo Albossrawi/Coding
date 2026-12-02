@@ -2931,7 +2931,7 @@ Screens:
                                                   Substitute(smsTxtSearch.Text, " ", "") in Substitute(phone, " ", "") ||
                                                   smsTxtSearch.Text in msg)
                                           ),
-                                          recvAt,
+                                          "recvAt",
                                           SortOrder.Descending
                                       )
                                     TemplateSize: |-
@@ -4285,7 +4285,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =ThisItem.Depot.Value & " · " & With({wCc: Lower(Trim(ThisItem.CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))) & " · rute " & ThisItem.RouteNumber
+                                                  =ThisItem.Depot.Value & " · " & With({wCc: Lower(Trim(ThisItem.CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))) & " · rute " & ThisItem.Title
                                                 Color: =varT.text2
                                                 Size: =11
                                                 Font: |-

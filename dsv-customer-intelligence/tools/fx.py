@@ -175,7 +175,8 @@ ClearCollect(
             dep: Coalesce(Depot.Value, "Ukendt"),
             cc: Lower(Trim(CourierCompany)),
             ccName: {CCNAME('CourierCompany')},
-            rt: Coalesce(Trim(RouteNumber), ""),
+            // Master Deliveries.RouteNumber is the renamed Title column: in a collection the field is Title
+            rt: Coalesce(Trim(Title), ""),
             typ: Coalesce(DeliveryType.Value, "Unknown"),
             sender: Coalesce(Sender, ""),
             rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),

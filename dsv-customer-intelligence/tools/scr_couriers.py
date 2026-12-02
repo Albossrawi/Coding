@@ -190,7 +190,7 @@ If(
                         ship: ShipmentID,
                         d: DeliveryDate,
                         dep: Depot.Value,
-                        rt: RouteNumber,
+                        rt: Title,
                         rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
                         comment: Coalesce(Trim(SurveyComment), ""),
                         respAt: SurveyResponseDate

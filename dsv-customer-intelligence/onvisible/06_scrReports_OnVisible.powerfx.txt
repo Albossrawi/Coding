@@ -50,7 +50,7 @@ If(
             ForAll(
                 SortByColumns(
                     Filter('DSV Report Requests', Created >= DateAdd(Today(), -90, TimeUnit.Days)),
-                    Created,
+                    "Created",
                     SortOrder.Descending
                 ),
                 {
@@ -114,7 +114,8 @@ If(
                     locSendersIncomplete: CountRows(Filter(AddColumns(GroupBy(colRptSendRaw, pIdx, pRows), pN, CountRows(pRows)), pN >= RowLimit)) > 0
                 }
             );
-            Clear(colRptSendRaw),
+            Clear(colRptSendRaw);
+            true,
             Notify("Kundelisten kunne ikke hentes: " & FirstError.Message, NotificationType.Error)
         )
     );
@@ -252,7 +253,7 @@ If(
                 colRptPDep,
                 SortByColumns(
                     DropColumns(AddColumns(GroupBy(colRptP, dep, g), tt, Sum(g, tot), cp, Sum(g, comp), rn, Sum(g, rated), rs, Sum(g, rsum)), g),
-                    tt,
+                    "tt",
                     SortOrder.Descending
                 )
             );

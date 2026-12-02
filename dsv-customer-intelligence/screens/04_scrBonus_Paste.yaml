@@ -2888,7 +2888,7 @@ Screens:
                                               (locFState = "Under gennemsnitskrav" && state = "Under gennemsnitskrav") ||
                                               (locFState = "Ukendt rute" && state = "Ukendt rute")
                                           ),
-                                          rn,
+                                          "rn",
                                           SortOrder.Descending
                                       )
                                     TemplateSize: |-
@@ -3421,7 +3421,8 @@ Screens:
                                           dep: Coalesce(Depot.Value, "Ukendt"),
                                           cc: Lower(Trim(CourierCompany)),
                                           ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
-                                          rt: Coalesce(Trim(RouteNumber), ""),
+                                          // Master Deliveries.RouteNumber is the renamed Title column: in a collection the field is Title
+                                          rt: Coalesce(Trim(Title), ""),
                                           typ: Coalesce(DeliveryType.Value, "Unknown"),
                                           sender: Coalesce(Sender, ""),
                                           rating: If(!IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5, SurveyRating, Blank()),
