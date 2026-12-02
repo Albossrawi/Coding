@@ -266,7 +266,8 @@ def tone(st, soft=False):
 def kind_tab(name, kind, label, icon_key):
     sel = f'locKind = "{kind}"'
     return mbox(name, [
-        icon(name + "Ico", icon_key, f"If({sel}, varT.hOnSel, varT.hText2)", 16, X="14", Y="12"),
+        icon(name + "Ico", icon_key, f"If({sel}, varT.hOnSel, varT.hText2)", 16, X="14",
+             Y="(Parent.Height - 16) / 2"),
         lbl(name + "Lbl", f'"{label}"', f"If({sel}, varT.onSel, varT.text2)", 13,
             f"If({sel}, FontWeight.Semibold, FontWeight.Normal)", X="38", Y="0", Width="Parent.Width - 44",
             Height="Parent.Height"),

@@ -1526,7 +1526,7 @@ Screens:
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
                                                                   X: =12
-                                                                  Y: =10
+                                                                  Y: =(Parent.Height - 16) / 2
                                                             - setSegTheme0Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:
@@ -1603,7 +1603,7 @@ Screens:
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
                                                                   X: =12
-                                                                  Y: =10
+                                                                  Y: =(Parent.Height - 16) / 2
                                                             - setSegTheme1Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:
@@ -1796,7 +1796,7 @@ Screens:
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
                                                                   X: =12
-                                                                  Y: =10
+                                                                  Y: =(Parent.Height - 16) / 2
                                                             - setSegSide0Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:
@@ -1872,7 +1872,7 @@ Screens:
                                                                   PaddingLeft: =0
                                                                   PaddingRight: =0
                                                                   X: =12
-                                                                  Y: =10
+                                                                  Y: =(Parent.Height - 16) / 2
                                                             - setSegSide1Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:

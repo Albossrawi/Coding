@@ -228,7 +228,8 @@ def seg(name, options):
     kids = []
     for i, (label, sel, onsel, ico) in enumerate(options):
         kids.append(mbox(f"{name}{i}", [
-            icon(f"{name}{i}Ico", ico, f"If({sel}, varT.hOnSel, varT.hText2)", 16, X="12", Y="10"),
+            icon(f"{name}{i}Ico", ico, f"If({sel}, varT.hOnSel, varT.hText2)", 16, X="12",
+                 Y="(Parent.Height - 16) / 2"),  # centred on the real height, not an assumed one
             lbl(f"{name}{i}Lbl", f'"{label}"', f"If({sel}, varT.onSel, varT.text2)", 12,
                 f"If({sel}, FontWeight.Semibold, FontWeight.Normal)", X="34", Y="0", Width="Parent.Width - 38",
                 Height="Parent.Height"),

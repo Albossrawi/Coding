@@ -1339,7 +1339,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 X: =14
-                                                Y: =12
+                                                Y: =(Parent.Height - 16) / 2
                                           - rptKindCustLbl:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1419,7 +1419,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 X: =14
-                                                Y: =12
+                                                Y: =(Parent.Height - 16) / 2
                                           - rptKindCcLbl:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1499,7 +1499,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 X: =14
-                                                Y: =12
+                                                Y: =(Parent.Height - 16) / 2
                                           - rptKindIntLbl:
                                               Control: Label@2.5.1
                                               Properties:
