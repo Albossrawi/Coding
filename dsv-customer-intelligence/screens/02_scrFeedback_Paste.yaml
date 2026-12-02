@@ -79,6 +79,8 @@ Screens:
                   Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
                 Children:
                   - fbBrand:
                       Control: GroupContainer@1.5.0
@@ -102,6 +104,8 @@ Screens:
                         BorderThickness: =0
                         Height: =52
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - fbLogo:
                             Control: GroupContainer@1.5.0
@@ -119,6 +123,8 @@ Screens:
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbLogoTxt:
                                   Control: Label@2.5.1
@@ -162,6 +168,9 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
+                              Height: =34
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbBrandT1:
                                   Control: Label@2.5.1
@@ -180,6 +189,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =18
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -197,12 +208,16 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                   - fbSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
                         Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - fbNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -216,6 +231,8 @@ Screens:
                         BorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - fbNavBg:
                             Control: GroupContainer@1.5.0
@@ -338,6 +355,8 @@ Screens:
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - fbSideTglIco:
                             Control: Image@2.2.3
@@ -421,6 +440,7 @@ Screens:
                   BorderThickness: =0
                   FillPortions: =1
                   LayoutMinWidth: =280
+                  LayoutMinHeight: =0
                 Children:
                   - fbHdr:
                       Control: GroupContainer@1.5.0
@@ -444,6 +464,8 @@ Screens:
                         BorderThickness: =1
                         Height: =64
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - fbHdrLogo:
                             Control: GroupContainer@1.5.0
@@ -463,6 +485,8 @@ Screens:
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -506,6 +530,8 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
+                              Height: =46
+                              LayoutMinHeight: =0
                             Children:
                               - fbHdrCrumb:
                                   Control: Label@2.5.1
@@ -526,6 +552,8 @@ Screens:
                                     Visible: |-
                                       =App.Width >= 600
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -543,6 +571,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -569,6 +599,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbHdrSpin:
                                   Control: Image@2.2.3
@@ -581,6 +613,8 @@ Screens:
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -592,6 +626,8 @@ Screens:
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -612,6 +648,8 @@ Screens:
                                     Wrap: =false
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -630,6 +668,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 600
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbHdrAutoIco:
                                   Control: Image@2.2.3
@@ -663,6 +703,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -721,6 +763,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbHdrThemeIco:
                                   Control: Image@2.2.3
@@ -773,6 +817,8 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 900
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - fbHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -795,6 +841,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - fbHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -811,6 +859,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -854,6 +904,8 @@ Screens:
                         BorderThickness: =0
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - fbFilters:
                             Control: GroupContainer@1.5.0
@@ -879,6 +931,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =28 + With({per: Max(1, Min(5, RoundDown(((Self.Width - 32) + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 56 + (RoundUp(5 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbFFrom:
                                   Control: GroupContainer@1.5.0
@@ -903,6 +957,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbFFromL:
                                         Control: Label@2.5.1
@@ -921,6 +976,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbDpFrom:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -944,6 +1001,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -967,6 +1026,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbFToL:
                                         Control: Label@2.5.1
@@ -985,6 +1045,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbDpTo:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1008,6 +1070,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbFDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1031,6 +1095,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbFDepL:
                                         Control: Label@2.5.1
@@ -1049,6 +1114,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbDdDep:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1074,6 +1141,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbFCc:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1097,6 +1166,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =170
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbFCcL:
                                         Control: Label@2.5.1
@@ -1115,6 +1185,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbDdCc:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1140,6 +1212,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1165,6 +1239,7 @@ Screens:
                                     Width: =200
                                     FillPortions: =0
                                     LayoutMinWidth: =200
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbBtnAnvend:
                                         Control: Classic/Button@2.2.0
@@ -1215,6 +1290,8 @@ Screens:
                                           PaddingRight: =12
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbBtnNulstil:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -1259,6 +1336,8 @@ Screens:
                                           PaddingRight: =12
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbLoading:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1282,6 +1361,8 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               Visible: =locBusy
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbLoadingSpin:
                                   Control: Image@2.2.3
@@ -1293,6 +1374,8 @@ Screens:
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1310,6 +1393,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1333,6 +1418,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!IsBlank(locError)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbErrIco:
                                   Control: Image@2.2.3
@@ -1348,6 +1435,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1366,6 +1455,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1400,6 +1491,8 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1423,6 +1516,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =locIncomplete
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbIncIco:
                                   Control: Image@2.2.3
@@ -1438,6 +1533,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1456,6 +1553,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1480,6 +1579,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =With({per: Max(1, Min(6, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(6 / per, 0) * 96 + (RoundUp(6 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbK1:
                                   Control: GroupContainer@1.5.0
@@ -1504,6 +1605,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbK1Top:
                                         Control: GroupContainer@1.5.0
@@ -1527,6 +1629,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbK1Tile:
                                               Control: GroupContainer@1.5.0
@@ -1544,6 +1648,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - fbK1TileIco:
                                                     Control: Image@2.2.3
@@ -1579,6 +1685,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1597,6 +1705,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1615,6 +1725,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1638,6 +1750,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbK2Top:
                                         Control: GroupContainer@1.5.0
@@ -1661,6 +1774,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbK2Tile:
                                               Control: GroupContainer@1.5.0
@@ -1678,6 +1793,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - fbK2TileIco:
                                                     Control: Image@2.2.3
@@ -1713,6 +1830,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1731,6 +1850,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1749,6 +1870,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1772,6 +1895,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbK3Top:
                                         Control: GroupContainer@1.5.0
@@ -1795,6 +1919,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbK3Tile:
                                               Control: GroupContainer@1.5.0
@@ -1812,6 +1938,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - fbK3TileIco:
                                                     Control: Image@2.2.3
@@ -1847,6 +1975,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1865,6 +1995,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1883,6 +2015,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1906,6 +2040,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbK4Top:
                                         Control: GroupContainer@1.5.0
@@ -1929,6 +2064,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbK4Tile:
                                               Control: GroupContainer@1.5.0
@@ -1946,6 +2083,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - fbK4TileIco:
                                                     Control: Image@2.2.3
@@ -1981,6 +2120,8 @@ Screens:
                                                 Tooltip: |-
                                                   ="Accepterede svar / bekræftede gennemførte stop fra Delivery Statistics"
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1999,6 +2140,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2017,6 +2160,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2040,6 +2185,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbK5Top:
                                         Control: GroupContainer@1.5.0
@@ -2063,6 +2209,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbK5Tile:
                                               Control: GroupContainer@1.5.0
@@ -2080,6 +2228,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - fbK5TileIco:
                                                     Control: Image@2.2.3
@@ -2115,6 +2265,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2133,6 +2285,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2151,6 +2305,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbK6:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2174,6 +2330,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbK6Top:
                                         Control: GroupContainer@1.5.0
@@ -2197,6 +2354,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbK6Tile:
                                               Control: GroupContainer@1.5.0
@@ -2214,6 +2373,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - fbK6TileIco:
                                                     Control: Image@2.2.3
@@ -2249,6 +2410,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbK6Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2267,6 +2430,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbK6Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2285,6 +2450,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2308,6 +2475,8 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: =If(Self.Width < 420 + 320 + 16, 300 + 300 + 16, Max(300, 300))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbTrend:
                                   Control: GroupContainer@1.5.0
@@ -2332,6 +2501,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =2
                                     LayoutMinWidth: =420
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbTrendHdr:
                                         Control: GroupContainer@1.5.0
@@ -2355,6 +2525,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbTrendHIco:
                                               Control: Image@2.2.3
@@ -2370,6 +2542,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbTrendHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2387,6 +2561,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbTrendHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2404,6 +2580,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbTrendImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -2457,6 +2635,8 @@ Screens:
                                           ImagePosition: =ImagePosition.Fit
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colFbDaily, rn > 0)) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbTrendEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2481,6 +2661,8 @@ Screens:
                                             =locLoaded && CountRows(Filter(colFbDaily, rn > 0)) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbTrendEmptyIco:
                                               Control: Image@2.2.3
@@ -2496,6 +2678,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbTrendEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2514,6 +2698,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbTrendEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2533,6 +2719,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - fbDist:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2556,6 +2744,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbDistHdr:
                                         Control: GroupContainer@1.5.0
@@ -2579,6 +2768,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbDistHIco:
                                               Control: Image@2.2.3
@@ -2594,6 +2785,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2611,6 +2804,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -2625,6 +2820,8 @@ Screens:
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           Visible: =Sum(colFbDist, n) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbDistK:
                                               Control: Label@2.5.1
@@ -2726,6 +2923,8 @@ Screens:
                                             =locLoaded && Sum(colFbDist, n) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbDistEmptyIco:
                                               Control: Image@2.2.3
@@ -2741,6 +2940,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2759,6 +2960,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2778,6 +2981,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbDistNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2796,6 +3001,8 @@ Screens:
                                           Height: =28
                                           FillPortions: =0
                                           Wrap: =true
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbRow2:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2819,6 +3026,8 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: =If(Self.Width < 320 + 320 + 16, 300 + 300 + 16, Max(300, 300))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbWk:
                                   Control: GroupContainer@1.5.0
@@ -2843,6 +3052,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbWkHdr:
                                         Control: GroupContainer@1.5.0
@@ -2866,6 +3076,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbWkHIco:
                                               Control: Image@2.2.3
@@ -2881,6 +3093,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbWkHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2898,6 +3112,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbWkHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2915,6 +3131,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbWkGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -2928,6 +3146,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbWkLbl:
                                               Control: Label@2.5.1
@@ -3028,6 +3248,8 @@ Screens:
                                             =locLoaded && CountRows(colFbWeekly) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbWkEmptyIco:
                                               Control: Image@2.2.3
@@ -3043,6 +3265,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbWkEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3061,6 +3285,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbWkEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3080,6 +3306,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - fbDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3103,6 +3331,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbDepHdr:
                                         Control: GroupContainer@1.5.0
@@ -3126,6 +3355,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbDepHIco:
                                               Control: Image@2.2.3
@@ -3141,6 +3372,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbDepHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3158,6 +3391,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbDepHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3175,6 +3410,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbDepGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3188,6 +3425,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbDepGalName:
                                               Control: Label@2.5.1
@@ -3308,6 +3547,8 @@ Screens:
                                             =locLoaded && CountRows(colFbDepot) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbDepEmptyIco:
                                               Control: Image@2.2.3
@@ -3323,6 +3564,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbDepEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3341,6 +3584,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbDepEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3360,6 +3605,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - fbRow3:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3383,6 +3630,8 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: =If(Self.Width < 320 + 300 + 16, 300 + 260 + 16, Max(300, 260))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbCc:
                                   Control: GroupContainer@1.5.0
@@ -3407,6 +3656,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbCcHdr:
                                         Control: GroupContainer@1.5.0
@@ -3430,6 +3680,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbCcHIco:
                                               Control: Image@2.2.3
@@ -3445,6 +3697,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbCcHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3462,6 +3716,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbCcHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3479,6 +3735,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbCcGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3493,6 +3751,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbCcGalName:
                                               Control: Label@2.5.1
@@ -3613,6 +3873,8 @@ Screens:
                                             =locLoaded && CountRows(Filter(colFbCc, rn > 0)) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbCcEmptyIco:
                                               Control: Image@2.2.3
@@ -3628,6 +3890,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbCcEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3646,6 +3910,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbCcEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3665,6 +3931,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - fbQ:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3688,6 +3956,7 @@ Screens:
                                     Height: =260
                                     FillPortions: =1
                                     LayoutMinWidth: =300
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbQHdr:
                                         Control: GroupContainer@1.5.0
@@ -3711,6 +3980,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbQHIco:
                                               Control: Image@2.2.3
@@ -3726,6 +3997,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbQHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3743,6 +4016,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbQRule:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3760,6 +4035,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbQGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3774,6 +4051,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbQGalIco:
                                               Control: Image@2.2.3
@@ -3851,6 +4130,8 @@ Screens:
                                             =locLoaded && CountRows(SortByColumns(AddColumns(Filter(colFbCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), "av", SortOrder.Ascending)) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbQEmptyIco:
                                               Control: Image@2.2.3
@@ -3866,6 +4147,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbQEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3884,6 +4167,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbQEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3903,6 +4188,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbQNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3920,6 +4207,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbVol:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3943,6 +4232,7 @@ Screens:
                               Height: =260
                               FillPortions: =2
                               LayoutMinWidth: =420
+                              LayoutMinHeight: =0
                             Children:
                               - fbVolHdr:
                                   Control: GroupContainer@1.5.0
@@ -3966,6 +4256,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =28
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbVolHIco:
                                         Control: Image@2.2.3
@@ -3981,6 +4273,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbVolHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3998,6 +4292,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =24
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbVolHSub:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4015,6 +4311,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbVolImg:
                                   Control: Image@2.2.3
                                   Properties:
@@ -4059,6 +4357,8 @@ Screens:
                                     ImagePosition: =ImagePosition.Fit
                                     FillPortions: =1
                                     Visible: =Sum(colFbDaily, rp) > 0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbVolEmpty:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4083,6 +4383,8 @@ Screens:
                                       =locLoaded && Sum(colFbDaily, rp) = 0
                                     Height: =120
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbVolEmptyIco:
                                         Control: Image@2.2.3
@@ -4098,6 +4400,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbVolEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4116,6 +4420,8 @@ Screens:
                                           Align: =Align.Center
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbVolEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4135,6 +4441,8 @@ Screens:
                                           Height: =32
                                           Wrap: =true
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbTblCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4157,6 +4465,8 @@ Screens:
                               BorderThickness: =1
                               Height: =620
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbTblCardHdr:
                                   Control: GroupContainer@1.5.0
@@ -4180,6 +4490,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =28
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbTblCardHIco:
                                         Control: Image@2.2.3
@@ -4195,6 +4507,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbTblCardHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4212,6 +4526,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =24
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbTblCardHSub:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4229,6 +4545,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbTblTools:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4252,6 +4570,8 @@ Screens:
                                     LayoutWrap: =true
                                     FillPortions: =0
                                     Height: =If(Self.Width < 420, 86, 38)
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbSearchBox:
                                         Control: GroupContainer@1.5.0
@@ -4276,6 +4596,7 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =220
                                           Height: =38
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbSearchIco:
                                               Control: Image@2.2.3
@@ -4291,6 +4612,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - fbTxtSearch:
                                               Control: Classic/TextInput@2.3.2
                                               Properties:
@@ -4317,6 +4640,8 @@ Screens:
                                                 PaddingLeft: =12
                                                 FillPortions: =1
                                                 DelayOutput: =true
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - fbRatingBox:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4341,6 +4666,7 @@ Screens:
                                           FillPortions: =0
                                           Height: =38
                                           LayoutMinWidth: =160
+                                          LayoutMinHeight: =0
                                         Children:
                                           - fbDdRating:
                                               Control: Classic/DropDown@2.3.1
@@ -4370,6 +4696,8 @@ Screens:
                                                 OnChange: |-
                                                   =UpdateContext({locFRating: fbDdRating.Selected.Value})
                                                 FillPortions: =1
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - fbTblScope:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4387,6 +4715,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbTblHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -4403,6 +4733,8 @@ Screens:
                                     FillPortions: =0
                                     Visible: |-
                                       =fbTbl.Width >= 760
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbTblH0:
                                         Control: Label@2.5.1
@@ -4610,6 +4942,8 @@ Screens:
                                     BorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbTblRowBg:
                                         Control: GroupContainer@1.5.0
@@ -4985,6 +5319,8 @@ Screens:
                                       =locLoaded && CountRows(fbTbl.AllItems) = 0
                                     Height: =120
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbTblEmptyIco:
                                         Control: Image@2.2.3
@@ -5000,6 +5336,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbTblEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5018,6 +5356,8 @@ Screens:
                                           Align: =Align.Center
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbTblEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5037,6 +5377,8 @@ Screens:
                                           Height: =32
                                           Wrap: =true
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
       - fbPnl:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
@@ -5112,6 +5454,8 @@ Screens:
                         BorderThickness: =0
                         Height: =72
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - fbPnlTile:
                             Control: GroupContainer@1.5.0
@@ -5129,6 +5473,8 @@ Screens:
                               Height: =36
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlTileIco:
                                   Control: Image@2.2.3
@@ -5165,6 +5511,9 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               FillPortions: =1
+                              Height: =38
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlTitle:
                                   Control: Label@2.5.1
@@ -5183,6 +5532,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbPnlSub:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5200,6 +5551,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbPnlClose:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -5216,6 +5569,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlCloseIco:
                                   Control: Image@2.2.3
@@ -5280,6 +5635,8 @@ Screens:
                         BorderThickness: =0
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - fbPnlLoading:
                             Control: GroupContainer@1.5.0
@@ -5304,6 +5661,8 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               Visible: =locDetailBusy
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlLoadingSpin:
                                   Control: Image@2.2.3
@@ -5315,6 +5674,8 @@ Screens:
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbPnlLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5332,6 +5693,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbPnlErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5355,6 +5718,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!IsBlank(locDetailError)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlErrIco:
                                   Control: Image@2.2.3
@@ -5370,6 +5735,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbPnlErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5387,6 +5754,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbPnlRating:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5409,6 +5778,8 @@ Screens:
                               BorderThickness: =0
                               Height: =64
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlRatingTile:
                                   Control: GroupContainer@1.5.0
@@ -5425,6 +5796,8 @@ Screens:
                                     Width: =72
                                     Height: =64
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlRatingVal:
                                         Control: Label@2.5.1
@@ -5467,6 +5840,9 @@ Screens:
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
                                     FillPortions: =1
+                                    Height: =40
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlRatingT1:
                                         Control: Label@2.5.1
@@ -5485,6 +5861,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlRatingT2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5502,6 +5880,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =18
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbPnlComment:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5524,6 +5904,8 @@ Screens:
                               BorderThickness: =1
                               FillPortions: =0
                               Height: =Max(96, 40 + 18 * RoundUp(Len(locSel.comment) / 48, 0))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlCommentH:
                                   Control: Label@2.5.1
@@ -5542,6 +5924,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - fbPnlCommentT:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5559,6 +5943,8 @@ Screens:
                                     PaddingBottom: =0
                                     Wrap: =true
                                     FillPortions: =1
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - fbPnlShip:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5581,6 +5967,8 @@ Screens:
                               BorderThickness: =1
                               FillPortions: =0
                               Height: =184
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlShipH:
                                   Control: GroupContainer@1.5.0
@@ -5604,6 +5992,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =20
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlShipHI:
                                         Control: Image@2.2.3
@@ -5619,6 +6009,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlShipHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5636,6 +6028,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =20
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR1:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -5658,6 +6052,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR1K:
                                         Control: Label@2.5.1
@@ -5677,6 +6073,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR1V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5693,6 +6091,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -5715,6 +6115,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR2K:
                                         Control: Label@2.5.1
@@ -5734,6 +6136,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR2V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5751,6 +6155,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -5773,6 +6179,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR3K:
                                         Control: Label@2.5.1
@@ -5792,6 +6200,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR3V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5809,6 +6219,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -5831,6 +6243,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR4K:
                                         Control: Label@2.5.1
@@ -5850,6 +6264,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR4V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5867,6 +6283,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -5889,6 +6307,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR5K:
                                         Control: Label@2.5.1
@@ -5908,6 +6328,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR5V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5925,6 +6347,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbPnlDel:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5947,6 +6371,8 @@ Screens:
                               BorderThickness: =1
                               FillPortions: =0
                               Height: =212
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlDelH:
                                   Control: GroupContainer@1.5.0
@@ -5970,6 +6396,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =20
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlDelHI:
                                         Control: Image@2.2.3
@@ -5985,6 +6413,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlDelHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6002,6 +6432,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =20
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR6:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6024,6 +6456,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR6K:
                                         Control: Label@2.5.1
@@ -6043,6 +6477,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR6V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6060,6 +6496,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR7:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6082,6 +6520,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR7K:
                                         Control: Label@2.5.1
@@ -6101,6 +6541,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR7V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6117,6 +6559,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR8:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6139,6 +6583,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR8K:
                                         Control: Label@2.5.1
@@ -6158,6 +6604,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR8V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6174,6 +6622,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR9:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6196,6 +6646,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR9K:
                                         Control: Label@2.5.1
@@ -6215,6 +6667,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR9V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6232,6 +6686,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR10:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6254,6 +6710,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR10K:
                                         Control: Label@2.5.1
@@ -6273,6 +6731,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR10V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6290,6 +6750,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR11:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6312,6 +6774,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR11K:
                                         Control: Label@2.5.1
@@ -6331,6 +6795,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR11V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6348,6 +6814,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbPnlRcv:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -6370,6 +6838,8 @@ Screens:
                               BorderThickness: =1
                               FillPortions: =0
                               Height: =128
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlRcvH:
                                   Control: GroupContainer@1.5.0
@@ -6393,6 +6863,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =20
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlRcvHI:
                                         Control: Image@2.2.3
@@ -6408,6 +6880,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlRcvHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6425,6 +6899,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =20
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR12:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6447,6 +6923,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR12K:
                                         Control: Label@2.5.1
@@ -6466,6 +6944,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR12V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6483,6 +6963,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR13:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6505,6 +6987,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR13K:
                                         Control: Label@2.5.1
@@ -6524,6 +7008,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR13V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6541,6 +7027,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR14:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6563,6 +7051,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR14K:
                                         Control: Label@2.5.1
@@ -6582,6 +7072,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR14V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6599,6 +7091,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - fbPnlShowContact:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -6632,6 +7126,8 @@ Screens:
                               PaddingLeft: =12
                               PaddingRight: =12
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - fbPnlRem:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -6654,6 +7150,8 @@ Screens:
                               BorderThickness: =1
                               FillPortions: =0
                               Height: =90
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - fbPnlRemH:
                                   Control: GroupContainer@1.5.0
@@ -6677,6 +7175,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =20
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlRemHI:
                                         Control: Image@2.2.3
@@ -6692,6 +7192,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlRemHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6709,6 +7211,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =20
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - fbPnlR15:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6731,6 +7235,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =40
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - fbPnlR15K:
                                         Control: Label@2.5.1
@@ -6750,6 +7256,8 @@ Screens:
                                           Width: =150
                                           FillPortions: =0
                                           Height: =40
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - fbPnlR15V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6767,6 +7275,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =40
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
       - fbBtnApply:
           Control: Classic/Button@2.2.0
           Properties:

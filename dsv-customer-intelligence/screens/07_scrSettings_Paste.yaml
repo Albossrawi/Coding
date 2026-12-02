@@ -75,6 +75,8 @@ Screens:
                   Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
                 Children:
                   - setBrand:
                       Control: GroupContainer@1.5.0
@@ -98,6 +100,8 @@ Screens:
                         BorderThickness: =0
                         Height: =52
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - setLogo:
                             Control: GroupContainer@1.5.0
@@ -115,6 +119,8 @@ Screens:
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setLogoTxt:
                                   Control: Label@2.5.1
@@ -158,6 +164,9 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
+                              Height: =34
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setBrandT1:
                                   Control: Label@2.5.1
@@ -176,6 +185,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =18
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -193,12 +204,16 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                   - setSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
                         Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - setNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -212,6 +227,8 @@ Screens:
                         BorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - setNavBg:
                             Control: GroupContainer@1.5.0
@@ -334,6 +351,8 @@ Screens:
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - setSideTglIco:
                             Control: Image@2.2.3
@@ -417,6 +436,7 @@ Screens:
                   BorderThickness: =0
                   FillPortions: =1
                   LayoutMinWidth: =280
+                  LayoutMinHeight: =0
                 Children:
                   - setHdr:
                       Control: GroupContainer@1.5.0
@@ -440,6 +460,8 @@ Screens:
                         BorderThickness: =1
                         Height: =64
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - setHdrLogo:
                             Control: GroupContainer@1.5.0
@@ -459,6 +481,8 @@ Screens:
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -502,6 +526,8 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
+                              Height: =46
+                              LayoutMinHeight: =0
                             Children:
                               - setHdrCrumb:
                                   Control: Label@2.5.1
@@ -522,6 +548,8 @@ Screens:
                                     Visible: |-
                                       =App.Width >= 600
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -539,6 +567,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - setHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -565,6 +595,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setHdrSpin:
                                   Control: Image@2.2.3
@@ -577,6 +609,8 @@ Screens:
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -588,6 +622,8 @@ Screens:
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -608,6 +644,8 @@ Screens:
                                     Wrap: =false
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - setHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -626,6 +664,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 600
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setHdrAutoIco:
                                   Control: Image@2.2.3
@@ -659,6 +699,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -717,6 +759,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setHdrThemeIco:
                                   Control: Image@2.2.3
@@ -769,6 +813,8 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 900
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - setHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -791,6 +837,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - setHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -807,6 +855,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -850,6 +900,8 @@ Screens:
                         BorderThickness: =0
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - setLoading:
                             Control: GroupContainer@1.5.0
@@ -874,6 +926,8 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               Visible: =locBusy
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setLoadingSpin:
                                   Control: Image@2.2.3
@@ -885,6 +939,8 @@ Screens:
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -902,6 +958,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - setErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -925,6 +983,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!IsBlank(locError)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setErrIco:
                                   Control: Image@2.2.3
@@ -940,6 +1000,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -958,6 +1020,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - setNoPerm:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -981,6 +1045,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!varCanEditSettings
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setNoPermIco:
                                   Control: Image@2.2.3
@@ -996,6 +1062,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setNoPermTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1014,6 +1082,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - setDirty:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1038,6 +1108,8 @@ Screens:
                               FillPortions: =0
                               Visible: |-
                                 =((setTglRefresh.Value <> varCfg.RefreshEnabled || Trim(setTxtMinutes.Text) <> Text(varCfg.RefreshMinutes)) || (Trim(setTxtQMin.Text) <> Text(varCfg.QualityMinReplies) || Trim(setTxtQThr.Text) <> Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK")) || (Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setDirtyIco:
                                   Control: Image@2.2.3
@@ -1053,6 +1125,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setDirtyTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1070,6 +1144,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - setBtnUndo:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1105,6 +1181,8 @@ Screens:
                                     Width: =160
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - setCols:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1128,6 +1206,8 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: =If(Self.Width < 856, 892 + 1030 + 16, Max(892, 1030))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setColA:
                                   Control: GroupContainer@1.5.0
@@ -1152,6 +1232,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =420
                                     Height: =892
+                                    LayoutMinHeight: =0
                                   Children:
                                     - setApp:
                                         Control: GroupContainer@1.5.0
@@ -1175,6 +1256,8 @@ Screens:
                                           BorderThickness: =1
                                           FillPortions: =0
                                           Height: =248
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - setAppH:
                                               Control: GroupContainer@1.5.0
@@ -1198,6 +1281,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setAppTile:
                                                     Control: GroupContainer@1.5.0
@@ -1215,6 +1300,8 @@ Screens:
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setAppTileIco:
                                                           Control: Image@2.2.3
@@ -1251,6 +1338,9 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
+                                                      Height: =38
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setAppHTitle:
                                                           Control: Label@2.5.1
@@ -1269,6 +1359,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =22
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setAppHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1286,6 +1378,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                           - setAppTheme:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -1309,6 +1403,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 300 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setAppThemeT:
                                                     Control: GroupContainer@1.5.0
@@ -1332,6 +1428,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setAppThemeL:
                                                           Control: Label@2.5.1
@@ -1350,6 +1448,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setAppThemeD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1368,6 +1468,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setSegTheme:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -1391,6 +1493,8 @@ Screens:
                                                       Width: =300
                                                       Height: =42
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setSegTheme0:
                                                           Control: GroupContainer@1.5.0
@@ -1406,6 +1510,8 @@ Screens:
                                                             BorderThickness: =0
                                                             FillPortions: =1
                                                             Height: =36
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                           Children:
                                                             - setSegTheme0Ico:
                                                                 Control: Image@2.2.3
@@ -1481,6 +1587,8 @@ Screens:
                                                             BorderThickness: =0
                                                             FillPortions: =1
                                                             Height: =36
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                           Children:
                                                             - setSegTheme1Ico:
                                                                 Control: Image@2.2.3
@@ -1565,6 +1673,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 300 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setAppSideT:
                                                     Control: GroupContainer@1.5.0
@@ -1588,6 +1698,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setAppSideL:
                                                           Control: Label@2.5.1
@@ -1606,6 +1718,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setAppSideD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1624,6 +1738,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setSegSide:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -1647,6 +1763,8 @@ Screens:
                                                       Width: =300
                                                       Height: =42
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setSegSide0:
                                                           Control: GroupContainer@1.5.0
@@ -1662,6 +1780,8 @@ Screens:
                                                             BorderThickness: =0
                                                             FillPortions: =1
                                                             Height: =36
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                           Children:
                                                             - setSegSide0Ico:
                                                                 Control: Image@2.2.3
@@ -1736,6 +1856,8 @@ Screens:
                                                             BorderThickness: =0
                                                             FillPortions: =1
                                                             Height: =36
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                           Children:
                                                             - setSegSide1Ico:
                                                                 Control: Image@2.2.3
@@ -1814,6 +1936,8 @@ Screens:
                                                 Height: =30
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - setRef:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1836,6 +1960,8 @@ Screens:
                                           BorderThickness: =1
                                           FillPortions: =0
                                           Height: =284
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - setRefH:
                                               Control: GroupContainer@1.5.0
@@ -1859,6 +1985,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setRefTile:
                                                     Control: GroupContainer@1.5.0
@@ -1876,6 +2004,8 @@ Screens:
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setRefTileIco:
                                                           Control: Image@2.2.3
@@ -1912,6 +2042,9 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
+                                                      Height: =38
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setRefHTitle:
                                                           Control: Label@2.5.1
@@ -1930,6 +2063,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =22
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setRefHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1947,6 +2082,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setRefLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -1964,6 +2101,8 @@ Screens:
                                                       Height: =24
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setRefLockTxt:
                                                           Control: Label@2.5.1
@@ -2008,6 +2147,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 120 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setRefOnT:
                                                     Control: GroupContainer@1.5.0
@@ -2031,6 +2172,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setRefOnL:
                                                           Control: Label@2.5.1
@@ -2049,6 +2192,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setRefOnD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2067,6 +2212,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setTglRefresh:
                                                     Control: Classic/Toggle@2.1.0
                                                     Properties:
@@ -2086,6 +2233,8 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setRefMin:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2109,6 +2258,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 120 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setRefMinT:
                                                     Control: GroupContainer@1.5.0
@@ -2132,6 +2283,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setRefMinL:
                                                           Control: Label@2.5.1
@@ -2150,6 +2303,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setRefMinD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2168,6 +2323,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setTxtMinutes:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2195,6 +2352,8 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setRefVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2213,6 +2372,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - setRefAct:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2235,6 +2396,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =36
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBtnSaveRef:
                                                     Control: Classic/Button@2.2.0
@@ -2296,6 +2459,8 @@ Screens:
                                                       Width: =160
                                                       DisplayMode: =If(varCanEditSettings && !locSaving && (setTglRefresh.Value <> varCfg.RefreshEnabled || Trim(setTxtMinutes.Text) <> Text(varCfg.RefreshMinutes)), DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                     - setQ:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2318,6 +2483,8 @@ Screens:
                                           BorderThickness: =1
                                           FillPortions: =0
                                           Height: =328
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - setQH:
                                               Control: GroupContainer@1.5.0
@@ -2341,6 +2508,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setQTile:
                                                     Control: GroupContainer@1.5.0
@@ -2358,6 +2527,8 @@ Screens:
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setQTileIco:
                                                           Control: Image@2.2.3
@@ -2394,6 +2565,9 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
+                                                      Height: =38
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setQHTitle:
                                                           Control: Label@2.5.1
@@ -2412,6 +2586,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =22
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setQHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2429,6 +2605,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setQLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -2446,6 +2624,8 @@ Screens:
                                                       Height: =24
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setQLockTxt:
                                                           Control: Label@2.5.1
@@ -2490,6 +2670,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 120 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setQMinRT:
                                                     Control: GroupContainer@1.5.0
@@ -2513,6 +2695,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setQMinRL:
                                                           Control: Label@2.5.1
@@ -2531,6 +2715,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setQMinRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2549,6 +2735,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setTxtQMin:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2576,6 +2764,8 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setQThrR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2599,6 +2789,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 120 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setQThrRT:
                                                     Control: GroupContainer@1.5.0
@@ -2622,6 +2814,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setQThrRL:
                                                           Control: Label@2.5.1
@@ -2640,6 +2834,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setQThrRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2658,6 +2854,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setTxtQThr:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2686,6 +2884,8 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setQVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2704,6 +2904,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - setQNote:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2722,6 +2924,8 @@ Screens:
                                                 Height: =30
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - setQAct:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2744,6 +2948,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =36
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBtnSaveQ:
                                                     Control: Classic/Button@2.2.0
@@ -2806,6 +3012,8 @@ Screens:
                                                       DisplayMode: |-
                                                         =If(varCanEditSettings && !locSaving && (Trim(setTxtQMin.Text) <> Text(varCfg.QualityMinReplies) || Trim(setTxtQThr.Text) <> Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK")), DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                               - setColB:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2829,6 +3037,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =420
                                     Height: =1030
+                                    LayoutMinHeight: =0
                                   Children:
                                     - setB:
                                         Control: GroupContainer@1.5.0
@@ -2852,6 +3061,8 @@ Screens:
                                           BorderThickness: =1
                                           FillPortions: =0
                                           Height: =470
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - setBH:
                                               Control: GroupContainer@1.5.0
@@ -2875,6 +3086,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBTile:
                                                     Control: GroupContainer@1.5.0
@@ -2892,6 +3105,8 @@ Screens:
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setBTileIco:
                                                           Control: Image@2.2.3
@@ -2928,6 +3143,9 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
+                                                      Height: =38
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setBHTitle:
                                                           Control: Label@2.5.1
@@ -2946,6 +3164,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =22
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setBHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2963,6 +3183,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setBLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -2980,6 +3202,8 @@ Screens:
                                                       Height: =24
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setBLockTxt:
                                                           Control: Label@2.5.1
@@ -3024,6 +3248,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 200 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBMonthRT:
                                                     Control: GroupContainer@1.5.0
@@ -3047,6 +3273,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setBMonthRL:
                                                           Control: Label@2.5.1
@@ -3065,6 +3293,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setBMonthRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3083,6 +3313,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setDdBMonth:
                                                     Control: Classic/DropDown@2.3.1
                                                     Properties:
@@ -3113,6 +3345,8 @@ Screens:
                                                       DisplayMode: |-
                                                         =If((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || locSaving, DisplayMode.Disabled, DisplayMode.Edit)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setBSrc:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3135,6 +3369,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBSrcIco:
                                                     Control: Image@2.2.3
@@ -3150,6 +3386,8 @@ Screens:
                                                       PaddingRight: =0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setBSrcTxt:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3168,6 +3406,8 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =32
                                                       Wrap: =true
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setBMinR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3191,6 +3431,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 120 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBMinRT:
                                                     Control: GroupContainer@1.5.0
@@ -3214,6 +3456,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setBMinRL:
                                                           Control: Label@2.5.1
@@ -3232,6 +3476,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setBMinRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3250,6 +3496,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setTxtBMin:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3277,6 +3525,8 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setBThrR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3300,6 +3550,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 120 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBThrRT:
                                                     Control: GroupContainer@1.5.0
@@ -3323,6 +3575,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setBThrRL:
                                                           Control: Label@2.5.1
@@ -3341,6 +3595,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setBThrRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3359,6 +3615,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setTxtBThr:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3387,6 +3645,8 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setBAmtR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3410,6 +3670,8 @@ Screens:
                                                 LayoutWrap: =true
                                                 Height: =If(Self.Width < 220 + 120 + 16, 100, 52)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBAmtRT:
                                                     Control: GroupContainer@1.5.0
@@ -3433,6 +3695,8 @@ Screens:
                                                       BorderThickness: =0
                                                       FillPortions: =1
                                                       LayoutMinWidth: =220
+                                                      Height: =52
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setBAmtRL:
                                                           Control: Label@2.5.1
@@ -3451,6 +3715,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =20
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setBAmtRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3469,6 +3735,8 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                 - setTxtBAmt:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3497,6 +3765,8 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setBVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3515,6 +3785,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - setBAct:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3537,6 +3809,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =36
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setBtnBLoad:
                                                     Control: Classic/Button@2.2.0
@@ -3573,6 +3847,8 @@ Screens:
                                                       DisplayMode: |-
                                                         =If((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || locSaving, DisplayMode.Disabled, DisplayMode.Edit)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setBtnSaveB:
                                                     Control: Classic/Button@2.2.0
                                                     Properties:
@@ -3637,6 +3913,8 @@ Screens:
                                                       DisplayMode: |-
                                                         =If(varCanEditSettings && !locSaving && ((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || !locBExists), DisplayMode.Edit, DisplayMode.Disabled)
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                     - setSys:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3659,6 +3937,8 @@ Screens:
                                           BorderThickness: =1
                                           FillPortions: =0
                                           Height: =544
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - setSysH:
                                               Control: GroupContainer@1.5.0
@@ -3682,6 +3962,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setSysTile:
                                                     Control: GroupContainer@1.5.0
@@ -3699,6 +3981,8 @@ Screens:
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setSysTileIco:
                                                           Control: Image@2.2.3
@@ -3735,6 +4019,9 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
+                                                      Height: =38
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - setSysHTitle:
                                                           Control: Label@2.5.1
@@ -3753,6 +4040,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =22
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                                       - setSysHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3770,6 +4059,8 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                             FillPortions: =0
+                                                            LayoutMinWidth: =0
+                                                            LayoutMinHeight: =0
                                           - setS1:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3792,6 +4083,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS1K:
                                                     Control: Label@2.5.1
@@ -3811,6 +4104,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS1V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3828,6 +4123,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS2:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3850,6 +4147,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS2K:
                                                     Control: Label@2.5.1
@@ -3869,6 +4168,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS2V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3886,6 +4187,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS3:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3908,6 +4211,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS3K:
                                                     Control: Label@2.5.1
@@ -3927,6 +4232,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS3V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3943,6 +4250,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS4:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3965,6 +4274,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS4K:
                                                     Control: Label@2.5.1
@@ -3984,6 +4295,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =40
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS4V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4001,6 +4314,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =40
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS5:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4023,6 +4338,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS5K:
                                                     Control: Label@2.5.1
@@ -4042,6 +4359,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS5V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4059,6 +4378,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS6:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4081,6 +4402,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS6K:
                                                     Control: Label@2.5.1
@@ -4100,6 +4423,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =40
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS6V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4117,6 +4442,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =40
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS7:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4139,6 +4466,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS7K:
                                                     Control: Label@2.5.1
@@ -4158,6 +4487,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS7V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4175,6 +4506,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS8:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4197,6 +4530,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =40
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS8K:
                                                     Control: Label@2.5.1
@@ -4216,6 +4551,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =40
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS8V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4233,6 +4570,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =40
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS9:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4255,6 +4594,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS9K:
                                                     Control: Label@2.5.1
@@ -4274,6 +4615,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS9V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4291,6 +4634,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setS10:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4313,6 +4658,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - setS10K:
                                                     Control: Label@2.5.1
@@ -4332,6 +4679,8 @@ Screens:
                                                       Width: =150
                                                       FillPortions: =0
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                 - setS10V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4349,6 +4698,8 @@ Screens:
                                                       PaddingBottom: =0
                                                       FillPortions: =1
                                                       Height: =22
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - setSNote:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4367,6 +4718,8 @@ Screens:
                                                 Height: =30
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
       - setBtnBonusLoad:
           Control: Classic/Button@2.2.0
           Properties:
@@ -4468,6 +4821,8 @@ Screens:
                         BorderThickness: =0
                         Height: =36
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - setLeaveTile:
                             Control: GroupContainer@1.5.0
@@ -4484,6 +4839,8 @@ Screens:
                               Width: =36
                               Height: =36
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - setLeaveTileIco:
                                   Control: Image@2.2.3
@@ -4516,6 +4873,8 @@ Screens:
                               PaddingBottom: =0
                               FillPortions: =1
                               Height: =36
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                   - setLeaveMsg:
                       Control: Label@2.5.1
                       Properties:
@@ -4534,6 +4893,8 @@ Screens:
                         Wrap: =true
                         Height: =44
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - setLeaveBtns:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -4556,6 +4917,8 @@ Screens:
                         BorderThickness: =0
                         Height: =36
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - setLeaveStay:
                             Control: Classic/Button@2.2.0
@@ -4590,6 +4953,8 @@ Screens:
                               PaddingLeft: =12
                               PaddingRight: =12
                               FillPortions: =1
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - setLeaveGo:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -4633,6 +4998,8 @@ Screens:
                               PaddingLeft: =12
                               PaddingRight: =12
                               FillPortions: =1
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
       - setBtnLoad:
           Control: Classic/Button@2.2.0
           Properties:

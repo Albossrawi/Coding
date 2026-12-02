@@ -86,6 +86,8 @@ Screens:
                   Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
                 Children:
                   - vgnBrand:
                       Control: GroupContainer@1.5.0
@@ -109,6 +111,8 @@ Screens:
                         BorderThickness: =0
                         Height: =52
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - vgnLogo:
                             Control: GroupContainer@1.5.0
@@ -126,6 +130,8 @@ Screens:
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnLogoTxt:
                                   Control: Label@2.5.1
@@ -169,6 +175,9 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
+                              Height: =34
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnBrandT1:
                                   Control: Label@2.5.1
@@ -187,6 +196,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =18
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -204,12 +215,16 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                   - vgnSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
                         Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - vgnNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -223,6 +238,8 @@ Screens:
                         BorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - vgnNavBg:
                             Control: GroupContainer@1.5.0
@@ -345,6 +362,8 @@ Screens:
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - vgnSideTglIco:
                             Control: Image@2.2.3
@@ -428,6 +447,7 @@ Screens:
                   BorderThickness: =0
                   FillPortions: =1
                   LayoutMinWidth: =280
+                  LayoutMinHeight: =0
                 Children:
                   - vgnHdr:
                       Control: GroupContainer@1.5.0
@@ -451,6 +471,8 @@ Screens:
                         BorderThickness: =1
                         Height: =64
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - vgnHdrLogo:
                             Control: GroupContainer@1.5.0
@@ -470,6 +492,8 @@ Screens:
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -513,6 +537,8 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
+                              Height: =46
+                              LayoutMinHeight: =0
                             Children:
                               - vgnHdrCrumb:
                                   Control: Label@2.5.1
@@ -533,6 +559,8 @@ Screens:
                                     Visible: |-
                                       =App.Width >= 600
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -550,6 +578,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - vgnHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -576,6 +606,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnHdrSpin:
                                   Control: Image@2.2.3
@@ -588,6 +620,8 @@ Screens:
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -599,6 +633,8 @@ Screens:
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -619,6 +655,8 @@ Screens:
                                     Wrap: =false
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - vgnHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -637,6 +675,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 600
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnHdrAutoIco:
                                   Control: Image@2.2.3
@@ -670,6 +710,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -728,6 +770,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnHdrThemeIco:
                                   Control: Image@2.2.3
@@ -780,6 +824,8 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 900
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - vgnHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -802,6 +848,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - vgnHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -818,6 +866,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -861,6 +911,8 @@ Screens:
                         BorderThickness: =0
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - vgnFilters:
                             Control: GroupContainer@1.5.0
@@ -887,6 +939,8 @@ Screens:
                               Height: |-
                                 =28 + With({per: Max(1, Min(5, RoundDown(((Self.Width - 32) + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 56 + (RoundUp(5 / per, 0) - 1) * 12)
                               Visible: =!locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnFFrom:
                                   Control: GroupContainer@1.5.0
@@ -911,6 +965,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnFFromL:
                                         Control: Label@2.5.1
@@ -929,6 +984,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDpFrom:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -952,6 +1009,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -975,6 +1034,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnFToL:
                                         Control: Label@2.5.1
@@ -993,6 +1053,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDpTo:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1016,6 +1078,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnFDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1039,6 +1103,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnFDepL:
                                         Control: Label@2.5.1
@@ -1057,6 +1122,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDdDep:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1082,6 +1149,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnFSort:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1105,6 +1174,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =160
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnFSortL:
                                         Control: Label@2.5.1
@@ -1123,6 +1193,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDdSort:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1151,6 +1223,8 @@ Screens:
                                           OnChange: |-
                                             =UpdateContext({locSort: vgnDdSort.Selected.Value})
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1176,6 +1250,7 @@ Screens:
                                     Width: =120
                                     FillPortions: =0
                                     LayoutMinWidth: =120
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnBtnAnvend:
                                         Control: Classic/Button@2.2.0
@@ -1227,6 +1302,8 @@ Screens:
                                           PaddingRight: =12
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - vgnLoading:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1250,6 +1327,8 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               Visible: =locBusy
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnLoadingSpin:
                                   Control: Image@2.2.3
@@ -1261,6 +1340,8 @@ Screens:
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1278,6 +1359,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - vgnErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1301,6 +1384,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!IsBlank(locError)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnErrIco:
                                   Control: Image@2.2.3
@@ -1316,6 +1401,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1334,6 +1421,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1368,6 +1457,8 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - vgnInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1391,6 +1482,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =locIncomplete
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnIncIco:
                                   Control: Image@2.2.3
@@ -1406,6 +1499,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1424,6 +1519,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - vgnLst:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1447,6 +1544,8 @@ Screens:
                               Height: =Max(320, Min(760, 150 + CountRows(colVgnList) * 54))
                               FillPortions: =0
                               Visible: =!locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnLstHdr:
                                   Control: GroupContainer@1.5.0
@@ -1470,6 +1569,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =28
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnLstHIco:
                                         Control: Image@2.2.3
@@ -1485,6 +1586,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnLstHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1502,6 +1605,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =24
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnLstScope:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1519,6 +1624,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnLstHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -1535,6 +1642,8 @@ Screens:
                                     FillPortions: =0
                                     Visible: |-
                                       =vgnLstGal.Width >= 820
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnLstH0:
                                         Control: Label@2.5.1
@@ -1721,6 +1830,8 @@ Screens:
                                     BorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnLstTile:
                                         Control: GroupContainer@1.5.0
@@ -2094,6 +2205,8 @@ Screens:
                                       =locLoaded && CountRows(colVgnList) = 0
                                     Height: =120
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnLstEmptyIco:
                                         Control: Image@2.2.3
@@ -2109,6 +2222,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnLstEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2127,6 +2242,8 @@ Screens:
                                           Align: =Align.Center
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnLstEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2146,6 +2263,8 @@ Screens:
                                           Height: =32
                                           Wrap: =true
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - vgnDHead:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2169,6 +2288,8 @@ Screens:
                               Height: =76
                               FillPortions: =0
                               Visible: =locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnDBack:
                                   Control: GroupContainer@1.5.0
@@ -2186,6 +2307,8 @@ Screens:
                                     Height: =36
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDBackIco:
                                         Control: Image@2.2.3
@@ -2244,6 +2367,8 @@ Screens:
                                     Height: =44
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDTileIco:
                                         Control: Image@2.2.3
@@ -2281,6 +2406,8 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =200
+                                    Height: =46
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDTitle:
                                         Control: Label@2.5.1
@@ -2298,6 +2425,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2315,6 +2444,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =18
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnDPdf:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -2406,6 +2537,8 @@ Screens:
                                     Tooltip: |-
                                       ="Anmod om en månedlig vognmandsrapport for " & Text(locTo, "mmmm yyyy", "da-DK") & ". Rapporten sendes ikke automatisk."
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - vgnDQ:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2430,6 +2563,8 @@ Screens:
                               FillPortions: =0
                               Visible: |-
                                 =locDetailOpen && locDRated >= varCfg.QualityMinReplies && locDSum / locDRated < varCfg.QualityThreshold
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnDQIco:
                                   Control: Image@2.2.3
@@ -2445,6 +2580,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - vgnDQTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -2463,6 +2600,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - vgnDKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2488,6 +2627,8 @@ Screens:
                               Height: |-
                                 =With({per: Max(1, Min(5, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 96 + (RoundUp(5 / per, 0) - 1) * 12)
                               Visible: =locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnDK1:
                                   Control: GroupContainer@1.5.0
@@ -2512,6 +2653,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDK1Top:
                                         Control: GroupContainer@1.5.0
@@ -2535,6 +2677,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDK1Tile:
                                               Control: GroupContainer@1.5.0
@@ -2552,6 +2696,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - vgnDK1TileIco:
                                                     Control: Image@2.2.3
@@ -2587,6 +2733,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2605,6 +2753,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2623,6 +2773,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnDK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2646,6 +2798,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDK2Top:
                                         Control: GroupContainer@1.5.0
@@ -2669,6 +2822,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDK2Tile:
                                               Control: GroupContainer@1.5.0
@@ -2686,6 +2841,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - vgnDK2TileIco:
                                                     Control: Image@2.2.3
@@ -2721,6 +2878,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2739,6 +2898,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2757,6 +2918,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnDK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2780,6 +2943,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDK3Top:
                                         Control: GroupContainer@1.5.0
@@ -2803,6 +2967,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDK3Tile:
                                               Control: GroupContainer@1.5.0
@@ -2820,6 +2986,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - vgnDK3TileIco:
                                                     Control: Image@2.2.3
@@ -2855,6 +3023,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2873,6 +3043,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2891,6 +3063,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnDK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2914,6 +3088,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDK4Top:
                                         Control: GroupContainer@1.5.0
@@ -2937,6 +3112,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDK4Tile:
                                               Control: GroupContainer@1.5.0
@@ -2954,6 +3131,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - vgnDK4TileIco:
                                                     Control: Image@2.2.3
@@ -2989,6 +3168,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3007,6 +3188,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3025,6 +3208,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - vgnDK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3048,6 +3233,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDK5Top:
                                         Control: GroupContainer@1.5.0
@@ -3071,6 +3257,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDK5Tile:
                                               Control: GroupContainer@1.5.0
@@ -3088,6 +3276,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - vgnDK5TileIco:
                                                     Control: Image@2.2.3
@@ -3123,6 +3313,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3141,6 +3333,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3159,6 +3353,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - vgnDRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3183,6 +3379,8 @@ Screens:
                               FillPortions: =0
                               Height: =If(Self.Width < 656, 496, 240)
                               Visible: =locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnDTyp:
                                   Control: GroupContainer@1.5.0
@@ -3207,6 +3405,7 @@ Screens:
                                     Height: =240
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDTypHdr:
                                         Control: GroupContainer@1.5.0
@@ -3230,6 +3429,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDTypHIco:
                                               Control: Image@2.2.3
@@ -3245,6 +3446,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDTypHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3262,6 +3465,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDTypRow:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3283,6 +3488,8 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDTypDonut:
                                               Control: Image@2.2.3
@@ -3317,6 +3524,8 @@ Screens:
                                                 ImagePosition: =ImagePosition.Fit
                                                 Width: =150
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDTypGal:
                                               Control: Gallery@2.15.0
                                               Variant: Vertical
@@ -3330,6 +3539,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Fill: =RGBA(0,0,0,0)
                                                 FillPortions: =1
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - vgnDTypDot:
                                                     Control: Image@2.2.3
@@ -3402,6 +3613,7 @@ Screens:
                                     Height: =240
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDDistHdr:
                                         Control: GroupContainer@1.5.0
@@ -3425,6 +3637,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDDistHIco:
                                               Control: Image@2.2.3
@@ -3440,6 +3654,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3457,6 +3673,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3471,6 +3689,8 @@ Screens:
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           Visible: =Sum(colVgnDDist, n) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDDistK:
                                               Control: Label@2.5.1
@@ -3572,6 +3792,8 @@ Screens:
                                             =Sum(colVgnDDist, n) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDDistEmptyIco:
                                               Control: Image@2.2.3
@@ -3587,6 +3809,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3605,6 +3829,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3624,6 +3850,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - vgnDRow2:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3648,6 +3876,8 @@ Screens:
                               FillPortions: =0
                               Height: =If(Self.Width < 756, 576, 280)
                               Visible: =locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnDDay:
                                   Control: GroupContainer@1.5.0
@@ -3672,6 +3902,7 @@ Screens:
                                     Height: =280
                                     FillPortions: =2
                                     LayoutMinWidth: =420
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDDayHdr:
                                         Control: GroupContainer@1.5.0
@@ -3695,6 +3926,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDDayHIco:
                                               Control: Image@2.2.3
@@ -3710,6 +3943,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDDayHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3727,6 +3962,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDDayHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3744,6 +3981,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDDayImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -3797,6 +4036,8 @@ Screens:
                                           ImagePosition: =ImagePosition.Fit
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colVgnDDaily, rn > 0)) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDDayEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3821,6 +4062,8 @@ Screens:
                                             =CountRows(Filter(colVgnDDaily, rn > 0)) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDDayEmptyIco:
                                               Control: Image@2.2.3
@@ -3836,6 +4079,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDDayEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3854,6 +4099,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDDayEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3873,6 +4120,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - vgnDRt:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3896,6 +4145,7 @@ Screens:
                                     Height: =280
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDRtHdr:
                                         Control: GroupContainer@1.5.0
@@ -3919,6 +4169,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDRtHIco:
                                               Control: Image@2.2.3
@@ -3934,6 +4186,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDRtHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3951,6 +4205,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDRtGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3964,6 +4220,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDRtName:
                                               Control: Label@2.5.1
@@ -4085,6 +4343,8 @@ Screens:
                                             =CountRows(colVgnDRoutes) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDRtEmptyIco:
                                               Control: Image@2.2.3
@@ -4100,6 +4360,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDRtEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4118,6 +4380,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDRtEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4137,6 +4401,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - vgnDRow3:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4160,6 +4426,8 @@ Screens:
                               FillPortions: =0
                               Height: =280
                               Visible: =locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnDBon:
                                   Control: GroupContainer@1.5.0
@@ -4184,6 +4452,7 @@ Screens:
                                     Height: =280
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDBonHdr:
                                         Control: GroupContainer@1.5.0
@@ -4207,6 +4476,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDBonHIco:
                                               Control: Image@2.2.3
@@ -4222,6 +4493,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDBonHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4239,6 +4512,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDBonNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4257,6 +4532,8 @@ Screens:
                                           Height: =32
                                           FillPortions: =0
                                           Wrap: =true
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - vgnDBonGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4271,6 +4548,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDBonRt:
                                               Control: Label@2.5.1
@@ -4370,6 +4649,8 @@ Screens:
                               FillPortions: =0
                               Height: =If(locCommentsLoaded, 460, 150)
                               Visible: =locDetailOpen
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - vgnDCm:
                                   Control: GroupContainer@1.5.0
@@ -4393,6 +4674,8 @@ Screens:
                                     BorderThickness: =1
                                     Height: =If(locCommentsLoaded, 460, 150)
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - vgnDCmHdr:
                                         Control: GroupContainer@1.5.0
@@ -4416,6 +4699,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDCmHIco:
                                               Control: Image@2.2.3
@@ -4431,6 +4716,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDCmHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4448,6 +4735,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDCmTools:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4470,6 +4759,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =36
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDCmInfo:
                                               Control: Label@2.5.1
@@ -4489,6 +4780,8 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =36
                                                 Wrap: =true
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDCmBtn:
                                               Control: Classic/Button@2.2.0
                                               Properties:
@@ -4586,6 +4879,8 @@ Screens:
                                                 Width: =190
                                                 DisplayMode: =If(locCommentsBusy, DisplayMode.Disabled, DisplayMode.Edit)
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDCmLoading:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4609,6 +4904,8 @@ Screens:
                                           Height: =44
                                           FillPortions: =0
                                           Visible: =locCommentsBusy
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDCmLoadingSpin:
                                               Control: Image@2.2.3
@@ -4620,6 +4917,8 @@ Screens:
                                                 Height: =18
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDCmLoadingTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4637,6 +4936,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =32
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDCmInc:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4660,6 +4961,8 @@ Screens:
                                           Height: =48
                                           FillPortions: =0
                                           Visible: =locCommentsIncomplete
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDCmIncIco:
                                               Control: Image@2.2.3
@@ -4675,6 +4978,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDCmIncTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4693,6 +4998,8 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =40
                                                 Wrap: =true
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - vgnDCmGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4707,6 +5014,8 @@ Screens:
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           Visible: =locCommentsLoaded
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDCmRate:
                                               Control: GroupContainer@1.5.0
@@ -4808,6 +5117,8 @@ Screens:
                                             =locCommentsLoaded && CountRows(colVgnComments) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - vgnDCmEmptyIco:
                                               Control: Image@2.2.3
@@ -4823,6 +5134,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDCmEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4841,6 +5154,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - vgnDCmEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4860,6 +5175,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
       - vgnBtnApply:
           Control: Classic/Button@2.2.0
           Properties:

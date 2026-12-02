@@ -123,6 +123,11 @@ Implemented once in `tools/shell.py` and generated identically onto every screen
 | 768–1023 | Sidebar user-collapsible; tables switch to compact 2–3 line rows below 760–860 px gallery width |
 | < 768 | Sidebar always compact (icons + tooltips), header hides breadcrumb/user name, all rows stack, side panels go full width |
 
+Power Apps auto-layout facts (measured in Studio, enforced by `tools/pa.py` and `tools/validate.py`):
+`Size` is in points (design px × 0.75); a child without `FillPortions` gets 1; every child has default
+`LayoutMinWidth` 150 and `LayoutMinHeight` 40, which override smaller sizes, so the generator sets both to 0 unless a
+minimum is intended; a container without `Height` is 200 px tall; `SortByColumns` needs column names as text.
+
 Rules: every primary layout uses auto-layout containers (no manual positioning except inside gallery rows,
 badges, progress bars and overlays); wrapping rows compute their own height from their width
 (`pa.wrap_height`) so cards never leave large empty areas; the body is the only scroll container except

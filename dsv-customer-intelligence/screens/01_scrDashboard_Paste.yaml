@@ -78,6 +78,8 @@ Screens:
                   Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
                 Children:
                   - dshBrand:
                       Control: GroupContainer@1.5.0
@@ -101,6 +103,8 @@ Screens:
                         BorderThickness: =0
                         Height: =52
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - dshLogo:
                             Control: GroupContainer@1.5.0
@@ -118,6 +122,8 @@ Screens:
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshLogoTxt:
                                   Control: Label@2.5.1
@@ -161,6 +167,9 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
+                              Height: =34
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshBrandT1:
                                   Control: Label@2.5.1
@@ -179,6 +188,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =18
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -196,12 +207,16 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                   - dshSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
                         Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - dshNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -215,6 +230,8 @@ Screens:
                         BorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - dshNavBg:
                             Control: GroupContainer@1.5.0
@@ -337,6 +354,8 @@ Screens:
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - dshSideTglIco:
                             Control: Image@2.2.3
@@ -420,6 +439,7 @@ Screens:
                   BorderThickness: =0
                   FillPortions: =1
                   LayoutMinWidth: =280
+                  LayoutMinHeight: =0
                 Children:
                   - dshHdr:
                       Control: GroupContainer@1.5.0
@@ -443,6 +463,8 @@ Screens:
                         BorderThickness: =1
                         Height: =64
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - dshHdrLogo:
                             Control: GroupContainer@1.5.0
@@ -462,6 +484,8 @@ Screens:
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -505,6 +529,8 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
+                              Height: =46
+                              LayoutMinHeight: =0
                             Children:
                               - dshHdrCrumb:
                                   Control: Label@2.5.1
@@ -525,6 +551,8 @@ Screens:
                                     Visible: |-
                                       =App.Width >= 600
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -542,6 +570,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - dshHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -568,6 +598,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshHdrSpin:
                                   Control: Image@2.2.3
@@ -580,6 +612,8 @@ Screens:
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -591,6 +625,8 @@ Screens:
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -611,6 +647,8 @@ Screens:
                                     Wrap: =false
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - dshHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -629,6 +667,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 600
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshHdrAutoIco:
                                   Control: Image@2.2.3
@@ -662,6 +702,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -720,6 +762,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshHdrThemeIco:
                                   Control: Image@2.2.3
@@ -772,6 +816,8 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 900
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - dshHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -794,6 +840,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - dshHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -810,6 +858,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -853,6 +903,8 @@ Screens:
                         BorderThickness: =0
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - dshFilters:
                             Control: GroupContainer@1.5.0
@@ -877,6 +929,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =34 + 12 + 16 + With({per: Max(1, Min(7, RoundDown(((Self.Width - 32) + 12) / (150 + 12), 0)))}, RoundUp(7 / per, 0) * 56 + (RoundUp(7 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshFiltersTop:
                                   Control: GroupContainer@1.5.0
@@ -900,6 +954,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshFiltersIco:
                                         Control: Image@2.2.3
@@ -915,6 +971,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshFiltersT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -932,6 +990,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =22
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshFiltersScope:
                                         Control: Label@2.5.1
                                         Properties:
@@ -953,6 +1013,8 @@ Screens:
                                           Height: =22
                                           Visible: |-
                                             =App.Width >= 700
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - dshFiltersRow:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -977,6 +1039,8 @@ Screens:
                                     FillPortions: =0
                                     Height: |-
                                       =With({per: Max(1, Min(7, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(7 / per, 0) * 56 + (RoundUp(7 / per, 0) - 1) * 12)
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshFFrom:
                                         Control: GroupContainer@1.5.0
@@ -1001,6 +1065,7 @@ Screens:
                                           Height: =56
                                           LayoutMinWidth: =140
                                           FillPortions: =1
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshFFromL:
                                               Control: Label@2.5.1
@@ -1019,6 +1084,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDpFrom:
                                               Control: Classic/DatePicker@2.6.0
                                               Properties:
@@ -1042,6 +1109,8 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshFTo:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1065,6 +1134,7 @@ Screens:
                                           Height: =56
                                           LayoutMinWidth: =140
                                           FillPortions: =1
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshFToL:
                                               Control: Label@2.5.1
@@ -1083,6 +1153,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDpTo:
                                               Control: Classic/DatePicker@2.6.0
                                               Properties:
@@ -1106,6 +1178,8 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshFDep:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1129,6 +1203,7 @@ Screens:
                                           Height: =56
                                           LayoutMinWidth: =140
                                           FillPortions: =1
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshFDepL:
                                               Control: Label@2.5.1
@@ -1147,6 +1222,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDdDep:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1172,6 +1249,8 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshFCc:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1195,6 +1274,7 @@ Screens:
                                           Height: =56
                                           LayoutMinWidth: =170
                                           FillPortions: =1
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshFCcL:
                                               Control: Label@2.5.1
@@ -1213,6 +1293,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDdCc:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1238,6 +1320,8 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshFRt:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1261,6 +1345,7 @@ Screens:
                                           Height: =56
                                           LayoutMinWidth: =130
                                           FillPortions: =1
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshFRtL:
                                               Control: Label@2.5.1
@@ -1279,6 +1364,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDdRt:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1305,6 +1392,8 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshFTyp:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1328,6 +1417,7 @@ Screens:
                                           Height: =56
                                           LayoutMinWidth: =130
                                           FillPortions: =1
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshFTypL:
                                               Control: Label@2.5.1
@@ -1346,6 +1436,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDdTyp:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1371,6 +1463,8 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshFBtns:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1396,6 +1490,7 @@ Screens:
                                           Width: =200
                                           FillPortions: =0
                                           LayoutMinWidth: =200
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshBtnAnvend:
                                               Control: Classic/Button@2.2.0
@@ -1453,6 +1548,8 @@ Screens:
                                                 PaddingRight: =12
                                                 FillPortions: =1
                                                 DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshBtnNulstil:
                                               Control: Classic/Button@2.2.0
                                               Properties:
@@ -1498,6 +1595,8 @@ Screens:
                                                 PaddingRight: =12
                                                 FillPortions: =1
                                                 DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - dshLoading:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1521,6 +1620,8 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               Visible: =locBusy
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshLoadingSpin:
                                   Control: Image@2.2.3
@@ -1532,6 +1633,8 @@ Screens:
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1549,6 +1652,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - dshErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1572,6 +1677,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!IsBlank(locError)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshErrIco:
                                   Control: Image@2.2.3
@@ -1587,6 +1694,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1605,6 +1714,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1639,6 +1750,8 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - dshInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1662,6 +1775,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =locIncomplete
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshIncIco:
                                   Control: Image@2.2.3
@@ -1677,6 +1792,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1695,6 +1812,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - dshKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1719,6 +1838,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =With({per: Max(1, Min(5, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 96 + (RoundUp(5 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshK1:
                                   Control: GroupContainer@1.5.0
@@ -1743,6 +1864,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshK1Top:
                                         Control: GroupContainer@1.5.0
@@ -1766,6 +1888,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshK1Tile:
                                               Control: GroupContainer@1.5.0
@@ -1783,6 +1907,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - dshK1TileIco:
                                                     Control: Image@2.2.3
@@ -1818,6 +1944,8 @@ Screens:
                                                 Tooltip: |-
                                                   ="Sum af accepterede numeriske vurderinger / antal accepterede numeriske vurderinger"
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1836,6 +1964,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1854,6 +1984,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - dshK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1877,6 +2009,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshK2Top:
                                         Control: GroupContainer@1.5.0
@@ -1900,6 +2033,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshK2Tile:
                                               Control: GroupContainer@1.5.0
@@ -1917,6 +2052,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - dshK2TileIco:
                                                     Control: Image@2.2.3
@@ -1952,6 +2089,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1970,6 +2109,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1988,6 +2129,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - dshK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2011,6 +2154,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshK3Top:
                                         Control: GroupContainer@1.5.0
@@ -2034,6 +2178,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshK3Tile:
                                               Control: GroupContainer@1.5.0
@@ -2051,6 +2197,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - dshK3TileIco:
                                                     Control: Image@2.2.3
@@ -2086,6 +2234,8 @@ Screens:
                                                 Tooltip: |-
                                                   ="Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2104,6 +2254,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2122,6 +2274,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - dshK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2145,6 +2299,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshK4Top:
                                         Control: GroupContainer@1.5.0
@@ -2168,6 +2323,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshK4Tile:
                                               Control: GroupContainer@1.5.0
@@ -2185,6 +2342,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - dshK4TileIco:
                                                     Control: Image@2.2.3
@@ -2220,6 +2379,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2238,6 +2399,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2256,6 +2419,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - dshK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2279,6 +2444,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshK5Top:
                                         Control: GroupContainer@1.5.0
@@ -2302,6 +2468,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshK5Tile:
                                               Control: GroupContainer@1.5.0
@@ -2319,6 +2487,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - dshK5TileIco:
                                                     Control: Image@2.2.3
@@ -2354,6 +2524,8 @@ Screens:
                                                 Tooltip: |-
                                                   ="SMS-svar med status Kræver kontrol (alle datoer)"
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2372,6 +2544,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2390,6 +2564,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - dshRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2413,6 +2589,8 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: =If(Self.Width < 420 + 320 + 16, 300 + 300 + 16, Max(300, 300))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshTrend:
                                   Control: GroupContainer@1.5.0
@@ -2437,6 +2615,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =2
                                     LayoutMinWidth: =420
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshTrendHdr:
                                         Control: GroupContainer@1.5.0
@@ -2460,6 +2639,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshTrendHIco:
                                               Control: Image@2.2.3
@@ -2475,6 +2656,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshTrendHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2492,6 +2675,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshTrendHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2509,6 +2694,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshTrendImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -2562,6 +2749,8 @@ Screens:
                                           ImagePosition: =ImagePosition.Fit
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colDshDaily, rn > 0)) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshTrendEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2586,6 +2775,8 @@ Screens:
                                             =locLoaded && CountRows(Filter(colDshDaily, rn > 0)) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshTrendEmptyIco:
                                               Control: Image@2.2.3
@@ -2601,6 +2792,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshTrendEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2619,6 +2812,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshTrendEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2638,6 +2833,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - dshDist:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2661,6 +2858,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshDistHdr:
                                         Control: GroupContainer@1.5.0
@@ -2684,6 +2882,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshDistHIco:
                                               Control: Image@2.2.3
@@ -2699,6 +2899,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2716,6 +2918,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -2730,6 +2934,8 @@ Screens:
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           Visible: =Sum(colDshDist, n) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshDistK:
                                               Control: Label@2.5.1
@@ -2831,6 +3037,8 @@ Screens:
                                             =locLoaded && Sum(colDshDist, n) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshDistEmptyIco:
                                               Control: Image@2.2.3
@@ -2846,6 +3054,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2864,6 +3074,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2883,6 +3095,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshDistNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2901,6 +3115,8 @@ Screens:
                                           Height: =16
                                           FillPortions: =0
                                           Wrap: =true
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - dshRow2:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2924,6 +3140,8 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: =If(Self.Width < 320 + 320 + 16, 300 + 300 + 16, Max(300, 300))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshDep:
                                   Control: GroupContainer@1.5.0
@@ -2948,6 +3166,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshDepHdr:
                                         Control: GroupContainer@1.5.0
@@ -2971,6 +3190,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshDepHIco:
                                               Control: Image@2.2.3
@@ -2986,6 +3207,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDepHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3003,6 +3226,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshDepGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3016,6 +3241,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshDepGalName:
                                               Control: Label@2.5.1
@@ -3136,6 +3363,8 @@ Screens:
                                             =locLoaded && CountRows(colDshDepot) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshDepEmptyIco:
                                               Control: Image@2.2.3
@@ -3151,6 +3380,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDepEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3169,6 +3400,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshDepEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3188,6 +3421,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - dshCc:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3211,6 +3446,7 @@ Screens:
                                     Height: =300
                                     FillPortions: =1
                                     LayoutMinWidth: =320
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshCcHdr:
                                         Control: GroupContainer@1.5.0
@@ -3234,6 +3470,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshCcHIco:
                                               Control: Image@2.2.3
@@ -3249,6 +3487,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshCcHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3266,6 +3506,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshCcHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3283,6 +3525,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshCcGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3297,6 +3541,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshCcGalName:
                                               Control: Label@2.5.1
@@ -3417,6 +3663,8 @@ Screens:
                                             =locLoaded && CountRows(Filter(colDshCc, rn > 0)) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshCcEmptyIco:
                                               Control: Image@2.2.3
@@ -3432,6 +3680,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshCcEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3450,6 +3700,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshCcEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3469,6 +3721,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - dshRow3:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3492,6 +3746,8 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: =If(Self.Width < 420 + 300 + 16, 280 + 280 + 16, Max(280, 280))
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshVol:
                                   Control: GroupContainer@1.5.0
@@ -3516,6 +3772,7 @@ Screens:
                                     Height: =280
                                     FillPortions: =2
                                     LayoutMinWidth: =420
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshVolHdr:
                                         Control: GroupContainer@1.5.0
@@ -3539,6 +3796,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshVolHIco:
                                               Control: Image@2.2.3
@@ -3554,6 +3813,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshVolHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3571,6 +3832,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshVolHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3588,6 +3851,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshVolImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -3632,6 +3897,8 @@ Screens:
                                           ImagePosition: =ImagePosition.Fit
                                           FillPortions: =1
                                           Visible: =Sum(colDshDaily, rp) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshVolEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3656,6 +3923,8 @@ Screens:
                                             =locLoaded && Sum(colDshDaily, rp) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshVolEmptyIco:
                                               Control: Image@2.2.3
@@ -3671,6 +3940,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshVolEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3689,6 +3960,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshVolEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3708,6 +3981,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - dshQ:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3731,6 +4006,7 @@ Screens:
                                     Height: =280
                                     FillPortions: =1
                                     LayoutMinWidth: =300
+                                    LayoutMinHeight: =0
                                   Children:
                                     - dshQHdr:
                                         Control: GroupContainer@1.5.0
@@ -3754,6 +4030,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshQHIco:
                                               Control: Image@2.2.3
@@ -3769,6 +4047,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshQHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3786,6 +4066,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - dshQRule:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3803,6 +4085,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - dshQGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3817,6 +4101,8 @@ Screens:
                                           BorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshQGalIco:
                                               Control: Image@2.2.3
@@ -3894,6 +4180,8 @@ Screens:
                                             =locLoaded && CountRows(SortByColumns(AddColumns(Filter(colDshCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold), av, rs / rn), "av", SortOrder.Ascending)) = 0
                                           Height: =120
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - dshQEmptyIco:
                                               Control: Image@2.2.3
@@ -3909,6 +4197,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshQEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3927,6 +4217,8 @@ Screens:
                                                 Align: =Align.Center
                                                 Height: =20
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - dshQEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3946,6 +4238,8 @@ Screens:
                                                 Height: =32
                                                 Wrap: =true
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - dshFresh:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3968,6 +4262,8 @@ Screens:
                               BorderThickness: =0
                               Height: =36
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - dshFreshIco:
                                   Control: Image@2.2.3
@@ -3983,6 +4279,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - dshFreshTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4001,6 +4299,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
       - dshBtnApply:
           Control: Classic/Button@2.2.0
           Properties:

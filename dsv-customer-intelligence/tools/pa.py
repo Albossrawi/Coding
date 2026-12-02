@@ -269,10 +269,27 @@ def box(name, children=None, direction="Vertical", gap=0, pad=(0, 0, 0, 0), fill
     props.update(kw)
     # Studio treats a missing FillPortions as 1 (the child then stretches). A child with a fixed size along
     # the layout direction must therefore get FillPortions=0 explicitly (confirmed in Studio 02/12/2026).
+    #
+    # Studio also applies defaults to every auto-layout child: LayoutMinWidth=150 and LayoutMinHeight=40
+    # (read from a Studio-saved .msapp, Controls/*.json DynamicProperties, 02/12/2026). Those minimums
+    # override smaller Width/Height values, so every child gets explicit minimums of 0 unless a minimum was
+    # set on purpose (e.g. LayoutMinWidth for responsive wrapping).
     size_key = "Width" if direction == "Horizontal" else "Height"
     for ch in (children or []):
-        if ch is not None and "FillPortions" not in ch.props:
+        if ch is None:
+            continue
+        if "FillPortions" not in ch.props:
             ch.props["FillPortions"] = "0" if size_key in ch.props else "1"
+        ch.props.setdefault("LayoutMinWidth", "0")
+        ch.props.setdefault("LayoutMinHeight", "0")
+    # A container without Height defaults to 200 px in Studio. A vertical stack whose children all have a
+    # fixed numeric height gets its exact content height.
+    if direction == "Vertical" and "Height" not in props:
+        kids = [c for c in (children or []) if c is not None]
+        if kids and all(c.props.get("FillPortions") == "0" and str(c.props.get("Height", "")).isdigit()
+                        and "Visible" not in c.props for c in kids):
+            total = sum(int(c.props["Height"]) for c in kids) + gap * (len(kids) - 1) + pad[0] + pad[2]
+            props["Height"] = str(total)
     return Ctl(name, CONTAINER, props, children, variant="AutoLayout")
 
 

@@ -152,7 +152,7 @@ def balance(fx, where):
     return code
 
 
-def walk_controls(lst, screen, acc, parent_variant=None):
+def walk_controls(lst, screen, acc, parent_variant=None, parent_props=None):
     for item in lst:
         if not isinstance(item, dict) or len(item) != 1:
             err(f"{screen}: child must be a single-key mapping")
@@ -175,10 +175,24 @@ def walk_controls(lst, screen, acc, parent_variant=None):
             if k not in allowed:
                 err(f"{screen}/{name}: unknown property {k} for {base}")
             acc["formulas"].append((f"{screen}/{name}.{k}", v[1:]))
-        if parent_variant == "AutoLayout" and "FillPortions" not in props:
-            err(f"{screen}/{name}: child of an AutoLayout container without FillPortions (Studio defaults it to 1)")
+        if parent_variant == "AutoLayout":
+            for k, dflt in (("FillPortions", "1"), ("LayoutMinWidth", "150"), ("LayoutMinHeight", "40")):
+                if k not in props:
+                    err(f"{screen}/{name}: auto-layout child without {k} (Studio default {dflt} would apply)")
+        # A nested auto-layout container needs an explicit Height unless its height is decided by the parent:
+        # flexible in a vertical parent (FillPortions > 0), or stretched by a horizontal parent.
+        pp = parent_props or {}
+        parent_horizontal = pp.get("LayoutDirection") == "=LayoutDirection.Horizontal"
+        stretched = pp.get("LayoutAlignItems") == "=LayoutAlignItems.Stretch" and props.get(
+            "AlignInContainer", "=AlignInContainer.SetByContainer") in ("=AlignInContainer.SetByContainer",
+                                                                        "=AlignInContainer.Stretch")
+        height_from_parent = (not parent_horizontal and props.get("FillPortions") not in (None, "=0")) or \
+                             (parent_horizontal and stretched)
+        if body.get("Variant") == "AutoLayout" and parent_variant == "AutoLayout" and "Height" not in props \
+                and not height_from_parent:
+            err(f"{screen}/{name}: fixed vertical container without Height (Studio default 200)")
         acc["names"].append(name)
-        walk_controls(body.get("Children", []) or [], screen, acc, body.get("Variant"))
+        walk_controls(body.get("Children", []) or [], screen, acc, body.get("Variant"), props)
 
 
 def tokens(code, pattern):

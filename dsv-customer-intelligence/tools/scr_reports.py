@@ -251,15 +251,16 @@ RETRY = report_request("ThisItem.kind", "ThisItem.sender", "ThisItem.codes", "Th
 
 PDF_OK = 'StartsWith(ThisItem.url, ReportsLibraryPrefix) && EndsWith(Lower(ThisItem.url), ".pdf")'
 UI_ST = (f'If(ThisItem.st = "Ready" && !({PDF_OK}), "Klar – link afvist", '
+         'ThisItem.st = "Queued" && DateDiff(ThisItem.created, Now(), TimeUnit.Minutes) >= 10, "I kø – ikke startet", '
          'Coalesce(LookUp(ReportStatus, v = ThisItem.st).da, ThisItem.st))')
 
 
 def tone(st, soft=False):
     if soft:
         return (f'Switch({st}, "Klar", varT.okSoft, "Mislykkedes", varT.errSoft, "Klar – link afvist", varT.errSoft, '
-                f'"Behandles", varT.accentSoft, varT.infoSoft)')
+                f'"I kø – ikke startet", varT.warnSoft, "Behandles", varT.accentSoft, varT.infoSoft)')
     return (f'Switch({st}, "Klar", varT.ok, "Mislykkedes", varT.err, "Klar – link afvist", varT.err, '
-            f'"Behandles", varT.accent, varT.info)')
+            f'"I kø – ikke startet", varT.warn, "Behandles", varT.accent, varT.info)')
 
 
 def kind_tab(name, kind, label, icon_key):
@@ -404,14 +405,14 @@ def history_card():
                 Visible=f'ThisItem.st = "Ready" && {PDF_OK}'),
             btn(f"{P}HistRetry", '"Prøv igen"', RETRY, "secondary", X="Parent.TemplateWidth - 132", Y="24", Width="120",
                 Visible='ThisItem.st = "Failed"', DisplayMode="If(locRptBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-            Ctl(f"{P}HistSpin", "Image@2.2.3", {
+            Ctl(f"{P}HistSpin", "Image@2.2.3", {  # spinner only while a backend could plausibly be working
                 "Image": ("\"data:image/svg+xml;utf8,\" & EncodeUrl(\"<svg xmlns='http://www.w3.org/2000/svg' width='24' "
                           "height='24' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='9' stroke='\" & "
                           "varT.hBorder & \"' stroke-width='2.5'/><path d='M21 12a9 9 0 0 0-9-9' stroke='\" & varT.hAccent & "
                           "\"' stroke-width='2.5' stroke-linecap='round'><animateTransform attributeName='transform' "
                           "type='rotate' from='0 12 12' to='360 12 12' dur='0.9s' repeatCount='indefinite'/></path></svg>\")"),
                 "ImagePosition": "ImagePosition.Fit", "X": "Parent.TemplateWidth - 40", "Y": "32", "Width": "18",
-                "Height": "18", "Visible": 'ThisItem.st = "Queued" || ThisItem.st = "Processing"'}),
+                "Height": "18", "Visible": '(ThisItem.st = "Queued" && DateDiff(ThisItem.created, Now(), TimeUnit.Minutes) < 10) || ThisItem.st = "Processing"'}),
             Ctl(f"{P}HistSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",
                                                    "Width": "Parent.TemplateWidth - 24", "Height": "1"}),
         ], FillPortions="1"),
@@ -429,6 +430,11 @@ def build():
         banner(f"{P}Info", "true",
                '"Rapporter oprettes kun på anmodning og sendes aldrig automatisk. PDF-filer gemmes i det begrænsede '
                'bibliotek DSV Reports og markeres som internt udkast."', "info", "info"),
+        banner(f"{P}Stuck",
+               'CountRows(Filter(colRptHist, st = "Queued" && DateDiff(created, Now(), TimeUnit.Minutes) >= 10)) > 0',
+               '"Mindst én anmodning har ventet over 10 minutter uden at blive behandlet. PDF-filerne laves af flowet '
+               '“Generate DSV Report PDF”, som skal være oprettet og slået til (se docs/PDF_FLOW_GUIDE.md). Appen kan kun '
+               'sætte anmodninger i kø."', "warn", "alert"),
         request_card(),
         preview_card(),
         history_card(),

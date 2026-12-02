@@ -267,7 +267,8 @@ def header(p, title, busy_msg, pause_expr):
                 Height="16", Visible="App.Width >= 600"),
             lbl(f"{p}HdrTitle", f'"{title}"', "varT.text", "If(App.Width < 600, 18, 22)", "FontWeight.Semibold",
                 Height="30"),
-        ], gap=0, FillPortions="1", justify="LayoutJustifyContent.Center", LayoutMinWidth="120"),
+        ], gap=0, FillPortions="1", justify="LayoutJustifyContent.Center", LayoutMinWidth="120",
+            Height="46"),  # 16 breadcrumb + 30 title; explicit because the breadcrumb can be hidden
         box(f"{p}HdrStatus", [
             spinner(f"{p}HdrSpin", 14, Visible="locBusy", AlignInContainer="AlignInContainer.Center"),
             dot(f"{p}HdrDot", 'If(!IsBlank(locError), varT.hErr, locIncomplete, varT.hWarn, varT.hOk)', 8,

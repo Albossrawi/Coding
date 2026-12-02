@@ -79,6 +79,8 @@ Screens:
                   Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
                 Children:
                   - bnBrand:
                       Control: GroupContainer@1.5.0
@@ -102,6 +104,8 @@ Screens:
                         BorderThickness: =0
                         Height: =52
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - bnLogo:
                             Control: GroupContainer@1.5.0
@@ -119,6 +123,8 @@ Screens:
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnLogoTxt:
                                   Control: Label@2.5.1
@@ -162,6 +168,9 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
+                              Height: =34
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnBrandT1:
                                   Control: Label@2.5.1
@@ -180,6 +189,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =18
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -197,12 +208,16 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                   - bnSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
                         Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - bnNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -216,6 +231,8 @@ Screens:
                         BorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - bnNavBg:
                             Control: GroupContainer@1.5.0
@@ -338,6 +355,8 @@ Screens:
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - bnSideTglIco:
                             Control: Image@2.2.3
@@ -421,6 +440,7 @@ Screens:
                   BorderThickness: =0
                   FillPortions: =1
                   LayoutMinWidth: =280
+                  LayoutMinHeight: =0
                 Children:
                   - bnHdr:
                       Control: GroupContainer@1.5.0
@@ -444,6 +464,8 @@ Screens:
                         BorderThickness: =1
                         Height: =64
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - bnHdrLogo:
                             Control: GroupContainer@1.5.0
@@ -463,6 +485,8 @@ Screens:
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -506,6 +530,8 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
+                              Height: =46
+                              LayoutMinHeight: =0
                             Children:
                               - bnHdrCrumb:
                                   Control: Label@2.5.1
@@ -526,6 +552,8 @@ Screens:
                                     Visible: |-
                                       =App.Width >= 600
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -543,6 +571,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - bnHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -569,6 +599,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnHdrSpin:
                                   Control: Image@2.2.3
@@ -581,6 +613,8 @@ Screens:
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -592,6 +626,8 @@ Screens:
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -612,6 +648,8 @@ Screens:
                                     Wrap: =false
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - bnHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -630,6 +668,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 600
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnHdrAutoIco:
                                   Control: Image@2.2.3
@@ -663,6 +703,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -721,6 +763,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnHdrThemeIco:
                                   Control: Image@2.2.3
@@ -773,6 +817,8 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 900
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - bnHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -795,6 +841,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - bnHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -811,6 +859,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -854,6 +904,8 @@ Screens:
                         BorderThickness: =0
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - bnFilters:
                             Control: GroupContainer@1.5.0
@@ -879,6 +931,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =28 + With({per: Max(1, Min(5, RoundDown(((Self.Width - 32) + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 56 + (RoundUp(5 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnFMonth:
                                   Control: GroupContainer@1.5.0
@@ -903,6 +957,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =160
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnFMonthL:
                                         Control: Label@2.5.1
@@ -921,6 +976,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnDdMonth:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -946,6 +1003,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnFDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -969,6 +1028,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnFDepL:
                                         Control: Label@2.5.1
@@ -987,6 +1047,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnDdDep:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1012,6 +1074,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnFCc:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1035,6 +1099,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =170
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnFCcL:
                                         Control: Label@2.5.1
@@ -1053,6 +1118,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnDdCc:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1078,6 +1145,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnFState:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1101,6 +1170,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =170
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnFStateL:
                                         Control: Label@2.5.1
@@ -1119,6 +1189,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnDdState:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1147,6 +1219,8 @@ Screens:
                                           OnChange: |-
                                             =UpdateContext({locFState: bnDdState.Selected.Value})
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1172,6 +1246,7 @@ Screens:
                                     Width: =120
                                     FillPortions: =0
                                     LayoutMinWidth: =120
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnBtnAnvend:
                                         Control: Classic/Button@2.2.0
@@ -1217,6 +1292,8 @@ Screens:
                                           PaddingRight: =12
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - bnPrelim:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1240,6 +1317,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =true
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnPrelimIco:
                                   Control: Image@2.2.3
@@ -1255,6 +1334,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnPrelimTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1273,6 +1354,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - bnLoading:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1296,6 +1379,8 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               Visible: =locBusy
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnLoadingSpin:
                                   Control: Image@2.2.3
@@ -1307,6 +1392,8 @@ Screens:
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1324,6 +1411,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - bnErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1347,6 +1436,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!IsBlank(locError)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnErrIco:
                                   Control: Image@2.2.3
@@ -1362,6 +1453,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1380,6 +1473,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1414,6 +1509,8 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - bnInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1437,6 +1534,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =locIncomplete
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnIncIco:
                                   Control: Image@2.2.3
@@ -1452,6 +1551,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1470,6 +1571,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - bnRules:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1494,6 +1597,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =28 + With({per: Max(1, Min(4, RoundDown(((Self.Width - 32) + 16) / (180 + 16), 0)))}, RoundUp(4 / per, 0) * 44 + (RoundUp(4 / per, 0) - 1) * 16)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnRAmt:
                                   Control: GroupContainer@1.5.0
@@ -1518,6 +1623,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =180
                                     Height: =44
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnRAmtT:
                                         Control: GroupContainer@1.5.0
@@ -1535,6 +1641,8 @@ Screens:
                                           Height: =32
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRAmtTIco:
                                               Control: Image@2.2.3
@@ -1571,6 +1679,9 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           FillPortions: =1
+                                          Height: =38
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRAmtL:
                                               Control: Label@2.5.1
@@ -1589,6 +1700,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - bnRAmtV:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1606,6 +1719,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - bnRMin:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1629,6 +1744,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =180
                                     Height: =44
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnRMinT:
                                         Control: GroupContainer@1.5.0
@@ -1646,6 +1762,8 @@ Screens:
                                           Height: =32
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRMinTIco:
                                               Control: Image@2.2.3
@@ -1682,6 +1800,9 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           FillPortions: =1
+                                          Height: =38
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRMinL:
                                               Control: Label@2.5.1
@@ -1700,6 +1821,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - bnRMinV:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1717,6 +1840,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - bnRThr:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1740,6 +1865,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =180
                                     Height: =44
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnRThrT:
                                         Control: GroupContainer@1.5.0
@@ -1757,6 +1883,8 @@ Screens:
                                           Height: =32
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRThrTIco:
                                               Control: Image@2.2.3
@@ -1793,6 +1921,9 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           FillPortions: =1
+                                          Height: =38
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRThrL:
                                               Control: Label@2.5.1
@@ -1811,6 +1942,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - bnRThrV:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1828,6 +1961,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - bnRSrc:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1851,6 +1986,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =180
                                     Height: =44
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnRSrcT:
                                         Control: GroupContainer@1.5.0
@@ -1868,6 +2004,8 @@ Screens:
                                           Height: =32
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRSrcTIco:
                                               Control: Image@2.2.3
@@ -1904,6 +2042,9 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           FillPortions: =1
+                                          Height: =38
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnRSrcL:
                                               Control: Label@2.5.1
@@ -1922,6 +2063,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =16
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - bnRSrcV:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1938,6 +2081,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 Height: =22
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - bnKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1962,6 +2107,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =With({per: Max(1, Min(5, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 96 + (RoundUp(5 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnK1:
                                   Control: GroupContainer@1.5.0
@@ -1986,6 +2133,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnK1Top:
                                         Control: GroupContainer@1.5.0
@@ -2009,6 +2157,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnK1Tile:
                                               Control: GroupContainer@1.5.0
@@ -2026,6 +2176,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - bnK1TileIco:
                                                     Control: Image@2.2.3
@@ -2061,6 +2213,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - bnK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2079,6 +2233,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2097,6 +2253,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2120,6 +2278,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnK2Top:
                                         Control: GroupContainer@1.5.0
@@ -2143,6 +2302,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnK2Tile:
                                               Control: GroupContainer@1.5.0
@@ -2160,6 +2321,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - bnK2TileIco:
                                                     Control: Image@2.2.3
@@ -2195,6 +2358,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - bnK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2213,6 +2378,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2231,6 +2398,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2254,6 +2423,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnK3Top:
                                         Control: GroupContainer@1.5.0
@@ -2277,6 +2447,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnK3Tile:
                                               Control: GroupContainer@1.5.0
@@ -2294,6 +2466,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - bnK3TileIco:
                                                     Control: Image@2.2.3
@@ -2329,6 +2503,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - bnK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2347,6 +2523,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2365,6 +2543,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2388,6 +2568,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnK4Top:
                                         Control: GroupContainer@1.5.0
@@ -2411,6 +2592,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnK4Tile:
                                               Control: GroupContainer@1.5.0
@@ -2428,6 +2611,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - bnK4TileIco:
                                                     Control: Image@2.2.3
@@ -2463,6 +2648,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - bnK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2481,6 +2668,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2499,6 +2688,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2522,6 +2713,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnK5Top:
                                         Control: GroupContainer@1.5.0
@@ -2545,6 +2737,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - bnK5Tile:
                                               Control: GroupContainer@1.5.0
@@ -2562,6 +2756,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - bnK5TileIco:
                                                     Control: Image@2.2.3
@@ -2597,6 +2793,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - bnK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2615,6 +2813,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2633,6 +2833,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - bnTbl:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2655,6 +2857,8 @@ Screens:
                               BorderThickness: =1
                               Height: =640
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - bnTblHdr:
                                   Control: GroupContainer@1.5.0
@@ -2678,6 +2882,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =28
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnTblHIco:
                                         Control: Image@2.2.3
@@ -2693,6 +2899,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnTblHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2710,6 +2918,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =24
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - bnTblScope:
                                   Control: Label@2.5.1
                                   Properties:
@@ -2727,6 +2937,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - bnTblHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -2743,6 +2955,8 @@ Screens:
                                     FillPortions: =0
                                     Visible: |-
                                       =bnTblGal.Width >= 860
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnTblH0:
                                         Control: Label@2.5.1
@@ -2950,6 +3164,8 @@ Screens:
                                     BorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnTblCc:
                                         Control: Label@2.5.1
@@ -3292,6 +3508,8 @@ Screens:
                                       =locLoaded && CountRows(bnTblGal.AllItems) = 0
                                     Height: =120
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - bnTblEmptyIco:
                                         Control: Image@2.2.3
@@ -3307,6 +3525,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnTblEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3325,6 +3545,8 @@ Screens:
                                           Align: =Align.Center
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - bnTblEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3344,6 +3566,8 @@ Screens:
                                           Height: =32
                                           Wrap: =true
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
       - bnBtnApply:
           Control: Classic/Button@2.2.0
           Properties:

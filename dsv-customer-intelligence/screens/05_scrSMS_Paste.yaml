@@ -82,6 +82,8 @@ Screens:
                   Width: =If((varSideOpen && App.Width >= 768), 228, 64)
                   FillPortions: =0
                   AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
                 Children:
                   - smsBrand:
                       Control: GroupContainer@1.5.0
@@ -105,6 +107,8 @@ Screens:
                         BorderThickness: =0
                         Height: =52
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - smsLogo:
                             Control: GroupContainer@1.5.0
@@ -122,6 +126,8 @@ Screens:
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsLogoTxt:
                                   Control: Label@2.5.1
@@ -165,6 +171,9 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
+                              Height: =34
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsBrandT1:
                                   Control: Label@2.5.1
@@ -183,6 +192,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =18
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -200,12 +211,16 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                   - smsSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
                         Fill: =varT.sideBorder
                         Height: =1
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - smsNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -219,6 +234,8 @@ Screens:
                         BorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - smsNavBg:
                             Control: GroupContainer@1.5.0
@@ -341,6 +358,8 @@ Screens:
                         FillPortions: =0
                         Visible: |-
                           =App.Width >= 768
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - smsSideTglIco:
                             Control: Image@2.2.3
@@ -424,6 +443,7 @@ Screens:
                   BorderThickness: =0
                   FillPortions: =1
                   LayoutMinWidth: =280
+                  LayoutMinHeight: =0
                 Children:
                   - smsHdr:
                       Control: GroupContainer@1.5.0
@@ -447,6 +467,8 @@ Screens:
                         BorderThickness: =1
                         Height: =64
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - smsHdrLogo:
                             Control: GroupContainer@1.5.0
@@ -466,6 +488,8 @@ Screens:
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -509,6 +533,8 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
+                              Height: =46
+                              LayoutMinHeight: =0
                             Children:
                               - smsHdrCrumb:
                                   Control: Label@2.5.1
@@ -529,6 +555,8 @@ Screens:
                                     Visible: |-
                                       =App.Width >= 600
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -546,6 +574,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - smsHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -572,6 +602,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsHdrSpin:
                                   Control: Image@2.2.3
@@ -584,6 +616,8 @@ Screens:
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -595,6 +629,8 @@ Screens:
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -615,6 +651,8 @@ Screens:
                                     Wrap: =false
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - smsHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -633,6 +671,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 600
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsHdrAutoIco:
                                   Control: Image@2.2.3
@@ -666,6 +706,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -724,6 +766,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsHdrThemeIco:
                                   Control: Image@2.2.3
@@ -776,6 +820,8 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 900
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - smsHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -798,6 +844,8 @@ Screens:
                               Visible: |-
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - smsHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -814,6 +862,8 @@ Screens:
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -857,6 +907,8 @@ Screens:
                         BorderThickness: =0
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - smsFilters:
                             Control: GroupContainer@1.5.0
@@ -882,6 +934,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =28 + With({per: Max(1, Min(5, RoundDown(((Self.Width - 32) + 12) / (160 + 12), 0)))}, RoundUp(5 / per, 0) * 56 + (RoundUp(5 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsFFrom:
                                   Control: GroupContainer@1.5.0
@@ -906,6 +960,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsFFromL:
                                         Control: Label@2.5.1
@@ -924,6 +979,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsDpFrom:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -947,6 +1004,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -970,6 +1029,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =140
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsFToL:
                                         Control: Label@2.5.1
@@ -988,6 +1048,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsDpTo:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1011,6 +1073,8 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsFStatus:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1034,6 +1098,7 @@ Screens:
                                     Height: =56
                                     LayoutMinWidth: =170
                                     FillPortions: =1
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsFStatusL:
                                         Control: Label@2.5.1
@@ -1052,6 +1117,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsDdStatus:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1080,6 +1147,8 @@ Screens:
                                           OnChange: |-
                                             =UpdateContext({locFStatus: smsDdStatus.Selected.Value})
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsFSearch:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1103,6 +1172,7 @@ Screens:
                                     FillPortions: =2
                                     LayoutMinWidth: =220
                                     Height: =56
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsFSearchL:
                                         Control: Label@2.5.1
@@ -1121,6 +1191,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsSearchBox:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1143,6 +1215,8 @@ Screens:
                                           BorderThickness: =1
                                           Height: =36
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsSearchIco:
                                               Control: Image@2.2.3
@@ -1158,6 +1232,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsTxtSearch:
                                               Control: Classic/TextInput@2.3.2
                                               Properties:
@@ -1184,6 +1260,8 @@ Screens:
                                                 PaddingLeft: =12
                                                 FillPortions: =1
                                                 DelayOutput: =true
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - smsFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1209,6 +1287,7 @@ Screens:
                                     Width: =120
                                     FillPortions: =0
                                     LayoutMinWidth: =120
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsBtnAnvend:
                                         Control: Classic/Button@2.2.0
@@ -1258,6 +1337,8 @@ Screens:
                                           PaddingRight: =12
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                         - smsLoading:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1281,6 +1362,8 @@ Screens:
                               Height: =44
                               FillPortions: =0
                               Visible: =locBusy
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsLoadingSpin:
                                   Control: Image@2.2.3
@@ -1292,6 +1375,8 @@ Screens:
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1309,6 +1394,8 @@ Screens:
                                     PaddingBottom: =0
                                     FillPortions: =1
                                     Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - smsErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1332,6 +1419,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!IsBlank(locError)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsErrIco:
                                   Control: Image@2.2.3
@@ -1347,6 +1436,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1365,6 +1456,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1399,6 +1492,8 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - smsInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1422,6 +1517,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =locIncomplete
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsIncIco:
                                   Control: Image@2.2.3
@@ -1437,6 +1534,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1455,6 +1554,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - smsNoPerm:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1478,6 +1579,8 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: =!varCanReview
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsNoPermIco:
                                   Control: Image@2.2.3
@@ -1493,6 +1596,8 @@ Screens:
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsNoPermTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1511,6 +1616,8 @@ Screens:
                                     FillPortions: =1
                                     Height: =40
                                     Wrap: =true
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                         - smsKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1535,6 +1642,8 @@ Screens:
                               FillPortions: =0
                               Height: |-
                                 =With({per: Max(1, Min(7, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(7 / per, 0) * 96 + (RoundUp(7 / per, 0) - 1) * 12)
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsK0:
                                   Control: GroupContainer@1.5.0
@@ -1559,6 +1668,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsK0Top:
                                         Control: GroupContainer@1.5.0
@@ -1582,6 +1692,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =28
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsK0Tile:
                                               Control: GroupContainer@1.5.0
@@ -1599,6 +1711,8 @@ Screens:
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - smsK0TileIco:
                                                     Control: Image@2.2.3
@@ -1634,6 +1748,8 @@ Screens:
                                                 Tooltip: |-
                                                   =""
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsK0Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1652,6 +1768,8 @@ Screens:
                                           Height: =30
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsK0Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1670,6 +1788,8 @@ Screens:
                                           Height: =14
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsK1Wrap:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -1685,6 +1805,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsK1:
                                         Control: GroupContainer@1.5.0
@@ -1733,6 +1854,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =28
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - smsK1Tile:
                                                     Control: GroupContainer@1.5.0
@@ -1750,6 +1873,8 @@ Screens:
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - smsK1TileIco:
                                                           Control: Image@2.2.3
@@ -1785,6 +1910,8 @@ Screens:
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - smsK1Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1803,6 +1930,8 @@ Screens:
                                                 Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsK1Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1821,6 +1950,8 @@ Screens:
                                                 Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsK1Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -1863,6 +1994,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsK2:
                                         Control: GroupContainer@1.5.0
@@ -1911,6 +2043,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =28
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - smsK2Tile:
                                                     Control: GroupContainer@1.5.0
@@ -1928,6 +2062,8 @@ Screens:
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - smsK2TileIco:
                                                           Control: Image@2.2.3
@@ -1963,6 +2099,8 @@ Screens:
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - smsK2Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1981,6 +2119,8 @@ Screens:
                                                 Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsK2Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1999,6 +2139,8 @@ Screens:
                                                 Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsK2Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2041,6 +2183,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsK3:
                                         Control: GroupContainer@1.5.0
@@ -2089,6 +2232,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =28
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - smsK3Tile:
                                                     Control: GroupContainer@1.5.0
@@ -2106,6 +2251,8 @@ Screens:
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - smsK3TileIco:
                                                           Control: Image@2.2.3
@@ -2141,6 +2288,8 @@ Screens:
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - smsK3Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2159,6 +2308,8 @@ Screens:
                                                 Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsK3Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2177,6 +2328,8 @@ Screens:
                                                 Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsK3Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2219,6 +2372,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsK4:
                                         Control: GroupContainer@1.5.0
@@ -2267,6 +2421,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =28
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - smsK4Tile:
                                                     Control: GroupContainer@1.5.0
@@ -2284,6 +2440,8 @@ Screens:
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - smsK4TileIco:
                                                           Control: Image@2.2.3
@@ -2319,6 +2477,8 @@ Screens:
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - smsK4Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2337,6 +2497,8 @@ Screens:
                                                 Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsK4Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2355,6 +2517,8 @@ Screens:
                                                 Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsK4Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2397,6 +2561,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsK5:
                                         Control: GroupContainer@1.5.0
@@ -2445,6 +2610,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =28
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - smsK5Tile:
                                                     Control: GroupContainer@1.5.0
@@ -2462,6 +2629,8 @@ Screens:
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - smsK5TileIco:
                                                           Control: Image@2.2.3
@@ -2497,6 +2666,8 @@ Screens:
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - smsK5Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2515,6 +2686,8 @@ Screens:
                                                 Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsK5Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2533,6 +2706,8 @@ Screens:
                                                 Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsK5Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2575,6 +2750,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =150
                                     Height: =96
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsK6:
                                         Control: GroupContainer@1.5.0
@@ -2623,6 +2799,8 @@ Screens:
                                                 BorderThickness: =0
                                                 Height: =28
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                               Children:
                                                 - smsK6Tile:
                                                     Control: GroupContainer@1.5.0
@@ -2640,6 +2818,8 @@ Screens:
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
                                                       FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                                     Children:
                                                       - smsK6TileIco:
                                                           Control: Image@2.2.3
@@ -2675,6 +2855,8 @@ Screens:
                                                       Tooltip: |-
                                                         =""
                                                       Wrap: =false
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
                                           - smsK6Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2693,6 +2875,8 @@ Screens:
                                                 Height: =30
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsK6Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2711,6 +2895,8 @@ Screens:
                                                 Height: =14
                                                 FillPortions: =0
                                                 Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsK6Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2760,6 +2946,8 @@ Screens:
                               BorderThickness: =1
                               Height: =640
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsQueueHdr:
                                   Control: GroupContainer@1.5.0
@@ -2783,6 +2971,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =28
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsQueueHIco:
                                         Control: Image@2.2.3
@@ -2798,6 +2988,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsQueueHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2815,6 +3007,8 @@ Screens:
                                           PaddingBottom: =0
                                           FillPortions: =1
                                           Height: =24
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsQScope:
                                   Control: Label@2.5.1
                                   Properties:
@@ -2832,6 +3026,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsQHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -2848,6 +3044,8 @@ Screens:
                                     FillPortions: =0
                                     Visible: |-
                                       =smsQGal.Width >= 820
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsQH0:
                                         Control: Label@2.5.1
@@ -2995,6 +3193,8 @@ Screens:
                                     BorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsQRecv:
                                         Control: Label@2.5.1
@@ -3321,6 +3521,8 @@ Screens:
                                       =locLoaded && CountRows(smsQGal.AllItems) = 0
                                     Height: =120
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsQEmptyIco:
                                         Control: Image@2.2.3
@@ -3336,6 +3538,8 @@ Screens:
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsQEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3354,6 +3558,8 @@ Screens:
                                           Align: =Align.Center
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsQEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3373,6 +3579,8 @@ Screens:
                                           Height: =32
                                           Wrap: =true
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
       - smsPnl:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
@@ -3463,6 +3671,8 @@ Screens:
                               BorderThickness: =0
                               Height: =72
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsPTile:
                                   Control: GroupContainer@1.5.0
@@ -3480,6 +3690,8 @@ Screens:
                                     Height: =36
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPTileIco:
                                         Control: Image@2.2.3
@@ -3516,6 +3728,9 @@ Screens:
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
                                     FillPortions: =1
+                                    Height: =38
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPTitle:
                                         Control: Label@2.5.1
@@ -3534,6 +3749,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =22
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsPSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3551,6 +3768,8 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsPClose:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -3567,6 +3786,8 @@ Screens:
                                     Height: =32
                                     AlignInContainer: =AlignInContainer.Center
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPCloseIco:
                                         Control: Image@2.2.3
@@ -3637,6 +3858,8 @@ Screens:
                               BorderThickness: =0
                               LayoutOverflowY: =LayoutOverflow.Scroll
                               FillPortions: =1
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsPStatusRow:
                                   Control: GroupContainer@1.5.0
@@ -3660,6 +3883,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =24
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPSt:
                                         Control: GroupContainer@1.5.0
@@ -3679,6 +3904,8 @@ Screens:
                                           Height: =24
                                           AlignInContainer: =AlignInContainer.Center
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPStTxt:
                                               Control: Label@2.5.1
@@ -3719,6 +3946,8 @@ Screens:
                                           FillPortions: =1
                                           Height: =24
                                           Align: =Align.Right
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsPMsg:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3741,6 +3970,8 @@ Screens:
                                     BorderThickness: =1
                                     FillPortions: =0
                                     Height: =Max(96, 52 + 20 * RoundUp(Len(locSel.msg) / 46, 0))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPMsgH:
                                         Control: GroupContainer@1.5.0
@@ -3764,6 +3995,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPMsgI:
                                               Control: Image@2.2.3
@@ -3779,6 +4012,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPMsgT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3796,6 +4031,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =20
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPMsgBody:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3813,6 +4050,8 @@ Screens:
                                           PaddingBottom: =0
                                           Wrap: =true
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                               - smsPFacts:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3835,6 +4074,8 @@ Screens:
                                     BorderThickness: =1
                                     FillPortions: =0
                                     Height: =24 + 4 * 22 + 44 + 4 * 6
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPF1:
                                         Control: GroupContainer@1.5.0
@@ -3858,6 +4099,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =22
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPF1K:
                                               Control: Label@2.5.1
@@ -3877,6 +4120,8 @@ Screens:
                                                 Width: =150
                                                 FillPortions: =0
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPF1V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3894,6 +4139,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPF2:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3916,6 +4163,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =22
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPF2K:
                                               Control: Label@2.5.1
@@ -3935,6 +4184,8 @@ Screens:
                                                 Width: =150
                                                 FillPortions: =0
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPF2V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3952,6 +4203,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPF3:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3974,6 +4227,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =22
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPF3K:
                                               Control: Label@2.5.1
@@ -3993,6 +4248,8 @@ Screens:
                                                 Width: =150
                                                 FillPortions: =0
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPF3V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4010,6 +4267,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPF4:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4032,6 +4291,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =22
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPF4K:
                                               Control: Label@2.5.1
@@ -4051,6 +4312,8 @@ Screens:
                                                 Width: =150
                                                 FillPortions: =0
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPF4V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4068,6 +4331,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =22
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPF5:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4090,6 +4355,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =44
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPF5K:
                                               Control: Label@2.5.1
@@ -4109,6 +4376,8 @@ Screens:
                                                 Width: =150
                                                 FillPortions: =0
                                                 Height: =44
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPF5V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4126,6 +4395,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =44
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                               - smsPMatch:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4149,6 +4420,8 @@ Screens:
                                     FillPortions: =0
                                     Height: |-
                                       =If(locMatchBusy, 100, 56 + If(CountRows(colSmsMatch) = 0, 28, Min(3, CountRows(colSmsMatch)) * 64) + If(IsBlank(locSel.mdId) && CountRows(colSmsMatch) > 1, 40, 0) + If(IsBlank(locMatchError), 0, 40))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPMatchH:
                                         Control: GroupContainer@1.5.0
@@ -4172,6 +4445,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPMatchI:
                                               Control: Image@2.2.3
@@ -4187,6 +4462,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPMatchT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4204,6 +4481,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =20
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPMatchLoad:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4227,6 +4506,8 @@ Screens:
                                           Height: =44
                                           FillPortions: =0
                                           Visible: =locMatchBusy
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPMatchLoadSpin:
                                               Control: Image@2.2.3
@@ -4238,6 +4519,8 @@ Screens:
                                                 Height: =18
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPMatchLoadTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4255,6 +4538,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =32
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPMatchErr:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4273,6 +4558,8 @@ Screens:
                                           Wrap: =true
                                           FillPortions: =0
                                           Visible: =!IsBlank(locMatchError)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsPMatchNone:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4292,6 +4579,8 @@ Screens:
                                           FillPortions: =0
                                           Visible: |-
                                             =!locMatchBusy && CountRows(colSmsMatch) = 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsPMatchMulti:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4311,6 +4600,8 @@ Screens:
                                           Wrap: =true
                                           FillPortions: =0
                                           Visible: =IsBlank(locSel.mdId) && CountRows(colSmsMatch) > 1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsMGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4326,6 +4617,8 @@ Screens:
                                           Height: =Min(3, Max(1, CountRows(colSmsMatch))) * 64
                                           FillPortions: =0
                                           Visible: =CountRows(colSmsMatch) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsMG1:
                                               Control: Label@2.5.1
@@ -4415,6 +4708,8 @@ Screens:
                                     FillPortions: =0
                                     Height: |-
                                       =20 + 24 + 36 + 8 * 3 + If(varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting, 40 + 18 + 8, 36)
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPFormH:
                                         Control: GroupContainer@1.5.0
@@ -4438,6 +4733,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =20
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsPFormI:
                                               Control: Image@2.2.3
@@ -4453,6 +4750,8 @@ Screens:
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsPFormT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4470,6 +4769,8 @@ Screens:
                                                 PaddingBottom: =0
                                                 FillPortions: =1
                                                 Height: =20
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                     - smsPFormLock:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4490,6 +4791,8 @@ Screens:
                                           FillPortions: =0
                                           Visible: |-
                                             =!(varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsTxtRating:
                                         Control: Classic/TextInput@2.3.2
                                         Properties:
@@ -4518,6 +4821,8 @@ Screens:
                                           FillPortions: =0
                                           DisplayMode: |-
                                             =If(varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting, DisplayMode.Edit, DisplayMode.Disabled)
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsPFormVal:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4538,6 +4843,8 @@ Screens:
                                           FillPortions: =0
                                           Visible: |-
                                             =varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsPFormBtns:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4560,6 +4867,8 @@ Screens:
                                           BorderThickness: =0
                                           Height: =36
                                           FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                         Children:
                                           - smsBtnSubmit:
                                               Control: Classic/Button@2.2.0
@@ -4637,6 +4946,8 @@ Screens:
                                                 FillPortions: =1
                                                 DisplayMode: |-
                                                   =If(varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting && IsMatch(Trim(smsTxtRating.Text), "[0-9]+([.,][0-9]+)?") && !IsBlank(IfError(Value(Substitute(Trim(smsTxtRating.Text), ",", "."), "en-US"), Blank())) && IfError(Value(Substitute(Trim(smsTxtRating.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(smsTxtRating.Text), ",", "."), "en-US"), Blank()) <= 5, DisplayMode.Edit, DisplayMode.Disabled)
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                                           - smsBtnRecheckUi:
                                               Control: Classic/Button@2.2.0
                                               Properties:
@@ -4670,6 +4981,8 @@ Screens:
                                                 PaddingRight: =12
                                                 Width: =110
                                                 FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
                         - smsPFoot:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4692,6 +5005,8 @@ Screens:
                               BorderThickness: =0
                               Height: =64
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsBtnClose:
                                   Control: Classic/Button@2.2.0
@@ -4732,6 +5047,8 @@ Screens:
                                     PaddingLeft: =12
                                     PaddingRight: =12
                                     FillPortions: =1
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                   - smsPConfirm:
                       Control: GroupContainer@1.5.0
                       Variant: ManualLayout
@@ -4800,6 +5117,8 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =22
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsPConfirmM:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4818,6 +5137,8 @@ Screens:
                                     Height: =36
                                     Wrap: =true
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                               - smsPConfirmBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4840,6 +5161,8 @@ Screens:
                                     BorderThickness: =0
                                     Height: =36
                                     FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPConfirmStay:
                                         Control: Classic/Button@2.2.0
@@ -4874,6 +5197,8 @@ Screens:
                                           PaddingLeft: =12
                                           PaddingRight: =12
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
                                     - smsPConfirmGo:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -4907,6 +5232,8 @@ Screens:
                                           PaddingLeft: =12
                                           PaddingRight: =12
                                           FillPortions: =1
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
       - smsBtnRecheck:
           Control: Classic/Button@2.2.0
           Properties:
@@ -5009,6 +5336,8 @@ Screens:
                         BorderThickness: =0
                         Height: =36
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - smsLeaveTile:
                             Control: GroupContainer@1.5.0
@@ -5025,6 +5354,8 @@ Screens:
                               Width: =36
                               Height: =36
                               FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                             Children:
                               - smsLeaveTileIco:
                                   Control: Image@2.2.3
@@ -5057,6 +5388,8 @@ Screens:
                               PaddingBottom: =0
                               FillPortions: =1
                               Height: =36
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                   - smsLeaveMsg:
                       Control: Label@2.5.1
                       Properties:
@@ -5075,6 +5408,8 @@ Screens:
                         Wrap: =true
                         Height: =44
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                   - smsLeaveBtns:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -5097,6 +5432,8 @@ Screens:
                         BorderThickness: =0
                         Height: =36
                         FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
                       Children:
                         - smsLeaveStay:
                             Control: Classic/Button@2.2.0
@@ -5131,6 +5468,8 @@ Screens:
                               PaddingLeft: =12
                               PaddingRight: =12
                               FillPortions: =1
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
                         - smsLeaveGo:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -5175,6 +5514,8 @@ Screens:
                               PaddingLeft: =12
                               PaddingRight: =12
                               FillPortions: =1
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
       - smsBtnLoad:
           Control: Classic/Button@2.2.0
           Properties:
