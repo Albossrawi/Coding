@@ -28,7 +28,7 @@ Screens:
         =UpdateContext({locActive: false})
     Children:
       - setRoot:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             LayoutDirection: =LayoutDirection.Horizontal
@@ -53,7 +53,7 @@ Screens:
             Height: =Parent.Height
           Children:
             - setSide:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -77,7 +77,7 @@ Screens:
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
                   - setBrand:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -100,7 +100,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - setLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.brand
@@ -136,7 +136,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - setBrandTxt:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -211,7 +211,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - setNavBg:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
@@ -228,7 +228,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                         - setNavMark:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.sideMark
@@ -314,7 +314,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                   - setSideTgl:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         Fill: =RGBA(0,0,0,0)
@@ -389,7 +389,7 @@ Screens:
                               Width: =Parent.Width
                               Height: =Parent.Height
             - setMain:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -412,7 +412,7 @@ Screens:
                   LayoutMinWidth: =280
                 Children:
                   - setHdr:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -435,7 +435,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - setHdrLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.hdrLogo
@@ -473,7 +473,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - setHdrTitles:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -530,7 +530,7 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                         - setHdrStatus:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -596,7 +596,7 @@ Screens:
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                         - setHdrAuto:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -630,7 +630,7 @@ Screens:
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (true), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - setHdrRefresh:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -685,7 +685,7 @@ Screens:
                                     Height: =Parent.Height
                                     DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - setHdrTheme:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -771,7 +771,7 @@ Screens:
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
                         - setHdrAvatar:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.accent
@@ -807,7 +807,7 @@ Screens:
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
                   - setBody:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -830,7 +830,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - setLoading:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -880,7 +880,7 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                         - setErr:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -935,7 +935,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - setNoPerm:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -990,7 +990,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - setDirty:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1079,7 +1079,7 @@ Screens:
                                     Width: =160
                                     AlignInContainer: =AlignInContainer.Center
                         - setCols:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1103,7 +1103,7 @@ Screens:
                               Height: =If(Self.Width < 856, 892 + 1030 + 16, Max(892, 1030))
                             Children:
                               - setColA:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1127,7 +1127,7 @@ Screens:
                                     Height: =892
                                   Children:
                                     - setApp:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1150,7 +1150,7 @@ Screens:
                                           Height: =248
                                         Children:
                                           - setAppH:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -1173,7 +1173,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setAppTile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.accentSoft
@@ -1203,7 +1203,7 @@ Screens:
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
                                                 - setAppHT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -1257,7 +1257,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                           - setAppTheme:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -1281,7 +1281,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setAppThemeT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -1337,7 +1337,7 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                 - setSegTheme:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Horizontal
@@ -1361,7 +1361,7 @@ Screens:
                                                       FillPortions: =0
                                                     Children:
                                                       - setSegTheme0:
-                                                          Control: GroupContainer@1.3.0
+                                                          Control: GroupContainer@1.5.0
                                                           Variant: ManualLayout
                                                           Properties:
                                                             Fill: =If(!varDark, varT.sel, RGBA(0,0,0,0))
@@ -1434,7 +1434,7 @@ Screens:
                                                                   Width: =Parent.Width
                                                                   Height: =Parent.Height
                                                       - setSegTheme1:
-                                                          Control: GroupContainer@1.3.0
+                                                          Control: GroupContainer@1.5.0
                                                           Variant: ManualLayout
                                                           Properties:
                                                             Fill: =If(varDark, varT.sel, RGBA(0,0,0,0))
@@ -1507,7 +1507,7 @@ Screens:
                                                                   Width: =Parent.Width
                                                                   Height: =Parent.Height
                                           - setAppSide:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -1531,7 +1531,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setAppSideT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -1587,7 +1587,7 @@ Screens:
                                                             Height: =30
                                                             Wrap: =true
                                                 - setSegSide:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Horizontal
@@ -1611,7 +1611,7 @@ Screens:
                                                       FillPortions: =0
                                                     Children:
                                                       - setSegSide0:
-                                                          Control: GroupContainer@1.3.0
+                                                          Control: GroupContainer@1.5.0
                                                           Variant: ManualLayout
                                                           Properties:
                                                             Fill: =If(varSideOpen, varT.sel, RGBA(0,0,0,0))
@@ -1683,7 +1683,7 @@ Screens:
                                                                   Width: =Parent.Width
                                                                   Height: =Parent.Height
                                                       - setSegSide1:
-                                                          Control: GroupContainer@1.3.0
+                                                          Control: GroupContainer@1.5.0
                                                           Variant: ManualLayout
                                                           Properties:
                                                             Fill: =If(!varSideOpen, varT.sel, RGBA(0,0,0,0))
@@ -1773,7 +1773,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                                     - setRef:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1796,7 +1796,7 @@ Screens:
                                           Height: =284
                                         Children:
                                           - setRefH:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -1819,7 +1819,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setRefTile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.accentSoft
@@ -1849,7 +1849,7 @@ Screens:
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
                                                 - setRefHT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -1903,7 +1903,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                 - setRefLock:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =If(varCanEditSettings, varT.infoSoft, varT.card2)
@@ -1940,7 +1940,7 @@ Screens:
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
                                           - setRefOn:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -1964,7 +1964,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setRefOnT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -2038,7 +2038,7 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                           - setRefMin:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2062,7 +2062,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setRefMinT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -2162,7 +2162,7 @@ Screens:
                                                 Height: =16
                                                 FillPortions: =0
                                           - setRefAct:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2244,7 +2244,7 @@ Screens:
                                                       Width: =160
                                                       DisplayMode: =If(varCanEditSettings && !locSaving && (setTglRefresh.Value <> varCfg.RefreshEnabled || Trim(setTxtMinutes.Text) <> Text(varCfg.RefreshMinutes)), DisplayMode.Edit, DisplayMode.Disabled)
                                     - setQ:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2267,7 +2267,7 @@ Screens:
                                           Height: =328
                                         Children:
                                           - setQH:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2290,7 +2290,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setQTile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.accentSoft
@@ -2320,7 +2320,7 @@ Screens:
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
                                                 - setQHT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -2374,7 +2374,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                 - setQLock:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =If(varCanEditSettings, varT.infoSoft, varT.card2)
@@ -2411,7 +2411,7 @@ Screens:
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
                                           - setQMinR:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2435,7 +2435,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setQMinRT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -2517,7 +2517,7 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                           - setQThrR:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2541,7 +2541,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setQThrRT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -2660,7 +2660,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                                           - setQAct:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2743,7 +2743,7 @@ Screens:
                                                       DisplayMode: |-
                                                         =If(varCanEditSettings && !locSaving && (Trim(setTxtQMin.Text) <> Text(varCfg.QualityMinReplies) || Trim(setTxtQThr.Text) <> Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK")), DisplayMode.Edit, DisplayMode.Disabled)
                               - setColB:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2767,7 +2767,7 @@ Screens:
                                     Height: =1030
                                   Children:
                                     - setB:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2790,7 +2790,7 @@ Screens:
                                           Height: =470
                                         Children:
                                           - setBH:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2813,7 +2813,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setBTile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.accentSoft
@@ -2843,7 +2843,7 @@ Screens:
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
                                                 - setBHT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -2897,7 +2897,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                                 - setBLock:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =If(varCanEditSettings, varT.infoSoft, varT.card2)
@@ -2934,7 +2934,7 @@ Screens:
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
                                           - setBMonthR:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2958,7 +2958,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setBMonthRT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -3043,7 +3043,7 @@ Screens:
                                                       DisplayMode: |-
                                                         =If((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || locSaving, DisplayMode.Disabled, DisplayMode.Edit)
                                           - setBSrc:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3097,7 +3097,7 @@ Screens:
                                                       Height: =32
                                                       Wrap: =true
                                           - setBMinR:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3121,7 +3121,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setBMinRT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -3203,7 +3203,7 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                           - setBThrR:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3227,7 +3227,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setBThrRT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -3310,7 +3310,7 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                           - setBAmtR:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3334,7 +3334,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setBAmtRT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -3435,7 +3435,7 @@ Screens:
                                                 Height: =16
                                                 FillPortions: =0
                                           - setBAct:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3555,7 +3555,7 @@ Screens:
                                                       DisplayMode: |-
                                                         =If(varCanEditSettings && !locSaving && ((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || !locBExists), DisplayMode.Edit, DisplayMode.Disabled)
                                     - setSys:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3578,7 +3578,7 @@ Screens:
                                           Height: =544
                                         Children:
                                           - setSysH:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3601,7 +3601,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - setSysTile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.accentSoft
@@ -3631,7 +3631,7 @@ Screens:
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
                                                 - setSysHT:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
                                                     Properties:
                                                       LayoutDirection: =LayoutDirection.Vertical
@@ -3685,7 +3685,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =16
                                           - setS1:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3743,7 +3743,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =22
                                           - setS2:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3801,7 +3801,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =22
                                           - setS3:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3858,7 +3858,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =22
                                           - setS4:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3916,7 +3916,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =40
                                           - setS5:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -3974,7 +3974,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =22
                                           - setS6:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -4032,7 +4032,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =40
                                           - setS7:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -4090,7 +4090,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =22
                                           - setS8:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -4148,7 +4148,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =40
                                           - setS9:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -4206,7 +4206,7 @@ Screens:
                                                       FillPortions: =1
                                                       Height: =22
                                           - setS10:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -4310,7 +4310,7 @@ Screens:
             Width: =10
             Height: =10
       - setLeave:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
             Fill: =RGBA(0,0,0,0)
@@ -4336,7 +4336,7 @@ Screens:
                   Width: =Parent.Width
                   Height: =Parent.Height
             - setLeaveCard:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -4361,7 +4361,7 @@ Screens:
                   Height: =176
                 Children:
                   - setLeaveTop:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -4384,7 +4384,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - setLeaveTile:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.warnSoft
@@ -4448,7 +4448,7 @@ Screens:
                         Height: =44
                         FillPortions: =0
                   - setLeaveBtns:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal

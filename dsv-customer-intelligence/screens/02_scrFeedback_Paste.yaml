@@ -32,7 +32,7 @@ Screens:
         =UpdateContext({locActive: false})
     Children:
       - fbRoot:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             LayoutDirection: =LayoutDirection.Horizontal
@@ -57,7 +57,7 @@ Screens:
             Height: =Parent.Height
           Children:
             - fbSide:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -81,7 +81,7 @@ Screens:
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
                   - fbBrand:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -104,7 +104,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - fbLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.brand
@@ -140,7 +140,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - fbBrandTxt:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -215,7 +215,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - fbNavBg:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
@@ -232,7 +232,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                         - fbNavMark:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.sideMark
@@ -318,7 +318,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                   - fbSideTgl:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         Fill: =RGBA(0,0,0,0)
@@ -393,7 +393,7 @@ Screens:
                               Width: =Parent.Width
                               Height: =Parent.Height
             - fbMain:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -416,7 +416,7 @@ Screens:
                   LayoutMinWidth: =280
                 Children:
                   - fbHdr:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -439,7 +439,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - fbHdrLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.hdrLogo
@@ -477,7 +477,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - fbHdrTitles:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -534,7 +534,7 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                         - fbHdrStatus:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -600,7 +600,7 @@ Screens:
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                         - fbHdrAuto:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -634,7 +634,7 @@ Screens:
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (locPanel), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - fbHdrRefresh:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -689,7 +689,7 @@ Screens:
                                     Height: =Parent.Height
                                     DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - fbHdrTheme:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -775,7 +775,7 @@ Screens:
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
                         - fbHdrAvatar:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.accent
@@ -811,7 +811,7 @@ Screens:
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
                   - fbBody:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -834,7 +834,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - fbFilters:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -859,7 +859,7 @@ Screens:
                                 =28 + With({per: Max(1, Min(5, RoundDown(((Self.Width - 32) + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 56 + (RoundUp(5 / per, 0) - 1) * 12)
                             Children:
                               - fbFFrom:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -911,13 +911,10 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          HoverBorderColor: =varT.accent
                                           FocusedBorderColor: =varT.accent
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
-                                          CalendarHeaderFill: =varT.accent
-                                          SelectedDateFill: =varT.accent
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
@@ -925,7 +922,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - fbFTo:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -977,13 +974,10 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          HoverBorderColor: =varT.accent
                                           FocusedBorderColor: =varT.accent
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
-                                          CalendarHeaderFill: =varT.accent
-                                          SelectedDateFill: =varT.accent
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
@@ -991,7 +985,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - fbFDep:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1056,7 +1050,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - fbFCc:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1121,7 +1115,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - fbFBtns:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1239,7 +1233,7 @@ Screens:
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - fbLoading:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1289,7 +1283,7 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                         - fbErr:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1377,7 +1371,7 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                         - fbInc:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1432,7 +1426,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - fbKpis:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1457,7 +1451,7 @@ Screens:
                                 =With({per: Max(1, Min(6, RoundDown((Self.Width + 12) / (190 + 12), 0)))}, RoundUp(6 / per, 0) * 96 + (RoundUp(6 / per, 0) - 1) * 12)
                             Children:
                               - fbK1:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1481,7 +1475,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - fbK1Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1504,7 +1498,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - fbK1Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.accentSoft
@@ -1590,7 +1584,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK2:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1614,7 +1608,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - fbK2Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1637,7 +1631,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - fbK2Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -1723,7 +1717,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK3:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1747,7 +1741,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - fbK3Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1770,7 +1764,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - fbK3Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.okSoft
@@ -1856,7 +1850,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK4:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1880,7 +1874,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - fbK4Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1903,7 +1897,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - fbK4Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -1989,7 +1983,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK5:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2013,7 +2007,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - fbK5Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2036,7 +2030,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - fbK5Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.warnSoft
@@ -2122,7 +2116,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - fbK6:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2146,7 +2140,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - fbK6Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2169,7 +2163,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - fbK6Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -2255,7 +2249,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                         - fbRow1:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -2279,7 +2273,7 @@ Screens:
                               Height: =If(Self.Width < 420 + 320 + 16, 300 + 300 + 16, Max(300, 300))
                             Children:
                               - fbTrend:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2303,7 +2297,7 @@ Screens:
                                     LayoutMinWidth: =420
                                   Children:
                                     - fbTrendHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2426,7 +2420,7 @@ Screens:
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colFbDaily, rn > 0)) > 0
                                     - fbTrendEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2501,7 +2495,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                               - fbDist:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2525,7 +2519,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - fbDistHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2612,7 +2606,7 @@ Screens:
                                                 Width: =76
                                                 Height: =28
                                           - fbDistBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -2629,7 +2623,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth - 84 - 104
                                               Children:
                                                 - fbDistBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -2669,7 +2663,7 @@ Screens:
                                                 Height: =28
                                                 Align: =Align.Right
                                     - fbDistEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2762,7 +2756,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =true
                         - fbRow2:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -2786,7 +2780,7 @@ Screens:
                               Height: =If(Self.Width < 320 + 320 + 16, 300 + 300 + 16, Max(300, 300))
                             Children:
                               - fbWk:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2810,7 +2804,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - fbWkHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2913,7 +2907,7 @@ Screens:
                                                 Width: =70
                                                 Height: =44
                                           - fbWkBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -2930,7 +2924,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth - 76 - 140
                                               Children:
                                                 - fbWkBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -2969,7 +2963,7 @@ Screens:
                                                 Height: =44
                                                 Align: =Align.Right
                                     - fbWkEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3044,7 +3038,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                               - fbDep:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3068,7 +3062,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - fbDepHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3190,7 +3184,7 @@ Screens:
                                                 Height: =22
                                                 Align: =Align.Right
                                           - fbDepGalBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -3207,7 +3201,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.55
                                               Children:
                                                 - fbDepGalBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -3247,7 +3241,7 @@ Screens:
                                                 Height: =20
                                                 Align: =Align.Right
                                     - fbDepEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3322,7 +3316,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                         - fbRow3:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -3346,7 +3340,7 @@ Screens:
                               Height: =If(Self.Width < 320 + 300 + 16, 300 + 260 + 16, Max(300, 260))
                             Children:
                               - fbCc:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3370,7 +3364,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - fbCcHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3492,7 +3486,7 @@ Screens:
                                                 Height: =22
                                                 Align: =Align.Right
                                           - fbCcGalBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -3509,7 +3503,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.55
                                               Children:
                                                 - fbCcGalBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -3549,7 +3543,7 @@ Screens:
                                                 Height: =20
                                                 Align: =Align.Right
                                     - fbCcEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3624,7 +3618,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                               - fbQ:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3648,7 +3642,7 @@ Screens:
                                     LayoutMinWidth: =300
                                   Children:
                                     - fbQHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3785,7 +3779,7 @@ Screens:
                                                 Height: =44
                                                 Align: =Align.Right
                                     - fbQEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3877,7 +3871,7 @@ Screens:
                                           Height: =16
                                           FillPortions: =0
                         - fbVol:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -3901,7 +3895,7 @@ Screens:
                               LayoutMinWidth: =420
                             Children:
                               - fbVolHdr:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -4015,7 +4009,7 @@ Screens:
                                     FillPortions: =1
                                     Visible: =Sum(colFbDaily, rp) > 0
                               - fbVolEmpty:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -4090,7 +4084,7 @@ Screens:
                                           Wrap: =true
                                           FillPortions: =0
                         - fbTblCard:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -4113,7 +4107,7 @@ Screens:
                               FillPortions: =0
                             Children:
                               - fbTblCardHdr:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -4183,7 +4177,7 @@ Screens:
                                     Height: =16
                                     FillPortions: =0
                               - fbTblTools:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -4207,7 +4201,7 @@ Screens:
                                     Height: =If(Self.Width < 420, 86, 38)
                                   Children:
                                     - fbSearchBox:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4270,7 +4264,7 @@ Screens:
                                                 FillPortions: =1
                                                 DelayOutput: =true
                                     - fbRatingBox:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4340,7 +4334,7 @@ Screens:
                                     Height: =16
                                     FillPortions: =0
                               - fbTblHead:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =varT.card2
@@ -4564,7 +4558,7 @@ Screens:
                                     FillPortions: =1
                                   Children:
                                     - fbTblRowBg:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: =If(ThisItem.IsSelected && locPanel, varT.accentSoft, RGBA(0,0,0,0))
@@ -4728,7 +4722,7 @@ Screens:
                                           Wrap: =false
                                           Tooltip: =ThisItem.rt
                                     - fbTblC6:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: =If(ThisItem.hasRating, varT.accentSoft, varT.card2)
@@ -4912,7 +4906,7 @@ Screens:
                                           Width: =Parent.TemplateWidth - 8
                                           Height: =Parent.TemplateHeight - 4
                               - fbTblEmpty:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -4987,7 +4981,7 @@ Screens:
                                           Wrap: =true
                                           FillPortions: =0
       - fbPnl:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
             Fill: =RGBA(0,0,0,0)
@@ -5015,7 +5009,7 @@ Screens:
                   OnSelect: |-
                     =UpdateContext({locPanel: false, locShowContact: false})
             - fbPnlSheet:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -5040,7 +5034,7 @@ Screens:
                   Height: =Parent.Height
                 Children:
                   - fbPnlHead:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -5063,7 +5057,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - fbPnlTile:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.accentSoft
@@ -5093,7 +5087,7 @@ Screens:
                                     X: =(Parent.Width - 18) / 2
                                     Y: =(Parent.Height - 18) / 2
                         - fbPnlTitles:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -5147,7 +5141,7 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =16
                         - fbPnlClose:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -5202,7 +5196,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                   - fbPnlBody:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -5225,7 +5219,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - fbPnlLoading:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -5275,7 +5269,7 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                         - fbPnlErr:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -5329,7 +5323,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - fbPnlRating:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -5352,7 +5346,7 @@ Screens:
                               FillPortions: =0
                             Children:
                               - fbPnlRatingTile:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =varT.accentSoft
@@ -5388,7 +5382,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                               - fbPnlRatingTxt:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -5442,7 +5436,7 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =18
                         - fbPnlComment:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -5498,7 +5492,7 @@ Screens:
                                     Wrap: =true
                                     FillPortions: =1
                         - fbPnlShip:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -5521,7 +5515,7 @@ Screens:
                               Height: =184
                             Children:
                               - fbPnlShipH:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5574,7 +5568,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =20
                               - fbPnlR1:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5631,7 +5625,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR2:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5689,7 +5683,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR3:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5747,7 +5741,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR4:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5805,7 +5799,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR5:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5863,7 +5857,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                         - fbPnlDel:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -5886,7 +5880,7 @@ Screens:
                               Height: =212
                             Children:
                               - fbPnlDelH:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5939,7 +5933,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =20
                               - fbPnlR6:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -5997,7 +5991,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR7:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6054,7 +6048,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR8:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6111,7 +6105,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR9:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6169,7 +6163,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR10:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6227,7 +6221,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR11:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6285,7 +6279,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                         - fbPnlRcv:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -6308,7 +6302,7 @@ Screens:
                               Height: =128
                             Children:
                               - fbPnlRcvH:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6361,7 +6355,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =20
                               - fbPnlR12:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6419,7 +6413,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR13:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6477,7 +6471,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =22
                               - fbPnlR14:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6568,7 +6562,7 @@ Screens:
                               PaddingRight: =12
                               FillPortions: =0
                         - fbPnlRem:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -6591,7 +6585,7 @@ Screens:
                               Height: =90
                             Children:
                               - fbPnlRemH:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -6644,7 +6638,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =20
                               - fbPnlR15:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal

@@ -31,7 +31,7 @@ Screens:
         =UpdateContext({locActive: false})
     Children:
       - dshRoot:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             LayoutDirection: =LayoutDirection.Horizontal
@@ -56,7 +56,7 @@ Screens:
             Height: =Parent.Height
           Children:
             - dshSide:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -80,7 +80,7 @@ Screens:
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
                   - dshBrand:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -103,7 +103,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - dshLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.brand
@@ -139,7 +139,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - dshBrandTxt:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -214,7 +214,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - dshNavBg:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
@@ -231,7 +231,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                         - dshNavMark:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.sideMark
@@ -317,7 +317,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                   - dshSideTgl:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         Fill: =RGBA(0,0,0,0)
@@ -392,7 +392,7 @@ Screens:
                               Width: =Parent.Width
                               Height: =Parent.Height
             - dshMain:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -415,7 +415,7 @@ Screens:
                   LayoutMinWidth: =280
                 Children:
                   - dshHdr:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -438,7 +438,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - dshHdrLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.hdrLogo
@@ -476,7 +476,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - dshHdrTitles:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -533,7 +533,7 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                         - dshHdrStatus:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -599,7 +599,7 @@ Screens:
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                         - dshHdrAuto:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -633,7 +633,7 @@ Screens:
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - dshHdrRefresh:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -688,7 +688,7 @@ Screens:
                                     Height: =Parent.Height
                                     DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - dshHdrTheme:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -774,7 +774,7 @@ Screens:
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
                         - dshHdrAvatar:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.accent
@@ -810,7 +810,7 @@ Screens:
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
                   - dshBody:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -833,7 +833,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - dshFilters:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -857,7 +857,7 @@ Screens:
                                 =34 + 12 + 16 + With({per: Max(1, Min(7, RoundDown(((Self.Width - 32) + 12) / (150 + 12), 0)))}, RoundUp(7 / per, 0) * 56 + (RoundUp(7 / per, 0) - 1) * 12)
                             Children:
                               - dshFiltersTop:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -931,7 +931,7 @@ Screens:
                                           Visible: |-
                                             =App.Width >= 700
                               - dshFiltersRow:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -956,7 +956,7 @@ Screens:
                                       =With({per: Max(1, Min(7, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(7 / per, 0) * 56 + (RoundUp(7 / per, 0) - 1) * 12)
                                   Children:
                                     - dshFFrom:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1008,13 +1008,10 @@ Screens:
                                                 Fill: =varT.input
                                                 Color: =varT.text
                                                 BorderColor: =varT.border
-                                                HoverBorderColor: =varT.accent
                                                 FocusedBorderColor: =varT.accent
                                                 BorderThickness: =1
                                                 IconFill: =varT.text2
                                                 IconBackground: =varT.input
-                                                CalendarHeaderFill: =varT.accent
-                                                SelectedDateFill: =varT.accent
                                                 DateTimeZone: =DateTimeZone.Local
                                                 Font: |-
                                                   =Font.'Segoe UI'
@@ -1022,7 +1019,7 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                     - dshFTo:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1074,13 +1071,10 @@ Screens:
                                                 Fill: =varT.input
                                                 Color: =varT.text
                                                 BorderColor: =varT.border
-                                                HoverBorderColor: =varT.accent
                                                 FocusedBorderColor: =varT.accent
                                                 BorderThickness: =1
                                                 IconFill: =varT.text2
                                                 IconBackground: =varT.input
-                                                CalendarHeaderFill: =varT.accent
-                                                SelectedDateFill: =varT.accent
                                                 DateTimeZone: =DateTimeZone.Local
                                                 Font: |-
                                                   =Font.'Segoe UI'
@@ -1088,7 +1082,7 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                     - dshFDep:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1153,7 +1147,7 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                     - dshFCc:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1218,7 +1212,7 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                     - dshFRt:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1284,7 +1278,7 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                     - dshFTyp:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1349,7 +1343,7 @@ Screens:
                                                 Height: =36
                                                 PaddingLeft: =10
                                     - dshFBtns:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1475,7 +1469,7 @@ Screens:
                                                 FillPortions: =1
                                                 DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - dshLoading:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1525,7 +1519,7 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                         - dshErr:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1613,7 +1607,7 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                         - dshInc:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1668,7 +1662,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - dshKpis:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1693,7 +1687,7 @@ Screens:
                                 =With({per: Max(1, Min(5, RoundDown((Self.Width + 12) / (190 + 12), 0)))}, RoundUp(5 / per, 0) * 96 + (RoundUp(5 / per, 0) - 1) * 12)
                             Children:
                               - dshK1:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1717,7 +1711,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - dshK1Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1740,7 +1734,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - dshK1Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.accentSoft
@@ -1826,7 +1820,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK2:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1850,7 +1844,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - dshK2Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1873,7 +1867,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - dshK2Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -1959,7 +1953,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK3:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1983,7 +1977,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - dshK3Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2006,7 +2000,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - dshK3Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.okSoft
@@ -2092,7 +2086,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK4:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2116,7 +2110,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - dshK4Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2139,7 +2133,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - dshK4Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -2225,7 +2219,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - dshK5:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2249,7 +2243,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - dshK5Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2272,7 +2266,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - dshK5Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.warnSoft
@@ -2358,7 +2352,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                         - dshRow1:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -2382,7 +2376,7 @@ Screens:
                               Height: =If(Self.Width < 420 + 320 + 16, 300 + 300 + 16, Max(300, 300))
                             Children:
                               - dshTrend:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2406,7 +2400,7 @@ Screens:
                                     LayoutMinWidth: =420
                                   Children:
                                     - dshTrendHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2529,7 +2523,7 @@ Screens:
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colDshDaily, rn > 0)) > 0
                                     - dshTrendEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2604,7 +2598,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                               - dshDist:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2628,7 +2622,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - dshDistHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2715,7 +2709,7 @@ Screens:
                                                 Width: =76
                                                 Height: =28
                                           - dshDistBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -2732,7 +2726,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth - 84 - 104
                                               Children:
                                                 - dshDistBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -2772,7 +2766,7 @@ Screens:
                                                 Height: =28
                                                 Align: =Align.Right
                                     - dshDistEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2865,7 +2859,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =true
                         - dshRow2:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -2889,7 +2883,7 @@ Screens:
                               Height: =If(Self.Width < 320 + 320 + 16, 300 + 300 + 16, Max(300, 300))
                             Children:
                               - dshDep:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2913,7 +2907,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - dshDepHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3018,7 +3012,7 @@ Screens:
                                                 Height: =22
                                                 Align: =Align.Right
                                           - dshDepGalBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -3035,7 +3029,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.55
                                               Children:
                                                 - dshDepGalBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -3075,7 +3069,7 @@ Screens:
                                                 Height: =20
                                                 Align: =Align.Right
                                     - dshDepEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3150,7 +3144,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                               - dshCc:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3174,7 +3168,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - dshCcHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3296,7 +3290,7 @@ Screens:
                                                 Height: =22
                                                 Align: =Align.Right
                                           - dshCcGalBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -3313,7 +3307,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.55
                                               Children:
                                                 - dshCcGalBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -3353,7 +3347,7 @@ Screens:
                                                 Height: =20
                                                 Align: =Align.Right
                                     - dshCcEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3428,7 +3422,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                         - dshRow3:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -3452,7 +3446,7 @@ Screens:
                               Height: =If(Self.Width < 420 + 300 + 16, 280 + 280 + 16, Max(280, 280))
                             Children:
                               - dshVol:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3476,7 +3470,7 @@ Screens:
                                     LayoutMinWidth: =420
                                   Children:
                                     - dshVolHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3590,7 +3584,7 @@ Screens:
                                           FillPortions: =1
                                           Visible: =Sum(colDshDaily, rp) > 0
                                     - dshVolEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3665,7 +3659,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                               - dshQ:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3689,7 +3683,7 @@ Screens:
                                     LayoutMinWidth: =300
                                   Children:
                                     - dshQHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3826,7 +3820,7 @@ Screens:
                                                 Height: =44
                                                 Align: =Align.Right
                                     - dshQEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3901,7 +3895,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                         - dshFresh:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal

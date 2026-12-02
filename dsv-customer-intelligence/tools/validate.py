@@ -49,9 +49,10 @@ KNOWN = {
                          "ChevronHoverBackground", "ChevronHoverFill", "SelectionFill", "SelectionColor",
                          "PressedFill", "Font", "Size", "PaddingLeft", "OnChange", "Reset", "AllowEmptySelection",
                          "HoverColor", "PressedColor"},
+    # Confirmed by Power Apps Studio (PA2108): HoverBorderColor, CalendarHeaderFill, SelectedDateFill do not exist.
     "Classic/DatePicker": {"DefaultDate", "Format", "Language", "StartOfWeek", "Fill", "Color", "BorderColor",
-                           "HoverBorderColor", "FocusedBorderColor", "BorderThickness", "IconFill", "IconBackground",
-                           "CalendarHeaderFill", "SelectedDateFill", "DateTimeZone", "Font", "Size", "PaddingLeft",
+                           "FocusedBorderColor", "BorderThickness", "IconFill", "IconBackground",
+                           "DateTimeZone", "Font", "Size", "PaddingLeft",
                            "OnChange", "Reset", "StartYear", "EndYear", "IsEditable"},
     "Classic/Toggle": {"Default", "TrueFill", "FalseFill", "HandleFill", "TrueText", "FalseText", "Color", "Font",
                        "Size", "OnChange", "OnCheck", "OnUncheck", "Reset", "ShowLabel", "TrueHoverFill",

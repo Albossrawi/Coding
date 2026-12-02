@@ -34,7 +34,7 @@ Screens:
         =UpdateContext({locActive: false})
     Children:
       - vgnRoot:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             LayoutDirection: =LayoutDirection.Horizontal
@@ -59,7 +59,7 @@ Screens:
             Height: =Parent.Height
           Children:
             - vgnSide:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -83,7 +83,7 @@ Screens:
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
                   - vgnBrand:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -106,7 +106,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - vgnLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.brand
@@ -142,7 +142,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - vgnBrandTxt:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -217,7 +217,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - vgnNavBg:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
@@ -234,7 +234,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                         - vgnNavMark:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.sideMark
@@ -320,7 +320,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                   - vgnSideTgl:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         Fill: =RGBA(0,0,0,0)
@@ -395,7 +395,7 @@ Screens:
                               Width: =Parent.Width
                               Height: =Parent.Height
             - vgnMain:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -418,7 +418,7 @@ Screens:
                   LayoutMinWidth: =280
                 Children:
                   - vgnHdr:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -441,7 +441,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - vgnHdrLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.hdrLogo
@@ -479,7 +479,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - vgnHdrTitles:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -536,7 +536,7 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                         - vgnHdrStatus:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -602,7 +602,7 @@ Screens:
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                         - vgnHdrAuto:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -636,7 +636,7 @@ Screens:
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - vgnHdrRefresh:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -691,7 +691,7 @@ Screens:
                                     Height: =Parent.Height
                                     DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - vgnHdrTheme:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -777,7 +777,7 @@ Screens:
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
                         - vgnHdrAvatar:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.accent
@@ -813,7 +813,7 @@ Screens:
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
                   - vgnBody:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -836,7 +836,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - vgnFilters:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -862,7 +862,7 @@ Screens:
                               Visible: =!locDetailOpen
                             Children:
                               - vgnFFrom:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -914,13 +914,10 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          HoverBorderColor: =varT.accent
                                           FocusedBorderColor: =varT.accent
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
-                                          CalendarHeaderFill: =varT.accent
-                                          SelectedDateFill: =varT.accent
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
@@ -928,7 +925,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - vgnFTo:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -980,13 +977,10 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          HoverBorderColor: =varT.accent
                                           FocusedBorderColor: =varT.accent
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
-                                          CalendarHeaderFill: =varT.accent
-                                          SelectedDateFill: =varT.accent
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
@@ -994,7 +988,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - vgnFDep:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1059,7 +1053,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - vgnFSort:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1127,7 +1121,7 @@ Screens:
                                           OnChange: |-
                                             =UpdateContext({locSort: vgnDdSort.Selected.Value})
                               - vgnFBtns:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1202,7 +1196,7 @@ Screens:
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - vgnLoading:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1252,7 +1246,7 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                         - vgnErr:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1340,7 +1334,7 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                         - vgnInc:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1395,7 +1389,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - vgnLst:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -1419,7 +1413,7 @@ Screens:
                               Visible: =!locDetailOpen
                             Children:
                               - vgnLstHdr:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1489,7 +1483,7 @@ Screens:
                                     Height: =16
                                     FillPortions: =0
                               - vgnLstHead:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =varT.card2
@@ -1692,7 +1686,7 @@ Screens:
                                     FillPortions: =1
                                   Children:
                                     - vgnLstTile:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: =varT.accentSoft
@@ -1872,7 +1866,7 @@ Screens:
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                     - vgnLstCov:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: =varT.track
@@ -1891,7 +1885,7 @@ Screens:
                                             =Parent.TemplateWidth >= 820
                                         Children:
                                           - vgnLstCovFill:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.info
@@ -1932,7 +1926,7 @@ Screens:
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                     - vgnLstSt:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -2038,7 +2032,7 @@ Screens:
                                           Width: =Parent.TemplateWidth - 8
                                           Height: =Parent.TemplateHeight - 4
                               - vgnLstEmpty:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2113,7 +2107,7 @@ Screens:
                                           Wrap: =true
                                           FillPortions: =0
                         - vgnDHead:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -2137,7 +2131,7 @@ Screens:
                               Visible: =locDetailOpen
                             Children:
                               - vgnDBack:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =varT.card2
@@ -2192,7 +2186,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                               - vgnDTile:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =varT.accentSoft
@@ -2222,7 +2216,7 @@ Screens:
                                           X: =(Parent.Width - 18) / 2
                                           Y: =(Parent.Height - 18) / 2
                               - vgnDTitles:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2366,7 +2360,7 @@ Screens:
                                     Tooltip: |-
                                       ="Anmod om en månedlig vognmandsrapport for " & Text(locTo, "mmmm yyyy", "da-DK") & ". Rapporten sendes ikke automatisk."
                         - vgnDQ:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -2422,7 +2416,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - vgnDKpis:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -2448,7 +2442,7 @@ Screens:
                               Visible: =locDetailOpen
                             Children:
                               - vgnDK1:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2472,7 +2466,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - vgnDK1Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2495,7 +2489,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - vgnDK1Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -2581,7 +2575,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK2:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2605,7 +2599,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - vgnDK2Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2628,7 +2622,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - vgnDK2Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.okSoft
@@ -2714,7 +2708,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK3:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2738,7 +2732,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - vgnDK3Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2761,7 +2755,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - vgnDK3Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.warnSoft
@@ -2847,7 +2841,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK4:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -2871,7 +2865,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - vgnDK4Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -2894,7 +2888,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - vgnDK4Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.accentSoft
@@ -2980,7 +2974,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - vgnDK5:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3004,7 +2998,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - vgnDK5Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3027,7 +3021,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - vgnDK5Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -3113,7 +3107,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                         - vgnDRow1:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -3138,7 +3132,7 @@ Screens:
                               Visible: =locDetailOpen
                             Children:
                               - vgnDTyp:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3162,7 +3156,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - vgnDTypHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3215,7 +3209,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =24
                                     - vgnDTypRow:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3332,7 +3326,7 @@ Screens:
                                                       Height: =30
                                                       Align: =Align.Right
                               - vgnDDist:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3356,7 +3350,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - vgnDDistHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3443,7 +3437,7 @@ Screens:
                                                 Width: =76
                                                 Height: =28
                                           - vgnDDistBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -3460,7 +3454,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth - 84 - 70
                                               Children:
                                                 - vgnDDistBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -3500,7 +3494,7 @@ Screens:
                                                 Height: =28
                                                 Align: =Align.Right
                                     - vgnDDistEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3575,7 +3569,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                         - vgnDRow2:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -3600,7 +3594,7 @@ Screens:
                               Visible: =locDetailOpen
                             Children:
                               - vgnDDay:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3624,7 +3618,7 @@ Screens:
                                     LayoutMinWidth: =420
                                   Children:
                                     - vgnDDayHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3747,7 +3741,7 @@ Screens:
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colVgnDDaily, rn > 0)) > 0
                                     - vgnDDayEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3822,7 +3816,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                               - vgnDRt:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3846,7 +3840,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - vgnDRtHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3952,7 +3946,7 @@ Screens:
                                                 Height: =22
                                                 Align: =Align.Right
                                           - vgnDRtBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -3969,7 +3963,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.5
                                               Children:
                                                 - vgnDRtBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -4009,7 +4003,7 @@ Screens:
                                                 Height: =20
                                                 Align: =Align.Right
                                     - vgnDRtEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -4084,7 +4078,7 @@ Screens:
                                                 Wrap: =true
                                                 FillPortions: =0
                         - vgnDRow3:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -4108,7 +4102,7 @@ Screens:
                               Visible: =locDetailOpen
                             Children:
                               - vgnDBon:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -4132,7 +4126,7 @@ Screens:
                                     LayoutMinWidth: =320
                                   Children:
                                     - vgnDBonHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4236,7 +4230,7 @@ Screens:
                                                 Width: =150
                                                 Height: =44
                                           - vgnDBonBar:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.track
@@ -4253,7 +4247,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth - 156 - 120
                                               Children:
                                                 - vgnDBonBarFill:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
@@ -4292,7 +4286,7 @@ Screens:
                                                 Height: =44
                                                 Align: =Align.Right
                         - vgnDRow4:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -4316,7 +4310,7 @@ Screens:
                               Visible: =locDetailOpen
                             Children:
                               - vgnDCm:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -4339,7 +4333,7 @@ Screens:
                                     FillPortions: =0
                                   Children:
                                     - vgnDCmHdr:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4392,7 +4386,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =24
                                     - vgnDCmTools:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4529,7 +4523,7 @@ Screens:
                                                 Width: =190
                                                 DisplayMode: =If(locCommentsBusy, DisplayMode.Disabled, DisplayMode.Edit)
                                     - vgnDCmLoading:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4579,7 +4573,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =32
                                     - vgnDCmInc:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4649,7 +4643,7 @@ Screens:
                                           Visible: =locCommentsLoaded
                                         Children:
                                           - vgnDCmRate:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.accentSoft
@@ -4725,7 +4719,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth - 56
                                                 Height: =18
                                     - vgnDCmEmpty:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical

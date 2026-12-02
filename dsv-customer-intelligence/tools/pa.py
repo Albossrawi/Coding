@@ -24,7 +24,7 @@ DATEPICKER = "Classic/DatePicker@2.6.0"
 TOGGLE = "Classic/Toggle@2.1.0"
 IMAGE = "Image@2.2.3"
 GALLERY = "Gallery@2.15.0"
-CONTAINER = "GroupContainer@1.3.0"
+CONTAINER = "GroupContainer@1.5.0"  # current version per Power Apps Studio (02/12/2026)
 TIMER = "Timer@2.1.0"
 
 FONT = "Font.'Segoe UI'"
@@ -340,13 +340,10 @@ def datepicker(name, default, **kw):
         "Fill": "varT.input",
         "Color": "varT.text",
         "BorderColor": "varT.border",
-        "HoverBorderColor": "varT.accent",
         "FocusedBorderColor": "varT.accent",
         "BorderThickness": "1",
         "IconFill": "varT.text2",
         "IconBackground": "varT.input",
-        "CalendarHeaderFill": "varT.accent",
-        "SelectedDateFill": "varT.accent",
         "DateTimeZone": "DateTimeZone.Local",
         "Font": FONT,
         "Size": "12",

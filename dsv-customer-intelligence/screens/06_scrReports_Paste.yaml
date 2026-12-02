@@ -40,7 +40,7 @@ Screens:
         =UpdateContext({locActive: false})
     Children:
       - rptRoot:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             LayoutDirection: =LayoutDirection.Horizontal
@@ -65,7 +65,7 @@ Screens:
             Height: =Parent.Height
           Children:
             - rptSide:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -89,7 +89,7 @@ Screens:
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
                   - rptBrand:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -112,7 +112,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - rptLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.brand
@@ -148,7 +148,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - rptBrandTxt:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -223,7 +223,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - rptNavBg:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
@@ -240,7 +240,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                         - rptNavMark:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.sideMark
@@ -326,7 +326,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                   - rptSideTgl:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         Fill: =RGBA(0,0,0,0)
@@ -401,7 +401,7 @@ Screens:
                               Width: =Parent.Width
                               Height: =Parent.Height
             - rptMain:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -424,7 +424,7 @@ Screens:
                   LayoutMinWidth: =280
                 Children:
                   - rptHdr:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -447,7 +447,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - rptHdrLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.hdrLogo
@@ -485,7 +485,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - rptHdrTitles:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -542,7 +542,7 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                         - rptHdrStatus:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -608,7 +608,7 @@ Screens:
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                         - rptHdrAuto:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -642,7 +642,7 @@ Screens:
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - rptHdrRefresh:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -697,7 +697,7 @@ Screens:
                                     Height: =Parent.Height
                                     DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - rptHdrTheme:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -783,7 +783,7 @@ Screens:
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
                         - rptHdrAvatar:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.accent
@@ -819,7 +819,7 @@ Screens:
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
                   - rptBody:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -842,7 +842,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - rptLoading:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -892,7 +892,7 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                         - rptErr:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -980,7 +980,7 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                         - rptInfo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1035,7 +1035,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - rptReq:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -1059,7 +1059,7 @@ Screens:
                               FillPortions: =0
                             Children:
                               - rptReqHdr:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1112,7 +1112,7 @@ Screens:
                                           FillPortions: =1
                                           Height: =24
                               - rptKinds:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1137,7 +1137,7 @@ Screens:
                                       =With({per: Max(1, Min(3, RoundDown((Self.Width + 8) / (150 + 8), 0)))}, RoundUp(3 / per, 0) * 40 + (RoundUp(3 / per, 0) - 1) * 8)
                                   Children:
                                     - rptKindCust:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -1214,7 +1214,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                     - rptKindCc:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -1291,7 +1291,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                     - rptKindInt:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -1368,7 +1368,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                               - rptReqFields:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1393,7 +1393,7 @@ Screens:
                                       =With({per: Max(1, Min(3, RoundDown((Self.Width + 12) / (200 + 12), 0)))}, RoundUp(3 / per, 0) * 56 + (RoundUp(3 / per, 0) - 1) * 12)
                                   Children:
                                     - rptFMonth:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1460,7 +1460,7 @@ Screens:
                                                 OnChange: |-
                                                   =With({mSel: LookUp(MonthOptions, Value = rptDdMonth.Selected.Value)}, UpdateContext({locMonthLabel: mSel.Value, locMonthKey: mSel.key, locMonthStart: mSel.start, locPrevReady: false, locSender: ""}))
                                     - rptFSender:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1565,7 +1565,7 @@ Screens:
                                                   =locSendersKey <> locMonthKey || CountRows(colRptSenders) = 0
                                                 DisplayMode: =If(locSendersBusy, DisplayMode.Disabled, DisplayMode.Edit)
                                     - rptFCc:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1634,7 +1634,7 @@ Screens:
                                                 OnChange: |-
                                                   =UpdateContext({locRptCc: rptDdCc.Selected.Value, locPrevReady: false})
                                     - rptFDep:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1719,7 +1719,7 @@ Screens:
                                     Wrap: =true
                                     FillPortions: =0
                               - rptSendInc:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1775,7 +1775,7 @@ Screens:
                                           Height: =40
                                           Wrap: =true
                               - rptReqBtns:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -2094,7 +2094,7 @@ Screens:
                                           Visible: =locRptBusy || locPrevBusy
                                           AlignInContainer: =AlignInContainer.Center
                         - rptPrev:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -2118,7 +2118,7 @@ Screens:
                               FillPortions: =0
                             Children:
                               - rptPrevHdr:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -2188,7 +2188,7 @@ Screens:
                                     Height: =16
                                     FillPortions: =0
                               - rptPrevInc:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -2243,7 +2243,7 @@ Screens:
                                           Height: =40
                                           Wrap: =true
                               - rptPrevKpis:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -2268,7 +2268,7 @@ Screens:
                                       =With({per: Max(1, Min(4, RoundDown((Self.Width + 12) / (190 + 12), 0)))}, RoundUp(4 / per, 0) * 96 + (RoundUp(4 / per, 0) - 1) * 12)
                                   Children:
                                     - rptPK1:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2292,7 +2292,7 @@ Screens:
                                           Height: =96
                                         Children:
                                           - rptPK1Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2315,7 +2315,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK1Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.infoSoft
@@ -2401,7 +2401,7 @@ Screens:
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - rptPK2:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2425,7 +2425,7 @@ Screens:
                                           Height: =96
                                         Children:
                                           - rptPK2Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2448,7 +2448,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK2Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.okSoft
@@ -2534,7 +2534,7 @@ Screens:
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - rptPK3:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2558,7 +2558,7 @@ Screens:
                                           Height: =96
                                         Children:
                                           - rptPK3Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2581,7 +2581,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK3Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.warnSoft
@@ -2667,7 +2667,7 @@ Screens:
                                                 FillPortions: =0
                                                 Wrap: =false
                                     - rptPK4:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2691,7 +2691,7 @@ Screens:
                                           Height: =96
                                         Children:
                                           - rptPK4Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2714,7 +2714,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - rptPK4Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.accentSoft
@@ -2800,7 +2800,7 @@ Screens:
                                                 FillPortions: =0
                                                 Wrap: =false
                               - rptPrevRow:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -2825,7 +2825,7 @@ Screens:
                                     Visible: =locPrevReady
                                   Children:
                                     - rptPrevDist:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2898,7 +2898,7 @@ Screens:
                                                       Width: =76
                                                       Height: =26
                                                 - rptPrevDistBar:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.track
@@ -2915,7 +2915,7 @@ Screens:
                                                       Width: =Parent.TemplateWidth - 84 - 60
                                                     Children:
                                                       - rptPrevDistBarFill:
-                                                          Control: GroupContainer@1.3.0
+                                                          Control: GroupContainer@1.5.0
                                                           Variant: ManualLayout
                                                           Properties:
                                                             Fill: |-
@@ -2955,7 +2955,7 @@ Screens:
                                                       Height: =26
                                                       Align: =Align.Right
                                     - rptPrevDep:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -3047,7 +3047,7 @@ Screens:
                                                       Height: =26
                                                       Align: =Align.Right
                         - rptHist:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -3070,7 +3070,7 @@ Screens:
                               FillPortions: =0
                             Children:
                               - rptHistHdr:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -3154,7 +3154,7 @@ Screens:
                                     FillPortions: =1
                                   Children:
                                     - rptHistTile:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: =varT.accentSoft
@@ -3244,7 +3244,7 @@ Screens:
                                           Height: =28
                                           Wrap: =true
                                     - rptHistSt:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -3437,7 +3437,7 @@ Screens:
                                           Width: =Parent.TemplateWidth - 24
                                           Height: =1
                               - rptHistEmpty:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical

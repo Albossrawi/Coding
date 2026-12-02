@@ -35,7 +35,7 @@ Screens:
         =UpdateContext({locActive: false})
     Children:
       - smsRoot:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             LayoutDirection: =LayoutDirection.Horizontal
@@ -60,7 +60,7 @@ Screens:
             Height: =Parent.Height
           Children:
             - smsSide:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -84,7 +84,7 @@ Screens:
                   AlignInContainer: =AlignInContainer.Stretch
                 Children:
                   - smsBrand:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -107,7 +107,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - smsLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.brand
@@ -143,7 +143,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - smsBrandTxt:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -218,7 +218,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - smsNavBg:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: |-
@@ -235,7 +235,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                         - smsNavMark:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.sideMark
@@ -321,7 +321,7 @@ Screens:
                               Width: =Parent.TemplateWidth
                               Height: =38
                   - smsSideTgl:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         Fill: =RGBA(0,0,0,0)
@@ -396,7 +396,7 @@ Screens:
                               Width: =Parent.Width
                               Height: =Parent.Height
             - smsMain:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -419,7 +419,7 @@ Screens:
                   LayoutMinWidth: =280
                 Children:
                   - smsHdr:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -442,7 +442,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - smsHdrLogo:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.hdrLogo
@@ -480,7 +480,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                         - smsHdrTitles:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -537,7 +537,7 @@ Screens:
                                     PaddingBottom: =0
                                     Height: =30
                         - smsHdrStatus:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -603,7 +603,7 @@ Screens:
                                     Tooltip: |-
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                         - smsHdrAuto:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -637,7 +637,7 @@ Screens:
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (locPanel), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - smsHdrRefresh:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -692,7 +692,7 @@ Screens:
                                     Height: =Parent.Height
                                     DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - smsHdrTheme:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =RGBA(0,0,0,0)
@@ -778,7 +778,7 @@ Screens:
                                 =App.Width >= 900
                               Tooltip: =varUserEmail
                         - smsHdrAvatar:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.accent
@@ -814,7 +814,7 @@ Screens:
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
                   - smsBody:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -837,7 +837,7 @@ Screens:
                         FillPortions: =1
                       Children:
                         - smsFilters:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -862,7 +862,7 @@ Screens:
                                 =28 + With({per: Max(1, Min(5, RoundDown(((Self.Width - 32) + 12) / (160 + 12), 0)))}, RoundUp(5 / per, 0) * 56 + (RoundUp(5 / per, 0) - 1) * 12)
                             Children:
                               - smsFFrom:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -914,13 +914,10 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          HoverBorderColor: =varT.accent
                                           FocusedBorderColor: =varT.accent
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
-                                          CalendarHeaderFill: =varT.accent
-                                          SelectedDateFill: =varT.accent
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
@@ -928,7 +925,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - smsFTo:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -980,13 +977,10 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          HoverBorderColor: =varT.accent
                                           FocusedBorderColor: =varT.accent
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
-                                          CalendarHeaderFill: =varT.accent
-                                          SelectedDateFill: =varT.accent
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
@@ -994,7 +988,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =10
                               - smsFStatus:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1062,7 +1056,7 @@ Screens:
                                           OnChange: |-
                                             =UpdateContext({locFStatus: smsDdStatus.Selected.Value})
                               - smsFSearch:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1103,7 +1097,7 @@ Screens:
                                           Height: =16
                                           FillPortions: =0
                                     - smsSearchBox:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1165,7 +1159,7 @@ Screens:
                                                 FillPortions: =1
                                                 DelayOutput: =true
                               - smsFBtns:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -1238,7 +1232,7 @@ Screens:
                                           FillPortions: =1
                                           DisplayMode: =If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         - smsLoading:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1288,7 +1282,7 @@ Screens:
                                     FillPortions: =1
                                     Height: =32
                         - smsErr:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1376,7 +1370,7 @@ Screens:
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
                         - smsInc:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1431,7 +1425,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - smsNoPerm:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1486,7 +1480,7 @@ Screens:
                                     Height: =40
                                     Wrap: =true
                         - smsKpis:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -1511,7 +1505,7 @@ Screens:
                                 =With({per: Max(1, Min(7, RoundDown((Self.Width + 12) / (180 + 12), 0)))}, RoundUp(7 / per, 0) * 96 + (RoundUp(7 / per, 0) - 1) * 12)
                             Children:
                               - smsK0:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -1535,7 +1529,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - smsK0Top:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -1558,7 +1552,7 @@ Screens:
                                           FillPortions: =0
                                         Children:
                                           - smsK0Tile:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 Fill: =varT.infoSoft
@@ -1644,7 +1638,7 @@ Screens:
                                           FillPortions: =0
                                           Wrap: =false
                               - smsK1Wrap:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =RGBA(0,0,0,0)
@@ -1660,7 +1654,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - smsK1:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1685,7 +1679,7 @@ Screens:
                                           Width: =Parent.Width
                                         Children:
                                           - smsK1Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -1708,7 +1702,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - smsK1Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.warnSoft
@@ -1819,7 +1813,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                               - smsK2Wrap:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =RGBA(0,0,0,0)
@@ -1835,7 +1829,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - smsK2:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -1860,7 +1854,7 @@ Screens:
                                           Width: =Parent.Width
                                         Children:
                                           - smsK2Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -1883,7 +1877,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - smsK2Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.accentSoft
@@ -1994,7 +1988,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                               - smsK3Wrap:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =RGBA(0,0,0,0)
@@ -2010,7 +2004,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - smsK3:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2035,7 +2029,7 @@ Screens:
                                           Width: =Parent.Width
                                         Children:
                                           - smsK3Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2058,7 +2052,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - smsK3Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.okSoft
@@ -2169,7 +2163,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                               - smsK4Wrap:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =RGBA(0,0,0,0)
@@ -2185,7 +2179,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - smsK4:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2210,7 +2204,7 @@ Screens:
                                           Width: =Parent.Width
                                         Children:
                                           - smsK4Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2233,7 +2227,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - smsK4Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.infoSoft
@@ -2344,7 +2338,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                               - smsK5Wrap:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =RGBA(0,0,0,0)
@@ -2360,7 +2354,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - smsK5:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2385,7 +2379,7 @@ Screens:
                                           Width: =Parent.Width
                                         Children:
                                           - smsK5Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2408,7 +2402,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - smsK5Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.errSoft
@@ -2519,7 +2513,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                               - smsK6Wrap:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =RGBA(0,0,0,0)
@@ -2535,7 +2529,7 @@ Screens:
                                     Height: =96
                                   Children:
                                     - smsK6:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Vertical
@@ -2560,7 +2554,7 @@ Screens:
                                           Width: =Parent.Width
                                         Children:
                                           - smsK6Top:
-                                              Control: GroupContainer@1.3.0
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 LayoutDirection: =LayoutDirection.Horizontal
@@ -2583,7 +2577,7 @@ Screens:
                                                 FillPortions: =0
                                               Children:
                                                 - smsK6Tile:
-                                                    Control: GroupContainer@1.3.0
+                                                    Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: =varT.infoSoft
@@ -2694,7 +2688,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                         - smsQueue:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -2717,7 +2711,7 @@ Screens:
                               FillPortions: =0
                             Children:
                               - smsQueueHdr:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -2787,7 +2781,7 @@ Screens:
                                     Height: =16
                                     FillPortions: =0
                               - smsQHead:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =varT.card2
@@ -2972,7 +2966,7 @@ Screens:
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                     - smsQSt:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -3098,7 +3092,7 @@ Screens:
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                     - smsQNSt:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -3250,7 +3244,7 @@ Screens:
                                           Width: =Parent.TemplateWidth - 8
                                           Height: =Parent.TemplateHeight - 4
                               - smsQEmpty:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3325,7 +3319,7 @@ Screens:
                                           Wrap: =true
                                           FillPortions: =0
       - smsPnl:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
             Fill: =RGBA(0,0,0,0)
@@ -3351,7 +3345,7 @@ Screens:
                   Width: =Parent.Width
                   Height: =Parent.Height
             - smsPSheet:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: ManualLayout
                 Properties:
                   Fill: =varT.card
@@ -3368,7 +3362,7 @@ Screens:
                   Height: =Parent.Height
                 Children:
                   - smsPSheetCol:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Vertical
@@ -3393,7 +3387,7 @@ Screens:
                         Height: =Parent.Height
                       Children:
                         - smsPHead:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -3416,7 +3410,7 @@ Screens:
                               FillPortions: =0
                             Children:
                               - smsPTile:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =varT.warnSoft
@@ -3446,7 +3440,7 @@ Screens:
                                           X: =(Parent.Width - 18) / 2
                                           Y: =(Parent.Height - 18) / 2
                               - smsPTitles:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3500,7 +3494,7 @@ Screens:
                                           PaddingBottom: =0
                                           Height: =16
                               - smsPClose:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     Fill: =RGBA(0,0,0,0)
@@ -3561,7 +3555,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                         - smsPBody:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -3584,7 +3578,7 @@ Screens:
                               FillPortions: =1
                             Children:
                               - smsPStatusRow:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -3607,7 +3601,7 @@ Screens:
                                     FillPortions: =0
                                   Children:
                                     - smsPSt:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
@@ -3664,7 +3658,7 @@ Screens:
                                           Height: =24
                                           Align: =Align.Right
                               - smsPMsg:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3687,7 +3681,7 @@ Screens:
                                     Height: =Max(96, 52 + 20 * RoundUp(Len(locSel.msg) / 46, 0))
                                   Children:
                                     - smsPMsgH:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3757,7 +3751,7 @@ Screens:
                                           Wrap: =true
                                           FillPortions: =1
                               - smsPFacts:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -3780,7 +3774,7 @@ Screens:
                                     Height: =24 + 4 * 22 + 44 + 4 * 6
                                   Children:
                                     - smsPF1:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3838,7 +3832,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =22
                                     - smsPF2:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3896,7 +3890,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =22
                                     - smsPF3:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -3954,7 +3948,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =22
                                     - smsPF4:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4012,7 +4006,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =22
                                     - smsPF5:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4070,7 +4064,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =44
                               - smsPMatch:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -4094,7 +4088,7 @@ Screens:
                                       =If(locMatchBusy, 100, 56 + If(CountRows(colSmsMatch) = 0, 28, Min(3, CountRows(colSmsMatch)) * 64) + If(IsBlank(locSel.mdId) && CountRows(colSmsMatch) > 1, 40, 0) + If(IsBlank(locMatchError), 0, 40))
                                   Children:
                                     - smsPMatchH:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4147,7 +4141,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =20
                                     - smsPMatchLoad:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4334,7 +4328,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth
                                                 Height: =1
                               - smsPForm:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Vertical
@@ -4358,7 +4352,7 @@ Screens:
                                       =20 + 24 + 36 + 8 * 3 + If(varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting, 40 + 18 + 8, 36)
                                   Children:
                                     - smsPFormH:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4479,7 +4473,7 @@ Screens:
                                           Visible: |-
                                             =varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting
                                     - smsPFormBtns:
-                                        Control: GroupContainer@1.3.0
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -4611,7 +4605,7 @@ Screens:
                                                 Width: =110
                                                 FillPortions: =0
                         - smsPFoot:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -4673,7 +4667,7 @@ Screens:
                                     PaddingRight: =12
                                     FillPortions: =1
                   - smsPConfirm:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         Fill: =RGBA(0,0,0,0)
@@ -4699,7 +4693,7 @@ Screens:
                               Width: =Parent.Width
                               Height: =Parent.Height
                         - smsPConfirmCard:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               LayoutDirection: =LayoutDirection.Vertical
@@ -4759,7 +4753,7 @@ Screens:
                                     Wrap: =true
                                     FillPortions: =0
                               - smsPConfirmBtns:
-                                  Control: GroupContainer@1.3.0
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     LayoutDirection: =LayoutDirection.Horizontal
@@ -4877,7 +4871,7 @@ Screens:
             Width: =10
             Height: =10
       - smsLeave:
-          Control: GroupContainer@1.3.0
+          Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
             Fill: =RGBA(0,0,0,0)
@@ -4903,7 +4897,7 @@ Screens:
                   Width: =Parent.Width
                   Height: =Parent.Height
             - smsLeaveCard:
-                Control: GroupContainer@1.3.0
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   LayoutDirection: =LayoutDirection.Vertical
@@ -4928,7 +4922,7 @@ Screens:
                   Height: =176
                 Children:
                   - smsLeaveTop:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
@@ -4951,7 +4945,7 @@ Screens:
                         FillPortions: =0
                       Children:
                         - smsLeaveTile:
-                            Control: GroupContainer@1.3.0
+                            Control: GroupContainer@1.5.0
                             Variant: ManualLayout
                             Properties:
                               Fill: =varT.warnSoft
@@ -5015,7 +5009,7 @@ Screens:
                         Height: =44
                         FillPortions: =0
                   - smsLeaveBtns:
-                      Control: GroupContainer@1.3.0
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         LayoutDirection: =LayoutDirection.Horizontal
