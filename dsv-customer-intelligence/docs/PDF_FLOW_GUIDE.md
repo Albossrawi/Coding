@@ -1,166 +1,247 @@
-# PDF flow implementation guide — "Generate DSV Report PDF"
+# PDF flow — "Generate DSV Report PDF"
 
-New Power Automate cloud flow. The app only creates a row in **DSV Report Requests**; this flow does all the work
-server-side, directly from SharePoint, so a report is never produced from a possibly incomplete client-side
-collection. Reports are **never e-mailed automatically**.
-
-Status workflow: `Queued → Processing → Ready` or `Queued → Processing → Failed` (UI: I kø → Behandles → Klar /
-Mislykkedes). `Ready` is set only after a valid PDF exists in the restricted library.
-
-## 0. Prerequisites
-
-| Item | Value |
-|---|---|
-| Connections | SharePoint, OneDrive for Business (conversion), Office 365 Users (optional: requester name) – owned by a **service account**, not a personal account |
-| Library | `DSV Reports` (restricted; see `SHAREPOINT_SETUP.md`) with year folders created on demand |
-| Temp folder | OneDrive of the service account: `/DSV-Report-Temp` |
-| Template | `backend/pdf/report-template.html` stored in a restricted library folder (e.g. `DSV Reports/_templates/report-template.html`) |
-| Requester groups | SharePoint groups `DSV CI Report Requesters` (customer/courier/internal) and `DSV CI Admins` |
-
-## 1. Trigger
-
-*SharePoint → When an item is created* · List `DSV Report Requests`.
-Trigger condition (ignore rows not in Queued):
+The app only puts a row in **DSV Report Requests** (status `Queued`). This Power Automate flow picks the row up,
+reads the data directly from SharePoint, lets the Office Script **BuildDsvReport** calculate the report and produce
+an A4 HTML page, converts it to PDF and saves it in the restricted library **DSV Reports**. Reports are never
+e-mailed.
 
 ```
-@equals(triggerOutputs()?['body/RequestStatus/Value'], 'Queued')
+Queued ──▶ Processing ──▶ Ready  (PDF in DSV Reports, ReportUrl set)
+                    └───▶ Failed (readable reason in RequestMessage)
+Queued ──▶ Cancelled (by the requester in the app; the flow skips it)
 ```
-Concurrency: degree 5 (each run works on its own request). Retry policy: default.
 
-## 2. Initialise
+All calculations live in `backend/office-scripts/BuildDsvReport.ts` (tested: `node backend/office-scripts/test_report.js`),
+so the flow itself is only data plumbing: about 20 actions.
 
-| Variable | Expression |
-|---|---|
-| `RequestId` | `triggerOutputs()?['body/ID']` |
-| `RequestKey` | `triggerOutputs()?['body/Title']` |
-| `Kind` | `triggerOutputs()?['body/ReportKind/Value']` |
-| `MonthStart` | `formatDateTime(triggerOutputs()?['body/MonthStart'], 'yyyy-MM-dd')` |
-| `MonthEnd` (exclusive) | `formatDateTime(addToTime(variables('MonthStart'), 1, 'Month'), 'yyyy-MM-dd')` |
-| `Depot` | `coalesce(triggerOutputs()?['body/DepotName'], 'Alle depoter')` |
-| `RequesterEmail` | `triggerOutputs()?['body/Author/Email']` |
-| `TempPath` | `concat('/DSV-Report-Temp/', variables('RequestKey'), '.html')` |
-| `Failure` | `''` |
+---
 
-Everything after this point is inside **Scope "Try"**, followed by **Scope "Catch"** (run after: failed, timed
-out) and **Scope "Finally"** (run after: succeeded, failed, skipped, timed out).
+## 0. One-time preparation (about 15 minutes)
 
-## 3. Validate the request (Try)
+| # | What | Where |
+|---|---|---|
+| 1 | Use a **service account** to own the flow and all its connections (SharePoint, OneDrive for Business, Excel Online (Business)) | Not a personal account: reports must keep working when people change jobs |
+| 2 | Create the document library **DSV Reports** on LastmileDrift2, stop inheriting permissions: readers *Read*, service account *Contribute* | Site contents → New → Document library |
+| 3 | Add the choice **Cancelled** to `RequestStatus` in **DSV Report Requests** | List settings → RequestStatus |
+| 4 | In the service account's OneDrive create the folder **/DSV-Report-Engine** containing an empty workbook **ReportEngine.xlsx**, and the folder **/DSV-Report-Temp** | OneDrive |
+| 5 | Open ReportEngine.xlsx in Excel for the web → **Automate → New script** → replace everything with the contents of `backend/office-scripts/BuildDsvReport.ts` → save as **BuildDsvReport** | Excel for the web |
 
-Fail (set `Failure`, then *Terminate* inside Try → Catch runs) when:
+The workbook is never read or written; Office Scripts simply need a workbook to run in.
 
-* `Kind` not in `Customer, Courier, Internal`;
-* `dayOfMonth(variables('MonthStart')) != 1` or the month is in the future;
-* `Kind = Customer` and `SenderName` empty; `Kind = Courier` and `CourierCode` empty;
-* `Depot` not in `Alle depoter, Skanderborg, Vejen, Roskilde`;
-* the requester is not authorised: *Send an HTTP request to SharePoint* (GET)
-  `_api/web/sitegroups/getbyname('DSV CI Report Requesters')/users?$filter=Email eq '@{variables('RequesterEmail')}'`
-  → `length(body(...)?['d']?['results']) = 0` → fail "Ingen rettighed til rapporter".
-  (Courier codes requested must exist and be active in `Courier Companies`.)
+---
 
-## 4. Claim the request (Try)
+## 1. Create the flow
 
-Mark `Processing` with optimistic concurrency so that two runs can never process the same request:
+Power Automate → **Create → Automated cloud flow** → name **Generate DSV Report PDF** → trigger
+**SharePoint – When an item is created** → Site `https://dsvcorp.sharepoint.com/teams/LastmileDrift2`,
+List **DSV Report Requests**.
+
+**Trigger settings** (… → Settings):
+* Trigger condition: `@equals(triggerOutputs()?['body/RequestStatus/Value'], 'Queued')`
+* Concurrency control: **On**, degree **5**
+
+> Rename every action exactly as written in **bold** below (… → Rename). The expressions refer to these names.
+> Spaces in names become `_` in expressions (e.g. **Get settings** → `body('Get_settings')`).
+
+### 1.1 Variables (top level, directly under the trigger)
+
+| Action | Name | Type | Value |
+|---|---|---|---|
+| Initialize variable | **RowsJson** | String | *(empty)* |
+| Initialize variable | **RowCount** | Integer | `0` |
+
+### 1.2 Request data
+
+**Compose – MonthStart** (expression; converts SharePoint's UTC date to Danish date):
 
 ```
-POST _api/web/lists/getbytitle('DSV Report Requests')/items(@{variables('RequestId')})
-IF-MATCH: @{triggerOutputs()?['body/{ETag}']}
-X-HTTP-Method: MERGE
-Content-Type: application/json;odata=nometadata
-{ "RequestStatus": "Processing" }
+if(contains(string(triggerOutputs()?['body/MonthStart']), 'T'),
+   convertFromUtc(triggerOutputs()?['body/MonthStart'], 'Romance Standard Time', 'yyyy-MM-dd'),
+   substring(string(triggerOutputs()?['body/MonthStart']), 0, 10))
 ```
-HTTP 412 → another run owns it, or the request was cancelled in the app → *Terminate (Succeeded)*.
-Always re-check that the current status is still `Queued` before claiming; never process `Cancelled` requests.
 
-## 5. Read data directly from SharePoint (Try)
+**Compose – MonthEnd** (first day of the next month, used as an exclusive upper bound):
 
-Always use indexed filters first, `$select` only needed columns, and **pagination on with threshold 100000**.
+```
+formatDateTime(addToTime(outputs('MonthStart'), 1, 'Month'), 'yyyy-MM-dd')
+```
 
-| Kind | Action / filter |
-|---|---|
-| Customer | *Get items* Master Deliveries · `DeliveryDate ge '@{variables('MonthStart')}' and DeliveryDate lt '@{variables('MonthEnd')}' and Sender eq '@{replace(triggerOutputs()?['body/SenderName'], '''', '''''')}'` · select `Depot,DeliveryStatus,DeliveryType,DeliveryDate,SurveyStatus,SurveyRating` |
-| Courier | *Get items* Delivery Statistics · `StatisticsDate ge '…' and StatisticsDate lt '…'` then *Filter array* `CourierCompany` in `split(CourierCode, ',')` |
-| Internal | *Get items* Delivery Statistics for the month (all couriers) |
+**Compose – Request** (switch the input box to code view and paste; every value is an expression, so names with
+quotes or apostrophes are passed safely):
 
-Depot filter (≠ Alle depoter): *Filter array* on `Depot`.
+```json
+{
+  "key": "@{triggerOutputs()?['body/Title']}",
+  "kind": "@{triggerOutputs()?['body/ReportKind/Value']}",
+  "sender": "@{coalesce(triggerOutputs()?['body/SenderName'], '')}",
+  "codes": "@{coalesce(triggerOutputs()?['body/CourierCode'], '')}",
+  "depot": "@{coalesce(triggerOutputs()?['body/DepotName'], 'Alle depoter')}",
+  "monthStart": "@{outputs('MonthStart')}",
+  "requestedBy": "@{triggerOutputs()?['body/Author/DisplayName']}"
+}
+```
 
-**Completeness check (mandatory).** If `length(body('Get_items')?['value'])` equals the pagination threshold,
-the result may be truncated → fail with "Datagrundlaget er for stort til én rapport – kontakt administrator".
-Never produce a report from a truncated read. For very large months, use the statistics list (Courier/Internal)
-or split by week and append to an array variable, checking each page.
+> If a sender name can contain a double quote (`"`), use `replace(…, '"', '\"')` around `SenderName`.
+> Apostrophes are fine.
 
-## 6. Calculate (Try)
+### 1.3 Skip cancelled requests and claim the request
 
-Customer (from master rows):
+**Get item – Get current request**: Site, List **DSV Report Requests**, Id `triggerOutputs()?['body/ID']`.
 
-| Figure | Expression (on Filter array outputs) |
-|---|---|
-| Total stops | `length(body('Rows'))` |
-| Completed | `length(body('Filter_done'))` with `or(equals(item()?['DeliveryStatus/Value'],'Done'), equals(item()?['DeliveryStatus/Value'],'Delivered'))` |
-| Pending | Total − Completed (shown as *afventer bekræftelse*; never as failures) |
-| Valid ratings | *Filter array* on Filter_done: `and(equals(item()?['SurveyStatus/Value'],'Received'), not(equals(item()?['SurveyRating'], null)), greaterOrEquals(float(item()?['SurveyRating']),1), lessOrEquals(float(item()?['SurveyRating']),5))` |
-| Rating sum | `xpath(xml(json(concat('{"r":{"v":', string(body('Select_ratings')), '}}'))), 'sum(/r/v)')` |
-| Average | `if(equals(length(body('Valid')),0), '–', formatNumber(div(variables('Sum'), length(body('Valid'))), '0.00', 'da-DK'))` |
-| Bins | Filter array per bin (<1.5, <2.5, <3.5, <4.5, ≥4.5) on the **raw** decimal |
-| Per depot / per week | Filter array per depot (3) and per ISO week of the month |
+**Condition – Still queued**: `body('Get_current_request')?['RequestStatus']?['Value']` *is equal to* `Queued`.
+* **No** branch: **Terminate** – Status *Succeeded* (the request was cancelled in the app or is already taken).
+* **Yes** branch: leave empty. Continue *after* the condition.
 
-Courier/Internal (from statistics rows): sums of `TotalStops`, `CompletedStops`, `PendingStops`, `RatedResponses`,
-`RatingSum`, `Rating1..5` (use the xpath sum on a *Select* of each column). Average = Σ RatingSum / Σ RatedResponses.
-Courier reports may show route performance, but must **not** show provisional route bonuses as approved payouts.
-Internal reports add quality signals (couriers with ≥ QualityMinReplies and average < QualityThreshold, read
-from `DSV App Settings / Global`).
+**Update item – Mark processing**: Id `triggerOutputs()?['body/ID']`, **Title** `triggerOutputs()?['body/Title']`
+(Title is required by the action), **RequestStatus Value** `Processing`.
 
-Numbers: `formatNumber(x, '#,##0', 'da-DK')` → `1.250`; dates
-`formatDateTime(convertFromUtc(utcNow(), 'Romance Standard Time'), 'dd/MM/yyyy HH:mm')` (Europe/Copenhagen incl. DST).
+### 1.4 Scope **Try**
 
-Privacy: **no** SMS texts, recipient names, addresses or phone numbers are placed in any report. Customer reports
-contain only the selected sender's deliveries.
+Add a **Scope** named **Try** and put the following actions inside it.
 
-## 7. Build the HTML (Try)
+1. **Get items – Get settings**: List **DSV App Settings**, Filter Query `Title eq 'Global'`, Top Count `1`.
+2. **Compose – Settings**:
 
-1. *Get file content* of the template.
-2. Build row fragments with *Select* + `join(..., '')`, e.g. distribution rows:
-   `concat('<tr><td>Karakter ', item()?['k'], '</td><td><div class="track"><div class="fill c', item()?['k'], '" style="width:', item()?['pct'], '%"></div></div></td><td class="num">', item()?['n'], '</td></tr>')`
-3. Replace placeholders with nested `replace()` (one Compose per group for readability):
-   `REPORT_TITLE, PERIOD, SCOPE, DEPOT_SCOPE, GENERATED_AT, TOTAL_STOPS, COMPLETED_STOPS, COMPLETED_PCT,
-   PENDING_STOPS, EXCEPTIONS ("ikke tilgængelige endnu" until exception reports exist), AVG_RATING, RATED_COUNT,
-   DISTRIBUTION_ROWS, DEPOT_ROWS, WEEK_ROWS, EXTRA_SECTION, SCOPE_NOTE, REQUEST_KEY, REQUESTED_BY`.
-   HTML-encode every text value coming from data (`replace(replace(replace(x,'&','&amp;'),'<','&lt;'),'>','&gt;')`).
-4. Check that no `{{` remains: `contains(outputs('Html'), '{{')` → fail.
+   ```json
+   {
+     "qualityMinReplies": "@{coalesce(first(body('Get_settings')?['value'])?['QualityMinReplies'], 6)}",
+     "qualityThreshold": "@{coalesce(first(body('Get_settings')?['value'])?['QualityThreshold'], 4)}"
+   }
+   ```
+3. **Get items – Get couriers**: List **Courier Companies**, Top Count `500`.
+4. **Select – Couriers**: From `body('Get_couriers')?['value']`, Map (text mode):
+   `{"code": item()?['CourierCode'], "name": item()?['Title']}` → in the key/value editor:
+   `code` = `item()?['CourierCode']`, `name` = `item()?['Title']`.
+5. **Condition – Is customer report**: `outputs('Request')?['kind']` *is equal to* `Customer`.
 
-A sample rendered with synthetic data can be produced locally: `node backend/pdf/render_sample.js <outdir>`.
+   **Yes** branch (Master Deliveries, only this sender):
+   * **Get items – Get deliveries**: List **Master Deliveries**,
+     Filter Query:
+     `DeliveryDate ge '@{outputs('MonthStart')}' and DeliveryDate lt '@{outputs('MonthEnd')}' and Sender eq '@{replace(outputs('Request')?['sender'], '''', '''''')}'`
+     Top Count `5000`. Settings → **Pagination On**, Threshold **100000**.
+   * **Select – Delivery rows**: From `body('Get_deliveries')?['value']`, Map:
 
-## 8. Convert and store (Try)
+     | Key | Value |
+     |---|---|
+     | d | `if(contains(string(item()?['DeliveryDate']), 'T'), convertFromUtc(item()?['DeliveryDate'], 'Romance Standard Time', 'yyyy-MM-dd'), substring(string(item()?['DeliveryDate']), 0, 10))` |
+     | dep | `coalesce(item()?['Depot']?['Value'], 'Ukendt')` |
+     | st | `coalesce(item()?['DeliveryStatus']?['Value'], '')` |
+     | ss | `coalesce(item()?['SurveyStatus']?['Value'], '')` |
+     | r | `item()?['SurveyRating']` |
 
-1. OneDrive for Business → *Create file* `TempPath` with the HTML.
-2. OneDrive for Business → *Convert file* (id from step 1, target type **PDF**).
-3. SharePoint → *Create file*: site LastmileDrift2, folder `/DSV Reports/@{formatDateTime(variables('MonthStart'),'yyyy')}`,
-   file name `@{variables('RequestKey')}.pdf` (unique, request-ID based), content = converted file.
-4. Canonical URL (no sharing link), built from the known library path:
-   `concat('https://dsvcorp.sharepoint.com/teams/LastmileDrift2/DSV%20Reports/', formatDateTime(variables('MonthStart'),'yyyy'), '/', variables('RequestKey'), '.pdf')`
-5. **Verify**: *Get file properties* on the created file succeeds, size > 0, and the URL starts with
-   `https://dsvcorp.sharepoint.com/teams/LastmileDrift2/DSV%20Reports/` and ends with `.pdf`. Otherwise fail.
-6. Update the request: `RequestStatus = Ready`, `ReportUrl = <url>`.
+   * **Set variable** RowsJson = `string(body('Delivery_rows'))`
+   * **Set variable** RowCount = `length(body('Get_deliveries')?['value'])`
 
-## 9. Catch
+   **No** branch (Delivery Statistics, courier and internal reports):
+   * **Get items – Get statistics**: List **Delivery Statistics**,
+     Filter Query `StatisticsDate ge '@{outputs('MonthStart')}' and StatisticsDate lt '@{outputs('MonthEnd')}'`,
+     Top Count `5000`, **Pagination On**, Threshold **100000**.
+   * **Select – Stat rows**: From `body('Get_statistics')?['value']`, Map:
 
-* Update the request: `RequestStatus = Failed`,
-  `RequestMessage = concat(coalesce(variables('Failure'), 'Teknisk fejl'), ' (', utcNow(), ')')`.
-  Never expose stack traces or data in the message.
-* If a PDF was already created in DSV Reports for this request but the run failed afterwards, delete it.
+     | Key | Value |
+     |---|---|
+     | d | `if(contains(string(item()?['StatisticsDate']), 'T'), convertFromUtc(item()?['StatisticsDate'], 'Romance Standard Time', 'yyyy-MM-dd'), substring(string(item()?['StatisticsDate']), 0, 10))` |
+     | dep | `coalesce(item()?['Depot']?['Value'], 'Ukendt')` |
+     | cc | `coalesce(item()?['CourierCompany'], '')` |
+     | rt | `coalesce(item()?['RouteNumber'], '')` |
+     | tot | `coalesce(item()?['TotalStops'], 0)` |
+     | comp | `coalesce(item()?['CompletedStops'], 0)` |
+     | pend | `coalesce(item()?['PendingStops'], 0)` |
+     | rated | `coalesce(item()?['RatedResponses'], 0)` |
+     | rsum | `coalesce(item()?['RatingSum'], 0)` |
+     | r1 … r5 | `coalesce(item()?['Rating1'], 0)` … `coalesce(item()?['Rating5'], 0)` |
 
-## 10. Finally
+   * **Set variable** RowsJson = `string(body('Stat_rows'))`
+   * **Set variable** RowCount = `length(body('Get_statistics')?['value'])`
 
-* Delete the temp HTML file from OneDrive (ignore "not found").
-* Do **not** send e-mails. Future external distribution requires a separate approval workflow with authorised
-  DSV employees.
+6. **Excel Online (Business) – Run script – Build report**: Location *OneDrive for Business*, Document Library
+   *OneDrive*, File `/DSV-Report-Engine/ReportEngine.xlsx`, Script **BuildDsvReport**. Parameters:
 
-## 11. Retry semantics
+   | Parameter | Value |
+   |---|---|
+   | requestJson | `string(outputs('Request'))` |
+   | rowsJson | `variables('RowsJson')` |
+   | rowCount | `variables('RowCount')` |
+   | pageLimit | `100000` (must equal the pagination threshold) |
+   | couriersJson | `string(body('Couriers'))` |
+   | settingsJson | `string(outputs('Settings'))` |
+   | generatedAt | `convertFromUtc(utcNow(), 'Romance Standard Time', 'dd/MM/yyyy HH:mm')` |
 
-The app's *Prøv igen* creates a **new** request (new key and file name) for the same parameters; a failed request
-is never re-used, so there is no risk of overwriting a ready report. Duplicate protection in the app prevents a
-second request while an identical one is Queued/Processing.
+7. **Condition – Report ok**: `body('Build_report')?['result']?['ok']` *is equal to* `true` (expression `true`).
 
-## 12. Test checklist (see also ACCEPTANCE_TESTS.md §29–33)
-Customer, Courier, Internal happy path · empty month (report says "Ingen data", still valid) · conversion failure
-(disconnect OneDrive connection in test) → Failed with message · requester not in group → Failed · URL validation
-(manually edit ReportUrl to another site → app refuses to open) · large month → completeness check.
+   **No** branch – the script refused the request (invalid, or data possibly incomplete):
+   * **Update item – Mark refused**: Id `triggerOutputs()?['body/ID']`, Title `triggerOutputs()?['body/Title']`,
+     RequestStatus `Failed`, RequestMessage `body('Build_report')?['result']?['error']`.
+   * **Terminate** – Status *Succeeded*.
+
+   **Yes** branch:
+   * **OneDrive for Business – Create file – Temp HTML**: Folder `/DSV-Report-Temp`,
+     File name `concat(outputs('Request')?['key'], '.html')`, Content `body('Build_report')?['result']?['html']`.
+   * **OneDrive for Business – Convert file – To PDF**: File `body('Temp_HTML')?['Id']`, Target type **PDF**.
+   * **SharePoint – Create file – Save PDF**: Site LastmileDrift2, Folder Path `/DSV Reports`,
+     File Name `body('Build_report')?['result']?['fileName']`, File Content `body('To_PDF')`.
+   * **Compose – ReportUrl**:
+     `concat('https://dsvcorp.sharepoint.com/teams/LastmileDrift2/DSV%20Reports/', body('Build_report')?['result']?['fileName'])`
+   * **Update item – Mark ready**: Id `triggerOutputs()?['body/ID']`, Title `triggerOutputs()?['body/Title']`,
+     RequestStatus `Ready`, ReportUrl `outputs('ReportUrl')`, RequestMessage `body('Build_report')?['result']?['summary']`.
+
+### 1.5 Scope **Catch**
+
+Add a **Scope** named **Catch** after **Try**; … → *Configure run after* → only **has failed** and **has timed out**.
+
+* **Update item – Mark failed**: Id `triggerOutputs()?['body/ID']`, Title `triggerOutputs()?['body/Title']`,
+  RequestStatus `Failed`, RequestMessage
+  `concat('Teknisk fejl i PDF-flowet (kørsel ', workflow()?['run']?['name'], '). Prøv igen eller kontakt administrator.')`
+
+### 1.6 Scope **Finally**
+
+Add a **Scope** named **Finally** after **Catch**; *Configure run after* → tick all four (succeeded, failed, skipped,
+timed out).
+
+* **OneDrive for Business – Delete file**: File `body('Temp_HTML')?['Id']`. Configure run after on this action:
+  all four, so a missing temp file (e.g. the script refused) never fails the run.
+
+Save the flow.
+
+---
+
+## 2. Test (in this order)
+
+| # | Do this in the app (Kunderapporter) | Expected |
+|---|---|---|
+| 1 | Internal report for last month | Within ~1 minute: *Klar*, *Åbn PDF* opens the PDF from DSV Reports |
+| 2 | Customer report for a sender with deliveries | Only that sender's stops; no names, addresses, phones or SMS texts |
+| 3 | Courier report from Vognmænd → *Opret PDF* | Only that courier's codes; routes table; no bonus payouts |
+| 4 | Create a request and press *Annullér* immediately | *Annulleret*; the flow run ends *Succeeded* without a PDF |
+| 5 | Temporarily set pageLimit to `10` in **Build report** | *Mislykkedes* with "Datagrundlaget ramte læsegrænsen…"; set it back to `100000` |
+| 6 | Turn off the OneDrive connection (or rename the temp folder) | *Mislykkedes* with "Teknisk fejl i PDF-flowet …" |
+
+Sample output from the same script with synthetic data: `backend/pdf/samples/`.
+
+---
+
+## 3. Rules the flow and script guarantee
+
+* Data comes **directly from SharePoint**, never from the app.
+* A read that reaches the pagination threshold is treated as **possibly incomplete** and refused (no report).
+* Customer reports contain only the selected sender; no personal data or SMS texts in any report.
+* Averages are weighted (sum of ratings / number of ratings), confirmed stops only (Done/Delivered).
+* PDFs are stored only in **DSV Reports**, with canonical URLs (no sharing links); the app opens only URLs inside
+  that library ending in `.pdf`.
+* Nothing is e-mailed. External distribution later needs a separate approval workflow.
+* Every file name is the unique request key, so a retry (*Prøv igen* creates a new request) never overwrites a report.
+
+## 4. Changing the report
+
+* Layout: `backend/pdf/report-template.html`. Calculations: `backend/office-scripts/BuildDsvReport.src.ts`.
+* Rebuild and test:
+
+  ```bash
+  python3 tools/build_report_script.py
+  ```
+
+  ```bash
+  node backend/office-scripts/test_report.js
+  ```
+
+* Paste the new `BuildDsvReport.ts` over the script in Excel (Automate → BuildDsvReport → Edit). The flow needs no change.

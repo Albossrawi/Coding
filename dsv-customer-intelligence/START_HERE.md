@@ -25,8 +25,8 @@ A Power Apps canvas app on SharePoint with Power Automate as the backend. Releas
 | `docs/DEPLOYMENT.md` | Step-by-step deployment and rollback |
 | `docs/VALIDATION_RESULTS.md` | What was validated, how, and what still needs Studio/runtime testing |
 | `reference/` | Executable specification of the survey rules (parser, phone, matching, bonus) + tests |
-| `backend/office-scripts/` | SMS parser for Power Automate (Office Script) + tests on the same cases |
-| `backend/pdf/` | PDF HTML template + a renderer that produces a sample with synthetic data |
+| `backend/office-scripts/` | Office Scripts for Power Automate: SMS parser and the PDF report engine `BuildDsvReport.ts` (+ tests) |
+| `backend/pdf/` | PDF A4 template and sample reports with synthetic data |
 | `preview/demo.html` | Interactive HTML design preview of all seven screens with synthetic data (+ `preview/screenshots/`) |
 | `tools/` | Generator for the screens (`build.py`), the validator (`validate.py`) and the preview builder (`build_preview.py`) |
 
