@@ -26,6 +26,7 @@ Set(
 Set(varCfg, DefaultCfg);
 Set(varCfgSource, "Standardværdier (ingen Global-post fundet)");
 Set(varCfgError, "");
+Set(varCourierMapError, "");
 Set(varCfgLoadedAt, Blank());
 
 Concurrent(

@@ -3,7 +3,7 @@ Screens:
     Properties:
       Fill: =varT.bg
       OnVisible: |-
-        =UpdateContext({locActive: true, locShowLeave: false});
+        =UpdateContext({locActive: true});
         If(
             IsBlank(locInit),
             UpdateContext(
@@ -146,6 +146,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - fbBrandTxt:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -191,6 +192,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -210,6 +212,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                   - fbSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -218,6 +221,9 @@ Screens:
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =-1
+                        AccessibleLabel: |-
+                          ="Skillelinje"
                   - fbNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -233,6 +239,9 @@ Screens:
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =0
+                        AccessibleLabel: |-
+                          ="Navigation"
                       Children:
                         - fbNavBg:
                             Control: GroupContainer@1.5.0
@@ -279,6 +288,8 @@ Screens:
                               Y: =11
                               Width: =20
                               Height: =20
+                              TabIndex: =-1
+                              AccessibleLabel: =ThisItem.label
                         - fbNavLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -300,16 +311,14 @@ Screens:
                               Width: =Parent.TemplateWidth - 52
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - fbNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
                               Text: |-
                                 =""
                               OnSelect: |-
-                                =If(ThisItem.key <> "fb",
-                                    If(false,
-                                        UpdateContext({locLeaveTo: ThisItem.key, locShowLeave: true}),
-                                        Switch(ThisItem.key,
+                                =If(ThisItem.key <> "fb", Switch(ThisItem.key,
                                     "dash", Navigate(scrDashboard, ScreenTransition.None),
                                     "fb", Navigate(scrFeedback, ScreenTransition.None),
                                     "cc", Navigate(scrCouriers, ScreenTransition.None),
@@ -317,9 +326,7 @@ Screens:
                                     "sms", Navigate(scrSMS, ScreenTransition.None),
                                     "rpt", Navigate(scrReports, ScreenTransition.None),
                                     "set", Navigate(scrSettings, ScreenTransition.None)
-                                )
-                                    )
-                                )
+                                ))
                               Tooltip: =ThisItem.label
                               Fill: =RGBA(0,0,0,0)
                               HoverFill: =varT.sideHover
@@ -372,6 +379,9 @@ Screens:
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
                               Y: =10
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skjul menu"
                         - fbSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -392,6 +402,7 @@ Screens:
                               Width: =Parent.Width - 48
                               Height: =Parent.Height
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - fbSideTglHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -508,6 +519,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - fbHdrTitles:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -554,6 +566,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -573,6 +586,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -615,6 +629,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - fbHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -628,6 +645,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Statusindikator"
                               - fbHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -650,6 +670,7 @@ Screens:
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -687,6 +708,9 @@ Screens:
                                     Y: =8
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (locPanel), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (locPanel), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - fbHdrRefresh:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -720,6 +744,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Opdater"
                               - fbHdrRefreshHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -780,6 +807,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Lyst tema"
                               - fbHdrThemeHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -819,6 +849,9 @@ Screens:
                                 =App.Width >= 900
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skillelinje"
                         - fbHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -843,6 +876,7 @@ Screens:
                               Tooltip: =varUserEmail
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
                         - fbHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -882,6 +916,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
+                                    TabIndex: =-1
                   - fbBody:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -978,6 +1013,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbDpFrom:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1000,9 +1036,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Fra dato"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - fbFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1047,6 +1086,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbDpTo:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1069,9 +1109,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Til dato"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - fbFDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1116,6 +1159,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbDdDep:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1140,9 +1184,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Depot"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - fbFCc:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1187,6 +1234,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbDdCc:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1211,9 +1259,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Vognmand"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - fbFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1376,6 +1427,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - fbLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1395,6 +1449,7 @@ Screens:
                                     Height: =32
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1437,6 +1492,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Fejl"
                               - fbErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1457,6 +1515,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1535,6 +1594,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                               - fbIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1555,6 +1617,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1665,6 +1728,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Tilfredshed"
                                           - fbK1Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1687,6 +1753,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1707,6 +1774,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1727,6 +1795,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1810,6 +1879,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Vurdering"
                                           - fbK2Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1832,6 +1904,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1852,6 +1925,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1872,6 +1946,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1955,6 +2030,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Gennemført"
                                           - fbK3Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1977,6 +2055,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1997,6 +2076,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2017,6 +2097,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2100,6 +2181,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Mål"
                                           - fbK4Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2122,6 +2206,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2142,6 +2227,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2162,6 +2248,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2245,6 +2332,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Advarsel"
                                           - fbK5Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2267,6 +2357,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2287,6 +2378,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2307,6 +2399,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbK6:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2390,6 +2483,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Besked"
                                           - fbK6Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2412,6 +2508,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbK6Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2432,6 +2529,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbK6Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2452,6 +2550,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2544,6 +2643,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Udvikling"
                                           - fbTrendHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2563,6 +2665,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbTrendHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2582,6 +2685,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbTrendImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -2637,6 +2741,9 @@ Screens:
                                           Visible: =CountRows(Filter(colFbDaily, rn > 0)) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Diagram: Daglig tilfredshed"
                                     - fbTrendEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2680,6 +2787,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Udvikling"
                                           - fbTrendEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2700,6 +2810,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - fbTrendEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2721,6 +2832,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - fbDist:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2787,6 +2899,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Fordeling"
                                           - fbDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2806,6 +2921,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -2822,6 +2938,9 @@ Screens:
                                           Visible: =Sum(colFbDist, n) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Fordeling af vurderinger"
                                         Children:
                                           - fbDistK:
                                               Control: Label@2.5.1
@@ -2842,6 +2961,7 @@ Screens:
                                                 Y: =0
                                                 Width: =76
                                                 Height: =28
+                                                TabIndex: =-1
                                           - fbDistBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -2899,6 +3019,7 @@ Screens:
                                                 Width: =100
                                                 Height: =28
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - fbDistEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2942,6 +3063,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Fordeling"
                                           - fbDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2962,6 +3086,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - fbDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2983,6 +3108,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbDistNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3003,6 +3129,7 @@ Screens:
                                           Wrap: =true
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbRow2:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3095,6 +3222,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Kalender"
                                           - fbWkHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3114,6 +3244,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbWkHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3133,6 +3264,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbWkGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3148,6 +3280,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Ugentlig udvikling"
                                         Children:
                                           - fbWkLbl:
                                               Control: Label@2.5.1
@@ -3168,6 +3303,7 @@ Screens:
                                                 Y: =0
                                                 Width: =70
                                                 Height: =44
+                                                TabIndex: =-1
                                           - fbWkBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3224,6 +3360,7 @@ Screens:
                                                 Width: =134
                                                 Height: =44
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - fbWkEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3267,6 +3404,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Kalender"
                                           - fbWkEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3287,6 +3427,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - fbWkEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3308,6 +3449,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - fbDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3374,6 +3516,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Depot"
                                           - fbDepHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3393,6 +3538,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbDepHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3412,6 +3558,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbDepGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3427,6 +3574,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Pr. depot"
                                         Children:
                                           - fbDepGalName:
                                               Control: Label@2.5.1
@@ -3446,6 +3596,7 @@ Screens:
                                                 Y: =4
                                                 Width: =Parent.TemplateWidth - 110
                                                 Height: =22
+                                                TabIndex: =-1
                                           - fbDepGalAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3466,6 +3617,7 @@ Screens:
                                                 Width: =104
                                                 Height: =22
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                           - fbDepGalBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3523,6 +3675,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.45 - 10
                                                 Height: =20
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - fbDepEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3566,6 +3719,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Depot"
                                           - fbDepEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3586,6 +3742,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - fbDepEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3607,6 +3764,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                         - fbRow3:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3699,6 +3857,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Vognmand"
                                           - fbCcHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3718,6 +3879,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbCcHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3737,6 +3899,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbCcGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3753,6 +3916,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Pr. vognmand"
                                         Children:
                                           - fbCcGalName:
                                               Control: Label@2.5.1
@@ -3772,6 +3938,7 @@ Screens:
                                                 Y: =4
                                                 Width: =Parent.TemplateWidth - 110
                                                 Height: =22
+                                                TabIndex: =-1
                                           - fbCcGalAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3792,6 +3959,7 @@ Screens:
                                                 Width: =104
                                                 Height: =22
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                           - fbCcGalBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3849,6 +4017,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.45 - 10
                                                 Height: =20
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - fbCcEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3892,6 +4061,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Vognmand"
                                           - fbCcEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3912,6 +4084,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - fbCcEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3933,6 +4106,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - fbQ:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3999,6 +4173,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
                                           - fbQHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4018,6 +4195,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbQRule:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4037,6 +4215,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbQGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4053,6 +4232,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Kvalitetssignaler"
                                         Children:
                                           - fbQGalIco:
                                               Control: Image@2.2.3
@@ -4068,6 +4250,9 @@ Screens:
                                                 PaddingRight: =0
                                                 X: =0
                                                 Y: =14
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
                                           - fbQGalName:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4086,6 +4271,7 @@ Screens:
                                                 Y: =0
                                                 Width: =Parent.TemplateWidth - 140
                                                 Height: =44
+                                                TabIndex: =-1
                                           - fbQGalVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4106,6 +4292,7 @@ Screens:
                                                 Width: =112
                                                 Height: =44
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - fbQEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4149,6 +4336,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Gennemført"
                                           - fbQEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4169,6 +4359,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - fbQEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4190,6 +4381,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - fbQNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4209,6 +4401,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbVol:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4275,6 +4468,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Aktivitet"
                                     - fbVolHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4294,6 +4490,7 @@ Screens:
                                           Height: =24
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbVolHSub:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4313,6 +4510,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbVolImg:
                                   Control: Image@2.2.3
                                   Properties:
@@ -4359,6 +4557,9 @@ Screens:
                                     Visible: =Sum(colFbDaily, rp) > 0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Diagram: Antal svar pr. dag"
                               - fbVolEmpty:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4402,6 +4603,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Aktivitet"
                                     - fbVolEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4422,6 +4626,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbVolEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4443,6 +4648,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbTblCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4509,6 +4715,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Besked"
                                     - fbTblCardHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4528,6 +4737,7 @@ Screens:
                                           Height: =24
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbTblCardHSub:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4547,6 +4757,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbTblTools:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4614,6 +4825,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Søg"
                                           - fbTxtSearch:
                                               Control: Classic/TextInput@2.3.2
                                               Properties:
@@ -4627,7 +4841,7 @@ Screens:
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
                                                 FocusedBorderColor: =varT.accent
-                                                FocusedBorderThickness: =0
+                                                FocusedBorderThickness: =1
                                                 BorderThickness: =0
                                                 Font: |-
                                                   =Font.'Segoe UI'
@@ -4642,6 +4856,9 @@ Screens:
                                                 DelayOutput: =true
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                AccessibleLabel: |-
+                                                  ="Søg i forsendelse, afsender eller kommentar"
+                                                TabIndex: =0
                                     - fbRatingBox:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4698,11 +4915,14 @@ Screens:
                                                 FillPortions: =1
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                AccessibleLabel: |-
+                                                  ="Kundesvar"
+                                                TabIndex: =0
                               - fbTblScope:
                                   Control: Label@2.5.1
                                   Properties:
                                     Text: |-
-                                      ="Viser " & Text(CountRows(fbTbl.AllItems), "[$-en-US]#,##0", "da-DK") & " af " & Text(CountRows(colFbF), "[$-en-US]#,##0", "da-DK") & " accepterede svar indlæst for " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy") & ". Søgning sker i de indlæste svar."
+                                      ="Viser " & Text(fbTbl.AllItemsCount, "[$-en-US]#,##0", "da-DK") & " af " & Text(CountRows(colFbF), "[$-en-US]#,##0", "da-DK") & " accepterede svar indlæst for " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy") & ". Søgning sker i de indlæste svar."
                                     Color: =varT.muted
                                     Size: =8.2
                                     Font: |-
@@ -4717,6 +4937,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbTblHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -4756,6 +4977,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.13
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - fbTblH1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4776,6 +4998,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.09
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - fbTblH2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4796,6 +5019,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.12
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - fbTblH3:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4816,6 +5040,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.13
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - fbTblH4:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4836,6 +5061,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.09
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - fbTblH5:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4856,6 +5082,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.06
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - fbTblH6:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4876,6 +5103,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.07
                                           Height: =32
                                           Align: =Align.Center
+                                          TabIndex: =-1
                                     - fbTblH7:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4896,6 +5124,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.21
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - fbTblH8:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4916,6 +5145,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.1
                                           Height: =32
                                           Align: =Align.Right
+                                          TabIndex: =-1
                               - fbTbl:
                                   Control: Gallery@2.15.0
                                   Variant: Vertical
@@ -4944,6 +5174,9 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =0
+                                    AccessibleLabel: |-
+                                      ="Liste: Kundesvar"
                                   Children:
                                     - fbTblRowBg:
                                         Control: GroupContainer@1.5.0
@@ -4969,6 +5202,9 @@ Screens:
                                           Y: =Parent.TemplateHeight - 1
                                           Width: =Parent.TemplateWidth - 24
                                           Height: =1
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Skillelinje"
                                     - fbTblC0:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4992,6 +5228,7 @@ Screens:
                                             =Parent.TemplateWidth >= 760
                                           Wrap: =false
                                           Tooltip: =ThisItem.ship
+                                          TabIndex: =-1
                                     - fbTblC1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5017,6 +5254,7 @@ Screens:
                                           Wrap: =false
                                           Tooltip: |-
                                             =Text(ThisItem.d, "[$-en-US]dd/mm/yyyy")
+                                          TabIndex: =-1
                                     - fbTblC2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5040,6 +5278,7 @@ Screens:
                                             =Parent.TemplateWidth >= 760
                                           Wrap: =false
                                           Tooltip: =ThisItem.sender
+                                          TabIndex: =-1
                                     - fbTblC3:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5063,6 +5302,7 @@ Screens:
                                             =Parent.TemplateWidth >= 760
                                           Wrap: =false
                                           Tooltip: =ThisItem.ccName
+                                          TabIndex: =-1
                                     - fbTblC4:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5086,6 +5326,7 @@ Screens:
                                             =Parent.TemplateWidth >= 760
                                           Wrap: =false
                                           Tooltip: =ThisItem.dep
+                                          TabIndex: =-1
                                     - fbTblC5:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5109,6 +5350,7 @@ Screens:
                                             =Parent.TemplateWidth >= 760
                                           Wrap: =false
                                           Tooltip: =ThisItem.rt
+                                          TabIndex: =-1
                                     - fbTblC6:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -5149,6 +5391,7 @@ Screens:
                                                 Y: =0
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
+                                                TabIndex: =-1
                                     - fbTblC7:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5174,6 +5417,7 @@ Screens:
                                           Wrap: =false
                                           Tooltip: |-
                                             =If(IsBlank(ThisItem.comment), "–", ThisItem.comment)
+                                          TabIndex: =-1
                                     - fbTblC8:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5199,6 +5443,7 @@ Screens:
                                           Wrap: =false
                                           Tooltip: |-
                                             =Text(ThisItem.respAt, "[$-en-US]dd/mm/yyyy hh:mm")
+                                          TabIndex: =-1
                                     - fbTblN1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5220,6 +5465,7 @@ Screens:
                                           Height: =22
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 760)
+                                          TabIndex: =-1
                                     - fbTblN2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5241,6 +5487,7 @@ Screens:
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 760)
+                                          TabIndex: =-1
                                     - fbTblN3:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5263,6 +5510,7 @@ Screens:
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 760)
                                           Wrap: =false
+                                          TabIndex: =-1
                                     - fbTblHit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -5316,7 +5564,7 @@ Screens:
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
                                     Visible: |-
-                                      =locLoaded && CountRows(fbTbl.AllItems) = 0
+                                      =locLoaded && fbTbl.AllItemsCount = 0
                                     Height: =120
                                     FillPortions: =0
                                     LayoutMinWidth: =0
@@ -5338,6 +5586,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Søg"
                                     - fbTblEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5358,6 +5609,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbTblEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5379,6 +5631,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
       - fbPnl:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
@@ -5407,6 +5660,9 @@ Screens:
                   Height: =Parent.Height
                   OnSelect: |-
                     =UpdateContext({locPanel: false, locShowContact: false})
+                  TabIndex: =-1
+                  AccessibleLabel: |-
+                    ="Baggrund"
             - fbPnlSheet:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
@@ -5490,6 +5746,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =(Parent.Width - 18) / 2
                                     Y: =(Parent.Height - 18) / 2
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Besked"
                         - fbPnlTitles:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5534,6 +5793,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbPnlSub:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5553,6 +5813,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbPnlClose:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -5586,6 +5847,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Luk"
                               - fbPnlCloseHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -5676,6 +5940,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - fbPnlLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5695,6 +5962,7 @@ Screens:
                                     Height: =32
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbPnlErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5737,6 +6005,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Fejl"
                               - fbPnlErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5756,6 +6027,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbPnlRating:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5819,6 +6091,7 @@ Screens:
                                           Y: =0
                                           Width: =Parent.Width
                                           Height: =Parent.Height
+                                          TabIndex: =-1
                               - fbPnlRatingTxt:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -5863,6 +6136,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlRatingT2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5882,6 +6156,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbPnlComment:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5926,6 +6201,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - fbPnlCommentT:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5945,6 +6221,7 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - fbPnlShip:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -6011,6 +6288,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Forsendelse"
                                     - fbPnlShipHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6030,6 +6310,7 @@ Screens:
                                           Height: =20
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR1:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6075,6 +6356,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR1V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6093,6 +6375,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6138,6 +6421,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR2V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6157,6 +6441,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6202,6 +6487,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR3V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6221,6 +6507,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6266,6 +6553,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR4V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6285,6 +6573,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6330,6 +6619,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR5V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6349,6 +6639,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbPnlDel:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -6415,6 +6706,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Vognmand"
                                     - fbPnlDelHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6434,6 +6728,7 @@ Screens:
                                           Height: =20
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR6:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6479,6 +6774,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR6V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6498,6 +6794,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR7:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6543,6 +6840,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR7V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6561,6 +6859,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR8:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6606,6 +6905,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR8V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6624,6 +6924,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR9:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6669,6 +6970,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR9V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6688,6 +6990,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR10:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6733,6 +7036,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR10V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6752,6 +7056,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR11:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6797,6 +7102,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR11V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6816,6 +7122,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbPnlRcv:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -6882,6 +7189,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Bruger"
                                     - fbPnlRcvHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6901,6 +7211,7 @@ Screens:
                                           Height: =20
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR12:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -6946,6 +7257,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR12V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6965,6 +7277,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR13:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -7010,6 +7323,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR13V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -7029,6 +7343,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR14:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -7074,6 +7389,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR14V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -7093,6 +7409,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - fbPnlShowContact:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -7194,6 +7511,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Information"
                                     - fbPnlRemHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -7213,6 +7533,7 @@ Screens:
                                           Height: =20
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - fbPnlR15:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -7258,6 +7579,7 @@ Screens:
                                           Height: =40
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - fbPnlR15V:
                                         Control: Label@2.5.1
                                         Properties:
@@ -7277,6 +7599,7 @@ Screens:
                                           Height: =40
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
       - fbBtnApply:
           Control: Classic/Button@2.2.0
           Properties:

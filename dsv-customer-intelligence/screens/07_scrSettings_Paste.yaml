@@ -10,7 +10,6 @@ Screens:
                 {
                     locInit: true,
                     locBusy: false,
-                    locLoaded: false,
                     locIncomplete: false,
                     locError: "",
                     locSaving: false,
@@ -142,6 +141,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - setBrandTxt:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -187,6 +187,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - setBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -206,6 +207,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                   - setSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -214,6 +216,9 @@ Screens:
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =-1
+                        AccessibleLabel: |-
+                          ="Skillelinje"
                   - setNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -229,6 +234,9 @@ Screens:
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =0
+                        AccessibleLabel: |-
+                          ="Navigation"
                       Children:
                         - setNavBg:
                             Control: GroupContainer@1.5.0
@@ -275,6 +283,8 @@ Screens:
                               Y: =11
                               Width: =20
                               Height: =20
+                              TabIndex: =-1
+                              AccessibleLabel: =ThisItem.label
                         - setNavLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -296,6 +306,7 @@ Screens:
                               Width: =Parent.TemplateWidth - 52
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - setNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -368,6 +379,9 @@ Screens:
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
                               Y: =10
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skjul menu"
                         - setSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -388,6 +402,7 @@ Screens:
                               Width: =Parent.Width - 48
                               Height: =Parent.Height
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - setSideTglHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -504,6 +519,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - setHdrTitles:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -550,6 +566,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - setHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -569,6 +586,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - setHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -611,6 +629,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - setHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -624,6 +645,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Statusindikator"
                               - setHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -646,6 +670,7 @@ Screens:
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - setHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -683,6 +708,9 @@ Screens:
                                     Y: =8
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (true), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (true), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - setHdrRefresh:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -716,6 +744,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Opdater"
                               - setHdrRefreshHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -776,6 +807,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Lyst tema"
                               - setHdrThemeHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -815,6 +849,9 @@ Screens:
                                 =App.Width >= 900
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skillelinje"
                         - setHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -839,6 +876,7 @@ Screens:
                               Tooltip: =varUserEmail
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
                         - setHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -878,6 +916,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
+                                    TabIndex: =-1
                   - setBody:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -941,6 +980,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - setLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -960,6 +1002,7 @@ Screens:
                                     Height: =32
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - setErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1002,6 +1045,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Fejl"
                               - setErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1022,6 +1068,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - setNoPerm:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1064,6 +1111,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Låst"
                               - setNoPermTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1084,6 +1134,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - setDirty:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1127,6 +1178,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                               - setDirtyTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1146,6 +1200,7 @@ Screens:
                                     Height: =32
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - setBtnUndo:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1317,6 +1372,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Udseende"
                                                 - setAppHT:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -1361,6 +1419,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setAppHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1380,6 +1439,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                           - setAppTheme:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -1450,6 +1510,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setAppThemeD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1470,6 +1531,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setSegTheme:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -1493,6 +1555,8 @@ Screens:
                                                       Width: =240
                                                       Height: =42
                                                       FillPortions: =0
+                                                      AccessibleLabel: |-
+                                                        ="Tema"
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -1527,6 +1591,9 @@ Screens:
                                                                   PaddingRight: =0
                                                                   X: =12
                                                                   Y: =(Parent.Height - 16) / 2
+                                                                  TabIndex: =-1
+                                                                  AccessibleLabel: |-
+                                                                    ="Lyst tema"
                                                             - setSegTheme0Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:
@@ -1546,6 +1613,7 @@ Screens:
                                                                   Y: =0
                                                                   Width: =Parent.Width - 38
                                                                   Height: =Parent.Height
+                                                                  TabIndex: =-1
                                                             - setSegTheme0Hit:
                                                                 Control: Classic/Button@2.2.0
                                                                 Properties:
@@ -1604,6 +1672,9 @@ Screens:
                                                                   PaddingRight: =0
                                                                   X: =12
                                                                   Y: =(Parent.Height - 16) / 2
+                                                                  TabIndex: =-1
+                                                                  AccessibleLabel: |-
+                                                                    ="Mørkt tema"
                                                             - setSegTheme1Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:
@@ -1623,6 +1694,7 @@ Screens:
                                                                   Y: =0
                                                                   Width: =Parent.Width - 38
                                                                   Height: =Parent.Height
+                                                                  TabIndex: =-1
                                                             - setSegTheme1Hit:
                                                                 Control: Classic/Button@2.2.0
                                                                 Properties:
@@ -1720,6 +1792,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setAppSideD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1740,6 +1813,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setSegSide:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -1763,6 +1837,8 @@ Screens:
                                                       Width: =240
                                                       Height: =42
                                                       FillPortions: =0
+                                                      AccessibleLabel: |-
+                                                        ="Sidemenu"
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -1797,6 +1873,9 @@ Screens:
                                                                   PaddingRight: =0
                                                                   X: =12
                                                                   Y: =(Parent.Height - 16) / 2
+                                                                  TabIndex: =-1
+                                                                  AccessibleLabel: |-
+                                                                    ="Layout"
                                                             - setSegSide0Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:
@@ -1816,6 +1895,7 @@ Screens:
                                                                   Y: =0
                                                                   Width: =Parent.Width - 38
                                                                   Height: =Parent.Height
+                                                                  TabIndex: =-1
                                                             - setSegSide0Hit:
                                                                 Control: Classic/Button@2.2.0
                                                                 Properties:
@@ -1873,6 +1953,9 @@ Screens:
                                                                   PaddingRight: =0
                                                                   X: =12
                                                                   Y: =(Parent.Height - 16) / 2
+                                                                  TabIndex: =-1
+                                                                  AccessibleLabel: |-
+                                                                    ="Skjul menu"
                                                             - setSegSide1Lbl:
                                                                 Control: Label@2.5.1
                                                                 Properties:
@@ -1892,6 +1975,7 @@ Screens:
                                                                   Y: =0
                                                                   Width: =Parent.Width - 38
                                                                   Height: =Parent.Height
+                                                                  TabIndex: =-1
                                                             - setSegSide1Hit:
                                                                 Control: Classic/Button@2.2.0
                                                                 Properties:
@@ -1938,6 +2022,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - setRef:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2021,6 +2106,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Opdater"
                                                 - setRefHT:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -2065,6 +2153,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setRefHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2084,6 +2173,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setRefLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -2124,6 +2214,7 @@ Screens:
                                                             Y: =0
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
+                                                            TabIndex: =-1
                                           - setRefOn:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2194,6 +2285,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setRefOnD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2214,6 +2306,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setTglRefresh:
                                                     Control: Classic/Toggle@2.1.0
                                                     Properties:
@@ -2232,9 +2325,12 @@ Screens:
                                                       Height: =32
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      AccessibleLabel: |-
+                                                        ="Automatisk opdatering"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setRefMin:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2305,6 +2401,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setRefMinD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2325,6 +2422,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setTxtMinutes:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2351,9 +2449,12 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      AccessibleLabel: |-
+                                                        ="Interval (minutter)"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setRefVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2374,6 +2475,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - setRefAct:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2544,6 +2646,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Advarsel"
                                                 - setQHT:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -2588,6 +2693,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setQHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2607,6 +2713,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setQLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -2647,6 +2754,7 @@ Screens:
                                                             Y: =0
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
+                                                            TabIndex: =-1
                                           - setQMinR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2717,6 +2825,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setQMinRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2737,6 +2846,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setTxtQMin:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2763,9 +2873,12 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      AccessibleLabel: |-
+                                                        ="Minimum antal vurderinger"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setQThrR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2836,6 +2949,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setQThrRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2856,6 +2970,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setTxtQThr:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2883,9 +2998,12 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      AccessibleLabel: |-
+                                                        ="Lavt gennemsnit (under)"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setQVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2906,6 +3024,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - setQNote:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2926,6 +3045,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - setQAct:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3122,6 +3242,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Bonus"
                                                 - setBHT:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -3166,6 +3289,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setBHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3185,6 +3309,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setBLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -3225,6 +3350,7 @@ Screens:
                                                             Y: =0
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
+                                                            TabIndex: =-1
                                           - setBMonthR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3295,6 +3421,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setBMonthRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3315,6 +3442,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setDdBMonth:
                                                     Control: Classic/DropDown@2.3.1
                                                     Properties:
@@ -3344,9 +3472,12 @@ Screens:
                                                         =With({mSel: LookUp(MonthOptions, Value = setDdBMonth.Selected.Value)}, UpdateContext({locBMonthLabel: mSel.Value, locBMonthKey: mSel.key})); Select(setBtnBonusLoad)
                                                       DisplayMode: |-
                                                         =If((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                                                      AccessibleLabel: |-
+                                                        ="Måned"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setBSrc:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3388,6 +3519,9 @@ Screens:
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Gennemført"
                                                 - setBSrcTxt:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3408,6 +3542,7 @@ Screens:
                                                       Wrap: =true
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setBMinR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3478,6 +3613,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setBMinRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3498,6 +3634,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setTxtBMin:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3524,9 +3661,12 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      AccessibleLabel: |-
+                                                        ="Minimum gyldige vurderinger"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setBThrR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3597,6 +3737,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setBThrRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3617,6 +3758,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setTxtBThr:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3644,9 +3786,12 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      AccessibleLabel: |-
+                                                        ="Krævet gennemsnit (strengt over)"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setBAmtR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3717,6 +3862,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setBAmtRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3737,6 +3883,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                 - setTxtBAmt:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3764,9 +3911,12 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      AccessibleLabel: |-
+                                                        ="Bonusbeløb pr. køretøj (kr.)"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =0
                                           - setBVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3787,6 +3937,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - setBAct:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3998,6 +4149,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 18) / 2
                                                             Y: =(Parent.Height - 18) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Data"
                                                 - setSysHT:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -4042,6 +4196,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                                       - setSysHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -4061,6 +4216,7 @@ Screens:
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
+                                                            TabIndex: =-1
                                           - setS1:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4106,6 +4262,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS1V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4125,6 +4282,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS2:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4170,6 +4328,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS2V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4189,6 +4348,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS3:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4234,6 +4394,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS3V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4252,6 +4413,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS4:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4297,6 +4459,7 @@ Screens:
                                                       Height: =40
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS4V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4316,6 +4479,7 @@ Screens:
                                                       Height: =40
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS5:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4361,6 +4525,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS5V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4380,6 +4545,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS6:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4425,6 +4591,7 @@ Screens:
                                                       Height: =40
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS6V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4444,6 +4611,7 @@ Screens:
                                                       Height: =40
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS7:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4489,11 +4657,12 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS7V:
                                                     Control: Label@2.5.1
                                                     Properties:
                                                       Text: |-
-                                                        =CountRows(colCourierMap) & " koder indlæst fra Courier Companies"
+                                                        =If(IsBlank(varCourierMapError), CountRows(colCourierMap) & " koder indlæst fra Courier Companies", "Fejl: " & varCourierMapError)
                                                       Color: =varT.text
                                                       Size: =9
                                                       Font: |-
@@ -4508,6 +4677,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS8:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4553,6 +4723,7 @@ Screens:
                                                       Height: =40
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS8V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4572,6 +4743,7 @@ Screens:
                                                       Height: =40
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS9:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4617,6 +4789,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS9V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4636,6 +4809,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setS10:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4681,6 +4855,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                                 - setS10V:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -4700,6 +4875,7 @@ Screens:
                                                       Height: =22
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - setSNote:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4720,6 +4896,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
       - setBtnBonusLoad:
           Control: Classic/Button@2.2.0
           Properties:
@@ -4735,8 +4912,7 @@ Screens:
                               locBExists: !IsBlank(m),
                               locBMin: Coalesce(m.BonusMinReplies, varCfg.BonusMinReplies),
                               locBThr: Coalesce(m.BonusThreshold, varCfg.BonusThreshold),
-                              locBAmt: Coalesce(m.BonusAmount, varCfg.BonusAmount),
-                              locBLoadedAt: Now()
+                              locBAmt: Coalesce(m.BonusAmount, varCfg.BonusAmount)
                           }
                       )
                   );
@@ -4774,6 +4950,9 @@ Screens:
                   Y: =0
                   Width: =Parent.Width
                   Height: =Parent.Height
+                  TabIndex: =-1
+                  AccessibleLabel: |-
+                    ="Baggrund"
             - setLeaveCard:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
@@ -4856,6 +5035,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =(Parent.Width - 18) / 2
                                     Y: =(Parent.Height - 18) / 2
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                         - setLeaveTitle:
                             Control: Label@2.5.1
                             Properties:
@@ -4875,6 +5057,7 @@ Screens:
                               Height: =36
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
                   - setLeaveMsg:
                       Control: Label@2.5.1
                       Properties:
@@ -4895,6 +5078,7 @@ Screens:
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =-1
                   - setLeaveBtns:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -5040,7 +5224,7 @@ Screens:
                       Set(varCanEditSettings, DataSourceInfo('DSV App Settings', DataSourceInfo.EditPermission));
                       Set(varCanReview, DataSourceInfo('Survey Responses', DataSourceInfo.EditPermission));
                       Select(setBtnBonusLoad);
-                      UpdateContext({locLoaded: true, locLastRefresh: Now()}),
+                      UpdateContext({locLastRefresh: Now()}),
                       UpdateContext({locError: FirstError.Message})
                   );
                   UpdateContext({locBusy: false})

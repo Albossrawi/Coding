@@ -3,7 +3,7 @@ Screens:
     Properties:
       Fill: =varT.bg
       OnVisible: |-
-        =UpdateContext({locActive: true, locShowLeave: false});
+        =UpdateContext({locActive: true});
         If(
             IsBlank(locInit),
             UpdateContext(
@@ -153,6 +153,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - vgnBrandTxt:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -198,6 +199,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - vgnBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -217,6 +219,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                   - vgnSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -225,6 +228,9 @@ Screens:
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =-1
+                        AccessibleLabel: |-
+                          ="Skillelinje"
                   - vgnNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -240,6 +246,9 @@ Screens:
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =0
+                        AccessibleLabel: |-
+                          ="Navigation"
                       Children:
                         - vgnNavBg:
                             Control: GroupContainer@1.5.0
@@ -286,6 +295,8 @@ Screens:
                               Y: =11
                               Width: =20
                               Height: =20
+                              TabIndex: =-1
+                              AccessibleLabel: =ThisItem.label
                         - vgnNavLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -307,16 +318,14 @@ Screens:
                               Width: =Parent.TemplateWidth - 52
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - vgnNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
                               Text: |-
                                 =""
                               OnSelect: |-
-                                =If(ThisItem.key <> "cc",
-                                    If(false,
-                                        UpdateContext({locLeaveTo: ThisItem.key, locShowLeave: true}),
-                                        Switch(ThisItem.key,
+                                =If(ThisItem.key <> "cc", Switch(ThisItem.key,
                                     "dash", Navigate(scrDashboard, ScreenTransition.None),
                                     "fb", Navigate(scrFeedback, ScreenTransition.None),
                                     "cc", Navigate(scrCouriers, ScreenTransition.None),
@@ -324,9 +333,7 @@ Screens:
                                     "sms", Navigate(scrSMS, ScreenTransition.None),
                                     "rpt", Navigate(scrReports, ScreenTransition.None),
                                     "set", Navigate(scrSettings, ScreenTransition.None)
-                                )
-                                    )
-                                )
+                                ))
                               Tooltip: =ThisItem.label
                               Fill: =RGBA(0,0,0,0)
                               HoverFill: =varT.sideHover
@@ -379,6 +386,9 @@ Screens:
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
                               Y: =10
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skjul menu"
                         - vgnSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -399,6 +409,7 @@ Screens:
                               Width: =Parent.Width - 48
                               Height: =Parent.Height
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - vgnSideTglHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -515,6 +526,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - vgnHdrTitles:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -561,6 +573,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - vgnHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -580,6 +593,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - vgnHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -622,6 +636,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - vgnHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -635,6 +652,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Statusindikator"
                               - vgnHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -657,6 +677,7 @@ Screens:
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - vgnHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -694,6 +715,9 @@ Screens:
                                     Y: =8
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - vgnHdrRefresh:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -727,6 +751,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Opdater"
                               - vgnHdrRefreshHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -787,6 +814,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Lyst tema"
                               - vgnHdrThemeHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -826,6 +856,9 @@ Screens:
                                 =App.Width >= 900
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skillelinje"
                         - vgnHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -850,6 +883,7 @@ Screens:
                               Tooltip: =varUserEmail
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
                         - vgnHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -889,6 +923,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
+                                    TabIndex: =-1
                   - vgnBody:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -986,6 +1021,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDpFrom:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1008,9 +1044,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Fra dato"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - vgnFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1055,6 +1094,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDpTo:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1077,9 +1117,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Til dato"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - vgnFDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1124,6 +1167,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDdDep:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1148,9 +1192,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Depot"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - vgnFSort:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1195,6 +1242,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDdSort:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1222,9 +1270,12 @@ Screens:
                                           PaddingLeft: =10
                                           OnChange: |-
                                             =UpdateContext({locSort: vgnDdSort.Selected.Value})
+                                          AccessibleLabel: |-
+                                            ="Sortering"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - vgnFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1342,6 +1393,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - vgnLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1361,6 +1415,7 @@ Screens:
                                     Height: =32
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - vgnErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1403,6 +1458,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Fejl"
                               - vgnErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1423,6 +1481,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - vgnErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1501,6 +1560,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                               - vgnIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1521,6 +1583,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - vgnLst:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1588,6 +1651,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Vognmand"
                                     - vgnLstHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1607,6 +1673,7 @@ Screens:
                                           Height: =24
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - vgnLstScope:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1626,6 +1693,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - vgnLstHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -1665,6 +1733,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.25
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - vgnLstH1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1685,6 +1754,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.09
                                           Height: =32
                                           Align: =Align.Right
+                                          TabIndex: =-1
                                     - vgnLstH2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1705,6 +1775,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.11
                                           Height: =32
                                           Align: =Align.Right
+                                          TabIndex: =-1
                                     - vgnLstH3:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1725,6 +1796,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.09
                                           Height: =32
                                           Align: =Align.Right
+                                          TabIndex: =-1
                                     - vgnLstH4:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1745,6 +1817,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.1
                                           Height: =32
                                           Align: =Align.Right
+                                          TabIndex: =-1
                                     - vgnLstH5:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1765,6 +1838,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.08
                                           Height: =32
                                           Align: =Align.Right
+                                          TabIndex: =-1
                                     - vgnLstH6:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1785,6 +1859,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.13
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - vgnLstH7:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1805,6 +1880,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.12
                                           Height: =32
                                           Align: =Align.Center
+                                          TabIndex: =-1
                               - vgnLstGal:
                                   Control: Gallery@2.15.0
                                   Variant: Vertical
@@ -1832,6 +1908,9 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =0
+                                    AccessibleLabel: |-
+                                      ="Liste: Vognmænd"
                                   Children:
                                     - vgnLstTile:
                                         Control: GroupContainer@1.5.0
@@ -1866,6 +1945,9 @@ Screens:
                                                 PaddingRight: =0
                                                 X: =(Parent.Width - 16) / 2
                                                 Y: =(Parent.Height - 16) / 2
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Vognmand"
                                     - vgnLstName:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1884,6 +1966,7 @@ Screens:
                                           Y: =7
                                           Width: =(Parent.TemplateWidth - 24) * 0.25 - 8 - 44
                                           Height: =20
+                                          TabIndex: =-1
                                     - vgnLstDeps:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1903,6 +1986,7 @@ Screens:
                                           Y: =27
                                           Width: =(Parent.TemplateWidth - 24) * 0.25 - 8 - 44
                                           Height: =18
+                                          TabIndex: =-1
                                     - vgnLstTt:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1925,6 +2009,7 @@ Screens:
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - vgnLstCp:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1947,6 +2032,7 @@ Screens:
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - vgnLstPd:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1969,6 +2055,7 @@ Screens:
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - vgnLstRn:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1991,6 +2078,7 @@ Screens:
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - vgnLstAv:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2013,6 +2101,7 @@ Screens:
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - vgnLstCov:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -2073,6 +2162,7 @@ Screens:
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - vgnLstSt:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -2114,6 +2204,7 @@ Screens:
                                                 Y: =0
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
+                                                TabIndex: =-1
                                     - vgnLstNar:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2135,6 +2226,7 @@ Screens:
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 820)
+                                          TabIndex: =-1
                                     - vgnLstSep:
                                         Control: Rectangle@2.3.0
                                         Properties:
@@ -2143,6 +2235,9 @@ Screens:
                                           Y: =Parent.TemplateHeight - 1
                                           Width: =Parent.TemplateWidth - 24
                                           Height: =1
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Skillelinje"
                                     - vgnLstHit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2224,6 +2319,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Vognmand"
                                     - vgnLstEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2244,6 +2342,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnLstEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2265,6 +2364,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - vgnDHead:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2324,6 +2424,9 @@ Screens:
                                           PaddingRight: =0
                                           X: =9
                                           Y: =9
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Tilbage"
                                     - vgnDBackHit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2384,6 +2487,9 @@ Screens:
                                           PaddingRight: =0
                                           X: =(Parent.Width - 18) / 2
                                           Y: =(Parent.Height - 18) / 2
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Vognmand"
                               - vgnDTitles:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2427,6 +2533,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2446,6 +2553,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - vgnDPdf:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -2582,6 +2690,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                               - vgnDQTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -2602,6 +2713,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - vgnDKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2713,6 +2825,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Forsendelse"
                                           - vgnDK1Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2735,6 +2850,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2755,6 +2871,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2775,6 +2892,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - vgnDK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2858,6 +2976,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Gennemført"
                                           - vgnDK2Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2880,6 +3001,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2900,6 +3022,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2920,6 +3043,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - vgnDK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3003,6 +3127,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Afventer"
                                           - vgnDK3Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3025,6 +3152,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3045,6 +3173,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3065,6 +3194,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - vgnDK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3148,6 +3278,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Vurdering"
                                           - vgnDK4Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3170,6 +3303,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3190,6 +3324,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3210,6 +3345,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - vgnDK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3293,6 +3429,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Mål"
                                           - vgnDK5Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3315,6 +3454,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3335,6 +3475,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3355,6 +3496,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - vgnDRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3448,6 +3590,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Fordeling"
                                           - vgnDTypHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3467,6 +3612,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDTypRow:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3526,6 +3672,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Diagram: Stop pr. leveringstype"
                                           - vgnDTypGal:
                                               Control: Gallery@2.15.0
                                               Variant: Vertical
@@ -3541,6 +3690,9 @@ Screens:
                                                 FillPortions: =1
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =0
+                                                AccessibleLabel: |-
+                                                  ="Liste: Stop pr. leveringstype"
                                               Children:
                                                 - vgnDTypDot:
                                                     Control: Image@2.2.3
@@ -3552,6 +3704,9 @@ Screens:
                                                       Y: =10
                                                       Width: =10
                                                       Height: =10
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Statusindikator"
                                                 - vgnDTypK:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3570,6 +3725,7 @@ Screens:
                                                       Y: =0
                                                       Width: =Parent.TemplateWidth - 90
                                                       Height: =30
+                                                      TabIndex: =-1
                                                 - vgnDTypN:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3590,6 +3746,7 @@ Screens:
                                                       Width: =70
                                                       Height: =30
                                                       Align: =Align.Right
+                                                      TabIndex: =-1
                               - vgnDDist:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3656,6 +3813,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Fordeling"
                                           - vgnDDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3675,6 +3835,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3691,6 +3852,9 @@ Screens:
                                           Visible: =Sum(colVgnDDist, n) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Fordeling af vurderinger"
                                         Children:
                                           - vgnDDistK:
                                               Control: Label@2.5.1
@@ -3711,6 +3875,7 @@ Screens:
                                                 Y: =0
                                                 Width: =76
                                                 Height: =28
+                                                TabIndex: =-1
                                           - vgnDDistBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3768,6 +3933,7 @@ Screens:
                                                 Width: =66
                                                 Height: =28
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - vgnDDistEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3811,6 +3977,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Fordeling"
                                           - vgnDDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3831,6 +4000,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - vgnDDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3852,6 +4022,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                         - vgnDRow2:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3945,6 +4116,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Udvikling"
                                           - vgnDDayHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3964,6 +4138,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDDayHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3983,6 +4158,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDDayImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -4038,6 +4214,9 @@ Screens:
                                           Visible: =CountRows(Filter(colVgnDDaily, rn > 0)) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Diagram: Daglig tilfredshed"
                                     - vgnDDayEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4081,6 +4260,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Udvikling"
                                           - vgnDDayEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4101,6 +4283,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - vgnDDayEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4122,6 +4305,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - vgnDRt:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4188,6 +4372,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Rute"
                                           - vgnDRtHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4207,6 +4394,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDRtGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4222,6 +4410,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Ruteperformance"
                                         Children:
                                           - vgnDRtName:
                                               Control: Label@2.5.1
@@ -4242,6 +4433,7 @@ Screens:
                                                 Y: =4
                                                 Width: =Parent.TemplateWidth - 100
                                                 Height: =22
+                                                TabIndex: =-1
                                           - vgnDRtAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4262,6 +4454,7 @@ Screens:
                                                 Width: =96
                                                 Height: =22
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                           - vgnDRtBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -4319,6 +4512,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.5 - 8
                                                 Height: =20
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - vgnDRtEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4362,6 +4556,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Rute"
                                           - vgnDRtEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4382,6 +4579,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - vgnDRtEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4403,6 +4601,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                         - vgnDRow3:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4495,6 +4694,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Bonus"
                                           - vgnDBonHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4514,6 +4716,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDBonNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4534,6 +4737,7 @@ Screens:
                                           Wrap: =true
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - vgnDBonGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4550,6 +4754,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Bonusforløb (foreløbigt)"
                                         Children:
                                           - vgnDBonRt:
                                               Control: Label@2.5.1
@@ -4570,6 +4777,7 @@ Screens:
                                                 Y: =0
                                                 Width: =150
                                                 Height: =44
+                                                TabIndex: =-1
                                           - vgnDBonBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -4626,6 +4834,7 @@ Screens:
                                                 Width: =114
                                                 Height: =44
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                         - vgnDRow4:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4718,6 +4927,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Besked"
                                           - vgnDCmHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4737,6 +4949,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDCmTools:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4782,6 +4995,7 @@ Screens:
                                                 Wrap: =true
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - vgnDCmBtn:
                                               Control: Classic/Button@2.2.0
                                               Properties:
@@ -4919,6 +5133,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Indlæser"
                                           - vgnDCmLoadingTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4938,6 +5155,7 @@ Screens:
                                                 Height: =32
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDCmInc:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4980,6 +5198,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
                                           - vgnDCmIncTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5000,6 +5221,7 @@ Screens:
                                                 Wrap: =true
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - vgnDCmGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -5016,6 +5238,9 @@ Screens:
                                           Visible: =locCommentsLoaded
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Kundefeedback"
                                         Children:
                                           - vgnDCmRate:
                                               Control: GroupContainer@1.5.0
@@ -5054,6 +5279,7 @@ Screens:
                                                       Y: =0
                                                       Width: =Parent.Width
                                                       Height: =Parent.Height
+                                                      TabIndex: =-1
                                           - vgnDCmTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5074,6 +5300,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth - 56
                                                 Height: =34
                                                 Wrap: =true
+                                                TabIndex: =-1
                                           - vgnDCmMeta:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5093,6 +5320,7 @@ Screens:
                                                 Y: =40
                                                 Width: =Parent.TemplateWidth - 56
                                                 Height: =18
+                                                TabIndex: =-1
                                     - vgnDCmEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -5136,6 +5364,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Indbakke"
                                           - vgnDCmEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5156,6 +5387,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - vgnDCmEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5177,6 +5409,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
       - vgnBtnApply:
           Control: Classic/Button@2.2.0
           Properties:

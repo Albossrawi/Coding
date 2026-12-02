@@ -358,13 +358,13 @@ def queue_card():
     ]
     return card(f"{P}Queue", "Svarkø", "sms", [
         lbl(f"{P}QScope",
-            f'"Viser " & {INT("CountRows(" + P + "QGal.AllItems)")} & " af " & {INT("CountRows(colSms)")} & '
+            f'"Viser " & {INT("" + P + "QGal.AllItemsCount")} & " af " & {INT("CountRows(colSms)")} & '
             '" svar modtaget " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy") & '
             '". Søgning og statusfilter virker på de indlæste svar."', "varT.muted", 11, Height="16", FillPortions="0"),
         mbox(f"{P}QHead", hdr, fill="varT.card2", radius=10, Height="32", FillPortions="0",
              Visible=f"{P}QGal.Width >= 820"),
         gallery(f"{P}QGal", ITEMS, "If(Self.Width >= 820, 44, 80)", cells, FillPortions="1"),
-        empty_state(f"{P}QEmpty", f"locLoaded && CountRows({P}QGal.AllItems) = 0",
+        empty_state(f"{P}QEmpty", f"locLoaded && {P}QGal.AllItemsCount = 0",
                     'If(locFStatus = "Kræver kontrol", "Ingen svar kræver kontrol", "Ingen svar fundet")',
                     '"Ingen svar matcher status, søgning og periode."', "check"),
     ], 640)

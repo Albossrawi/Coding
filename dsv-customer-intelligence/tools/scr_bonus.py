@@ -268,7 +268,7 @@ def table_card():
         mbox(f"{P}TblHead", hdr, fill="varT.card2", radius=10, Height="32", FillPortions="0",
              Visible=f"{P}TblGal.Width >= 860"),
         gallery(f"{P}TblGal", ITEMS, "If(Self.Width >= 860, 46, 66)", cells, FillPortions="1"),
-        empty_state(f"{P}TblEmpty", f"locLoaded && CountRows({P}TblGal.AllItems) = 0", '"Ingen rutegrupper"',
+        empty_state(f"{P}TblEmpty", f"locLoaded && {P}TblGal.AllItemsCount = 0", '"Ingen rutegrupper"',
                     '"Ingen gyldige vurderinger for de valgte filtre i måneden."', "route"),
     ], 640)
 

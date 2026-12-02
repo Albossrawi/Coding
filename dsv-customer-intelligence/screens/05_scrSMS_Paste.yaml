@@ -149,6 +149,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - smsBrandTxt:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -194,6 +195,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - smsBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -213,6 +215,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                   - smsSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -221,6 +224,9 @@ Screens:
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =-1
+                        AccessibleLabel: |-
+                          ="Skillelinje"
                   - smsNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -236,6 +242,9 @@ Screens:
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =0
+                        AccessibleLabel: |-
+                          ="Navigation"
                       Children:
                         - smsNavBg:
                             Control: GroupContainer@1.5.0
@@ -282,6 +291,8 @@ Screens:
                               Y: =11
                               Width: =20
                               Height: =20
+                              TabIndex: =-1
+                              AccessibleLabel: =ThisItem.label
                         - smsNavLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -303,6 +314,7 @@ Screens:
                               Width: =Parent.TemplateWidth - 52
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - smsNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -375,6 +387,9 @@ Screens:
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
                               Y: =10
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skjul menu"
                         - smsSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -395,6 +410,7 @@ Screens:
                               Width: =Parent.Width - 48
                               Height: =Parent.Height
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - smsSideTglHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -511,6 +527,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - smsHdrTitles:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -557,6 +574,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - smsHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -576,6 +594,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - smsHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -618,6 +637,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - smsHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -631,6 +653,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Statusindikator"
                               - smsHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -653,6 +678,7 @@ Screens:
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - smsHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -690,6 +716,9 @@ Screens:
                                     Y: =8
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (locPanel), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (locPanel), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - smsHdrRefresh:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -723,6 +752,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Opdater"
                               - smsHdrRefreshHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -783,6 +815,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Lyst tema"
                               - smsHdrThemeHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -822,6 +857,9 @@ Screens:
                                 =App.Width >= 900
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skillelinje"
                         - smsHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -846,6 +884,7 @@ Screens:
                               Tooltip: =varUserEmail
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
                         - smsHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -885,6 +924,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
+                                    TabIndex: =-1
                   - smsBody:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -981,6 +1021,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsDpFrom:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1003,9 +1044,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Modtaget fra"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - smsFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1050,6 +1094,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsDpTo:
                                         Control: Classic/DatePicker@2.6.0
                                         Properties:
@@ -1072,9 +1117,12 @@ Screens:
                                           Size: =9
                                           Height: =36
                                           PaddingLeft: =10
+                                          AccessibleLabel: |-
+                                            ="Modtaget til"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - smsFStatus:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1119,6 +1167,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsDdStatus:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
@@ -1146,9 +1195,12 @@ Screens:
                                           PaddingLeft: =10
                                           OnChange: |-
                                             =UpdateContext({locFStatus: smsDdStatus.Selected.Value})
+                                          AccessibleLabel: |-
+                                            ="Behandlingsstatus"
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
                               - smsFSearch:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1193,6 +1245,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsSearchBox:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1234,6 +1287,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Søg"
                                           - smsTxtSearch:
                                               Control: Classic/TextInput@2.3.2
                                               Properties:
@@ -1247,7 +1303,7 @@ Screens:
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
                                                 FocusedBorderColor: =varT.accent
-                                                FocusedBorderThickness: =0
+                                                FocusedBorderThickness: =1
                                                 BorderThickness: =0
                                                 Font: |-
                                                   =Font.'Segoe UI'
@@ -1262,6 +1318,9 @@ Screens:
                                                 DelayOutput: =true
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                AccessibleLabel: |-
+                                                  ="Forsendelse, telefon eller beskedtekst"
+                                                TabIndex: =0
                               - smsFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1377,6 +1436,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - smsLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1396,6 +1458,7 @@ Screens:
                                     Height: =32
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - smsErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1438,6 +1501,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Fejl"
                               - smsErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1458,6 +1524,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - smsErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1536,6 +1603,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                               - smsIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1556,6 +1626,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - smsNoPerm:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1598,6 +1669,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Låst"
                               - smsNoPermTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1618,6 +1692,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - smsKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1728,6 +1803,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Indbakke"
                                           - smsK0Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1750,6 +1828,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsK0Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1770,6 +1849,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsK0Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1790,6 +1870,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - smsK1Wrap:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -1890,6 +1971,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 16) / 2
                                                             Y: =(Parent.Height - 16) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Advarsel"
                                                 - smsK1Title:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -1912,6 +1996,7 @@ Screens:
                                                       Wrap: =false
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - smsK1Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1932,6 +2017,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsK1Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1952,6 +2038,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsK1Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2079,6 +2166,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 16) / 2
                                                             Y: =(Parent.Height - 16) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="D-scan"
                                                 - smsK2Title:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -2101,6 +2191,7 @@ Screens:
                                                       Wrap: =false
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - smsK2Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2121,6 +2212,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsK2Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2141,6 +2233,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsK2Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2268,6 +2361,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 16) / 2
                                                             Y: =(Parent.Height - 16) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Gennemført"
                                                 - smsK3Title:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -2290,6 +2386,7 @@ Screens:
                                                       Wrap: =false
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - smsK3Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2310,6 +2407,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsK3Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2330,6 +2428,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsK3Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2457,6 +2556,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 16) / 2
                                                             Y: =(Parent.Height - 16) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Indsendt"
                                                 - smsK4Title:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -2479,6 +2581,7 @@ Screens:
                                                       Wrap: =false
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - smsK4Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2499,6 +2602,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsK4Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2519,6 +2623,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsK4Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2646,6 +2751,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 16) / 2
                                                             Y: =(Parent.Height - 16) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Ikke matchet"
                                                 - smsK5Title:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -2668,6 +2776,7 @@ Screens:
                                                       Wrap: =false
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - smsK5Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2688,6 +2797,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsK5Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2708,6 +2818,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsK5Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2835,6 +2946,9 @@ Screens:
                                                             PaddingRight: =0
                                                             X: =(Parent.Width - 16) / 2
                                                             Y: =(Parent.Height - 16) / 2
+                                                            TabIndex: =-1
+                                                            AccessibleLabel: |-
+                                                              ="Dublet"
                                                 - smsK6Title:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -2857,6 +2971,7 @@ Screens:
                                                       Wrap: =false
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
+                                                      TabIndex: =-1
                                           - smsK6Val:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2877,6 +2992,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsK6Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2897,6 +3013,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsK6Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2990,6 +3107,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="SMS"
                                     - smsQueueHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3009,11 +3129,12 @@ Screens:
                                           Height: =24
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - smsQScope:
                                   Control: Label@2.5.1
                                   Properties:
                                     Text: |-
-                                      ="Viser " & Text(CountRows(smsQGal.AllItems), "[$-en-US]#,##0", "da-DK") & " af " & Text(CountRows(colSms), "[$-en-US]#,##0", "da-DK") & " svar modtaget " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy") & ". Søgning og statusfilter virker på de indlæste svar."
+                                      ="Viser " & Text(smsQGal.AllItemsCount, "[$-en-US]#,##0", "da-DK") & " af " & Text(CountRows(colSms), "[$-en-US]#,##0", "da-DK") & " svar modtaget " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy") & ". Søgning og statusfilter virker på de indlæste svar."
                                     Color: =varT.muted
                                     Size: =8.2
                                     Font: |-
@@ -3028,6 +3149,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - smsQHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -3067,6 +3189,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.13
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - smsQH1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3087,6 +3210,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.16
                                           Height: =32
                                           Align: =Align.Center
+                                          TabIndex: =-1
                                     - smsQH2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3107,6 +3231,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.14
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - smsQH3:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3127,6 +3252,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.11
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - smsQH4:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3147,6 +3273,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.34
                                           Height: =32
                                           Align: =Align.Left
+                                          TabIndex: =-1
                                     - smsQH5:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3167,6 +3294,7 @@ Screens:
                                           Width: =(Parent.Width - 32) * 0.12
                                           Height: =32
                                           Align: =Align.Center
+                                          TabIndex: =-1
                               - smsQGal:
                                   Control: Gallery@2.15.0
                                   Variant: Vertical
@@ -3195,6 +3323,9 @@ Screens:
                                     FillPortions: =1
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =0
+                                    AccessibleLabel: |-
+                                      ="Liste: Svarkø"
                                   Children:
                                     - smsQRecv:
                                         Control: Label@2.5.1
@@ -3217,6 +3348,7 @@ Screens:
                                           Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - smsQSt:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -3257,6 +3389,7 @@ Screens:
                                                 Y: =0
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
+                                                TabIndex: =-1
                                     - smsQShip:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3278,6 +3411,7 @@ Screens:
                                           Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - smsQPhone:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3299,6 +3433,7 @@ Screens:
                                           Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - smsQMsg:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3321,6 +3456,7 @@ Screens:
                                             =Parent.TemplateWidth >= 820
                                           Wrap: =false
                                           Tooltip: =ThisItem.msg
+                                          TabIndex: =-1
                                     - smsQRate:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3343,6 +3479,7 @@ Screens:
                                           Align: =Align.Center
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
+                                          TabIndex: =-1
                                     - smsQNSt:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -3383,6 +3520,7 @@ Screens:
                                                 Y: =0
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
+                                                TabIndex: =-1
                                     - smsQN1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3404,6 +3542,7 @@ Screens:
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 820)
+                                          TabIndex: =-1
                                     - smsQN2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3425,6 +3564,7 @@ Screens:
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 820)
                                           Wrap: =false
+                                          TabIndex: =-1
                                     - smsQSep:
                                         Control: Rectangle@2.3.0
                                         Properties:
@@ -3433,6 +3573,9 @@ Screens:
                                           Y: =Parent.TemplateHeight - 1
                                           Width: =Parent.TemplateWidth - 24
                                           Height: =1
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Skillelinje"
                                     - smsQHit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -3518,7 +3661,7 @@ Screens:
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
                                     Visible: |-
-                                      =locLoaded && CountRows(smsQGal.AllItems) = 0
+                                      =locLoaded && smsQGal.AllItemsCount = 0
                                     Height: =120
                                     FillPortions: =0
                                     LayoutMinWidth: =0
@@ -3540,6 +3683,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Gennemført"
                                     - smsQEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3560,6 +3706,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsQEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3581,6 +3728,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
       - smsPnl:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
@@ -3607,6 +3755,9 @@ Screens:
                   Y: =0
                   Width: =Parent.Width
                   Height: =Parent.Height
+                  TabIndex: =-1
+                  AccessibleLabel: |-
+                    ="Baggrund"
             - smsPSheet:
                 Control: GroupContainer@1.5.0
                 Variant: ManualLayout
@@ -3707,6 +3858,9 @@ Screens:
                                           PaddingRight: =0
                                           X: =(Parent.Width - 18) / 2
                                           Y: =(Parent.Height - 18) / 2
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="SMS"
                               - smsPTitles:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3751,6 +3905,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsPSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3770,6 +3925,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - smsPClose:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -3803,6 +3959,9 @@ Screens:
                                           PaddingRight: =0
                                           X: =7
                                           Y: =7
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Luk"
                                     - smsPCloseHit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -3928,6 +4087,7 @@ Screens:
                                                 Y: =0
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
+                                                TabIndex: =-1
                                     - smsPRecv:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3948,6 +4108,7 @@ Screens:
                                           Align: =Align.Right
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - smsPMsg:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4014,6 +4175,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Besked"
                                           - smsPMsgT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4033,6 +4197,7 @@ Screens:
                                                 Height: =20
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPMsgBody:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4052,6 +4217,7 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - smsPFacts:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4122,6 +4288,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsPF1V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4141,6 +4308,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPF2:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4186,6 +4354,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsPF2V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4205,6 +4374,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPF3:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4250,6 +4420,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsPF3V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4269,6 +4440,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPF4:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4314,6 +4486,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsPF4V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4333,6 +4506,7 @@ Screens:
                                                 Height: =22
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPF5:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4378,6 +4552,7 @@ Screens:
                                                 Height: =44
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - smsPF5V:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4397,6 +4572,7 @@ Screens:
                                                 Height: =44
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - smsPMatch:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4464,6 +4640,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Forsendelse"
                                           - smsPMatchT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4483,6 +4662,7 @@ Screens:
                                                 Height: =20
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPMatchLoad:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4521,6 +4701,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Indlæser"
                                           - smsPMatchLoadTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4540,6 +4723,7 @@ Screens:
                                                 Height: =32
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPMatchErr:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4560,6 +4744,7 @@ Screens:
                                           Visible: =!IsBlank(locMatchError)
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsPMatchNone:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4581,6 +4766,7 @@ Screens:
                                             =!locMatchBusy && CountRows(colSmsMatch) = 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsPMatchMulti:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4602,6 +4788,7 @@ Screens:
                                           Visible: =IsBlank(locSel.mdId) && CountRows(colSmsMatch) > 1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsMGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4619,6 +4806,9 @@ Screens:
                                           Visible: =CountRows(colSmsMatch) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Indhold"
                                         Children:
                                           - smsMG1:
                                               Control: Label@2.5.1
@@ -4639,6 +4829,7 @@ Screens:
                                                 Y: =4
                                                 Width: =Parent.TemplateWidth
                                                 Height: =20
+                                                TabIndex: =-1
                                           - smsMG2:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4658,6 +4849,7 @@ Screens:
                                                 Y: =24
                                                 Width: =Parent.TemplateWidth
                                                 Height: =18
+                                                TabIndex: =-1
                                           - smsMG3:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4677,6 +4869,7 @@ Screens:
                                                 Y: =42
                                                 Width: =Parent.TemplateWidth
                                                 Height: =18
+                                                TabIndex: =-1
                                           - smsMGSep:
                                               Control: Rectangle@2.3.0
                                               Properties:
@@ -4685,6 +4878,9 @@ Screens:
                                                 Y: =Parent.TemplateHeight - 1
                                                 Width: =Parent.TemplateWidth
                                                 Height: =1
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Skillelinje"
                               - smsPForm:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4752,6 +4948,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Vurdering"
                                           - smsPFormT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4771,6 +4970,7 @@ Screens:
                                                 Height: =20
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - smsPFormLock:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4793,6 +4993,7 @@ Screens:
                                             =!(varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting)
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsTxtRating:
                                         Control: Classic/TextInput@2.3.2
                                         Properties:
@@ -4823,6 +5024,9 @@ Screens:
                                             =If(varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting, DisplayMode.Edit, DisplayMode.Disabled)
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          AccessibleLabel: |-
+                                            ="Fx 5 eller 4,5"
+                                          TabIndex: =0
                                     - smsPFormVal:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4845,6 +5049,7 @@ Screens:
                                             =varCanReview && locSelSt = "- Needs review" && IsBlank(locSelReviewed) && !locSubmitted && !locSubmitting
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - smsPFormBtns:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -5075,6 +5280,9 @@ Screens:
                               Y: =0
                               Width: =Parent.Width
                               Height: =Parent.Height
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Baggrund"
                         - smsPConfirmCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5119,6 +5327,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - smsPConfirmM:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5139,6 +5348,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - smsPConfirmBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -5289,6 +5499,9 @@ Screens:
                   Y: =0
                   Width: =Parent.Width
                   Height: =Parent.Height
+                  TabIndex: =-1
+                  AccessibleLabel: |-
+                    ="Baggrund"
             - smsLeaveCard:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
@@ -5371,6 +5584,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =(Parent.Width - 18) / 2
                                     Y: =(Parent.Height - 18) / 2
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                         - smsLeaveTitle:
                             Control: Label@2.5.1
                             Properties:
@@ -5390,6 +5606,7 @@ Screens:
                               Height: =36
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
                   - smsLeaveMsg:
                       Control: Label@2.5.1
                       Properties:
@@ -5410,6 +5627,7 @@ Screens:
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =-1
                   - smsLeaveBtns:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout

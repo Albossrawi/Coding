@@ -380,14 +380,14 @@ def table_card():
     return card(f"{P}TblCard", "Kundesvar", "message", [
         tools,
         lbl(f"{P}TblScope",
-            f'"Viser " & {INT("CountRows(" + P + "Tbl.AllItems)")} & " af " & {INT("CountRows(colFbF)")} & '
+            f'"Viser " & {INT("" + P + "Tbl.AllItemsCount")} & " af " & {INT("CountRows(colFbF)")} & '
             '" accepterede svar indlæst for " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & '
             'Text(locTo, "[$-en-US]dd/mm/yyyy") & ". Søgning sker i de indlæste svar."',
             "varT.muted", 11, Height="16", FillPortions="0"),
         mbox(f"{P}TblHead", hdr_cells, fill="varT.card2", radius=10, Height="32", FillPortions="0",
              Visible=f"{P}Tbl.Width >= 760"),
         gal,
-        empty_state(f"{P}TblEmpty", f"locLoaded && CountRows({P}Tbl.AllItems) = 0", '"Ingen svar fundet"',
+        empty_state(f"{P}TblEmpty", f"locLoaded && {P}Tbl.AllItemsCount = 0", '"Ingen svar fundet"',
                     '"Prøv en anden søgning, karakter eller periode."', "search"),
     ], 620, subtitle='"Seneste svar først · klik på en række for detaljer"')
 

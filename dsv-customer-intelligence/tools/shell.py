@@ -5,6 +5,8 @@ Each screen calls build_screen(), which wraps its content in the floating
 sidebar + header shell. All shared visuals live here so that every screen
 renders identically.
 """
+import re
+
 from pa import (Ctl, box, mbox, lbl, icon, spinner, dot, btn, ghost_overlay, gallery, hidden_button,
                 timer, sub, emit_screen, FONT, LABEL)
 
@@ -151,6 +153,7 @@ def field_label(name, text):
 
 def field(name, label_text, control, minw=150, width=None):
     """Labelled input in a vertical stack (used in filter bars and forms)."""
+    control.props.setdefault("AccessibleLabel", f'"{label_text}"')
     props = {"Height": "56", "LayoutMinWidth": str(minw)}
     if width:
         props["FillPortions"] = "0"
@@ -171,14 +174,17 @@ def kv_row(name, key_text, value_expr, h=22):
 # Sidebar
 # ---------------------------------------------------------------------------
 def sidebar(p, key, guard):
-    nav_onselect = (
-        f"If(ThisItem.key <> \"{key}\",\n"
-        f"    If({guard},\n"
-        "        UpdateContext({locLeaveTo: ThisItem.key, locShowLeave: true}),\n"
-        f"        {nav_to('ThisItem.key')}\n"
-        "    )\n"
-        ")"
-    )
+    if guard == "false":
+        nav_onselect = f"If(ThisItem.key <> \"{key}\", {nav_to('ThisItem.key')})"
+    else:
+        nav_onselect = (
+            f"If(ThisItem.key <> \"{key}\",\n"
+            f"    If({guard},\n"
+            "        UpdateContext({locLeaveTo: ThisItem.key, locShowLeave: true}),\n"
+            f"        {nav_to('ThisItem.key')}\n"
+            "    )\n"
+            ")"
+        )
     # Navy DSV sidebar: uses the side* tokens (white/light text on DSV navy). Compact 38 px rows.
     nav_gallery = gallery(f"{p}Nav", "NavItems", 42, [
         mbox(f"{p}NavBg", [], fill=f'If(ThisItem.key = "{key}", varT.sideSel, RGBA(0,0,0,0))', radius=10,
@@ -360,6 +366,9 @@ def build_screen(name, p, key, title, busy_msg, body_children, overlays=(), onvi
     if has_leave_dialog:
         children.append(leave_dialog(p, leave_cleanup))
     children += [hidden_button(f"{p}BtnLoad", load), tmr]
+    if not has_leave_dialog:  # locShowLeave is only read by the leave dialog
+        onvisible = onvisible.replace("UpdateContext({locActive: true, locShowLeave: false});",
+                                      "UpdateContext({locActive: true});")
     props = {
         "Fill": "varT.bg",
         "OnVisible": onvisible,
@@ -368,7 +377,82 @@ def build_screen(name, p, key, title, busy_msg, body_children, overlays=(), onvi
     return name, props, children
 
 
+ICON_LABELS = {
+    "dash": "Dashboard", "smile": "Tilfredshed", "truck": "Vognmand", "award": "Bonus", "sms": "SMS",
+    "report": "Rapport", "settings": "Indstillinger", "refresh": "Opdater", "sun": "Lyst tema", "moon": "Mørkt tema",
+    "user": "Bruger", "users": "Kunder", "star": "Vurdering", "message": "Besked", "check": "Gennemført",
+    "clock": "Afventer", "alert": "Advarsel", "alertCircle": "Fejl", "x": "Luk", "search": "Søg", "filter": "Filter",
+    "calendar": "Kalender", "pin": "Depot", "warehouse": "Depot", "route": "Rute", "package": "Forsendelse",
+    "chevronLeft": "Tilbage", "chevronsLeft": "Skjul menu", "chevronsRight": "Udvid menu", "trend": "Udvikling",
+    "bars": "Fordeling", "pie": "Fordeling", "inbox": "Indbakke", "send": "Indsendt", "copy": "Dublet",
+    "unlink": "Ikke matchet", "scan": "D-scan", "external": "Åbn", "reset": "Nulstil", "save": "Gem",
+    "palette": "Udseende", "shield": "Sikkerhed", "database": "Data", "info": "Information", "coins": "Beløb",
+    "target": "Mål", "filePlus": "Opret rapport", "eye": "Forhåndsvisning", "history": "Historik", "phone": "Telefon",
+    "hash": "Antal", "activity": "Aktivitet", "zap": "Automatisk opdatering", "pause": "Pause", "lock": "Låst",
+    "layout": "Layout",
+}
+
+
+def _literal_text(expr):
+    """Return the plain text of a simple string literal formula like "Titel", else None."""
+    m = re.fullmatch(r'"([^"]*)"', (expr or "").strip())
+    return m.group(1) if m else None
+
+
+def apply_accessibility(ctls, title="Indhold"):
+    """Accessibility pass over the whole control tree (App checker rules, measured 02/12/2026):
+    * acc-TabIndexShouldBeDefinedForInteractiveControl / acc-FocusBorderShouldBeVisible: decorative controls
+      (Label, Image, Rectangle) are removed from the keyboard tab order (TabIndex -1). All clicks go through
+      buttons, which keep TabIndex 0 and a visible focus border.
+    * acc-AccessibleLabelNeeded: images, lines, galleries and inputs get a Danish accessible label, taken from
+      the field caption, the card title, the tooltip or the icon meaning."""
+    for c in ctls:
+        if c is None:
+            continue
+        t = c.ctype.split("@")[0]
+        props = c.props
+        # remember the nearest card/section title for charts and lists inside it
+        child_title = title
+        for ch in c.children:
+            if ch is not None and ch.name.endswith(("Hdr", "H")):
+                for g in ch.children:
+                    if g is not None and g.name.endswith(("HTitle", "HT")):
+                        txt = _literal_text(g.props.get("Text"))
+                        if txt:
+                            child_title = txt
+        if t in ("Label", "Image", "Rectangle"):
+            props.setdefault("TabIndex", "-1")
+        if t == "Image":
+            if "AccessibleLabel" not in props:
+                if props.get("Tooltip"):
+                    props["AccessibleLabel"] = props["Tooltip"]
+                elif "ThisItem.icon" in props.get("Image", ""):
+                    props["AccessibleLabel"] = "ThisItem.label"
+                elif c.name.endswith("Img") or c.name.endswith("Donut"):
+                    props["AccessibleLabel"] = f'"Diagram: {title}"'
+                else:
+                    m = re.search(r"Ico\.(\w+)", props.get("Image", ""))
+                    if m:
+                        props["AccessibleLabel"] = f'"{ICON_LABELS.get(m.group(1), "Ikon")}"'
+                    elif "animateTransform" in props.get("Image", ""):
+                        props["AccessibleLabel"] = '"Indlæser"'
+                    else:
+                        props["AccessibleLabel"] = '"Statusindikator"'
+        elif t == "Rectangle":
+            props.setdefault("AccessibleLabel", '"Baggrund"' if "Scrim" in c.name else '"Skillelinje"')
+        elif t == "Gallery":
+            props.setdefault("TabIndex", "0")
+            props.setdefault("AccessibleLabel", '"Navigation"' if c.name.endswith("Nav") else f'"Liste: {title}"')
+        elif t.startswith("Classic/") and t != "Classic/Button":
+            props.setdefault("AccessibleLabel", props.get("HintText") or f'"{title}"')
+            props.setdefault("TabIndex", "0")
+            if t == "Classic/TextInput" and props.get("FocusedBorderThickness") in (None, "0"):
+                props["FocusedBorderThickness"] = "1"
+        apply_accessibility(c.children, child_title)
+
+
 def render(name, props, children, p):
+    apply_accessibility(children)
     text = emit_screen(name, props, children)
     text = text.replace("varSideOpenEff", "(varSideOpen && App.Width >= 768)")
     return sub(text, p)

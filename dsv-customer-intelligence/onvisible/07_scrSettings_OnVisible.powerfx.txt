@@ -10,7 +10,6 @@ If(
         {
             locInit: true,
             locBusy: false,
-            locLoaded: false,
             locIncomplete: false,
             locError: "",
             locSaving: false,
@@ -63,7 +62,7 @@ If(
         Set(varCanEditSettings, DataSourceInfo('DSV App Settings', DataSourceInfo.EditPermission));
         Set(varCanReview, DataSourceInfo('Survey Responses', DataSourceInfo.EditPermission));
         Select(setBtnBonusLoad);
-        UpdateContext({locLoaded: true, locLastRefresh: Now()}),
+        UpdateContext({locLastRefresh: Now()}),
         UpdateContext({locError: FirstError.Message})
     );
     UpdateContext({locBusy: false})
@@ -81,8 +80,7 @@ IfError(
                 locBExists: !IsBlank(m),
                 locBMin: Coalesce(m.BonusMinReplies, varCfg.BonusMinReplies),
                 locBThr: Coalesce(m.BonusThreshold, varCfg.BonusThreshold),
-                locBAmt: Coalesce(m.BonusAmount, varCfg.BonusAmount),
-                locBLoadedAt: Now()
+                locBAmt: Coalesce(m.BonusAmount, varCfg.BonusAmount)
             }
         )
     );

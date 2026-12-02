@@ -3,7 +3,7 @@ Screens:
     Properties:
       Fill: =varT.bg
       OnVisible: |-
-        =UpdateContext({locActive: true, locShowLeave: false});
+        =UpdateContext({locActive: true});
         If(
             IsBlank(locInit),
             UpdateContext(
@@ -145,6 +145,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - dshBrandTxt:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -190,6 +191,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - dshBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -209,6 +211,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                   - dshSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -217,6 +220,9 @@ Screens:
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =-1
+                        AccessibleLabel: |-
+                          ="Skillelinje"
                   - dshNav:
                       Control: Gallery@2.15.0
                       Variant: Vertical
@@ -232,6 +238,9 @@ Screens:
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
+                        TabIndex: =0
+                        AccessibleLabel: |-
+                          ="Navigation"
                       Children:
                         - dshNavBg:
                             Control: GroupContainer@1.5.0
@@ -278,6 +287,8 @@ Screens:
                               Y: =11
                               Width: =20
                               Height: =20
+                              TabIndex: =-1
+                              AccessibleLabel: =ThisItem.label
                         - dshNavLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -299,16 +310,14 @@ Screens:
                               Width: =Parent.TemplateWidth - 52
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - dshNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
                               Text: |-
                                 =""
                               OnSelect: |-
-                                =If(ThisItem.key <> "dash",
-                                    If(false,
-                                        UpdateContext({locLeaveTo: ThisItem.key, locShowLeave: true}),
-                                        Switch(ThisItem.key,
+                                =If(ThisItem.key <> "dash", Switch(ThisItem.key,
                                     "dash", Navigate(scrDashboard, ScreenTransition.None),
                                     "fb", Navigate(scrFeedback, ScreenTransition.None),
                                     "cc", Navigate(scrCouriers, ScreenTransition.None),
@@ -316,9 +325,7 @@ Screens:
                                     "sms", Navigate(scrSMS, ScreenTransition.None),
                                     "rpt", Navigate(scrReports, ScreenTransition.None),
                                     "set", Navigate(scrSettings, ScreenTransition.None)
-                                )
-                                    )
-                                )
+                                ))
                               Tooltip: =ThisItem.label
                               Fill: =RGBA(0,0,0,0)
                               HoverFill: =varT.sideHover
@@ -371,6 +378,9 @@ Screens:
                               PaddingRight: =0
                               X: =If((varSideOpen && App.Width >= 768), 14, (Parent.Width - 18) / 2)
                               Y: =10
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skjul menu"
                         - dshSideTglLbl:
                             Control: Label@2.5.1
                             Properties:
@@ -391,6 +401,7 @@ Screens:
                               Width: =Parent.Width - 48
                               Height: =Parent.Height
                               Visible: =(varSideOpen && App.Width >= 768)
+                              TabIndex: =-1
                         - dshSideTglHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -507,6 +518,7 @@ Screens:
                                     Y: =0
                                     Width: =Parent.Width
                                     Height: =Parent.Height
+                                    TabIndex: =-1
                         - dshHdrTitles:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -553,6 +565,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - dshHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -572,6 +585,7 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - dshHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -614,6 +628,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - dshHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -627,6 +644,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Statusindikator"
                               - dshHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -649,6 +669,7 @@ Screens:
                                       =If(IsBlank(locLastRefresh), "Ingen gennemført indlæsning endnu", "Seneste gennemførte indlæsning: " & Text(locLastRefresh, "dd/mm/yyyy hh:mm"))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - dshHdrAuto:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -686,6 +707,9 @@ Screens:
                                     Y: =8
                                     Tooltip: |-
                                       =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - dshHdrRefresh:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -719,6 +743,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Opdater"
                               - dshHdrRefreshHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -779,6 +806,9 @@ Screens:
                                     PaddingRight: =0
                                     X: =7
                                     Y: =7
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Lyst tema"
                               - dshHdrThemeHit:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -818,6 +848,9 @@ Screens:
                                 =App.Width >= 900
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
+                              AccessibleLabel: |-
+                                ="Skillelinje"
                         - dshHdrUser:
                             Control: Label@2.5.1
                             Properties:
@@ -842,6 +875,7 @@ Screens:
                               Tooltip: =varUserEmail
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
+                              TabIndex: =-1
                         - dshHdrAvatar:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -881,6 +915,7 @@ Screens:
                                     Width: =Parent.Width
                                     Height: =Parent.Height
                                     Tooltip: =varUserName
+                                    TabIndex: =-1
                   - dshBody:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -973,6 +1008,9 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Filter"
                                     - dshFiltersT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -992,6 +1030,7 @@ Screens:
                                           Height: =22
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshFiltersScope:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1015,6 +1054,7 @@ Screens:
                                             =App.Width >= 700
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - dshFiltersRow:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1086,6 +1126,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDpFrom:
                                               Control: Classic/DatePicker@2.6.0
                                               Properties:
@@ -1108,9 +1149,12 @@ Screens:
                                                 Size: =9
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                AccessibleLabel: |-
+                                                  ="Fra dato"
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =0
                                     - dshFTo:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1155,6 +1199,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDpTo:
                                               Control: Classic/DatePicker@2.6.0
                                               Properties:
@@ -1177,9 +1222,12 @@ Screens:
                                                 Size: =9
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                AccessibleLabel: |-
+                                                  ="Til dato"
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =0
                                     - dshFDep:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1224,6 +1272,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDdDep:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1248,9 +1297,12 @@ Screens:
                                                 Size: =9
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                AccessibleLabel: |-
+                                                  ="Depot"
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =0
                                     - dshFCc:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1295,6 +1347,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDdCc:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1319,9 +1372,12 @@ Screens:
                                                 Size: =9
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                AccessibleLabel: |-
+                                                  ="Vognmand"
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =0
                                     - dshFRt:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1366,6 +1422,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDdRt:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1391,9 +1448,12 @@ Screens:
                                                 Size: =9
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                AccessibleLabel: |-
+                                                  ="Rute"
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =0
                                     - dshFTyp:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1438,6 +1498,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDdTyp:
                                               Control: Classic/DropDown@2.3.1
                                               Properties:
@@ -1462,9 +1523,12 @@ Screens:
                                                 Size: =9
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                AccessibleLabel: |-
+                                                  ="Leveringstype"
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =0
                                     - dshFBtns:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1635,6 +1699,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Indlæser"
                               - dshLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1654,6 +1721,7 @@ Screens:
                                     Height: =32
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - dshErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1696,6 +1764,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Fejl"
                               - dshErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1716,6 +1787,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                               - dshErrRetry:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -1794,6 +1866,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Advarsel"
                               - dshIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1814,6 +1889,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
                         - dshKpis:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1924,6 +2000,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Vurdering"
                                           - dshK1Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1946,6 +2025,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK1Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1966,6 +2046,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1986,6 +2067,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - dshK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2069,6 +2151,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Besked"
                                           - dshK2Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2091,6 +2176,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK2Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2111,6 +2197,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2131,6 +2218,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - dshK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2214,6 +2302,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Mål"
                                           - dshK3Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2236,6 +2327,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK3Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2256,6 +2348,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2276,6 +2369,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - dshK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2359,6 +2453,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="Gennemført"
                                           - dshK4Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2381,6 +2478,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK4Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2401,6 +2499,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2421,6 +2520,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                               - dshK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2504,6 +2604,9 @@ Screens:
                                                       PaddingRight: =0
                                                       X: =(Parent.Width - 16) / 2
                                                       Y: =(Parent.Height - 16) / 2
+                                                      TabIndex: =-1
+                                                      AccessibleLabel: |-
+                                                        ="SMS"
                                           - dshK5Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2526,6 +2629,7 @@ Screens:
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK5Val:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2546,6 +2650,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2566,6 +2671,7 @@ Screens:
                                           Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - dshRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2658,6 +2764,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Udvikling"
                                           - dshTrendHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2677,6 +2786,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshTrendHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2696,6 +2806,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshTrendImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -2751,6 +2862,9 @@ Screens:
                                           Visible: =CountRows(Filter(colDshDaily, rn > 0)) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Diagram: Kundetilfredshed over tid"
                                     - dshTrendEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2794,6 +2908,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Udvikling"
                                           - dshTrendEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2814,6 +2931,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshTrendEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2835,6 +2953,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - dshDist:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2901,6 +3020,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Fordeling"
                                           - dshDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2920,6 +3042,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -2936,6 +3059,9 @@ Screens:
                                           Visible: =Sum(colDshDist, n) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Fordeling af vurderinger"
                                         Children:
                                           - dshDistK:
                                               Control: Label@2.5.1
@@ -2956,6 +3082,7 @@ Screens:
                                                 Y: =0
                                                 Width: =76
                                                 Height: =28
+                                                TabIndex: =-1
                                           - dshDistBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3013,6 +3140,7 @@ Screens:
                                                 Width: =100
                                                 Height: =28
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - dshDistEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3056,6 +3184,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Fordeling"
                                           - dshDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3076,6 +3207,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3097,6 +3229,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshDistNote:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3117,6 +3250,7 @@ Screens:
                                           Wrap: =true
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                         - dshRow2:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3209,6 +3343,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Depot"
                                           - dshDepHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3228,6 +3365,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshDepGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3243,6 +3381,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Kundetilfredshed pr. depot"
                                         Children:
                                           - dshDepGalName:
                                               Control: Label@2.5.1
@@ -3262,6 +3403,7 @@ Screens:
                                                 Y: =4
                                                 Width: =Parent.TemplateWidth - 110
                                                 Height: =22
+                                                TabIndex: =-1
                                           - dshDepGalAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3282,6 +3424,7 @@ Screens:
                                                 Width: =104
                                                 Height: =22
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                           - dshDepGalBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3339,6 +3482,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.45 - 10
                                                 Height: =20
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - dshDepEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3382,6 +3526,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Depot"
                                           - dshDepEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3402,6 +3549,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshDepEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3423,6 +3571,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - dshCc:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3489,6 +3638,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Vognmand"
                                           - dshCcHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3508,6 +3660,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshCcHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3527,6 +3680,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshCcGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3543,6 +3697,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Vognmandsperformance"
                                         Children:
                                           - dshCcGalName:
                                               Control: Label@2.5.1
@@ -3562,6 +3719,7 @@ Screens:
                                                 Y: =4
                                                 Width: =Parent.TemplateWidth - 110
                                                 Height: =22
+                                                TabIndex: =-1
                                           - dshCcGalAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3582,6 +3740,7 @@ Screens:
                                                 Width: =104
                                                 Height: =22
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                           - dshCcGalBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3639,6 +3798,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth * 0.45 - 10
                                                 Height: =20
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - dshCcEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3682,6 +3842,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Vognmand"
                                           - dshCcEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3702,6 +3865,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshCcEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3723,6 +3887,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                         - dshRow3:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3815,6 +3980,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Aktivitet"
                                           - dshVolHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3834,6 +4002,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshVolHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3853,6 +4022,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshVolImg:
                                         Control: Image@2.2.3
                                         Properties:
@@ -3899,6 +4069,9 @@ Screens:
                                           Visible: =Sum(colDshDaily, rp) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Diagram: Svarvolumen over tid"
                                     - dshVolEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3942,6 +4115,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Aktivitet"
                                           - dshVolEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3962,6 +4138,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshVolEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3983,6 +4160,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - dshQ:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4049,6 +4227,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
                                           - dshQHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4068,6 +4249,7 @@ Screens:
                                                 Height: =24
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshQRule:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4087,6 +4269,7 @@ Screens:
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =-1
                                     - dshQGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4103,6 +4286,9 @@ Screens:
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          AccessibleLabel: |-
+                                            ="Liste: Kvalitetssignaler"
                                         Children:
                                           - dshQGalIco:
                                               Control: Image@2.2.3
@@ -4118,6 +4304,9 @@ Screens:
                                                 PaddingRight: =0
                                                 X: =0
                                                 Y: =14
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
                                           - dshQGalName:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4136,6 +4325,7 @@ Screens:
                                                 Y: =0
                                                 Width: =Parent.TemplateWidth - 140
                                                 Height: =44
+                                                TabIndex: =-1
                                           - dshQGalVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4156,6 +4346,7 @@ Screens:
                                                 Width: =112
                                                 Height: =44
                                                 Align: =Align.Right
+                                                TabIndex: =-1
                                     - dshQEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4199,6 +4390,9 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Gennemført"
                                           - dshQEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4219,6 +4413,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                                           - dshQEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4240,6 +4435,7 @@ Screens:
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
+                                                TabIndex: =-1
                         - dshFresh:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -4281,6 +4477,9 @@ Screens:
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
+                                    AccessibleLabel: |-
+                                      ="Data"
                               - dshFreshTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -4301,6 +4500,7 @@ Screens:
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
+                                    TabIndex: =-1
       - dshBtnApply:
           Control: Classic/Button@2.2.0
           Properties:

@@ -40,7 +40,6 @@ If(
         {
             locInit: true,
             locBusy: false,
-            locLoaded: false,
             locIncomplete: false,
             locError: "",
             locSaving: false,
@@ -89,7 +88,7 @@ If(
         Set(varCanEditSettings, DataSourceInfo('DSV App Settings', DataSourceInfo.EditPermission));
         Set(varCanReview, DataSourceInfo('Survey Responses', DataSourceInfo.EditPermission));
         Select(%P%BtnBonusLoad);
-        UpdateContext({locLoaded: true, locLastRefresh: Now()}),
+        UpdateContext({locLastRefresh: Now()}),
         UpdateContext({locError: FirstError.Message})
     );
     UpdateContext({locBusy: false})
@@ -104,8 +103,7 @@ IfError(
                 locBExists: !IsBlank(m),
                 locBMin: Coalesce(m.BonusMinReplies, varCfg.BonusMinReplies),
                 locBThr: Coalesce(m.BonusThreshold, varCfg.BonusThreshold),
-                locBAmt: Coalesce(m.BonusAmount, varCfg.BonusAmount),
-                locBLoadedAt: Now()
+                locBAmt: Coalesce(m.BonusAmount, varCfg.BonusAmount)
             }
         )
     );
@@ -243,6 +241,7 @@ def setting_row(name, label, desc, control, ctl_width=160):
     """Title + description on the left, control on the right. A plain (non-wrapping) row: Studio renders
     LayoutWrap combined with LayoutAlignItems.Center incorrectly (content shifted/clipped, measured 02/12/2026).
     The settings columns are at least 420 px wide, which fits 160 px text + 16 px gap + up to 240 px control."""
+    control.props.setdefault("AccessibleLabel", f'"{label}"')
     return box(name, [
         box(name + "T", [
             lbl(name + "L", f'"{label}"', "varT.text", 13, "FontWeight.Semibold", Height="20", Wrap="false"),
@@ -356,7 +355,7 @@ def system_section():
         kv_row(f"{P}S5", "Indstillinger indlæst fra", 'varCfgSource & If(IsBlank(varCfgLoadedAt), "", " · " & ' + DT("varCfgLoadedAt") + ')'),
         kv_row(f"{P}S6", "Forbindelse", 'If(!IsBlank(locError), "Fejl ved seneste læsning: " & locError, !IsBlank(varCfgError), varCfgError, '
                                         '"Seneste læsning af DSV App Settings lykkedes")', 40),
-        kv_row(f"{P}S7", "Vognmandskoder", 'CountRows(colCourierMap) & " koder indlæst fra Courier Companies"'),
+        kv_row(f"{P}S7", "Vognmandskoder", 'If(IsBlank(varCourierMapError), CountRows(colCourierMap) & " koder indlæst fra Courier Companies", "Fejl: " & varCourierMapError)'),
         kv_row(f"{P}S8", "Rettigheder", '"Fælles indstillinger: " & If(varCanEditSettings, "må redigere", "kun læse") & '
                                         '" · SMS-kontrol: " & If(varCanReview, "må indsende karakterer", "kun læse")', 40),
         kv_row(f"{P}S9", "Rækkegrænse", '"Data row limit forventes at være " & RowLimit & " (File > Settings)"'),
