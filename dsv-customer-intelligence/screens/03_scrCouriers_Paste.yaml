@@ -21,7 +21,12 @@ Screens:
                     locCommentsBusy: false,
                     locCommentsLoaded: false,
                     locCommentsIncomplete: false,
-                    locRptBusy: false
+                    locRptBusy: false,
+                    locDTot: 0,
+                    locDComp: 0,
+                    locDPend: 0,
+                    locDRated: 0,
+                    locDSum: 0
                 }
             )
         );
@@ -120,6 +125,7 @@ Screens:
                               Width: =40
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - vgnLogoTxt:
                                   Control: Label@2.5.1
@@ -180,6 +186,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =18
+                                    FillPortions: =0
                               - vgnBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -196,6 +203,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =16
+                                    FillPortions: =0
                   - vgnSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -457,6 +465,7 @@ Screens:
                               Visible: |-
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - vgnHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -519,6 +528,7 @@ Screens:
                                     Height: =16
                                     Visible: |-
                                       =App.Width >= 600
+                                    FillPortions: =0
                               - vgnHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -535,6 +545,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =30
+                                    FillPortions: =0
                         - vgnHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -572,6 +583,7 @@ Screens:
                                     Height: =14
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - vgnHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -582,6 +594,7 @@ Screens:
                                     Height: =8
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - vgnHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -618,6 +631,7 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 600
+                              FillPortions: =0
                             Children:
                               - vgnHdrAutoIco:
                                   Control: Image@2.2.3
@@ -650,6 +664,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - vgnHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -705,6 +720,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - vgnHdrThemeIco:
                                   Control: Image@2.2.3
@@ -791,6 +807,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - vgnHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -924,6 +941,7 @@ Screens:
                                           Size: =12
                                           Height: =36
                                           PaddingLeft: =10
+                                          FillPortions: =0
                               - vgnFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -987,6 +1005,7 @@ Screens:
                                           Size: =12
                                           Height: =36
                                           PaddingLeft: =10
+                                          FillPortions: =0
                               - vgnFDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1052,6 +1071,7 @@ Screens:
                                           Size: =12
                                           Height: =36
                                           PaddingLeft: =10
+                                          FillPortions: =0
                               - vgnFSort:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1120,6 +1140,7 @@ Screens:
                                           PaddingLeft: =10
                                           OnChange: |-
                                             =UpdateContext({locSort: vgnDdSort.Selected.Value})
+                                          FillPortions: =0
                               - vgnFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1228,6 +1249,7 @@ Screens:
                                     Width: =18
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - vgnLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1282,6 +1304,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - vgnErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1333,6 +1356,7 @@ Screens:
                                     PaddingRight: =12
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                         - vgnInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1370,6 +1394,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - vgnIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1448,6 +1473,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - vgnLstHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2069,6 +2095,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - vgnLstEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2145,6 +2172,7 @@ Screens:
                                     Width: =36
                                     Height: =36
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                                   Children:
                                     - vgnDBackIco:
                                         Control: Image@2.2.3
@@ -2200,6 +2228,7 @@ Screens:
                                     Width: =44
                                     Height: =44
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                                   Children:
                                     - vgnDTileIco:
                                         Control: Image@2.2.3
@@ -2253,6 +2282,7 @@ Screens:
                                           PaddingTop: =0
                                           PaddingBottom: =0
                                           Height: =28
+                                          FillPortions: =0
                                     - vgnDSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2269,6 +2299,7 @@ Screens:
                                           PaddingTop: =0
                                           PaddingBottom: =0
                                           Height: =18
+                                          FillPortions: =0
                               - vgnDPdf:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -2359,6 +2390,7 @@ Screens:
                                     DisplayMode: =If(locRptBusy || IsBlank(locSelCodes), DisplayMode.Disabled, DisplayMode.Edit)
                                     Tooltip: |-
                                       ="Anmod om en månedlig vognmandsrapport for " & Text(locTo, "mmmm yyyy", "da-DK") & ". Rapporten sendes ikke automatisk."
+                                    FillPortions: =0
                         - vgnDQ:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2397,6 +2429,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - vgnDQTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -2503,6 +2536,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - vgnDK1TileIco:
                                                     Control: Image@2.2.3
@@ -2636,6 +2670,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - vgnDK2TileIco:
                                                     Control: Image@2.2.3
@@ -2693,7 +2728,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", If(locDTot = 0, "–", Text((locDComp / locDTot) * 100, "[$-en-US]0.0", "da-DK") & " %" & " af alle stop"))
+                                            =If(!locLoaded, "Henter data…", If(Coalesce(locDTot, 0) = 0, "–", Text((locDComp / locDTot) * 100, "[$-en-US]0.0", "da-DK") & " %" & " af alle stop"))
                                           Color: =varT.muted
                                           Size: =11
                                           Font: |-
@@ -2769,6 +2804,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - vgnDK3TileIco:
                                                     Control: Image@2.2.3
@@ -2902,6 +2938,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - vgnDK4TileIco:
                                                     Control: Image@2.2.3
@@ -2941,7 +2978,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(locDRated = 0, "–", Text(locDSum / locDRated, "[$-en-US]0.00", "da-DK") & " / 5"))
+                                            =If(!locLoaded, "–", If(Coalesce(locDRated, 0) = 0, "–", Text(locDSum / locDRated, "[$-en-US]0.00", "da-DK") & " / 5"))
                                           Color: =varT.text
                                           Size: =24
                                           Font: |-
@@ -3035,6 +3072,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - vgnDK5TileIco:
                                                     Control: Image@2.2.3
@@ -3074,7 +3112,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(locDComp = 0, "–", Text((locDRated / locDComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
+                                            =If(!locLoaded, "–", If(Coalesce(locDComp, 0) = 0, "–", Text((locDRated / locDComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
                                           Color: =varT.text
                                           Size: =24
                                           Font: |-
@@ -3191,6 +3229,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDTypHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3385,6 +3424,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3531,6 +3571,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3653,6 +3694,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDDayHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3778,6 +3820,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDDayEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3875,6 +3918,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDRtHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4040,6 +4084,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDRtEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4161,6 +4206,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDBonHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4369,6 +4415,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDCmHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4523,6 +4570,7 @@ Screens:
                                                 PaddingRight: =12
                                                 Width: =190
                                                 DisplayMode: =If(locCommentsBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                                FillPortions: =0
                                     - vgnDCmLoading:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4556,6 +4604,7 @@ Screens:
                                                 Width: =18
                                                 Height: =18
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDCmLoadingTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4610,6 +4659,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDCmIncTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4757,6 +4807,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - vgnDCmEmptyT:
                                               Control: Label@2.5.1
                                               Properties:

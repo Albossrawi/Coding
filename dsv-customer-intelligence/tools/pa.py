@@ -249,6 +249,12 @@ def box(name, children=None, direction="Vertical", gap=0, pad=(0, 0, 0, 0), fill
     if scroll:
         props["LayoutOverflowY"] = "LayoutOverflow.Scroll"
     props.update(kw)
+    # Studio treats a missing FillPortions as 1 (the child then stretches). A child with a fixed size along
+    # the layout direction must therefore get FillPortions=0 explicitly (confirmed in Studio 02/12/2026).
+    size_key = "Width" if direction == "Horizontal" else "Height"
+    for ch in (children or []):
+        if ch is not None and "FillPortions" not in ch.props:
+            ch.props["FillPortions"] = "0" if size_key in ch.props else "1"
     return Ctl(name, CONTAINER, props, children, variant="AutoLayout")
 
 

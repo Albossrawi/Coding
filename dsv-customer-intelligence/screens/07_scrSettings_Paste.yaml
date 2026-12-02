@@ -114,6 +114,7 @@ Screens:
                               Width: =40
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - setLogoTxt:
                                   Control: Label@2.5.1
@@ -174,6 +175,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =18
+                                    FillPortions: =0
                               - setBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -190,6 +192,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =16
+                                    FillPortions: =0
                   - setSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -451,6 +454,7 @@ Screens:
                               Visible: |-
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - setHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -513,6 +517,7 @@ Screens:
                                     Height: =16
                                     Visible: |-
                                       =App.Width >= 600
+                                    FillPortions: =0
                               - setHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -529,6 +534,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =30
+                                    FillPortions: =0
                         - setHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -566,6 +572,7 @@ Screens:
                                     Height: =14
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - setHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -576,6 +583,7 @@ Screens:
                                     Height: =8
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - setHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -612,6 +620,7 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 600
+                              FillPortions: =0
                             Children:
                               - setHdrAutoIco:
                                   Control: Image@2.2.3
@@ -644,6 +653,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - setHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -699,6 +709,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - setHdrThemeIco:
                                   Control: Image@2.2.3
@@ -785,6 +796,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - setHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -862,6 +874,7 @@ Screens:
                                     Width: =18
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - setLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -916,6 +929,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - setErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -971,6 +985,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - setNoPermTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1027,6 +1042,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - setDirtyTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1078,6 +1094,7 @@ Screens:
                                     PaddingRight: =12
                                     Width: =160
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                         - setCols:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1187,6 +1204,7 @@ Screens:
                                                       Width: =36
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setAppTileIco:
                                                           Control: Image@2.2.3
@@ -1240,6 +1258,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =22
+                                                            FillPortions: =0
                                                       - setAppHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1256,6 +1275,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =16
+                                                            FillPortions: =0
                                           - setAppTheme:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -1319,6 +1339,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setAppThemeD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1336,6 +1357,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setSegTheme:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -1569,6 +1591,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setAppSideD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1586,6 +1609,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setSegSide:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: AutoLayout
@@ -1833,6 +1857,7 @@ Screens:
                                                       Width: =36
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setRefTileIco:
                                                           Control: Image@2.2.3
@@ -1886,6 +1911,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =22
+                                                            FillPortions: =0
                                                       - setRefHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -1902,6 +1928,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =16
+                                                            FillPortions: =0
                                                 - setRefLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -1918,6 +1945,7 @@ Screens:
                                                         =Len(If(varCanEditSettings, "Fælles indstilling", "Kun læseadgang")) * 6.6 + 22
                                                       Height: =24
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setRefLockTxt:
                                                           Control: Label@2.5.1
@@ -2002,6 +2030,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setRefOnD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2019,6 +2048,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setTglRefresh:
                                                     Control: Classic/Toggle@2.1.0
                                                     Properties:
@@ -2037,6 +2067,7 @@ Screens:
                                                       Height: =32
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                           - setRefMin:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2100,6 +2131,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setRefMinD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2117,6 +2149,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setTxtMinutes:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2143,6 +2176,7 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                           - setRefVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2243,6 +2277,7 @@ Screens:
                                                       PaddingRight: =12
                                                       Width: =160
                                                       DisplayMode: =If(varCanEditSettings && !locSaving && (setTglRefresh.Value <> varCfg.RefreshEnabled || Trim(setTxtMinutes.Text) <> Text(varCfg.RefreshMinutes)), DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                     - setQ:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -2304,6 +2339,7 @@ Screens:
                                                       Width: =36
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setQTileIco:
                                                           Control: Image@2.2.3
@@ -2357,6 +2393,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =22
+                                                            FillPortions: =0
                                                       - setQHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2373,6 +2410,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =16
+                                                            FillPortions: =0
                                                 - setQLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -2389,6 +2427,7 @@ Screens:
                                                         =Len(If(varCanEditSettings, "Fælles indstilling", "Kun læseadgang")) * 6.6 + 22
                                                       Height: =24
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setQLockTxt:
                                                           Control: Label@2.5.1
@@ -2473,6 +2512,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setQMinRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2490,6 +2530,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setTxtQMin:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2516,6 +2557,7 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                           - setQThrR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2579,6 +2621,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setQThrRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2596,6 +2639,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setTxtQThr:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -2623,6 +2667,7 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                           - setQVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2742,6 +2787,7 @@ Screens:
                                                       Width: =180
                                                       DisplayMode: |-
                                                         =If(varCanEditSettings && !locSaving && (Trim(setTxtQMin.Text) <> Text(varCfg.QualityMinReplies) || Trim(setTxtQThr.Text) <> Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK")), DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                               - setColB:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2827,6 +2873,7 @@ Screens:
                                                       Width: =36
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setBTileIco:
                                                           Control: Image@2.2.3
@@ -2880,6 +2927,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =22
+                                                            FillPortions: =0
                                                       - setBHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -2896,6 +2944,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =16
+                                                            FillPortions: =0
                                                 - setBLock:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
@@ -2912,6 +2961,7 @@ Screens:
                                                         =Len(If(varCanEditSettings, "Fælles indstilling", "Kun læseadgang")) * 6.6 + 22
                                                       Height: =24
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setBLockTxt:
                                                           Control: Label@2.5.1
@@ -2996,6 +3046,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setBMonthRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3013,6 +3064,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setDdBMonth:
                                                     Control: Classic/DropDown@2.3.1
                                                     Properties:
@@ -3042,6 +3094,7 @@ Screens:
                                                         =With({mSel: LookUp(MonthOptions, Value = setDdBMonth.Selected.Value)}, UpdateContext({locBMonthLabel: mSel.Value, locBMonthKey: mSel.key})); Select(setBtnBonusLoad)
                                                       DisplayMode: |-
                                                         =If((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                                                      FillPortions: =0
                                           - setBSrc:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3078,6 +3131,7 @@ Screens:
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                 - setBSrcTxt:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3159,6 +3213,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setBMinRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3176,6 +3231,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setTxtBMin:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3202,6 +3258,7 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                           - setBThrR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3265,6 +3322,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setBThrRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3282,6 +3340,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setTxtBThr:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3309,6 +3368,7 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                           - setBAmtR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -3372,6 +3432,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
+                                                            FillPortions: =0
                                                       - setBAmtRD:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3389,6 +3450,7 @@ Screens:
                                                             PaddingBottom: =0
                                                             Height: =30
                                                             Wrap: =true
+                                                            FillPortions: =0
                                                 - setTxtBAmt:
                                                     Control: Classic/TextInput@2.3.2
                                                     Properties:
@@ -3416,6 +3478,7 @@ Screens:
                                                       PaddingLeft: =12
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                           - setBVal:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3491,6 +3554,7 @@ Screens:
                                                       Width: =130
                                                       DisplayMode: |-
                                                         =If((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                                                      FillPortions: =0
                                                 - setBtnSaveB:
                                                     Control: Classic/Button@2.2.0
                                                     Properties:
@@ -3554,6 +3618,7 @@ Screens:
                                                       Width: =170
                                                       DisplayMode: |-
                                                         =If(varCanEditSettings && !locSaving && ((Trim(setTxtBMin.Text) <> Text(locBMin) || Trim(setTxtBThr.Text) <> Text(locBThr, "[$-en-US]0.00", "da-DK") || Trim(setTxtBAmt.Text) <> Text(locBAmt, "[$-en-US]0", "da-DK")) || !locBExists), DisplayMode.Edit, DisplayMode.Disabled)
+                                                      FillPortions: =0
                                     - setSys:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3615,6 +3680,7 @@ Screens:
                                                       Width: =36
                                                       Height: =36
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - setSysTileIco:
                                                           Control: Image@2.2.3
@@ -3668,6 +3734,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =22
+                                                            FillPortions: =0
                                                       - setSysHSub:
                                                           Control: Label@2.5.1
                                                           Properties:
@@ -3684,6 +3751,7 @@ Screens:
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =16
+                                                            FillPortions: =0
                                           - setS1:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -4397,6 +4465,7 @@ Screens:
                               BorderThickness: =0
                               Width: =36
                               Height: =36
+                              FillPortions: =0
                             Children:
                               - setLeaveTileIco:
                                   Control: Image@2.2.3

@@ -344,11 +344,11 @@ def preview_card():
         box(f"{P}PrevKpis", [
             kpi_card(f"{P}PK1", "package", "Stop i alt", INT("locPTot"), '"I perioden"', "info", loaded="locPrevReady"),
             kpi_card(f"{P}PK2", "check", "Gennemførte stop", INT("locPComp"),
-                     f'If(locPTot = 0, "–", {PCT("locPComp / locPTot")} & " gennemført")', "ok", loaded="locPrevReady"),
+                     f'If(Coalesce(locPTot, 0) = 0, "–", {PCT("locPComp / locPTot")} & " gennemført")', "ok", loaded="locPrevReady"),
             kpi_card(f"{P}PK3", "clock", "Afventer bekræftelse", INT("locPPend"),
                      '"Bekræftede afvigelser: ikke tilgængelige endnu"', "warn", loaded="locPrevReady"),
             kpi_card(f"{P}PK4", "star", "Kundetilfredshed",
-                     f'If(locPRated = 0, "–", {AVG("locPSum / locPRated")} & " / 5")',
+                     f'If(Coalesce(locPRated, 0) = 0, "–", {AVG("locPSum / locPRated")} & " / 5")',
                      f'{INT("locPRated")} & " gyldige vurderinger"', "accent", loaded="locPrevReady"),
         ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(4, 190, 96)),
         box(f"{P}PrevRow", [

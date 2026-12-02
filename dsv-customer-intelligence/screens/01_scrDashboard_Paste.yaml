@@ -117,6 +117,7 @@ Screens:
                               Width: =40
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - dshLogoTxt:
                                   Control: Label@2.5.1
@@ -177,6 +178,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =18
+                                    FillPortions: =0
                               - dshBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -193,6 +195,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =16
+                                    FillPortions: =0
                   - dshSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -454,6 +457,7 @@ Screens:
                               Visible: |-
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - dshHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -516,6 +520,7 @@ Screens:
                                     Height: =16
                                     Visible: |-
                                       =App.Width >= 600
+                                    FillPortions: =0
                               - dshHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -532,6 +537,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =30
+                                    FillPortions: =0
                         - dshHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -569,6 +575,7 @@ Screens:
                                     Height: =14
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - dshHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -579,6 +586,7 @@ Screens:
                                     Height: =8
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - dshHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -615,6 +623,7 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 600
+                              FillPortions: =0
                             Children:
                               - dshHdrAutoIco:
                                   Control: Image@2.2.3
@@ -647,6 +656,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - dshHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -702,6 +712,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - dshHdrThemeIco:
                                   Control: Image@2.2.3
@@ -788,6 +799,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - dshHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -892,6 +904,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - dshFiltersT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1018,6 +1031,7 @@ Screens:
                                                 Size: =12
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                FillPortions: =0
                                     - dshFTo:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1081,6 +1095,7 @@ Screens:
                                                 Size: =12
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                FillPortions: =0
                                     - dshFDep:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1146,6 +1161,7 @@ Screens:
                                                 Size: =12
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                FillPortions: =0
                                     - dshFCc:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1211,6 +1227,7 @@ Screens:
                                                 Size: =12
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                FillPortions: =0
                                     - dshFRt:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1277,6 +1294,7 @@ Screens:
                                                 Size: =12
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                FillPortions: =0
                                     - dshFTyp:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1342,6 +1360,7 @@ Screens:
                                                 Size: =12
                                                 Height: =36
                                                 PaddingLeft: =10
+                                                FillPortions: =0
                                     - dshFBtns:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1501,6 +1520,7 @@ Screens:
                                     Width: =18
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - dshLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1555,6 +1575,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - dshErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1606,6 +1627,7 @@ Screens:
                                     PaddingRight: =12
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                         - dshInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1643,6 +1665,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - dshIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1748,6 +1771,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - dshK1TileIco:
                                                     Control: Image@2.2.3
@@ -1787,7 +1811,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(locKRated = 0, "Ingen vurderinger", Text(locKSum / locKRated, "[$-en-US]0.00", "da-DK") & " / 5"))
+                                            =If(!locLoaded, "–", If(Coalesce(locKRated, 0) = 0, "Ingen vurderinger", Text(locKSum / locKRated, "[$-en-US]0.00", "da-DK") & " / 5"))
                                           Color: =varT.text
                                           Size: =24
                                           Font: |-
@@ -1881,6 +1905,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - dshK2TileIco:
                                                     Control: Image@2.2.3
@@ -2014,6 +2039,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - dshK3TileIco:
                                                     Control: Image@2.2.3
@@ -2053,7 +2079,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(locKComp = 0, "–", Text((locKRated / locKComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
+                                            =If(!locLoaded, "–", If(Coalesce(locKComp, 0) = 0, "–", Text((locKRated / locKComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
                                           Color: =varT.text
                                           Size: =24
                                           Font: |-
@@ -2071,7 +2097,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", If(locKComp = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop"))
+                                            =If(!locLoaded, "Henter data…", If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop"))
                                           Color: =varT.muted
                                           Size: =11
                                           Font: |-
@@ -2147,6 +2173,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - dshK4TileIco:
                                                     Control: Image@2.2.3
@@ -2280,6 +2307,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - dshK5TileIco:
                                                     Control: Image@2.2.3
@@ -2435,6 +2463,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshTrendHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2560,6 +2589,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshTrendEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2657,6 +2687,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2803,6 +2834,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2942,6 +2974,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshDepHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3106,6 +3139,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshDepEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3203,6 +3237,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshCcHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3385,6 +3420,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshCcEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3506,6 +3542,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshVolHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3622,6 +3659,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshVolEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3719,6 +3757,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshQHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3858,6 +3897,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - dshQEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3931,6 +3971,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - dshFreshTxt:
                                   Control: Label@2.5.1
                                   Properties:

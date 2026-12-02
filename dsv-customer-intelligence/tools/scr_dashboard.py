@@ -197,7 +197,7 @@ def filter_bar():
 
 
 def kpis():
-    avg = f'If(locKRated = 0, "Ingen vurderinger", {AVG("locKSum / locKRated")} & " / 5")'
+    avg = f'If(Coalesce(locKRated, 0) = 0, "Ingen vurderinger", {AVG("locKSum / locKRated")} & " / 5")'
     return box(f"{P}Kpis", [
         kpi_card(f"{P}K1", "star", "Gennemsnitlig vurdering", avg,
                  f'"Baseret på " & {INT("locKRated")} & " vurderinger"', "accent",
@@ -205,8 +205,8 @@ def kpis():
         kpi_card(f"{P}K2", "message", "Antal vurderinger", INT("locKRated"),
                  f'{INT("locKResp")} & " accepterede SMS-svar i alt"', "info"),
         kpi_card(f"{P}K3", "target", "Andel vurderede stop",
-                 f'If(locKComp = 0, "–", {PCT("locKRated / locKComp")})',
-                 f'If(locKComp = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop")', "ok",
+                 f'If(Coalesce(locKComp, 0) = 0, "–", {PCT("locKRated / locKComp")})',
+                 f'If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop")', "ok",
                  '"Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"'),
         kpi_card(f"{P}K4", "check", "Gennemførte stop", INT("locKComp"),
                  f'"af " & {INT("locKTot")} & " stop · " & {INT("locKPend")} & " afventer"', "info"),

@@ -231,14 +231,14 @@ def filter_bar():
 def kpis():
     return box(f"{P}Kpis", [
         kpi_card(f"{P}K1", "smile", "Kundetilfredshed",
-                 f'If(locKRated = 0, "Ingen vurderinger", {AVG("locKSum / locKRated")} & " / 5")',
+                 f'If(Coalesce(locKRated, 0) = 0, "Ingen vurderinger", {AVG("locKSum / locKRated")} & " / 5")',
                  '"Live fra Master Deliveries"', "accent"),
         kpi_card(f"{P}K2", "star", "Vurderinger", INT("locKRated"), '"Gyldige numeriske vurderinger (1–5)"', "info"),
         kpi_card(f"{P}K3", "check", "Accepterede svar", INT("locKAcc"),
                  f'{INT("locKAcc - locKRated")} & " uden numerisk karakter"', "ok"),
         kpi_card(f"{P}K4", "target", "Svar pr. bekræftet stop",
-                 f'If(locKComp = 0, "–", {PCT("locKAcc / locKComp")})',
-                 f'If(locKComp = 0, "Ingen bekræftede stop i statistikken", "af " & {INT("locKComp")} & " bekræftede stop")',
+                 f'If(Coalesce(locKComp, 0) = 0, "–", {PCT("locKAcc / locKComp")})',
+                 f'If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i statistikken", "af " & {INT("locKComp")} & " bekræftede stop")',
                  "info", '"Accepterede svar / bekræftede gennemførte stop fra Delivery Statistics"'),
         kpi_card(f"{P}K5", "alert", "Kvalitetssignaler", INT("locKFlags"),
                  f'"Vognmænd med ≥ " & varCfg.QualityMinReplies & " vurd. og snit < " & {AVG("varCfg.QualityThreshold")}',

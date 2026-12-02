@@ -118,6 +118,7 @@ Screens:
                               Width: =40
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - fbLogoTxt:
                                   Control: Label@2.5.1
@@ -178,6 +179,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =18
+                                    FillPortions: =0
                               - fbBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -194,6 +196,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =16
+                                    FillPortions: =0
                   - fbSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -455,6 +458,7 @@ Screens:
                               Visible: |-
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - fbHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -517,6 +521,7 @@ Screens:
                                     Height: =16
                                     Visible: |-
                                       =App.Width >= 600
+                                    FillPortions: =0
                               - fbHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -533,6 +538,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =30
+                                    FillPortions: =0
                         - fbHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -570,6 +576,7 @@ Screens:
                                     Height: =14
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - fbHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -580,6 +587,7 @@ Screens:
                                     Height: =8
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - fbHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -616,6 +624,7 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 600
+                              FillPortions: =0
                             Children:
                               - fbHdrAutoIco:
                                   Control: Image@2.2.3
@@ -648,6 +657,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - fbHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -703,6 +713,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - fbHdrThemeIco:
                                   Control: Image@2.2.3
@@ -789,6 +800,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - fbHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -921,6 +933,7 @@ Screens:
                                           Size: =12
                                           Height: =36
                                           PaddingLeft: =10
+                                          FillPortions: =0
                               - fbFTo:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -984,6 +997,7 @@ Screens:
                                           Size: =12
                                           Height: =36
                                           PaddingLeft: =10
+                                          FillPortions: =0
                               - fbFDep:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1049,6 +1063,7 @@ Screens:
                                           Size: =12
                                           Height: =36
                                           PaddingLeft: =10
+                                          FillPortions: =0
                               - fbFCc:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1114,6 +1129,7 @@ Screens:
                                           Size: =12
                                           Height: =36
                                           PaddingLeft: =10
+                                          FillPortions: =0
                               - fbFBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1265,6 +1281,7 @@ Screens:
                                     Width: =18
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - fbLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1319,6 +1336,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - fbErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1370,6 +1388,7 @@ Screens:
                                     PaddingRight: =12
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                         - fbInc:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1407,6 +1426,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - fbIncTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1512,6 +1532,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - fbK1TileIco:
                                                     Control: Image@2.2.3
@@ -1551,7 +1572,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(locKRated = 0, "Ingen vurderinger", Text(locKSum / locKRated, "[$-en-US]0.00", "da-DK") & " / 5"))
+                                            =If(!locLoaded, "–", If(Coalesce(locKRated, 0) = 0, "Ingen vurderinger", Text(locKSum / locKRated, "[$-en-US]0.00", "da-DK") & " / 5"))
                                           Color: =varT.text
                                           Size: =24
                                           Font: |-
@@ -1645,6 +1666,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - fbK2TileIco:
                                                     Control: Image@2.2.3
@@ -1778,6 +1800,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - fbK3TileIco:
                                                     Control: Image@2.2.3
@@ -1911,6 +1934,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - fbK4TileIco:
                                                     Control: Image@2.2.3
@@ -1950,7 +1974,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(locKComp = 0, "–", Text((locKAcc / locKComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
+                                            =If(!locLoaded, "–", If(Coalesce(locKComp, 0) = 0, "–", Text((locKAcc / locKComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
                                           Color: =varT.text
                                           Size: =24
                                           Font: |-
@@ -1968,7 +1992,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", If(locKComp = 0, "Ingen bekræftede stop i statistikken", "af " & Text(locKComp, "[$-en-US]#,##0", "da-DK") & " bekræftede stop"))
+                                            =If(!locLoaded, "Henter data…", If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i statistikken", "af " & Text(locKComp, "[$-en-US]#,##0", "da-DK") & " bekræftede stop"))
                                           Color: =varT.muted
                                           Size: =11
                                           Font: |-
@@ -2044,6 +2068,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - fbK5TileIco:
                                                     Control: Image@2.2.3
@@ -2177,6 +2202,7 @@ Screens:
                                                 Width: =28
                                                 Height: =28
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                               Children:
                                                 - fbK6TileIco:
                                                     Control: Image@2.2.3
@@ -2332,6 +2358,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbTrendHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2457,6 +2484,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbTrendEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2554,6 +2582,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbDistHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2700,6 +2729,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbDistEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2839,6 +2869,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbWkHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3000,6 +3031,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbWkEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3097,6 +3129,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbDepHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3278,6 +3311,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbDepEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3399,6 +3433,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbCcHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3581,6 +3616,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbCcEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3678,6 +3714,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbQHTitle:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3817,6 +3854,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbQEmptyT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3931,6 +3969,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbVolHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4047,6 +4086,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbVolEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4143,6 +4183,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbTblCardHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4238,6 +4279,7 @@ Screens:
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
                                           - fbTxtSearch:
                                               Control: Classic/TextInput@2.3.2
                                               Properties:
@@ -4944,6 +4986,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbTblEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5072,6 +5115,7 @@ Screens:
                               Width: =36
                               Height: =36
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - fbPnlTileIco:
                                   Control: Image@2.2.3
@@ -5125,6 +5169,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =22
+                                    FillPortions: =0
                               - fbPnlSub:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5141,6 +5186,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =16
+                                    FillPortions: =0
                         - fbPnlClose:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -5156,6 +5202,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - fbPnlCloseIco:
                                   Control: Image@2.2.3
@@ -5252,6 +5299,7 @@ Screens:
                                     Width: =18
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - fbPnlLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5306,6 +5354,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - fbPnlErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5420,6 +5469,7 @@ Screens:
                                           PaddingTop: =0
                                           PaddingBottom: =0
                                           Height: =20
+                                          FillPortions: =0
                                     - fbPnlRatingT2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5436,6 +5486,7 @@ Screens:
                                           PaddingTop: =0
                                           PaddingBottom: =0
                                           Height: =18
+                                          FillPortions: =0
                         - fbPnlComment:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5475,6 +5526,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =16
+                                    FillPortions: =0
                               - fbPnlCommentT:
                                   Control: Label@2.5.1
                                   Properties:
@@ -5551,6 +5603,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbPnlShipHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -5916,6 +5969,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbPnlDelHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6338,6 +6392,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbPnlRcvHT:
                                         Control: Label@2.5.1
                                         Properties:
@@ -6621,6 +6676,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - fbPnlRemHT:
                                         Control: Label@2.5.1
                                         Properties:

@@ -175,6 +175,8 @@ def walk_controls(lst, screen, acc, parent_variant=None):
             if k not in allowed:
                 err(f"{screen}/{name}: unknown property {k} for {base}")
             acc["formulas"].append((f"{screen}/{name}.{k}", v[1:]))
+        if parent_variant == "AutoLayout" and "FillPortions" not in props:
+            err(f"{screen}/{name}: child of an AutoLayout container without FillPortions (Studio defaults it to 1)")
         acc["names"].append(name)
         walk_controls(body.get("Children", []) or [], screen, acc, body.get("Variant"))
 

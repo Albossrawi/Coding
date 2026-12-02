@@ -21,7 +21,12 @@ If(
             locCommentsBusy: false,
             locCommentsLoaded: false,
             locCommentsIncomplete: false,
-            locRptBusy: false
+            locRptBusy: false,
+            locDTot: 0,
+            locDComp: 0,
+            locDPend: 0,
+            locDRated: 0,
+            locDSum: 0
         }
     )
 );

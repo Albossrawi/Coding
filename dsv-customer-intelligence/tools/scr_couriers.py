@@ -26,7 +26,12 @@ If(
             locCommentsBusy: false,
             locCommentsLoaded: false,
             locCommentsIncomplete: false,
-            locRptBusy: false
+            locRptBusy: false,
+            locDTot: 0,
+            locDComp: 0,
+            locDPend: 0,
+            locDRated: 0,
+            locDSum: 0
         }
     )
 );
@@ -365,13 +370,13 @@ def detail_kpis():
     return box(f"{P}DKpis", [
         kpi_card(f"{P}DK1", "package", "Stop i alt", INT("locDTot"), '"Leveringer, afhentninger og ombytninger"', "info"),
         kpi_card(f"{P}DK2", "check", "Gennemførte stop", INT("locDComp"),
-                 f'If(locDTot = 0, "–", {PCT("locDComp / locDTot")} & " af alle stop")', "ok"),
+                 f'If(Coalesce(locDTot, 0) = 0, "–", {PCT("locDComp / locDTot")} & " af alle stop")', "ok"),
         kpi_card(f"{P}DK3", "clock", "Afventer bekræftelse", INT("locDPend"),
                  '"Ikke bekræftet af D-scan endnu"', "warn"),
         kpi_card(f"{P}DK4", "star", "Gennemsnit",
-                 f'If(locDRated = 0, "–", {AVG("locDSum / locDRated")} & " / 5")',
+                 f'If(Coalesce(locDRated, 0) = 0, "–", {AVG("locDSum / locDRated")} & " / 5")',
                  f'{INT("locDRated")} & " gyldige vurderinger"', "accent"),
-        kpi_card(f"{P}DK5", "target", "Vurderingsdækning", f'If(locDComp = 0, "–", {PCT("locDRated / locDComp")})',
+        kpi_card(f"{P}DK5", "target", "Vurderingsdækning", f'If(Coalesce(locDComp, 0) = 0, "–", {PCT("locDRated / locDComp")})',
                  '"Vurderinger pr. bekræftet stop"', "info"),
     ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 190, 96), Visible="locDetailOpen")
 

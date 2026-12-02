@@ -126,6 +126,7 @@ Screens:
                               Width: =40
                               Height: =40
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - rptLogoTxt:
                                   Control: Label@2.5.1
@@ -186,6 +187,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =18
+                                    FillPortions: =0
                               - rptBrandT2:
                                   Control: Label@2.5.1
                                   Properties:
@@ -202,6 +204,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =16
+                                    FillPortions: =0
                   - rptSideSep:
                       Control: Rectangle@2.3.0
                       Properties:
@@ -463,6 +466,7 @@ Screens:
                               Visible: |-
                                 =!(varSideOpen && App.Width >= 768) && App.Width >= 480
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - rptHdrLogoTxt:
                                   Control: Label@2.5.1
@@ -525,6 +529,7 @@ Screens:
                                     Height: =16
                                     Visible: |-
                                       =App.Width >= 600
+                                    FillPortions: =0
                               - rptHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -541,6 +546,7 @@ Screens:
                                     PaddingTop: =0
                                     PaddingBottom: =0
                                     Height: =30
+                                    FillPortions: =0
                         - rptHdrStatus:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -578,6 +584,7 @@ Screens:
                                     Height: =14
                                     Visible: =locBusy
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - rptHdrDot:
                                   Control: Image@2.2.3
                                   Properties:
@@ -588,6 +595,7 @@ Screens:
                                     Height: =8
                                     Visible: =!locBusy && !IsBlank(locLastRefresh)
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - rptHdrStatusTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -624,6 +632,7 @@ Screens:
                               AlignInContainer: =AlignInContainer.Center
                               Visible: |-
                                 =App.Width >= 600
+                              FillPortions: =0
                             Children:
                               - rptHdrAutoIco:
                                   Control: Image@2.2.3
@@ -656,6 +665,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - rptHdrRefreshIco:
                                   Control: Image@2.2.3
@@ -711,6 +721,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - rptHdrThemeIco:
                                   Control: Image@2.2.3
@@ -797,6 +808,7 @@ Screens:
                               Width: =32
                               Height: =32
                               AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
                             Children:
                               - rptHdrAvatarTxt:
                                   Control: Label@2.5.1
@@ -874,6 +886,7 @@ Screens:
                                     Width: =18
                                     Height: =18
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - rptLoadingTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -928,6 +941,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - rptErrTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -979,6 +993,7 @@ Screens:
                                     PaddingRight: =12
                                     Width: =100
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                         - rptInfo:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1016,6 +1031,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
                               - rptInfoTxt:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1094,6 +1110,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - rptReqHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1459,6 +1476,7 @@ Screens:
                                                 PaddingLeft: =10
                                                 OnChange: |-
                                                   =With({mSel: LookUp(MonthOptions, Value = rptDdMonth.Selected.Value)}, UpdateContext({locMonthLabel: mSel.Value, locMonthKey: mSel.key, locMonthStart: mSel.start, locPrevReady: false, locSender: ""}))
+                                                FillPortions: =0
                                     - rptFSender:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1530,6 +1548,7 @@ Screens:
                                                   =UpdateContext({locSender: rptDdSender.Selected.Value, locPrevReady: false})
                                                 Visible: |-
                                                   =locSendersKey = locMonthKey && CountRows(colRptSenders) > 0
+                                                FillPortions: =0
                                           - rptBtnSenders:
                                               Control: Classic/Button@2.2.0
                                               Properties:
@@ -1564,6 +1583,7 @@ Screens:
                                                 Visible: |-
                                                   =locSendersKey <> locMonthKey || CountRows(colRptSenders) = 0
                                                 DisplayMode: =If(locSendersBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                                                FillPortions: =0
                                     - rptFCc:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1633,6 +1653,7 @@ Screens:
                                                 PaddingLeft: =10
                                                 OnChange: |-
                                                   =UpdateContext({locRptCc: rptDdCc.Selected.Value, locPrevReady: false})
+                                                FillPortions: =0
                                     - rptFDep:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1700,6 +1721,7 @@ Screens:
                                                 PaddingLeft: =10
                                                 OnChange: |-
                                                   =UpdateContext({locRptDep: rptDdDep.Selected.Value, locPrevReady: false})
+                                                FillPortions: =0
                               - rptReqHint:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1756,6 +1778,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - rptSendIncTxt:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1988,6 +2011,7 @@ Screens:
                                           Width: =140
                                           DisplayMode: |-
                                             =If(locPrevBusy || (locKind = "Customer" && IsBlank(locSender)) || (locKind = "Courier" && IsBlank(locRptCc)), DisplayMode.Disabled, DisplayMode.Edit)
+                                          FillPortions: =0
                                     - rptBtnCreate:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2083,6 +2107,7 @@ Screens:
                                           Width: =140
                                           DisplayMode: |-
                                             =If(locRptBusy || (locKind = "Customer" && IsBlank(locSender)) || (locKind = "Courier" && IsBlank(locRptCc)), DisplayMode.Disabled, DisplayMode.Edit)
+                                          FillPortions: =0
                                     - rptReqSpin:
                                         Control: Image@2.2.3
                                         Properties:
@@ -2093,6 +2118,7 @@ Screens:
                                           Height: =18
                                           Visible: =locRptBusy || locPrevBusy
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                         - rptPrev:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2153,6 +2179,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - rptPrevHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2224,6 +2251,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - rptPrevIncTxt:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2329,6 +2357,7 @@ Screens:
                                                       Width: =28
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - rptPK1TileIco:
                                                           Control: Image@2.2.3
@@ -2462,6 +2491,7 @@ Screens:
                                                       Width: =28
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - rptPK2TileIco:
                                                           Control: Image@2.2.3
@@ -2519,7 +2549,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(!locPrevReady, "Henter data…", If(locPTot = 0, "–", Text((locPComp / locPTot) * 100, "[$-en-US]0.0", "da-DK") & " %" & " gennemført"))
+                                                  =If(!locPrevReady, "Henter data…", If(Coalesce(locPTot, 0) = 0, "–", Text((locPComp / locPTot) * 100, "[$-en-US]0.0", "da-DK") & " %" & " gennemført"))
                                                 Color: =varT.muted
                                                 Size: =11
                                                 Font: |-
@@ -2595,6 +2625,7 @@ Screens:
                                                       Width: =28
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - rptPK3TileIco:
                                                           Control: Image@2.2.3
@@ -2728,6 +2759,7 @@ Screens:
                                                       Width: =28
                                                       Height: =28
                                                       AlignInContainer: =AlignInContainer.Center
+                                                      FillPortions: =0
                                                     Children:
                                                       - rptPK4TileIco:
                                                           Control: Image@2.2.3
@@ -2767,7 +2799,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(!locPrevReady, "–", If(locPRated = 0, "–", Text(locPSum / locPRated, "[$-en-US]0.00", "da-DK") & " / 5"))
+                                                  =If(!locPrevReady, "–", If(Coalesce(locPRated, 0) = 0, "–", Text(locPSum / locPRated, "[$-en-US]0.00", "da-DK") & " / 5"))
                                                 Color: =varT.text
                                                 Size: =24
                                                 Font: |-
@@ -3105,6 +3137,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - rptHistHTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3474,6 +3507,7 @@ Screens:
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
                                     - rptHistEmptyT:
                                         Control: Label@2.5.1
                                         Properties:
