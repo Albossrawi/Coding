@@ -32,8 +32,11 @@ If(
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
-    Select(vgnBtnLoad)
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
+    Select(vgnBtnLoad),
+    // opened from a link (&courier=…) or from the Dashboard's pending list with fresh data: open the detail now
+    !IsBlank(varOpenCourier),
+    Select(vgnBtnApply)
 )
 
 // =============================================================================
@@ -46,29 +49,29 @@ If(
     With(
         {wFrom: locFrom, wTo: locTo},
         IfError(
-            Clear(colVgnRaw);
-            ForAll(
-                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
-                With(
-                    {
-                        pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
-                        pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
-                    },
-                    Collect(
-                        colVgnRaw,
-                        AddColumns(
-                            ShowColumns(
-                                Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
-                                StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
-                            ),
-                            pIdx, part.Value
+            Set(colVgnRaw,
+                Ungroup(
+                    ForAll(
+                        Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                        With(
+                            {
+                                pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                                pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                            },
+                            AddColumns(
+                                ShowColumns(
+                                    Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                    StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                                ),
+                                pIdx, part.Value
+                            )
                         )
-                    )
+                    ),
+                    Value
                 )
             );
-            ClearCollect(colVgnMeta, AddColumns(GroupBy(colVgnRaw, pIdx, pRows), pN, CountRows(pRows)));
-            ClearCollect(
-                colVgnStats,
+            Set(colVgnMeta, AddColumns(GroupBy(colVgnRaw, pIdx, pRows), pN, CountRows(pRows)));
+            Set(colVgnStats,
                 ForAll(
                     colVgnRaw,
                     {
@@ -114,8 +117,7 @@ If(
 // =============================================================================
 // vgnBtnApply.OnSelect
 // =============================================================================
-ClearCollect(
-    colVgnF,
+Set(colVgnF,
     Filter(colVgnStats, locFDep = "Alle depoter" || dep = locFDep)
 );
 ClearCollect(
@@ -135,7 +137,7 @@ ClearCollect(
     )
 );
 // Active couriers from the mapping list without activity in the period are still listed
-ClearCollect(colVgnNames, ShowColumns(colVgnList, ccName));
+Set(colVgnNames, ShowColumns(colVgnList, ccName));
 Collect(
     colVgnList,
     ForAll(
@@ -144,22 +146,43 @@ Collect(
         {ccName: name, codes: code, deps: depots, tt: 0, cp: 0, pd: 0, rn: 0, rs: 0}
     )
 );
+// Direct link / Dashboard: open the requested courier (by code or name) once
+If(
+    !IsBlank(varOpenCourier),
+    With(
+        {wRow: LookUp(colVgnList, varOpenCourier in Split(Lower(codes), ",") || Lower(ccName) = varOpenCourier)},
+        If(
+            IsBlank(wRow),
+            Notify("Vognmanden '" & varOpenCourier & "' har ingen data i den valgte periode.", NotificationType.Warning),
+            UpdateContext(
+                {
+                    locSelCc: wRow.ccName,
+                    locSelCodes: wRow.codes,
+                    locSelDeps: wRow.deps,
+                    locDetailOpen: true,
+                    locCommentsLoaded: false,
+                    locCommentsIncomplete: false
+                }
+            );
+            Clear(colVgnComments)
+        )
+    );
+    Set(varOpenCourier, "")
+);
 If(locDetailOpen, Select(vgnBtnDetail))
 
 // =============================================================================
 // vgnBtnDetail.OnSelect
 // =============================================================================
 // Detail aggregates for the selected courier (local, no server calls)
-ClearCollect(colVgnD, Filter(colVgnF, ccName = locSelCc));
-ClearCollect(
-    colVgnDDaily,
+Set(colVgnD, Filter(colVgnF, ccName = locSelCc));
+Set(colVgnDDaily,
     SortByColumns(
         DropColumns(AddColumns(GroupBy(colVgnD, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp)), g),
         "d"
     )
 );
-ClearCollect(
-    colVgnDRoutes,
+Set(colVgnDRoutes,
     SortByColumns(
         DropColumns(
             AddColumns(GroupBy(colVgnD, dep, rt, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
@@ -169,21 +192,17 @@ ClearCollect(
         SortOrder.Descending
     )
 );
-ClearCollect(
-    colVgnDDist,
-    {k: 5, n: Sum(colVgnD, r5)},
+Set(colVgnDDist,Table({k: 5, n: Sum(colVgnD, r5)},
     {k: 4, n: Sum(colVgnD, r4)},
     {k: 3, n: Sum(colVgnD, r3)},
     {k: 2, n: Sum(colVgnD, r2)},
     {k: 1, n: Sum(colVgnD, r1)}
-);
-ClearCollect(
-    colVgnDTypes,
-    {k: "Levering", n: Sum(Filter(colVgnD, typ = "Delivery"), tot)},
+));
+Set(colVgnDTypes,Table({k: "Levering", n: Sum(Filter(colVgnD, typ = "Delivery"), tot)},
     {k: "Afhentning", n: Sum(Filter(colVgnD, typ = "Pickup"), tot)},
     {k: "Ombytning", n: Sum(Filter(colVgnD, typ = "Exchange"), tot)},
     {k: "Ukendt", n: Sum(Filter(colVgnD, typ <> "Delivery" && typ <> "Pickup" && typ <> "Exchange"), tot)}
-);
+));
 UpdateContext(
     {
         locDTot: Sum(colVgnD, tot),
@@ -202,28 +221,34 @@ If(
     !locCommentsBusy,
     UpdateContext({locCommentsBusy: true});
     IfError(
-        Clear(colVgnCmRaw);
-        ForAll(
-            Split(locSelCodes, ",") As cc1,
-            ForAll(
-                Sequence(DateDiff(locFrom, locTo, TimeUnit.Days) + 1, 0) As part,
-                With(
-                    {pA: DateAdd(locFrom, part.Value, TimeUnit.Days), pB: DateAdd(locFrom, part.Value + 1, TimeUnit.Days)},
-                    Collect(
-                        colVgnCmRaw,
-                        AddColumns(
-                            ShowColumns(
-                                Filter(
-                                    'Master Deliveries',
-                                    DeliveryDate >= pA && DeliveryDate < pB && SurveyStatus.Value = "Received" &&
-                                    CourierCompany = cc1.Value
-                                ),
-                                ID, ShipmentID, DeliveryDate, Depot, RouteNumber, DeliveryStatus, SurveyRating, SurveyComment, SurveyResponseDate
-                            ),
-                            pIdx, cc1.Value & "|" & part.Value
-                        )
+        // Weekly partitions per courier code (only rows with a reply are read); built as one table so the
+        // queries may run in parallel
+        Set(colVgnCmRaw,
+            Ungroup(
+                ForAll(
+                    Split(locSelCodes, ",") As cc1,
+                    Ungroup(
+                        ForAll(
+                            Sequence(RoundUp((DateDiff(locFrom, locTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                            With(
+                                {pA: DateAdd(locFrom, part.Value * 7, TimeUnit.Days), pB: DateAdd(locFrom, part.Value * 7 + 7, TimeUnit.Days)},
+                                AddColumns(
+                                    ShowColumns(
+                                        Filter(
+                                            'Master Deliveries',
+                                            DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= locTo &&
+                                            SurveyStatus.Value = "Received" && CourierCompany = cc1.Value
+                                        ),
+                                        ID, ShipmentID, DeliveryDate, Depot, RouteNumber, DeliveryStatus, SurveyRating, SurveyComment, SurveyResponseDate
+                                    ),
+                                    pIdx, cc1.Value & "|" & part.Value
+                                )
+                            )
+                        ),
+                        Value
                     )
-                )
+                ),
+                Value
             )
         );
         ClearCollect(

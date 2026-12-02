@@ -28,7 +28,7 @@ If(
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
     Select(%P%BtnLoad)
 )"""
 

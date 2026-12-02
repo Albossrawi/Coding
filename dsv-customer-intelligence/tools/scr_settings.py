@@ -1,4 +1,4 @@
-"""scrSettings — Indstillinger: appearance, refresh, quality rules, monthly bonus rules, system info."""
+"""scrSettings — Indstillinger: refresh, quality rules, monthly bonus rules, system info."""
 from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, dropdown, text_input, toggle, Ctl, ghost_overlay)
 from shell import (build_screen, card, banner, loading_banner, field, icon_tile, kv_row, badge)
 from fx import DT, AVG, DKK
@@ -222,21 +222,6 @@ def section(name, title, icon_key, subtitle, rows, height, admin=True, actions=N
                FillPortions="0")
 
 
-def seg(name, options):
-    """Segmented control: options = [(label, selected_expr, onselect, icon)]"""
-    kids = []
-    for i, (label, sel, onsel, ico) in enumerate(options):
-        kids.append(mbox(f"{name}{i}", [
-            icon(f"{name}{i}Ico", ico, f"If({sel}, varT.hOnSel, varT.hText2)", 14, X="10",
-                 Y="(Parent.Height - 14) / 2"),  # centred on the real height, not an assumed one
-            lbl(f"{name}{i}Lbl", f'"{label}"', f"If({sel}, varT.onSel, varT.text2)", 11,
-                f"If({sel}, FontWeight.Semibold, FontWeight.Normal)", X="30", Y="0", Width="Parent.Width - 32",
-                Height="Parent.Height", Wrap="false"),
-            ghost_overlay(f"{name}{i}Hit", onsel, f'"{label}"', 6),
-        ], fill=f"If({sel}, varT.sel, RGBA(0,0,0,0))", radius=6, FillPortions="1", Height="28"))
-    # Compact 34 px switch, same height as the inputs; explicitly centred in its row (see pa.box)
-    return box(name, kids, "Horizontal", gap=2, pad=(3, 3, 3, 3), fill="varT.card2", radius=8, border="varT.border",
-               Width="210", Height="34", FillPortions="0", align="LayoutAlignItems.Center")
 
 
 def setting_row(name, label, desc, control, ctl_width=160):
@@ -260,30 +245,15 @@ def validation(name, valid_expr, ok_text, bad_text):
                Height="16", auto=True)
 
 
-def appearance():
-    return section(f"{P}App", "Udseende", "palette", "Personlige præferencer – gælder for denne session", [
-        setting_row(f"{P}AppTheme", "Tema", "DSV-temaet (lyst) er standard. Kan også skiftes fra sidehovedet.",
-                    seg(f"{P}SegTheme", [
-                        ("DSV lyst", "!varDark", "Set(varDark, false); Set(varT, ThemeLight)", "sun"),
-                        ("Mørkt", "varDark", "Set(varDark, true); Set(varT, ThemeDark)", "moon"),
-                    ]), 240),
-        setting_row(f"{P}AppSide", "Sidemenu", "Udvidet viser ikoner og tekst. Kompakt viser kun ikoner med værktøjstip.",
-                    seg(f"{P}SegSide", [
-                        ("Udvidet", "varSideOpen", "Set(varSideOpen, true)", "layout"),
-                        ("Kompakt", "!varSideOpen", "Set(varSideOpen, false)", "chevronsLeft"),
-                    ]), 240),
-        lbl(f"{P}AppNote", '"Personlige præferencer gemmes kun for den aktuelle session, fordi der endnu ikke er en '
-                           'godkendt lagerplads til brugerindstillinger."', "varT.muted", 11, Height="16", auto=True),
-    ], 40 + 14 + 52 + 14 + 52 + 14 + 30 + 32, admin=False)
 
 
 def refresh_section():
     edit = "If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)"
-    return section(f"{P}Ref", "Automatisk opdatering", "refresh", "Gælder alle sider og alle brugere", [
+    return section(f"{P}Ref", "Automatisk opdatering", "refresh", "Dashboard og SMS-kontrol · alle brugere", [
         setting_row(f"{P}RefOn", "Automatisk opdatering", "Når den er slået fra, opdateres data kun manuelt.",
                     toggle(f"{P}TglRefresh", "varCfg.RefreshEnabled", DisplayMode=edit), 120),
-        setting_row(f"{P}RefMin", "Interval (minutter)", "Mellem 1 og 30 minutter. Standard er 5.",
-                    text_input(f"{P}TxtMinutes", "Text(varCfg.RefreshMinutes)", '"5"', Width="120", DisplayMode=edit,
+        setting_row(f"{P}RefMin", "Interval (minutter)", "Mellem 1 og 30 minutter. Standard er 15.",
+                    text_input(f"{P}TxtMinutes", "Text(varCfg.RefreshMinutes)", '"15"', Width="120", DisplayMode=edit,
                                BorderColor=f"If({VALID_REFRESH}, varT.border, varT.err)"), 120),
         validation(f"{P}RefVal", VALID_REFRESH, "Gyldigt interval.", "Indtast et helt tal mellem 1 og 30."),
     ], 40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 36 + 32, actions=[
@@ -370,8 +340,8 @@ def system_section():
 
 
 def build():
-    col_a = [appearance(), refresh_section(), quality_section()]
-    col_b = [bonus_section(), system_section()]
+    col_a = [bonus_section(), refresh_section()]
+    col_b = [quality_section(), system_section()]
     for sec in col_a + col_b:
         assert "Height" in sec.props, f"{sec.name}: content height could not be computed"
     # Column content heights from the sections' real heights (sections grow when texts wrap).

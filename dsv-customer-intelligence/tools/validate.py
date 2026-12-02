@@ -308,7 +308,7 @@ def main():
     # Global symbol tables
     all_code = onstart + "\n" + "\n".join(fx for a in screens.values() for _, fx in a["formulas"])
     globals_set = tokens(all_code, r"\bSet\(\s*(var\w+)")
-    collections_made = tokens(all_code, r"\b(?:ClearCollect|Collect)\(\s*(col\w+)")
+    collections_made = tokens(all_code, r"\b(?:ClearCollect|Collect|Set)\(\s*(col\w+)")
 
     for sname, acc in screens.items():
         own = set(acc["names"]) | {sname}

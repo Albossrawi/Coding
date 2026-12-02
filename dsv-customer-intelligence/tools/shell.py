@@ -68,7 +68,8 @@ FIELD_H = 60  # labelled input (filter bars, forms)
 KPI_H = 110  # KPI card height; rows of KPI cards use wrap_height(n, 150, KPI_H)
 
 
-def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip='""', loaded="locLoaded"):
+def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip='""', loaded="locLoaded", delta=None):
+    """delta = (text_expr, color_expr, tooltip_expr): change versus the previous period, right of the value."""
     hexc = {"accent": "varT.hAccent", "ok": "varT.hOk", "warn": "varT.hWarn", "err": "varT.hErr",
             "info": "varT.hInfo"}[tone]
     soft = {"accent": "varT.accentSoft", "ok": "varT.okSoft", "warn": "varT.warnSoft", "err": "varT.errSoft",
@@ -81,6 +82,12 @@ def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip
                 Tooltip=tooltip, Wrap="false"),
         ], "Horizontal", gap=8, Height="28", FillPortions="0", align="LayoutAlignItems.Center"),
         # 12 + 28 + 4 + 34 + 4 + 16 + 12 = 110 (KPI_H)
+        box(name + "ValRow", [
+            lbl(name + "Val", f'If(!{loaded}, "–", {value_expr})', "varT.text", 24, "FontWeight.Semibold",
+                Height="34", FillPortions="1", Wrap="false"),
+            lbl(name + "Delta", f'If(!{loaded}, "", {delta[0]})', delta[1], 11, "FontWeight.Semibold",
+                Height="34", Width="80", FillPortions="0", Wrap="false", Align="Align.Right", Tooltip=delta[2]),
+        ], "Horizontal", gap=4, Height="34", FillPortions="0") if delta else
         lbl(name + "Val", f'If(!{loaded}, "–", {value_expr})', "varT.text", 24, "FontWeight.Semibold",
             Height="34", FillPortions="0", Wrap="false"),
         lbl(name + "Sub", f'If(!{loaded}, "Henter data…", {sub_expr})', "varT.muted", 11,
@@ -260,7 +267,7 @@ def sidebar(p, key, guard):
 # ---------------------------------------------------------------------------
 # Header
 # ---------------------------------------------------------------------------
-def header(p, title, busy_msg, pause_expr):
+def header(p, title, busy_msg, pause_expr, auto=True):
     status_text = (
         f'If(locBusy, {busy_msg}, !IsBlank(locError), "Seneste opdatering mislykkedes", '
         'IsBlank(locLastRefresh), "Ikke indlæst endnu", "Opdateret " & Text(locLastRefresh, "hh:mm"))'
@@ -300,7 +307,8 @@ def header(p, title, busy_msg, pause_expr):
         mbox(f"{p}HdrAuto", [
             icon(f"{p}HdrAutoIco", f'If({auto_on}, Ico.zap, Ico.pause)',
                  f'If({auto_on}, varT.hOk, varT.hMuted)', 16, X="8", Y="8", Tooltip=auto_tip),
-        ], Width="32", Height="32", AlignInContainer="AlignInContainer.Center", Visible="App.Width >= 600"),
+        ], Width="32", Height="32", AlignInContainer="AlignInContainer.Center", Visible="App.Width >= 600")
+        if auto else None,  # screens without automatic refresh show no auto-refresh indicator
         mbox(f"{p}HdrRefresh", [
             icon(f"{p}HdrRefreshIco", "refresh", "varT.hText2", 18, X="7", Y="7"),
             ghost_overlay(f"{p}HdrRefreshHit", f"If(!locBusy, Select({p}BtnLoad))", '"Opdater nu"', 10,
@@ -358,27 +366,29 @@ def leave_dialog(p, on_leave_cleanup=""):
 # Screen assembly
 # ---------------------------------------------------------------------------
 def build_screen(name, p, key, title, busy_msg, body_children, overlays=(), onvisible="", load="",
-                 guard="false", pause="false", has_leave_dialog=False, leave_cleanup=""):
+                 guard="false", pause="false", has_leave_dialog=False, leave_cleanup="", auto_refresh=False):
     """Assemble a complete screen.
 
     load       : formula for the hidden <p>BtnLoad button (the screen's data loader).
     onvisible  : screen OnVisible formula.
     guard      : expression that is true when leaving the screen would lose unsaved work.
     pause      : expression that is true when automatic refresh must pause.
+    auto_refresh: only screens where new data matters during the day (Dashboard, SMS-kontrol) reload on a timer;
+                  the others load on open, when older than CacheMinutes, and with the refresh button.
     """
     body = box(f"{p}Body", body_children, gap=12, pad=(2, 2, 24, 2), scroll=True, FillPortions="1")
-    main = box(f"{p}Main", [header(p, title, busy_msg, pause), body], gap=12, FillPortions="1",
+    main = box(f"{p}Main", [header(p, title, busy_msg, pause, auto_refresh), body], gap=12, FillPortions="1",
                LayoutMinWidth="280")
     root = box(f"{p}Root", [sidebar(p, key, guard), main], "Horizontal", gap=12,
                pad=("If(App.Width < 600, 8, 12)",) * 4, X="0", Y="0", Width="Parent.Width",
                Height="Parent.Height")
-    tmr = timer(f"{p}Timer", "Max(1, Min(30, Coalesce(varCfg.RefreshMinutes, 5))) * 60000",
+    tmr = timer(f"{p}Timer", "Max(1, Min(30, Coalesce(varCfg.RefreshMinutes, 15))) * 60000",
                 f"locActive && varCfg.RefreshEnabled && !locBusy && !({pause})",
                 f"If(!locBusy && !({pause}), Select({p}BtnLoad))")
     children = [root] + list(overlays)
     if has_leave_dialog:
         children.append(leave_dialog(p, leave_cleanup))
-    children += [hidden_button(f"{p}BtnLoad", load), tmr]
+    children += [hidden_button(f"{p}BtnLoad", load)] + ([tmr] if auto_refresh else [])
     if not has_leave_dialog:  # locShowLeave is only read by the leave dialog
         onvisible = onvisible.replace("UpdateContext({locActive: true, locShowLeave: false});",
                                       "UpdateContext({locActive: true});")

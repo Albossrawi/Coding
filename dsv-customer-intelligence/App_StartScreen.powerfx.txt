@@ -1,6 +1,6 @@
 // =============================================================================
 // DSV Customer Intelligence — App.StartScreen
 // Paste into: App > StartScreen
-// The Dashboard is always the first screen; it loads only its own aggregates.
+// The Dashboard is the first screen; a link with &courier=<code> opens that courier in Vognmænd.
 // =============================================================================
-scrDashboard
+If(!IsBlank(Param("courier")), scrCouriers, scrDashboard)

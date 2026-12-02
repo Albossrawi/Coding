@@ -71,7 +71,49 @@ def _split_top(args):
     return parts
 
 
+# Collections that are only ever filled with ClearCollect (never Collect/Patch/Remove/Clear). App Checker
+# reports each one ("collection is never updated – use a variable"). tools/build.py determines the set from the
+# generated app and fix_fx() then writes Set(name, ...) instead of ClearCollect(name, ...).
+READONLY_COLS = set()
+
+
+def to_vars(text):
+    """ClearCollect(colX, a) -> Set(colX, a); ClearCollect(colX, r1, r2) -> Set(colX, Table(r1, r2))."""
+    if not READONLY_COLS:
+        return text
+    out, i = [], 0
+    pat = re.compile(r"\bClearCollect\(\s*(col\w+)\s*,")
+    while True:
+        m = pat.search(text, i)
+        if not m:
+            out.append(text[i:])
+            return "".join(out)
+        if m.group(1) not in READONLY_COLS:
+            out.append(text[i:m.end()])
+            i = m.end()
+            continue
+        k, depth, q = m.end(), 1, False
+        while depth:
+            ch = text[k]
+            if ch == '"':
+                q = not q
+            elif not q and ch in "({[":
+                depth += 1
+            elif not q and ch in ")}]":
+                depth -= 1
+            k += 1
+        args = _split_top(text[m.end():k - 1])
+        body = args[0] if len(args) == 1 else "Table(" + ",".join(args).lstrip() + ")"
+        out.append(text[i:m.start()] + f"Set({m.group(1)}," + to_vars(body) + ")")
+        i = k
+
+
 def fix_fx(text):
+    """All emitted formulas: read-only collections as variables, then the SortByColumns fix."""
+    return _fix_sort(to_vars(text))
+
+
+def _fix_sort(text):
     """Studio-confirmed fix-ups applied to every emitted formula.
 
     SortByColumns only accepts column names as text ("col"), even where AddColumns/GroupBy/ShowColumns
@@ -96,7 +138,7 @@ def fix_fx(text):
                 depth -= 1
             k += 1
         args = _split_top(text[j + len(key):k - 1])
-        fixed = [fix_fx(args[0])]
+        fixed = [_fix_sort(args[0])]
         for a in args[1:]:
             m = re.fullmatch(r"(\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*)", a)
             if m and not m.group(2).startswith("SortOrder"):

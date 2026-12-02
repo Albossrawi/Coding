@@ -35,7 +35,7 @@ If(
 );
 If(
     !locPanel &&
-    (!locLoaded || IsBlank(locLastRefresh) || DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes),
+    (!locLoaded || IsBlank(locLastRefresh) || DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes),
     Select(%P%BtnLoad)
 )"""
 
@@ -45,22 +45,25 @@ LOAD = """If(
     With(
         {wFrom: locFrom, wTo: locTo},
         IfError(
-            Clear(colSmsRaw);
-            ForAll(
-                Sequence(DateDiff(wFrom, wTo, TimeUnit.Days) + 1, 0) As part,
-                With(
-                    {pA: DateAdd(wFrom, part.Value, TimeUnit.Days), pB: DateAdd(wFrom, part.Value + 1, TimeUnit.Days)},
-                    Collect(
-                        colSmsRaw,
-                        AddColumns(
-                            ShowColumns(
-                                Filter('Survey Responses', ReceivedDate >= pA && ReceivedDate < pB),
-                                ID, Title, ShipmentID, SenderPhone, SurveyRating, SurveyComment, ReceivedDate,
-                                ProcessingStatus, MasterDeliveryID, ProcessingNotes, ReviewedRating, ReviewedDate
-                            ),
-                            pIdx, part.Value
+            // Weekly partitions (SMS replies are few per day), built as one table so the queries may run in parallel
+            ClearCollect(
+                colSmsRaw,
+                Ungroup(
+                    ForAll(
+                        Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                        With(
+                            {pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days), pB: Min(DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days), DateAdd(wTo, 1, TimeUnit.Days))},
+                            AddColumns(
+                                ShowColumns(
+                                    Filter('Survey Responses', ReceivedDate >= pA && ReceivedDate < pB),
+                                    ID, Title, ShipmentID, SenderPhone, SurveyRating, SurveyComment, ReceivedDate,
+                                    ProcessingStatus, MasterDeliveryID, ProcessingNotes, ReviewedRating, ReviewedDate
+                                ),
+                                pIdx, part.Value
+                            )
                         )
-                    )
+                    ),
+                    Value
                 )
             );
             ClearCollect(colSmsMeta, AddColumns(GroupBy(colSmsRaw, pIdx, pRows), pN, CountRows(pRows)));
@@ -545,6 +548,6 @@ def build():
         "scrSMS", P, "sms", "SMS-kontrol", '"Henter SMS-besvarelser…"', body,
         overlays=[panel(), hidden_button(f"{P}BtnRecheck", RECHECK)], onvisible=ONVISIBLE, load=LOAD,
         guard=guard, pause="locPanel", has_leave_dialog=True,
-        leave_cleanup=f"UpdateContext({{locPanel: false, locConfirmClose: false}});\nReset({P}TxtRating);\n")
+        leave_cleanup=f"UpdateContext({{locPanel: false, locConfirmClose: false}});\nReset({P}TxtRating);\n", auto_refresh=True)
     return name, props, children, ONVISIBLE, LOAD, {"Row OnSelect (open review)": OPEN_PANEL,
                                                     "BtnSubmit": SUBMIT, "BtnRecheck": RECHECK, "Close": CLOSE}

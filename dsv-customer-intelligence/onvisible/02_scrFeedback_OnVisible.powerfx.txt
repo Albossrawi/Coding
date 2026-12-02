@@ -25,7 +25,7 @@ If(
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
     Select(fbBtnLoad)
 )
 
@@ -40,33 +40,33 @@ If(
         {wFrom: locFrom, wTo: locTo},
         IfError(
             // 1) Accepted responses straight from Master Deliveries (no wait for the statistics flow)
-            Clear(colFbRaw);
-            ForAll(
-                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 1, 0), 0) As part,
-                With(
-                    {
-                        pA: DateAdd(wFrom, part.Value * 1, TimeUnit.Days),
-                        pB: DateAdd(wFrom, part.Value * 1 + 1, TimeUnit.Days)
-                    },
-                    Collect(
-                        colFbRaw,
-                        AddColumns(
-                            ShowColumns(
-                                Filter(
-                                    'Master Deliveries',
-                                    DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= wTo &&
-                                    SurveyStatus.Value = "Received"
+            Set(colFbRaw,
+                Ungroup(
+                    ForAll(
+                        Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                        With(
+                            {
+                                pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                                pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                            },
+                            AddColumns(
+                                ShowColumns(
+                                    Filter(
+                                        'Master Deliveries',
+                                        DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= wTo &&
+                                        SurveyStatus.Value = "Received"
+                                    ),
+                                    ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate
                                 ),
-                                ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate
-                            ),
-                            pIdx, part.Value
+                                pIdx, part.Value
+                            )
                         )
-                    )
+                    ),
+                    Value
                 )
             );
-            ClearCollect(colFbMeta, AddColumns(GroupBy(colFbRaw, pIdx, pRows), pN, CountRows(pRows)));
-            ClearCollect(
-                colFb,
+            Set(colFbMeta, AddColumns(GroupBy(colFbRaw, pIdx, pRows), pN, CountRows(pRows)));
+            Set(colFb,
                 ForAll(
                     Filter(colFbRaw, DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered"),
                     {
@@ -88,29 +88,29 @@ If(
                 )
             );
             // 2) Confirmed-stop denominators from the aggregate list
-            Clear(colFbStRaw);
-            ForAll(
-                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
-                With(
-                    {
-                        pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
-                        pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
-                    },
-                    Collect(
-                        colFbStRaw,
-                        AddColumns(
-                            ShowColumns(
-                                Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
-                                StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
-                            ),
-                            pIdx, part.Value
+            Set(colFbStRaw,
+                Ungroup(
+                    ForAll(
+                        Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                        With(
+                            {
+                                pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                                pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                            },
+                            AddColumns(
+                                ShowColumns(
+                                    Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                    StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                                ),
+                                pIdx, part.Value
+                            )
                         )
-                    )
+                    ),
+                    Value
                 )
             );
-            ClearCollect(colFbStMeta, AddColumns(GroupBy(colFbStRaw, pIdx, pRows), pN, CountRows(pRows)));
-            ClearCollect(
-                colFbStats,
+            Set(colFbStMeta, AddColumns(GroupBy(colFbStRaw, pIdx, pRows), pN, CountRows(pRows)));
+            Set(colFbStats,
                 ForAll(
                     colFbStRaw,
                     {
@@ -159,64 +159,27 @@ If(
 // =============================================================================
 // fbBtnApply.OnSelect
 // =============================================================================
-ClearCollect(
-    colFbF,
+Set(colFbF,
     AddColumns(
         Filter(
             colFb,
             (locFDep = "Alle depoter" || dep = locFDep) &&
             (locFCc = "Alle vognmænd" || ccName = locFCc)
         ),
-        bin, If(!hasRating, 0, rating < 1.5, 1, rating < 2.5, 2, rating < 3.5, 3, rating < 4.5, 4, 5),
-        wk, DateAdd(d, -Weekday(d, StartOfWeek.MondayZero), TimeUnit.Days)
+        bin, If(!hasRating, 0, rating < 1.5, 1, rating < 2.5, 2, rating < 3.5, 3, rating < 4.5, 4, 5)
     )
 );
-ClearCollect(
-    colFbRated,
+Set(colFbRated,
     Filter(colFbF, hasRating)
 );
-ClearCollect(
-    colFbStF,
+Set(colFbStF,
     Filter(
         colFbStats,
         (locFDep = "Alle depoter" || dep = locFDep) &&
         (locFCc = "Alle vognmænd" || ccName = locFCc)
     )
 );
-ClearCollect(
-    colFbDaily,
-    SortByColumns(
-        DropColumns(AddColumns(GroupBy(colFbF, d, g), rn, CountRows(Filter(g, hasRating)), rs, Sum(Filter(g, hasRating), rating), rp, CountRows(g)), g),
-        "d"
-    )
-);
-ClearCollect(
-    colFbWeekly,
-    SortByColumns(
-        DropColumns(AddColumns(GroupBy(colFbRated, wk, g), rn, CountRows(g), rs, Sum(g, rating)), g),
-        "wk",
-        SortOrder.Descending
-    )
-);
-ClearCollect(
-    colFbDepot,
-    SortByColumns(
-        ForAll(
-            GroupBy(colFbF, dep, g) As grp,
-            {
-                dep: grp.dep,
-                rn: CountRows(Filter(grp.g, hasRating)),
-                rs: Sum(Filter(grp.g, hasRating), rating),
-                ra: CountRows(grp.g),
-                // Coverage denominator: confirmed stops from the statistics list
-                cp: Sum(Filter(colFbStF, dep = grp.dep), comp)
-            }
-        ),
-        "dep"
-    )
-);
-ClearCollect(
-    colFbCc,
+Set(colFbCc,
     DropColumns(
         AddColumns(
             GroupBy(colFbF, ccName, g),
@@ -226,14 +189,6 @@ ClearCollect(
         ),
         g
     )
-);
-ClearCollect(
-    colFbDist,
-    {k: 5, n: CountRows(Filter(colFbRated, bin = 5))},
-    {k: 4, n: CountRows(Filter(colFbRated, bin = 4))},
-    {k: 3, n: CountRows(Filter(colFbRated, bin = 3))},
-    {k: 2, n: CountRows(Filter(colFbRated, bin = 2))},
-    {k: 1, n: CountRows(Filter(colFbRated, bin = 1))}
 );
 UpdateContext(
     {

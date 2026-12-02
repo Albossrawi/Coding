@@ -25,7 +25,7 @@ Screens:
         );
         If(
             !locLoaded || IsBlank(locLastRefresh) ||
-            DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+            DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
             Select(bnBtnLoad)
         )
       OnHidden: |-
@@ -675,46 +675,6 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
-                        - bnHdrAuto:
-                            Control: GroupContainer@1.5.0
-                            Variant: ManualLayout
-                            Properties:
-                              Fill: =RGBA(0,0,0,0)
-                              DropShadow: =DropShadow.None
-                              RadiusTopLeft: =0
-                              RadiusTopRight: =0
-                              RadiusBottomLeft: =0
-                              RadiusBottomRight: =0
-                              BorderColor: =RGBA(0,0,0,0)
-                              BorderThickness: =0
-                              Width: =32
-                              Height: =32
-                              AlignInContainer: =AlignInContainer.Center
-                              Visible: |-
-                                =App.Width >= 600
-                              FillPortions: =0
-                              LayoutMinWidth: =0
-                              LayoutMinHeight: =0
-                            Children:
-                              - bnHdrAutoIco:
-                                  Control: Image@2.2.3
-                                  Properties:
-                                    Image: |-
-                                      ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & If(varCfg.RefreshEnabled && !(false), varT.hOk, varT.hMuted) & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & If(varCfg.RefreshEnabled && !(false), Ico.zap, Ico.pause) & "</svg>")
-                                    ImagePosition: =ImagePosition.Fit
-                                    Width: =16
-                                    Height: =16
-                                    PaddingTop: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    X: =8
-                                    Y: =8
-                                    Tooltip: |-
-                                      =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
-                                    TabIndex: =-1
-                                    AccessibleLabel: |-
-                                      =If(!varCfg.RefreshEnabled, "Automatisk opdatering er slået fra (Indstillinger)", (false), "Automatisk opdatering er sat på pause, mens du arbejder", "Automatisk opdatering hvert " & varCfg.RefreshMinutes & ". minut")
                         - bnHdrRefresh:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -3742,8 +3702,7 @@ Screens:
               ="load"
             OnSelect: |-
               =// Route-group aggregation. Eligibility uses the RAW (unrounded) average.
-              ClearCollect(
-                  colBnGroups,
+              Set(colBnGroups,
                   ForAll(
                       GroupBy(
                           Filter(colBn, hasRating && (locFDep = "Alle depoter" || dep = locFDep) && (locFCc = "Alle vognmænd" || ccName = locFCc)),
@@ -3827,28 +3786,29 @@ Screens:
                           // 2) Accepted ratings for the month, straight from Master Deliveries (daily partitions)
                           If(
                               wTo >= wFrom,
-                              Clear(colBnRaw);
-                              ForAll(
-                                  Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 1, 0), 0) As part,
-                                  With(
-                                      {
-                                          pA: DateAdd(wFrom, part.Value * 1, TimeUnit.Days),
-                                          pB: DateAdd(wFrom, part.Value * 1 + 1, TimeUnit.Days)
-                                      },
-                                      Collect(
-                                          colBnRaw,
-                                          AddColumns(
-                                              ShowColumns(
-                                                  Filter(
-                                                      'Master Deliveries',
-                                                      DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= wTo &&
-                                                      SurveyStatus.Value = "Received"
+                              Set(colBnRaw,
+                                  Ungroup(
+                                      ForAll(
+                                          Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                                          With(
+                                              {
+                                                  pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                                                  pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                                              },
+                                              AddColumns(
+                                                  ShowColumns(
+                                                      Filter(
+                                                          'Master Deliveries',
+                                                          DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= wTo &&
+                                                          SurveyStatus.Value = "Received"
+                                                      ),
+                                                      ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate
                                                   ),
-                                                  ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate
-                                              ),
-                                              pIdx, part.Value
+                                                  pIdx, part.Value
+                                              )
                                           )
-                                      )
+                                      ),
+                                      Value
                                   )
                               );
                               ClearCollect(colBnMeta, AddColumns(GroupBy(colBnRaw, pIdx, pRows), pN, CountRows(pRows)));
@@ -3892,19 +3852,6 @@ Screens:
                   );
                   UpdateContext({locBusy: false})
               )
-            Visible: =false
-            X: =0
-            Y: =0
-            Width: =10
-            Height: =10
-      - bnTimer:
-          Control: Timer@2.1.0
-          Properties:
-            Duration: =Max(1, Min(30, Coalesce(varCfg.RefreshMinutes, 5))) * 60000
-            Repeat: =true
-            AutoStart: =false
-            Start: =locActive && varCfg.RefreshEnabled && !locBusy && !(false)
-            OnTimerEnd: =If(!locBusy && !(false), Select(bnBtnLoad))
             Visible: =false
             X: =0
             Y: =0

@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+import re  # noqa: E402
+import pa  # noqa: E402
 from shell import render  # noqa: E402
 from pa import fix_fx  # noqa: E402
 
@@ -29,7 +31,27 @@ SCREENS = [
 ]
 
 
+def readonly_collections():
+    """Pass 1: generate every screen in memory and find the collections that are only ever filled with
+    ClearCollect. They are emitted as variables (Set) in pass 2 (App Checker: 'collection never updated')."""
+    pa.READONLY_COLS = set()
+    texts = []
+    for _, scr, mod in SCREENS:
+        m = importlib.import_module(mod)
+        name, props, children, onvisible, load, extra = m.build()
+        texts.append(render(name, props, children, m.P))
+        texts += [onvisible, load] + list((extra or {}).values())
+    for f in ("App_OnStart.powerfx.txt", "App_Formulas.powerfx.txt", "App_StartScreen.powerfx.txt"):
+        texts.append(open(os.path.join(ROOT, f), encoding="utf-8").read())
+    code = "\n".join(texts)
+    names = set(re.findall(r"\bClearCollect\(\s*(col\w+)", code))
+    return {n for n in names
+            if not re.search(rf"\b(?:Collect|Clear|Patch|Remove|RemoveIf|UpdateIf)\(\s*{n}\b", code)}
+
+
 def main(only=None):
+    pa.READONLY_COLS = readonly_collections()
+    print(f"{len(pa.READONLY_COLS)} read-only collections emitted as variables")
     os.makedirs(os.path.join(ROOT, "screens"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "onvisible"), exist_ok=True)
     for num, scr, mod in SCREENS:

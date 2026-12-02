@@ -13,6 +13,8 @@ Set(varDark, false);                      // DSV light brand theme is the defaul
 Set(varT, ThemeLight);                    // active design tokens (record)
 Set(varSideOpen, true);                   // sidebar expanded on desktop
 Set(varUserName, User().FullName);
+// Direct link to a courier: <app link>&courier=ikast (courier code or name). Opened by scrCouriers.
+Set(varOpenCourier, Lower(Trim(Coalesce(Param("courier"), ""))));
 Set(varUserEmail, User().Email);
 Set(
     varUserInitials,
@@ -57,7 +59,7 @@ Concurrent(
 
     // 2) Courier code -> display name mapping (small list, authoritative)
     IfError(
-        ClearCollect(
+        Set(
             colCourierMap,
             ForAll(
                 'Courier Companies',

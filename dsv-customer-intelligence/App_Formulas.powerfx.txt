@@ -18,10 +18,14 @@ ReportsLibraryPrefix = "https://dsvcorp.sharepoint.com/teams/LastmileDrift2/DSV%
 // returns this many rows is treated as potentially incomplete.
 RowLimit = 2000;
 
+// A screen reloads on open only when its data is older than this (minutes); filters and the refresh
+// button always reload. Independent of automatic refresh (Dashboard and SMS-kontrol only).
+CacheMinutes = 10;
+
 // Fallback rules used when 'DSV App Settings' has no Global / monthly record.
 DefaultCfg = {
     RefreshEnabled: true,
-    RefreshMinutes: 5,
+    RefreshMinutes: 15,
     QualityMinReplies: 6,
     QualityThreshold: 4,
     BonusMinReplies: 21,

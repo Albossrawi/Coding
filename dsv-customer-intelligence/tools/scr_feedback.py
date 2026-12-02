@@ -31,7 +31,7 @@ If(
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
     Select(%P%BtnLoad)
 )"""
 
@@ -70,8 +70,7 @@ APPLY = """ClearCollect(
             (locFDep = "Alle depoter" || dep = locFDep) &&
             (locFCc = "Alle vognmænd" || ccName = locFCc)
         ),
-        bin, If(!hasRating, 0, rating < 1.5, 1, rating < 2.5, 2, rating < 3.5, 3, rating < 4.5, 4, 5),
-        wk, DateAdd(d, -Weekday(d, StartOfWeek.MondayZero), TimeUnit.Days)
+        bin, If(!hasRating, 0, rating < 1.5, 1, rating < 2.5, 2, rating < 3.5, 3, rating < 4.5, 4, 5)
     )
 );
 ClearCollect(
@@ -87,38 +86,6 @@ ClearCollect(
     )
 );
 ClearCollect(
-    colFbDaily,
-    SortByColumns(
-        DropColumns(AddColumns(GroupBy(colFbF, d, g), rn, CountRows(Filter(g, hasRating)), rs, Sum(Filter(g, hasRating), rating), rp, CountRows(g)), g),
-        d
-    )
-);
-ClearCollect(
-    colFbWeekly,
-    SortByColumns(
-        DropColumns(AddColumns(GroupBy(colFbRated, wk, g), rn, CountRows(g), rs, Sum(g, rating)), g),
-        wk,
-        SortOrder.Descending
-    )
-);
-ClearCollect(
-    colFbDepot,
-    SortByColumns(
-        ForAll(
-            GroupBy(colFbF, dep, g) As grp,
-            {
-                dep: grp.dep,
-                rn: CountRows(Filter(grp.g, hasRating)),
-                rs: Sum(Filter(grp.g, hasRating), rating),
-                ra: CountRows(grp.g),
-                // Coverage denominator: confirmed stops from the statistics list
-                cp: Sum(Filter(colFbStF, dep = grp.dep), comp)
-            }
-        ),
-        dep
-    )
-);
-ClearCollect(
     colFbCc,
     DropColumns(
         AddColumns(
@@ -129,14 +96,6 @@ ClearCollect(
         ),
         g
     )
-);
-ClearCollect(
-    colFbDist,
-    {k: 5, n: CountRows(Filter(colFbRated, bin = 5))},
-    {k: 4, n: CountRows(Filter(colFbRated, bin = 4))},
-    {k: 3, n: CountRows(Filter(colFbRated, bin = 3))},
-    {k: 2, n: CountRows(Filter(colFbRated, bin = 2))},
-    {k: 1, n: CountRows(Filter(colFbRated, bin = 1))}
 );
 UpdateContext(
     {
@@ -248,78 +207,14 @@ def kpis():
     ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height="auto")
 
 
-def dist_card():
-    total = "Sum(colFbDist, n)"
-    row = [
-        lbl(f"{P}DistK", '"Karakter " & ThisItem.k', "varT.text2", 12, X="0", Y="0", Width="76", Height="28"),
-        progress(f"{P}DistBar", f"If({total} = 0, 0, ThisItem.n / {total})", RATING_TONE("ThisItem.k"), 10,
-                 X="84", Y="9", Width="Parent.TemplateWidth - 84 - 104"),
-        lbl(f"{P}DistN", f'{INT("ThisItem.n")} & "  ·  " & If({total} = 0, "0,0 %", {PCT(f"ThisItem.n / {total}")})',
-            "varT.text", 12, X="Parent.TemplateWidth - 100", Y="0", Width="100", Height="28", Align="Align.Right"),
-    ]
-    return card(f"{P}Dist", "Fordeling af vurderinger", "bars", [
-        gallery(f"{P}DistGal", "colFbDist", 36, row, FillPortions="1", ShowScrollbar="false", Visible=f"{total} > 0"),
-        empty_state(f"{P}DistEmpty", f"locLoaded && {total} = 0", '"Ingen vurderinger"',
-                    '"Ingen numeriske vurderinger med de valgte filtre."', "bars"),
-        lbl(f"{P}DistNote", '"Kategorier bruges kun til visning – gennemsnit beregnes altid af de oprindelige decimaltal."',
-            "varT.muted", 10, Height="16", auto=True),
-    ], 300, minw=320)
 
 
-def trend_card():
-    return card(f"{P}Trend", "Daglig tilfredshed", "trend", [
-        Ctl(f"{P}TrendImg", IMAGE, {"Image": area_chart("colFbDaily"), "ImagePosition": "ImagePosition.Fit",
-                                    "FillPortions": "1", "Visible": "CountRows(Filter(colFbDaily, rn > 0)) > 0"}),
-        empty_state(f"{P}TrendEmpty", "locLoaded && CountRows(Filter(colFbDaily, rn > 0)) = 0",
-                    '"Ingen vurderinger i perioden"', '"Dage uden vurderinger vises ikke som 0."', "trend"),
-    ], 300, minw=420, FillPortions="2", subtitle='"Gennemsnit pr. leveringsdag · live data"')
 
 
-def weekly_card():
-    avg = "ThisItem.rs / ThisItem.rn"
-    return card(f"{P}Wk", "Ugentlig udvikling", "calendar", [
-        gallery(f"{P}WkGal", "colFbWeekly", 44, [
-            lbl(f"{P}WkLbl", '"Uge " & ISOWeekNum(ThisItem.wk)', "varT.text", 13, "FontWeight.Semibold", X="0", Y="0",
-                Width="70", Height="44"),
-            progress(f"{P}WkBar", f"{avg} / 5", RATING_TONE(avg), 8, X="76", Y="18",
-                     Width="Parent.TemplateWidth - 76 - 140"),
-            lbl(f"{P}WkVal", f'{AVG(avg)} & "  ·  " & {INT("ThisItem.rn")} & " vurd."', "varT.text2", 12,
-                X="Parent.TemplateWidth - 134", Y="0", Width="134", Height="44", Align="Align.Right"),
-        ], FillPortions="1"),
-        empty_state(f"{P}WkEmpty", "locLoaded && CountRows(colFbWeekly) = 0", '"Ingen uger med vurderinger"',
-                    '"Vælg en længere periode for at se udviklingen."', "calendar"),
-    ], 300, minw=320, subtitle='"ISO-uger (mandag–søndag)"')
 
 
-def volume_card():
-    return card(f"{P}Vol", "Antal svar pr. dag", "activity", [
-        Ctl(f"{P}VolImg", IMAGE, {"Image": column_chart("colFbDaily", "rp"), "ImagePosition": "ImagePosition.Fit",
-                                  "FillPortions": "1", "Visible": "Sum(colFbDaily, rp) > 0"}),
-        empty_state(f"{P}VolEmpty", "locLoaded && Sum(colFbDaily, rp) = 0", '"Ingen svar"',
-                    '"Ingen accepterede svar i perioden."', "activity"),
-    ], 260, minw=420, FillPortions="2", subtitle='"Accepterede svar (med og uden karakter) pr. leveringsdag"')
 
 
-def quality_card():
-    q = ("SortByColumns(AddColumns(Filter(colFbCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold),"
-         " av, rs / rn), av, SortOrder.Ascending)")
-    return card(f"{P}Q", "Kvalitetssignaler", "alert", [
-        lbl(f"{P}QRule", f'"Mindst " & varCfg.QualityMinReplies & " vurderinger og gennemsnit under " & '
-                         f'{AVG("varCfg.QualityThreshold")} & " i den valgte periode"', "varT.muted", 11, Height="16",
-            FillPortions="0"),
-        gallery(f"{P}QGal", q, 44, [
-            icon(f"{P}QGalIco", "alert", "varT.hWarn", 16, X="0", Y="14"),
-            lbl(f"{P}QGalName", "ThisItem.ccName", "varT.text", 13, X="26", Y="0",
-                Width="Parent.TemplateWidth - 140", Height="44"),
-            lbl(f"{P}QGalVal", f'{AVG("ThisItem.av")} & " · " & ThisItem.rn & " vurd."', "varT.warn", 12,
-                "FontWeight.Semibold", X="Parent.TemplateWidth - 112", Y="0", Width="112", Height="44",
-                Align="Align.Right"),
-        ], FillPortions="1"),
-        empty_state(f"{P}QEmpty", f"locLoaded && CountRows({q}) = 0", '"Ingen kvalitetssignaler"',
-                    '"Ingen vognmænd ligger under tærsklen."', "check"),
-        lbl(f"{P}QNote", '"Automatiske advarsler (30 dages rullende vindue) er ikke en del af denne app."',
-            "varT.muted", 10, Height="16", FillPortions="0"),
-    ], 260, minw=300)
 
 
 def table_card():
@@ -484,20 +379,6 @@ def build():
                '"Mindst én dag eller uge ramte grænsen på " & RowLimit & " rækker. Tallene kan være ufuldstændige."',
                "warn", "alert"),
         kpis(),
-        two_col(f"{P}Row1", trend_card(), dist_card(), 300, 300, 420, 320),
-        two_col(f"{P}Row2", weekly_card(), card(f"{P}Dep", "Pr. depot", "warehouse", [
-            perf_gallery(f"{P}DepGal", "colFbDepot", "dep"),
-            empty_state(f"{P}DepEmpty", "locLoaded && CountRows(colFbDepot) = 0", '"Ingen data"',
-                        '"Ingen svar for de valgte filtre."', "warehouse"),
-        ], 300, minw=320, subtitle='"Gennemsnit · antal vurderinger · vurderinger pr. bekræftet stop"'),
-            300, 300, 320, 320),
-        two_col(f"{P}Row3", card(f"{P}Cc", "Pr. vognmand", "truck", [
-            perf_gallery(f"{P}CcGal", "SortByColumns(Filter(colFbCc, rn > 0), rn, SortOrder.Descending)", "ccName",
-                         show_cov=False),
-            empty_state(f"{P}CcEmpty", "locLoaded && CountRows(Filter(colFbCc, rn > 0)) = 0", '"Ingen data"',
-                        '"Ingen vurderede vognmænd."', "truck"),
-        ], 300, minw=320, subtitle='"Sorteret efter antal vurderinger"'), quality_card(), 300, 260, 320, 300),
-        volume_card(),
         table_card(),
     ]
     name, props, children = build_screen(

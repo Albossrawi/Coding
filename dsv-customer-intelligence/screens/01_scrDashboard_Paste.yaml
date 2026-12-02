@@ -24,7 +24,7 @@ Screens:
         );
         If(
             !locLoaded || IsBlank(locLastRefresh) ||
-            DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+            DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
             Select(dshBtnLoad)
         )
       OnHidden: |-
@@ -2030,27 +2030,78 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
-                                    - dshK1Val:
-                                        Control: Label@2.5.1
+                                    - dshK1ValRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
                                         Properties:
-                                          Text: |-
-                                            =If(!locLoaded, "–", If(Coalesce(locKRated, 0) = 0, "–", Text(If(Coalesce(locKRated, 0) = 0, 0, locKSum / locKRated), "[$-en-US]0.00", "da-DK") & " / 5"))
-                                          Color: =varT.text
-                                          Size: =20.4
-                                          Font: |-
-                                            =Font.'Segoe UI'
-                                          FontWeight: =FontWeight.Semibold
-                                          VerticalAlign: =VerticalAlign.Middle
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =4
                                           PaddingTop: =0
+                                          PaddingRight: =0
                                           PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
                                           Height: =34
                                           FillPortions: =0
-                                          Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
+                                        Children:
+                                          - dshK1Val:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "–", If(Coalesce(locKRated, 0) = 0, "–", Text(If(Coalesce(locKRated, 0) = 0, 0, locKSum / locKRated), "[$-en-US]0.00", "da-DK") & " / 5"))
+                                                Color: =varT.text
+                                                Size: =20.4
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                FillPortions: =1
+                                                Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                          - dshK1Delta:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "", If(!(locPrevOk && locKRated > 0 && locPRated > 0), "", With({wD: (If(Coalesce(locKRated, 0) = 0, 0, locKSum / locKRated)) - (If(Coalesce(locPRated, 0) = 0, 0, locPSum / locPRated))}, If(wD >= 0, "+", "−") & Text(Abs(wD), "[$-en-US]0.00", "da-DK") & "")))
+                                                Color: |-
+                                                  =If(!(locPrevOk && locKRated > 0 && locPRated > 0), varT.muted, With({wD: (If(Coalesce(locKRated, 0) = 0, 0, locKSum / locKRated)) - (If(Coalesce(locPRated, 0) = 0, 0, locPSum / locPRated))}, If(Abs(wD) < 0.005, varT.muted, wD > 0, varT.ok, varT.err)))
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                Width: =80
+                                                FillPortions: =0
+                                                Wrap: =false
+                                                Align: =Align.Right
+                                                Tooltip: |-
+                                                  ="Ændring i forhold til forrige periode af samme længde (" & locPrevLabel & ")"
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2181,27 +2232,78 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
-                                    - dshK2Val:
-                                        Control: Label@2.5.1
+                                    - dshK2ValRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
                                         Properties:
-                                          Text: |-
-                                            =If(!locLoaded, "–", Text(locKRated, "[$-en-US]#,##0", "da-DK"))
-                                          Color: =varT.text
-                                          Size: =20.4
-                                          Font: |-
-                                            =Font.'Segoe UI'
-                                          FontWeight: =FontWeight.Semibold
-                                          VerticalAlign: =VerticalAlign.Middle
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =4
                                           PaddingTop: =0
+                                          PaddingRight: =0
                                           PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
                                           Height: =34
                                           FillPortions: =0
-                                          Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
+                                        Children:
+                                          - dshK2Val:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "–", Text(locKRated, "[$-en-US]#,##0", "da-DK"))
+                                                Color: =varT.text
+                                                Size: =20.4
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                FillPortions: =1
+                                                Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                          - dshK2Delta:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "", If(!(locPrevOk && locPRated > 0), "", With({wD: (If(Coalesce((locPRated), 0) = 0, 0, (locKRated) / (locPRated)) - 1) * 100}, If(wD >= 0, "+", "−") & Text(Abs(wD), "[$-en-US]0", "da-DK") & " %")))
+                                                Color: |-
+                                                  =If(!(locPrevOk && locPRated > 0), varT.muted, With({wD: (If(Coalesce((locPRated), 0) = 0, 0, (locKRated) / (locPRated)) - 1) * 100}, If(Abs(wD) < 0.005, varT.muted, wD > 0, varT.ok, varT.err)))
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                Width: =80
+                                                FillPortions: =0
+                                                Wrap: =false
+                                                Align: =Align.Right
+                                                Tooltip: |-
+                                                  ="Ændring i forhold til forrige periode af samme længde (" & locPrevLabel & ")"
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2332,27 +2434,78 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
-                                    - dshK3Val:
-                                        Control: Label@2.5.1
+                                    - dshK3ValRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
                                         Properties:
-                                          Text: |-
-                                            =If(!locLoaded, "–", If(Coalesce(locKComp, 0) = 0, "–", Text((If(Coalesce(locKComp, 0) = 0, 0, locKRated / locKComp)) * 100, "[$-en-US]0.0", "da-DK") & " %"))
-                                          Color: =varT.text
-                                          Size: =20.4
-                                          Font: |-
-                                            =Font.'Segoe UI'
-                                          FontWeight: =FontWeight.Semibold
-                                          VerticalAlign: =VerticalAlign.Middle
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =4
                                           PaddingTop: =0
+                                          PaddingRight: =0
                                           PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
                                           Height: =34
                                           FillPortions: =0
-                                          Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
+                                        Children:
+                                          - dshK3Val:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "–", If(Coalesce(locKComp, 0) = 0, "–", Text((If(Coalesce(locKComp, 0) = 0, 0, locKRated / locKComp)) * 100, "[$-en-US]0.0", "da-DK") & " %"))
+                                                Color: =varT.text
+                                                Size: =20.4
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                FillPortions: =1
+                                                Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                          - dshK3Delta:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "", If(!(locPrevOk && locKComp > 0 && locPComp > 0), "", With({wD: ((If(Coalesce(locKComp, 0) = 0, 0, locKRated / locKComp)) - (If(Coalesce(locPComp, 0) = 0, 0, locPRated / locPComp))) * 100}, If(wD >= 0, "+", "−") & Text(Abs(wD), "[$-en-US]0.0", "da-DK") & " pp")))
+                                                Color: |-
+                                                  =If(!(locPrevOk && locKComp > 0 && locPComp > 0), varT.muted, With({wD: ((If(Coalesce(locKComp, 0) = 0, 0, locKRated / locKComp)) - (If(Coalesce(locPComp, 0) = 0, 0, locPRated / locPComp))) * 100}, If(Abs(wD) < 0.005, varT.muted, wD > 0, varT.ok, varT.err)))
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                Width: =80
+                                                FillPortions: =0
+                                                Wrap: =false
+                                                Align: =Align.Right
+                                                Tooltip: |-
+                                                  ="Ændring i forhold til forrige periode af samme længde (" & locPrevLabel & ")"
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2483,27 +2636,78 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
-                                    - dshK4Val:
-                                        Control: Label@2.5.1
+                                    - dshK4ValRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
                                         Properties:
-                                          Text: |-
-                                            =If(!locLoaded, "–", Text(locKComp, "[$-en-US]#,##0", "da-DK"))
-                                          Color: =varT.text
-                                          Size: =20.4
-                                          Font: |-
-                                            =Font.'Segoe UI'
-                                          FontWeight: =FontWeight.Semibold
-                                          VerticalAlign: =VerticalAlign.Middle
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =4
                                           PaddingTop: =0
+                                          PaddingRight: =0
                                           PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
                                           Height: =34
                                           FillPortions: =0
-                                          Wrap: =false
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
+                                        Children:
+                                          - dshK4Val:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "–", Text(locKComp, "[$-en-US]#,##0", "da-DK"))
+                                                Color: =varT.text
+                                                Size: =20.4
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                FillPortions: =1
+                                                Wrap: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                          - dshK4Delta:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(!locLoaded, "", If(!(locPrevOk && locPComp > 0), "", With({wD: (If(Coalesce((locPComp), 0) = 0, 0, (locKComp) / (locPComp)) - 1) * 100}, If(wD >= 0, "+", "−") & Text(Abs(wD), "[$-en-US]0", "da-DK") & " %")))
+                                                Color: |-
+                                                  =If(!(locPrevOk && locPComp > 0), varT.muted, With({wD: (If(Coalesce((locPComp), 0) = 0, 0, (locKComp) / (locPComp)) - 1) * 100}, If(Abs(wD) < 0.005, varT.muted, wD > 0, varT.ok, varT.err)))
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =34
+                                                Width: =80
+                                                FillPortions: =0
+                                                Wrap: =false
+                                                Align: =Align.Right
+                                                Tooltip: |-
+                                                  ="Ændring i forhold til forrige periode af samme længde (" & locPrevLabel & ")"
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
                                     - dshK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2673,6 +2877,330 @@ Screens:
                                           Height: =16
                                           FillPortions: =0
                                           Wrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          TabIndex: =-1
+                        - dshPend:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutJustifyContent: =LayoutJustifyContent.Start
+                              LayoutGap: =10
+                              PaddingTop: =14
+                              PaddingRight: =14
+                              PaddingBottom: =14
+                              PaddingLeft: =14
+                              Fill: =varT.cardA
+                              DropShadow: =DropShadow.None
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
+                              BorderColor: =varT.border
+                              BorderThickness: =1
+                              FillPortions: =0
+                              Height: =320
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                            Children:
+                              - dshPendHdr:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutJustifyContent: =LayoutJustifyContent.Start
+                                    LayoutGap: =10
+                                    PaddingTop: =0
+                                    PaddingRight: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    Fill: =RGBA(0,0,0,0)
+                                    DropShadow: =DropShadow.None
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    BorderColor: =RGBA(0,0,0,0)
+                                    BorderThickness: =0
+                                    Height: =28
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                  Children:
+                                    - dshPendHIco:
+                                        Control: Image@2.2.3
+                                        Properties:
+                                          Image: |-
+                                            ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hAccent & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.clock & "</svg>")
+                                          ImagePosition: =ImagePosition.Fit
+                                          Width: =18
+                                          Height: =18
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Afventer"
+                                    - dshPendHTitle:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            ="Afventer bekræftelse"
+                                          Color: =varT.text
+                                          Size: =12.8
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          FillPortions: =1
+                                          Height: =24
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          TabIndex: =-1
+                              - dshPendHSub:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Text: |-
+                                      =If(CountRows(colDshPend) = 0, "Stop uden endelig status mere end 2 dage efter leveringsdatoen", Text(Sum(colDshPend, pn), "[$-en-US]#,##0", "da-DK") & " stop uden endelig status mere end 2 dage efter leveringsdatoen · klik for at åbne vognmanden")
+                                    Color: =varT.muted
+                                    Size: =9.3
+                                    Font: |-
+                                      =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    VerticalAlign: =VerticalAlign.Top
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    Height: =16
+                                    AutoHeight: =true
+                                    Wrap: =true
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    TabIndex: =-1
+                              - dshPendGal:
+                                  Control: Gallery@2.15.0
+                                  Variant: Vertical
+                                  Properties:
+                                    Items: =colDshPend
+                                    TemplateSize: =52
+                                    TemplatePadding: =0
+                                    TemplateFill: =RGBA(0,0,0,0)
+                                    ShowScrollbar: =true
+                                    Transition: =Transition.None
+                                    BorderThickness: =0
+                                    Fill: =RGBA(0,0,0,0)
+                                    FillPortions: =1
+                                    Visible: =CountRows(colDshPend) > 0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    TabIndex: =0
+                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =varT.border
+                                    AccessibleLabel: |-
+                                      ="Liste: Afventer bekræftelse"
+                                  Children:
+                                    - dshPendName:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =ThisItem.ccName & " · " & With({wRt: With({wRk: Coalesce(Trim(ThisItem.rt), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))}, If(IsBlank(wRt), "Ukendt rute", IsNumeric(wRt), "Rute " & wRt, wRt))
+                                          Color: =varT.text
+                                          Size: =11
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          X: =12
+                                          Y: =6
+                                          Width: =(Parent.TemplateWidth - 12) - 140
+                                          Height: =22
+                                          Wrap: =false
+                                          TabIndex: =-1
+                                    - dshPendMeta:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =ThisItem.dep & " · ældste " & Text(ThisItem.od, "[$-en-US]dd/mm/yyyy") & " (" & DateDiff(ThisItem.od, Today(), TimeUnit.Days) & " dage)"
+                                          Color: =varT.muted
+                                          Size: =9.3
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Normal
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          X: =12
+                                          Y: =28
+                                          Width: =(Parent.TemplateWidth - 12) - 140
+                                          Height: =18
+                                          Wrap: =false
+                                          TabIndex: =-1
+                                    - dshPendN:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =Text(ThisItem.pn, "[$-en-US]#,##0", "da-DK") & " stop"
+                                          Color: =varT.warn
+                                          Size: =11
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          X: =(Parent.TemplateWidth - 12) - 124
+                                          Y: =0
+                                          Width: =112
+                                          Height: =52
+                                          Align: =Align.Right
+                                          TabIndex: =-1
+                                    - dshPendSep:
+                                        Control: Rectangle@2.3.0
+                                        Properties:
+                                          Fill: =varT.border
+                                          X: =12
+                                          Y: =Parent.TemplateHeight - 1
+                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Height: =1
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Skillelinje"
+                                    - dshPendHit:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          Text: |-
+                                            =""
+                                          OnSelect: |-
+                                            =Set(varOpenCourier, Lower(ThisItem.cc)); Navigate(scrCouriers, ScreenTransition.None)
+                                          Tooltip: |-
+                                            ="Åbn " & ThisItem.ccName & " i Vognmænd"
+                                          Fill: =RGBA(0,0,0,0)
+                                          HoverFill: =varT.overlayHover
+                                          PressedFill: =varT.overlayHover
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          HoverBorderColor: =RGBA(0,0,0,0)
+                                          FocusedBorderColor: =varT.border
+                                          FocusedBorderThickness: =1
+                                          BorderThickness: =0
+                                          DisabledFill: =RGBA(0,0,0,0)
+                                          DisabledBorderColor: =RGBA(0,0,0,0)
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          X: =0
+                                          Y: =0
+                                          Width: =Parent.Width
+                                          Height: =Parent.Height
+                              - dshPendEmpty:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutGap: =6
+                                    PaddingTop: =16
+                                    PaddingRight: =16
+                                    PaddingBottom: =16
+                                    PaddingLeft: =16
+                                    Fill: =RGBA(0,0,0,0)
+                                    DropShadow: =DropShadow.None
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    BorderColor: =RGBA(0,0,0,0)
+                                    BorderThickness: =0
+                                    Visible: |-
+                                      =locLoaded && CountRows(colDshPend) = 0
+                                    Height: =Max(120, 92 + dshPendEmptyS.Height)
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                  Children:
+                                    - dshPendEmptyIco:
+                                        Control: Image@2.2.3
+                                        Properties:
+                                          Image: |-
+                                            ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.check & "</svg>")
+                                          ImagePosition: =ImagePosition.Fit
+                                          Width: =28
+                                          Height: =28
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                          AccessibleLabel: |-
+                                            ="Gennemført"
+                                    - dshPendEmptyT:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            ="Ingen ventende stop"
+                                          Color: =varT.text2
+                                          Size: =11
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          Align: =Align.Center
+                                          Height: =20
+                                          FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                    - dshPendEmptyS:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            ="Alle stop ældre end 2 dage har en endelig status."
+                                          Color: =varT.muted
+                                          Size: =9.3
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Normal
+                                          VerticalAlign: =VerticalAlign.Top
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          Align: =Align.Center
+                                          Height: =16
+                                          AutoHeight: =true
+                                          Wrap: =true
+                                          FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
@@ -4535,8 +5063,7 @@ Screens:
               =// Local filtering + aggregation of the already-loaded statistics (no server calls)
               With(
                   {wTyp: Coalesce(LookUp(DeliveryTypes, da = locFTyp).v, "")},
-                  ClearCollect(
-                      colDshF,
+                  Set(colDshF,
                       Filter(
                           colDshStats,
                           (locFDep = "Alle depoter" || dep = locFDep) &&
@@ -4546,8 +5073,7 @@ Screens:
                       )
                   )
               );
-              ClearCollect(
-                  colDshDaily,
+              Set(colDshDaily,
                   SortByColumns(
                       DropColumns(
                           AddColumns(GroupBy(colDshF, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), rp, Sum(g, resp), cp, Sum(g, comp)),
@@ -4556,8 +5082,7 @@ Screens:
                       "d"
                   )
               );
-              ClearCollect(
-                  colDshDepot,
+              Set(colDshDepot,
                   SortByColumns(
                       DropColumns(
                           AddColumns(GroupBy(colDshF, dep, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
@@ -4566,23 +5091,51 @@ Screens:
                       "dep"
                   )
               );
-              ClearCollect(
-                  colDshCc,
+              Set(colDshCc,
                   DropColumns(
                       AddColumns(GroupBy(colDshF, ccName, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
                       g
                   )
               );
-              ClearCollect(
-                  colDshDist,
-                  {k: 5, n: Sum(colDshF, r5)},
+              Set(colDshDist,Table({k: 5, n: Sum(colDshF, r5)},
                   {k: 4, n: Sum(colDshF, r4)},
                   {k: 3, n: Sum(colDshF, r3)},
                   {k: 2, n: Sum(colDshF, r2)},
                   {k: 1, n: Sum(colDshF, r1)}
+              ));
+              // Same filters on the previous period (comparison under the KPIs)
+              With(
+                  {wTyp: Coalesce(LookUp(DeliveryTypes, da = locFTyp).v, "")},
+                  Set(colDshPF,
+                      Filter(
+                          colDshPrev,
+                          (locFDep = "Alle depoter" || dep = locFDep) &&
+                          (locFCc = "Alle vognmænd" || ccName = locFCc) &&
+                          (locFRt = "Alle ruter" || rt = locFRt) &&
+                          (locFTyp = "Alle typer" || typ = wTyp)
+                      )
+                  )
+              );
+              // Stops still without a final status more than 2 days after the delivery date, per courier and route
+              Set(colDshPend,
+                  SortByColumns(
+                      DropColumns(
+                          AddColumns(
+                              GroupBy(Filter(colDshF, pend > 0 && d <= DateAdd(Today(), -2, TimeUnit.Days)), ccName, cc, rt, dep, g),
+                              pn, Sum(g, pend),
+                              od, Min(g, d)
+                          ),
+                          g
+                      ),
+                      "pn",
+                      SortOrder.Descending
+                  )
               );
               UpdateContext(
                   {
+                      locPRated: Sum(colDshPF, rated),
+                      locPSum: Sum(colDshPF, rsum),
+                      locPComp: Sum(colDshPF, comp),
                       locKRated: Sum(colDshF, rated),
                       locKSum: Sum(colDshF, rsum),
                       locKComp: Sum(colDshF, comp),
@@ -4608,29 +5161,29 @@ Screens:
                   With(
                       {wFrom: locFrom, wTo: locTo},
                       IfError(
-                          Clear(colDshRaw);
-                          ForAll(
-                              Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
-                              With(
-                                  {
-                                      pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
-                                      pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
-                                  },
-                                  Collect(
-                                      colDshRaw,
-                                      AddColumns(
-                                          ShowColumns(
-                                              Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
-                                              StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
-                                          ),
-                                          pIdx, part.Value
+                          Set(colDshRaw,
+                              Ungroup(
+                                  ForAll(
+                                      Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                                      With(
+                                          {
+                                              pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                                              pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                                          },
+                                          AddColumns(
+                                              ShowColumns(
+                                                  Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                                  StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                                              ),
+                                              pIdx, part.Value
+                                          )
                                       )
-                                  )
+                                  ),
+                                  Value
                               )
                           );
-                          ClearCollect(colDshMeta, AddColumns(GroupBy(colDshRaw, pIdx, pRows), pN, CountRows(pRows)));
-                          ClearCollect(
-                              colDshStats,
+                          Set(colDshMeta, AddColumns(GroupBy(colDshRaw, pIdx, pRows), pN, CountRows(pRows)));
+                          Set(colDshStats,
                               ForAll(
                                   colDshRaw,
                                   {
@@ -4659,13 +5212,75 @@ Screens:
                                   }
                               )
                           );
+                          // The previous period of the same length, for the comparison under the KPIs
+                          With(
+                              {
+                                  wPFrom: DateAdd(wFrom, -(DateDiff(wFrom, wTo, TimeUnit.Days) + 1), TimeUnit.Days),
+                                  wPTo: DateAdd(wFrom, -1, TimeUnit.Days)
+                              },
+                              Set(colDshPRaw,
+                                  Ungroup(
+                                      ForAll(
+                                          Sequence(RoundUp((DateDiff(wPFrom, wPTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                                          With(
+                                              {
+                                                  pA: DateAdd(wPFrom, part.Value * 7, TimeUnit.Days),
+                                                  pB: DateAdd(wPFrom, part.Value * 7 + 7, TimeUnit.Days)
+                                              },
+                                              AddColumns(
+                                                  ShowColumns(
+                                                      Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wPTo),
+                                                      StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                                                  ),
+                                                  pIdx, part.Value
+                                              )
+                                          )
+                                      ),
+                                      Value
+                                  )
+                              );
+                              Set(colDshPMeta, AddColumns(GroupBy(colDshPRaw, pIdx, pRows), pN, CountRows(pRows)));
+                              Set(colDshPrev,
+                                  ForAll(
+                                      colDshPRaw,
+                                      {
+                                          d: StatisticsDate,
+                                          dep: Coalesce(Depot.Value, "Ukendt"),
+                                          cc: Lower(Trim(CourierCompany)),
+                                          ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
+                                          rt: With({wRk: Coalesce(Trim(RouteNumber), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
+                                          typ: Coalesce(DeliveryType.Value, "Unknown"),
+                                          tot: Coalesce(TotalStops, 0),
+                                          comp: Coalesce(CompletedStops, 0),
+                                          pend: Coalesce(PendingStops, 0),
+                                          fDel: Coalesce(FailedDeliveries, 0),
+                                          fPick: Coalesce(FailedPickups, 0),
+                                          unk: Coalesce(UnknownStatusStops, 0),
+                                          resp: Coalesce(SurveyResponses, 0),
+                                          rated: Coalesce(RatedResponses, 0),
+                                          rsum: Coalesce(RatingSum, 0),
+                                          r1: Coalesce(Rating1, 0),
+                                          r2: Coalesce(Rating2, 0),
+                                          r3: Coalesce(Rating3, 0),
+                                          r4: Coalesce(Rating4, 0),
+                                          r5: Coalesce(Rating5, 0),
+                                          comm: Coalesce(CommentCount, 0),
+                                          calc: LastCalculated
+                                      }
+                                  )
+                              );
+                              UpdateContext(
+                                  {
+                                      locPrevOk: CountRows(Filter(colDshPMeta, pN >= RowLimit)) = 0,
+                                      locPrevLabel: Text(wPFrom, "[$-en-US]dd/mm") & "–" & Text(wPTo, "[$-en-US]dd/mm/yyyy")
+                                  }
+                              )
+                          );
                           // Survey responses that still need a human (not date bound: the queue is small)
-                          ClearCollect(
-                              colDshReview,
+                          Set(colDshReview,
                               ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "- Needs review"), ID, ReviewedRating)
                           );
-                          ClearCollect(
-                              colDshAwait,
+                          Set(colDshAwait,
                               ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "Awaiting D scan"), ID)
                           );
                           // Courier filter options from the loaded period
@@ -4694,7 +5309,7 @@ Screens:
       - dshTimer:
           Control: Timer@2.1.0
           Properties:
-            Duration: =Max(1, Min(30, Coalesce(varCfg.RefreshMinutes, 5))) * 60000
+            Duration: =Max(1, Min(30, Coalesce(varCfg.RefreshMinutes, 15))) * 60000
             Repeat: =true
             AutoStart: =false
             Start: =locActive && varCfg.RefreshEnabled && !locBusy && !(false)

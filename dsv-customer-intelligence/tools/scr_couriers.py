@@ -37,8 +37,11 @@ If(
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
-    Select(%P%BtnLoad)
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
+    Select(%P%BtnLoad),
+    // opened from a link (&courier=…) or from the Dashboard's pending list with fresh data: open the detail now
+    !IsBlank(varOpenCourier),
+    Select(%P%BtnApply)
 )"""
 
 LOAD = """If(
@@ -91,6 +94,29 @@ Collect(
             (locFDep = "Alle depoter" || locFDep in depots)),
         {ccName: name, codes: code, deps: depots, tt: 0, cp: 0, pd: 0, rn: 0, rs: 0}
     )
+);
+// Direct link / Dashboard: open the requested courier (by code or name) once
+If(
+    !IsBlank(varOpenCourier),
+    With(
+        {wRow: LookUp(colVgnList, varOpenCourier in Split(Lower(codes), ",") || Lower(ccName) = varOpenCourier)},
+        If(
+            IsBlank(wRow),
+            Notify("Vognmanden '" & varOpenCourier & "' har ingen data i den valgte periode.", NotificationType.Warning),
+            UpdateContext(
+                {
+                    locSelCc: wRow.ccName,
+                    locSelCodes: wRow.codes,
+                    locSelDeps: wRow.deps,
+                    locDetailOpen: true,
+                    locCommentsLoaded: false,
+                    locCommentsIncomplete: false
+                }
+            );
+            Clear(colVgnComments)
+        )
+    );
+    Set(varOpenCourier, "")
 );
 If(locDetailOpen, Select(%P%BtnDetail))"""
 
@@ -157,28 +183,35 @@ If(
     !locCommentsBusy,
     UpdateContext({locCommentsBusy: true});
     IfError(
-        Clear(colVgnCmRaw);
-        ForAll(
-            Split(locSelCodes, ",") As cc1,
-            ForAll(
-                Sequence(DateDiff(locFrom, locTo, TimeUnit.Days) + 1, 0) As part,
-                With(
-                    {pA: DateAdd(locFrom, part.Value, TimeUnit.Days), pB: DateAdd(locFrom, part.Value + 1, TimeUnit.Days)},
-                    Collect(
-                        colVgnCmRaw,
-                        AddColumns(
-                            ShowColumns(
-                                Filter(
-                                    'Master Deliveries',
-                                    DeliveryDate >= pA && DeliveryDate < pB && SurveyStatus.Value = "Received" &&
-                                    CourierCompany = cc1.Value
-                                ),
-                                ID, ShipmentID, DeliveryDate, Depot, RouteNumber, DeliveryStatus, SurveyRating, SurveyComment, SurveyResponseDate
-                            ),
-                            pIdx, cc1.Value & "|" & part.Value
-                        )
+        // Weekly partitions per courier code (only rows with a reply are read); built as one table so the
+        // queries may run in parallel
+        ClearCollect(
+            colVgnCmRaw,
+            Ungroup(
+                ForAll(
+                    Split(locSelCodes, ",") As cc1,
+                    Ungroup(
+                        ForAll(
+                            Sequence(RoundUp((DateDiff(locFrom, locTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                            With(
+                                {pA: DateAdd(locFrom, part.Value * 7, TimeUnit.Days), pB: DateAdd(locFrom, part.Value * 7 + 7, TimeUnit.Days)},
+                                AddColumns(
+                                    ShowColumns(
+                                        Filter(
+                                            'Master Deliveries',
+                                            DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= locTo &&
+                                            SurveyStatus.Value = "Received" && CourierCompany = cc1.Value
+                                        ),
+                                        ID, ShipmentID, DeliveryDate, Depot, RouteNumber, DeliveryStatus, SurveyRating, SurveyComment, SurveyResponseDate
+                                    ),
+                                    pIdx, cc1.Value & "|" & part.Value
+                                )
+                            )
+                        ),
+                        Value
                     )
-                )
+                ),
+                Value
             )
         );
         ClearCollect(

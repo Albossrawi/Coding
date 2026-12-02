@@ -34,13 +34,13 @@ A Power Apps canvas app on SharePoint with Power Automate as the backend. Releas
 
 | Screen | Danish title | Purpose |
 |---|---|---|
-| scrDashboard | Dashboard | Executive KPIs, satisfaction trend, rating distribution, depot and courier performance, response volume, quality signals (from pre-aggregated statistics) |
-| scrFeedback | Kundetilfredshed | Live accepted ratings from Master Deliveries: 6 KPIs, daily/weekly trend, distribution, depot/courier breakdown, searchable feedback table with detail side panel |
+| scrDashboard | Dashboard | Executive KPIs with change versus the previous period, *Afventer bekræftelse* follow-up list (stops without final status > 2 days, click opens the courier), satisfaction trend, rating distribution, depot and courier performance, response volume, quality signals (from pre-aggregated statistics) |
+| scrFeedback | Kundetilfredshed | Live accepted ratings from Master Deliveries (weekly reads): 6 KPIs, searchable feedback table with detail side panel. Charts live on the Dashboard only |
 | scrCouriers | Vognmænd | All couriers with stops, completion, ratings, coverage, status; detail view with type donut, daily trend, routes, preliminary bonus progress, on-demand comments, *Opret PDF* |
 | scrBonus | Bonusoversigt | Monthly **preliminary** route-group eligibility (≥ 21 ratings and raw average > 4,70 by default, month overrides), progress bars, never shown as approved payouts |
 | scrSMS | SMS-kontrol | Review queue (default: *Kræver kontrol*, last 30 days), status KPIs, search, review panel with original SMS, matching shipments, validated *Indsend karakter* (writes only ReviewedRating) |
-| scrReports | Kunderapporter | Request customer/courier/internal PDFs, preview, history with live status, safe open (approved library only) and retry |
-| scrSettings | Indstillinger | Theme, sidebar, automatic refresh, quality rules, monthly bonus rules, system information – saved to DSV App Settings |
+| scrReports | Kunderapporter | Request customer/courier/internal PDFs, history with live status, cancel, safe open (approved library only) and retry |
+| scrSettings | Indstillinger | Monthly bonus rules, automatic refresh (Dashboard and SMS-kontrol), quality rules, system information – saved to DSV App Settings. Theme and sidebar are switched from the header and the sidebar |
 
 ## Quick path
 

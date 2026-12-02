@@ -20,6 +20,19 @@ def AVG(x):
     return f'Text({x}, "[$-en-US]0.00", "da-DK")'
 
 
+def DELTA(kind, cur, prev, ok):
+    """Change versus the previous period as (text, colour) for a KPI card. kind: 'avg' = difference in rating
+    points (0,00), 'pct' = relative change in %, 'pp' = difference in percentage points. `ok` is the condition
+    under which a comparison is meaningful (both periods have data); otherwise the text is blank."""
+    d = {"avg": f"({cur}) - ({prev})", "pct": f"(({cur}) / ({prev}) - 1) * 100", "pp": f"(({cur}) - ({prev})) * 100"}[kind]
+    fmt = {"avg": "0.00", "pct": "0", "pp": "0.0"}[kind]
+    unit = {"avg": "", "pct": " %", "pp": " pp"}[kind]
+    text = (f'If(!({ok}), "", With({{wD: {d}}}, If(wD >= 0, "+", "−") & '
+            f'Text(Abs(wD), "[$-en-US]{fmt}", "da-DK") & "{unit}"))')
+    color = f'If(!({ok}), varT.muted, With({{wD: {d}}}, If(Abs(wD) < 0.005, varT.muted, wD > 0, varT.ok, varT.err)))'
+    return text, color
+
+
 def PCT(x):
     return f'Text(({x}) * 100, "[$-en-US]0.0", "da-DK") & " %"'
 
@@ -92,24 +105,28 @@ def load_stats(raw, meta, out, frm, to, days=7):
     """Load 'Delivery Statistics' rows between frm and to (inclusive) in partitions of `days` days.
     Each partition is one delegated query. `meta` receives the row count per partition so that a
     partition that reached the row limit can be detected (= potentially incomplete data)."""
-    return f"""Clear({raw});
-ForAll(
-    Sequence(RoundUp((DateDiff({frm}, {to}, TimeUnit.Days) + 1) / {days}, 0), 0) As part,
-    With(
-        {{
-            pA: DateAdd({frm}, part.Value * {days}, TimeUnit.Days),
-            pB: DateAdd({frm}, part.Value * {days} + {days}, TimeUnit.Days)
-        }},
-        Collect(
-            {raw},
-            AddColumns(
-                ShowColumns(
-                    Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= {to}),
-                    {STATS_COLUMNS}
-                ),
-                pIdx, part.Value
+    # The partitions are built as one table (ForAll returns a table per partition, Ungroup flattens them):
+    # no collection is changed inside ForAll, so Power Apps may run the queries in parallel.
+    return f"""ClearCollect(
+    {raw},
+    Ungroup(
+        ForAll(
+            Sequence(RoundUp((DateDiff({frm}, {to}, TimeUnit.Days) + 1) / {days}, 0), 0) As part,
+            With(
+                {{
+                    pA: DateAdd({frm}, part.Value * {days}, TimeUnit.Days),
+                    pB: DateAdd({frm}, part.Value * {days} + {days}, TimeUnit.Days)
+                }},
+                AddColumns(
+                    ShowColumns(
+                        Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= {to}),
+                        {STATS_COLUMNS}
+                    ),
+                    pIdx, part.Value
+                )
             )
-        )
+        ),
+        Value
     )
 );
 ClearCollect({meta}, AddColumns(GroupBy({raw}, pIdx, pRows), pN, CountRows(pRows)));
@@ -149,31 +166,34 @@ RATED_COLUMNS = ("ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumb
                  "Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate")
 
 
-def load_accepted(raw, meta, out, frm, to, extra_filter="", days=1):
+def load_accepted(raw, meta, out, frm, to, extra_filter="", days=7):
     """Load accepted survey responses (SurveyStatus = Received) directly from 'Master Deliveries'
-    in daily partitions. Only rows linked to a confirmed delivery (Done / Delivered) are kept as valid."""
-    return f"""Clear({raw});
-ForAll(
-    Sequence(RoundUp((DateDiff({frm}, {to}, TimeUnit.Days) + 1) / {days}, 0), 0) As part,
-    With(
-        {{
-            pA: DateAdd({frm}, part.Value * {days}, TimeUnit.Days),
-            pB: DateAdd({frm}, part.Value * {days} + {days}, TimeUnit.Days)
-        }},
-        Collect(
-            {raw},
-            AddColumns(
-                ShowColumns(
-                    Filter(
-                        'Master Deliveries',
-                        DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= {to} &&
-                        SurveyStatus.Value = "Received"{extra_filter}
+    in weekly partitions (only rows with a reply are read, a few per week; a partition that reaches the row
+    limit still marks the result as incomplete). Only rows linked to a confirmed delivery (Done / Delivered) are kept as valid."""
+    return f"""ClearCollect(
+    {raw},
+    Ungroup(
+        ForAll(
+            Sequence(RoundUp((DateDiff({frm}, {to}, TimeUnit.Days) + 1) / {days}, 0), 0) As part,
+            With(
+                {{
+                    pA: DateAdd({frm}, part.Value * {days}, TimeUnit.Days),
+                    pB: DateAdd({frm}, part.Value * {days} + {days}, TimeUnit.Days)
+                }},
+                AddColumns(
+                    ShowColumns(
+                        Filter(
+                            'Master Deliveries',
+                            DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= {to} &&
+                            SurveyStatus.Value = "Received"{extra_filter}
+                        ),
+                        {RATED_COLUMNS}
                     ),
-                    {RATED_COLUMNS}
-                ),
-                pIdx, part.Value
+                    pIdx, part.Value
+                )
             )
-        )
+        ),
+        Value
     )
 );
 ClearCollect({meta}, AddColumns(GroupBy({raw}, pIdx, pRows), pN, CountRows(pRows)));

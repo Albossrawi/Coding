@@ -1,4 +1,5 @@
-"""scrReports — Kunderapporter: on-demand PDF report requests, preview and history."""
+"""scrReports — Kunderapporter: on-demand PDF report requests and history (the PDF is
+calculated by the backend flow; the in-app preview was removed 02/12/2026 to keep the screen light)."""
 from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, dropdown, wrap_height, wrap_exact, Ctl, ghost_overlay, TIMER)
 from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    badge)
@@ -27,16 +28,13 @@ If(
             locSendersBusy: false,
             locSendersKey: "",
             locSendersIncomplete: false,
-            locPrevBusy: false,
-            locPrevReady: false,
-            locPrevIncomplete: false,
             locPending: false
         }
     )
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
     Select(%P%BtnLoad)
 )"""
 
@@ -96,15 +94,18 @@ If(
             wTo: DateAdd(DateAdd(locMonthStart, 1, TimeUnit.Months), -1, TimeUnit.Days)
         },
         IfError(
-            Clear(colRptSendRaw);
-            ForAll(
-                Sequence(DateDiff(wFrom, wTo, TimeUnit.Days) + 1, 0) As part,
-                With(
-                    {pA: DateAdd(wFrom, part.Value, TimeUnit.Days), pB: DateAdd(wFrom, part.Value + 1, TimeUnit.Days)},
-                    Collect(
-                        colRptSendRaw,
-                        AddColumns(ShowColumns(Filter('Master Deliveries', DeliveryDate >= pA && DeliveryDate < pB), Sender), pIdx, part.Value)
-                    )
+            // Daily partitions (all deliveries of a day stay below the row limit); one table, queries may run in parallel
+            ClearCollect(
+                colRptSendRaw,
+                Ungroup(
+                    ForAll(
+                        Sequence(DateDiff(wFrom, wTo, TimeUnit.Days) + 1, 0) As part,
+                        With(
+                            {pA: DateAdd(wFrom, part.Value, TimeUnit.Days), pB: DateAdd(wFrom, part.Value + 1, TimeUnit.Days)},
+                            AddColumns(ShowColumns(Filter('Master Deliveries', DeliveryDate >= pA && DeliveryDate < pB), Sender), pIdx, part.Value)
+                        )
+                    ),
+                    Value
                 )
             );
             ClearCollect(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), Sender), Value));
@@ -120,114 +121,6 @@ If(
         )
     );
     UpdateContext({locSendersBusy: false})
-)"""
-
-PREVIEW = """// Indicative preview. The PDF itself is calculated by the backend flow directly from SharePoint.
-If(
-    !locPrevBusy,
-    UpdateContext({locPrevBusy: true, locPrevReady: false});
-    With(
-        {
-            wFrom: locMonthStart,
-            wTo: With(
-                {mEnd: DateAdd(DateAdd(locMonthStart, 1, TimeUnit.Months), -1, TimeUnit.Days)},
-                If(mEnd < Today(), mEnd, Today())
-            )
-        },
-        IfError(
-            If(
-                locKind = "Customer",
-                // Customer: only this sender's deliveries are read (server-side filter on Sender)
-                Clear(colRptPRaw);
-                ForAll(
-                    Sequence(Max(1, DateDiff(wFrom, wTo, TimeUnit.Days) + 1), 0) As part,
-                    With(
-                        {pA: DateAdd(wFrom, part.Value, TimeUnit.Days), pB: DateAdd(wFrom, part.Value + 1, TimeUnit.Days)},
-                        Collect(
-                            colRptPRaw,
-                            AddColumns(
-                                ShowColumns(
-                                    Filter('Master Deliveries', DeliveryDate >= pA && DeliveryDate < pB && Sender = locSender),
-                                    Depot, DeliveryStatus, SurveyStatus, SurveyRating
-                                ),
-                                pIdx, part.Value
-                            )
-                        )
-                    )
-                );
-                ClearCollect(
-                    colRptP,
-                    ForAll(
-                        Filter(colRptPRaw, locRptDep = "Alle depoter" || Depot.Value = locRptDep),
-                        With(
-                            {
-                                isDone: DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered",
-                                okRating: SurveyStatus.Value = "Received" && !IsBlank(SurveyRating) && SurveyRating >= 1 && SurveyRating <= 5
-                            },
-                            {
-                                dep: Coalesce(Depot.Value, "Ukendt"),
-                                tot: 1,
-                                comp: If(isDone, 1, 0),
-                                pend: If(isDone, 0, 1),
-                                rated: If(isDone && okRating, 1, 0),
-                                rsum: If(isDone && okRating, SurveyRating, 0),
-                                r1: If(isDone && okRating && SurveyRating < 1.5, 1, 0),
-                                r2: If(isDone && okRating && SurveyRating >= 1.5 && SurveyRating < 2.5, 1, 0),
-                                r3: If(isDone && okRating && SurveyRating >= 2.5 && SurveyRating < 3.5, 1, 0),
-                                r4: If(isDone && okRating && SurveyRating >= 3.5 && SurveyRating < 4.5, 1, 0),
-                                r5: If(isDone && okRating && SurveyRating >= 4.5, 1, 0)
-                            }
-                        )
-                    )
-                );
-                UpdateContext({locPrevIncomplete: CountRows(Filter(AddColumns(GroupBy(colRptPRaw, pIdx, pRows), pN, CountRows(pRows)), pN >= RowLimit)) > 0}),
-                // Courier / Internal: from the aggregate list
-                """ + load_stats("colRptStRaw", "colRptStMeta", "colRptSt", "wFrom", "wTo", 7).replace("\n", "\n                ") + """;
-                ClearCollect(
-                    colRptP,
-                    ShowColumns(
-                        Filter(
-                            colRptSt,
-                            (locRptDep = "Alle depoter" || dep = locRptDep) &&
-                            (locKind <> "Courier" || ccName = locRptCc)
-                        ),
-                        dep, tot, comp, pend, rated, rsum, r1, r2, r3, r4, r5
-                    )
-                );
-                UpdateContext({locPrevIncomplete: CountRows(Filter(colRptStMeta, pN >= RowLimit)) > 0})
-            );
-            ClearCollect(
-                colRptPDep,
-                SortByColumns(
-                    DropColumns(AddColumns(GroupBy(colRptP, dep, g), tt, Sum(g, tot), cp, Sum(g, comp), rn, Sum(g, rated), rs, Sum(g, rsum)), g),
-                    tt,
-                    SortOrder.Descending
-                )
-            );
-            ClearCollect(
-                colRptPDist,
-                {k: 5, n: Sum(colRptP, r5)},
-                {k: 4, n: Sum(colRptP, r4)},
-                {k: 3, n: Sum(colRptP, r3)},
-                {k: 2, n: Sum(colRptP, r2)},
-                {k: 1, n: Sum(colRptP, r1)}
-            );
-            UpdateContext(
-                {
-                    locPTot: Sum(colRptP, tot),
-                    locPComp: Sum(colRptP, comp),
-                    locPPend: Sum(colRptP, pend),
-                    locPRated: Sum(colRptP, rated),
-                    locPSum: Sum(colRptP, rsum),
-                    locPrevReady: true,
-                    locPrevScope: Switch(locKind, "Customer", locSender, "Courier", locRptCc, "Alle kunder og vognmænd") &
-                        " · " & locRptDep & " · " & locMonthLabel
-                }
-            ),
-            Notify("Forhåndsvisningen kunne ikke beregnes: " & FirstError.Message, NotificationType.Error)
-        )
-    );
-    UpdateContext({locPrevBusy: false})
 )"""
 
 CODES = 'If(locKind = "Courier", Concat(Filter(colCourierMap, name = locRptCc), code, ","), "")'
@@ -293,7 +186,7 @@ def kind_tab(name, kind, label, icon_key):
         lbl(name + "Lbl", f'"{label}"', f"If({sel}, varT.onSel, varT.text2)", 13,
             f"If({sel}, FontWeight.Semibold, FontWeight.Normal)", X="38", Y="0", Width="Parent.Width - 44",
             Height="Parent.Height"),
-        ghost_overlay(name + "Hit", f'UpdateContext({{locKind: "{kind}", locPrevReady: false}})', f'"{label}"', 10),
+        ghost_overlay(name + "Hit", f'UpdateContext({{locKind: "{kind}"}})', f'"{label}"', 10),
     ], fill=f"If({sel}, varT.sel, varT.card2)", radius=10, border="varT.border", FillPortions="1",
         LayoutMinWidth="150", Height="40")
 
@@ -301,7 +194,7 @@ def kind_tab(name, kind, label, icon_key):
 def request_card():
     month_onchange = (f"With({{mSel: LookUp(MonthOptions, Value = {P}DdMonth.Selected.Value)}}, "
                       "UpdateContext({locMonthLabel: mSel.Value, locMonthKey: mSel.key, locMonthStart: mSel.start, "
-                      "locPrevReady: false, locSender: \"\"}))")
+                      "locSender: \"\"}))")
     cc_items = 'Sort(Distinct(Filter(colCourierMap, active), name), Value)'
     return card(f"{P}Req", "Opret rapport", "filePlus", [
         box(f"{P}Kinds", [
@@ -316,7 +209,7 @@ def request_card():
                 lbl(f"{P}FSenderL", '"Kunde (afsender)"', "varT.text2", 11, "FontWeight.Semibold", Height="16",
                     FillPortions="0"),
                 dropdown(f"{P}DdSender", "colRptSenders", "locSender",
-                         OnChange=f"UpdateContext({{locSender: {P}DdSender.Selected.Value, locPrevReady: false}})",
+                         OnChange=f"UpdateContext({{locSender: {P}DdSender.Selected.Value}})",
                          Visible="locSendersKey = locMonthKey && CountRows(colRptSenders) > 0"),
                 btn(f"{P}BtnSenders", 'If(locSendersBusy, "Henter kunder…", "Hent kunder for " & locMonthLabel)',
                     f"Select({P}BtnSendersLoad)", "secondary",
@@ -326,10 +219,10 @@ def request_card():
             box(f"{P}FCc", [
                 lbl(f"{P}FCcL", '"Vognmand"', "varT.text2", 11, "FontWeight.Semibold", Height="16", FillPortions="0"),
                 dropdown(f"{P}DdCc", cc_items, "locRptCc",
-                         OnChange=f"UpdateContext({{locRptCc: {P}DdCc.Selected.Value, locPrevReady: false}})"),
+                         OnChange=f"UpdateContext({{locRptCc: {P}DdCc.Selected.Value}})"),
             ], gap=4, FillPortions="1", LayoutMinWidth="200", Height="60", pad=(0, 2, 2, 2), Visible='locKind = "Courier"'),
             field(f"{P}FDep", "Depot", dropdown(f"{P}DdDep", "DepotOptions", "locRptDep",
-                                               OnChange=f"UpdateContext({{locRptDep: {P}DdDep.Selected.Value, locPrevReady: false}})"),
+                                               OnChange=f"UpdateContext({{locRptDep: {P}DdDep.Selected.Value}})"),
                   150),
         ], "Horizontal", gap=12, wrap=True, FillPortions="0",
             # exact line count for the fields visible for the chosen report type (month 160, sender/courier 200, depot 150)
@@ -343,8 +236,6 @@ def request_card():
         banner(f"{P}SendInc", 'locKind = "Customer" && locSendersIncomplete',
                '"Kundelisten kan være ufuldstændig (mindst én dag ramte rækkegrænsen)."', "warn", "alert"),
         box(f"{P}ReqBtns", [
-            btn(f"{P}BtnPreview", 'If(locPrevBusy, "Beregner…", "Forhåndsvis")', PREVIEW, "secondary", Width="140",
-                DisplayMode='If(locPrevBusy || (locKind = "Customer" && IsBlank(locSender)) || (locKind = "Courier" && IsBlank(locRptCc)), DisplayMode.Disabled, DisplayMode.Edit)'),
             btn(f"{P}BtnCreate", 'If(locRptBusy, "Opretter…", "Opret PDF")', CREATE, "primary", Width="140",
                 DisplayMode='If(locRptBusy || (locKind = "Customer" && IsBlank(locSender)) || (locKind = "Courier" && IsBlank(locRptCc)), DisplayMode.Disabled, DisplayMode.Edit)'),
             spinner_placeholder(),
@@ -354,55 +245,9 @@ def request_card():
 
 def spinner_placeholder():
     from pa import spinner
-    return spinner(f"{P}ReqSpin", 18, Visible="locRptBusy || locPrevBusy", AlignInContainer="AlignInContainer.Center")
+    return spinner(f"{P}ReqSpin", 18, Visible="locRptBusy", AlignInContainer="AlignInContainer.Center")
 
 
-def preview_card():
-    total = "Sum(colRptPDist, n)"
-    return card(f"{P}Prev", "Forhåndsvisning", "eye", [
-        lbl(f"{P}PrevScope", 'If(locPrevReady, locPrevScope & " · vejledende tal – PDF beregnes af backend", '
-                             '"Vælg rapporttype, måned og omfang, og klik Forhåndsvis.")', "varT.muted", 11,
-            Height="16", FillPortions="0"),
-        banner(f"{P}PrevInc", "locPrevReady && locPrevIncomplete",
-               '"Forhåndsvisningen kan være ufuldstændig (rækkegrænse nået). Backend afviser ufuldstændige rapporter."',
-               "warn", "alert"),
-        box(f"{P}PrevKpis", [
-            kpi_card(f"{P}PK1", "package", "Stop i alt", INT("locPTot"), '"I perioden"', "info", loaded="locPrevReady"),
-            kpi_card(f"{P}PK2", "check", "Gennemførte stop", INT("locPComp"),
-                     f'If(Coalesce(locPTot, 0) = 0, "–", {PCT("locPComp / locPTot")} & " gennemført")', "ok", loaded="locPrevReady"),
-            kpi_card(f"{P}PK3", "clock", "Afventer bekræftelse", INT("locPPend"),
-                     '"Bekræftede afvigelser: ikke tilgængelige endnu"', "warn", loaded="locPrevReady"),
-            kpi_card(f"{P}PK4", "star", "Kundetilfredshed",
-                     f'If(Coalesce(locPRated, 0) = 0, "–", {AVG("locPSum / locPRated")} & " / 5")',
-                     f'{INT("locPRated")} & " gyldige vurderinger"', "accent", loaded="locPrevReady"),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height="auto"),
-        box(f"{P}PrevRow", [
-            box(f"{P}PrevDist", [
-                lbl(f"{P}PrevDistT", '"Fordeling af vurderinger"', "varT.text", 13, "FontWeight.Semibold", Height="20",
-                    FillPortions="0"),
-                gallery(f"{P}PrevDistGal", "colRptPDist", 30, [
-                    lbl(f"{P}PrevDistK", '"Karakter " & ThisItem.k', "varT.text2", 12, X="0", Y="0", Width="76",
-                        Height="26"),
-                    progress(f"{P}PrevDistBar", f"If({total} = 0, 0, ThisItem.n / {total})",
-                             RATING_TONE("ThisItem.k"), 8, X="84", Y="9", Width="Parent.TemplateWidth - 84 - 60"),
-                    lbl(f"{P}PrevDistN", INT("ThisItem.n"), "varT.text", 12, X="Parent.TemplateWidth - 56", Y="0",
-                        Width="56", Height="26", Align="Align.Right"),
-                ], FillPortions="1", ShowScrollbar="false"),
-            ], gap=8, FillPortions="1", LayoutMinWidth="280"),
-            box(f"{P}PrevDep", [
-                lbl(f"{P}PrevDepT", '"Depoter"', "varT.text", 13, "FontWeight.Semibold", Height="20", FillPortions="0"),
-                gallery(f"{P}PrevDepGal", "colRptPDep", 30, [
-                    lbl(f"{P}PrevDepN", "ThisItem.dep", "varT.text2", 12, X="0", Y="0", Width="Parent.TemplateWidth * 0.4",
-                        Height="26"),
-                    lbl(f"{P}PrevDepV", f'{INT("ThisItem.tt")} & " stop · " & If(ThisItem.rn = 0, "–", '
-                                        f'{AVG("ThisItem.rs / ThisItem.rn")})',
-                        "varT.text", 12, X="Parent.TemplateWidth * 0.4", Y="0", Width="Parent.TemplateWidth * 0.6",
-                        Height="26", Align="Align.Right"),
-                ], FillPortions="1", ShowScrollbar="false"),
-            ], gap=8, FillPortions="1", LayoutMinWidth="280"),
-        ], "Horizontal", gap=24, wrap=True, FillPortions="0", Height="If(Self.Width < 584, 380, 180)",
-            Visible="locPrevReady"),
-    ], None)  # height from the content
 
 
 def history_card():
@@ -461,7 +306,6 @@ def build():
                '“Generate DSV Report PDF”, som skal være oprettet og slået til (se docs/PDF_FLOW_GUIDE.md). Appen kan kun '
                'sætte anmodninger i kø."', "warn", "alert"),
         request_card(),
-        preview_card(),
         history_card(),
     ]
     poll = Ctl(f"{P}Poll", TIMER, {
@@ -472,6 +316,6 @@ def build():
     name, props, children = build_screen(
         "scrReports", P, "rpt", "Kunderapporter", '"Henter rapporter…"', body,
         overlays=[hidden_button(f"{P}BtnSendersLoad", LOAD_SENDERS), poll], onvisible=ONVISIBLE, load=LOAD)
-    return name, props, children, ONVISIBLE, LOAD, {"BtnSendersLoad": LOAD_SENDERS, "BtnPreview": PREVIEW,
+    return name, props, children, ONVISIBLE, LOAD, {"BtnSendersLoad": LOAD_SENDERS,
                                                     "BtnCreate": CREATE, "HistOpen": OPEN_PDF, "HistRetry": RETRY,
                                                     "HistCancel": CANCEL}

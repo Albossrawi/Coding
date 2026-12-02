@@ -1,8 +1,8 @@
 """scrDashboard — executive survey dashboard (aggregates from 'Delivery Statistics')."""
-from pa import box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, wrap_height, Ctl, IMAGE
+from pa import box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, wrap_height, Ctl, IMAGE, ghost_overlay
 from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, badge,
                    icon_tile)
-from fx import INT, AVG, PCT, DT, load_stats, area_chart, column_chart, RATING_TONE
+from fx import INT, AVG, PCT, DT, DATE, ROUTE, DELTA, load_stats, area_chart, column_chart, RATING_TONE
 
 P = "dsh"
 
@@ -27,7 +27,7 @@ If(
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
     Select(%P%BtnLoad)
 )"""
 
@@ -38,6 +38,20 @@ LOAD = """If(
         {wFrom: locFrom, wTo: locTo},
         IfError(
             """ + load_stats("colDshRaw", "colDshMeta", "colDshStats", "wFrom", "wTo", 7).replace("\n", "\n            ") + """;
+            // The previous period of the same length, for the comparison under the KPIs
+            With(
+                {
+                    wPFrom: DateAdd(wFrom, -(DateDiff(wFrom, wTo, TimeUnit.Days) + 1), TimeUnit.Days),
+                    wPTo: DateAdd(wFrom, -1, TimeUnit.Days)
+                },
+                """ + load_stats("colDshPRaw", "colDshPMeta", "colDshPrev", "wPFrom", "wPTo", 7).replace("\n", "\n                ") + """;
+                UpdateContext(
+                    {
+                        locPrevOk: CountRows(Filter(colDshPMeta, pN >= RowLimit)) = 0,
+                        locPrevLabel: Text(wPFrom, "[$-en-US]dd/mm") & "–" & Text(wPTo, "[$-en-US]dd/mm/yyyy")
+                    }
+                )
+            );
             // Survey responses that still need a human (not date bound: the queue is small)
             ClearCollect(
                 colDshReview,
@@ -115,8 +129,41 @@ ClearCollect(
     {k: 2, n: Sum(colDshF, r2)},
     {k: 1, n: Sum(colDshF, r1)}
 );
+// Same filters on the previous period (comparison under the KPIs)
+With(
+    {wTyp: Coalesce(LookUp(DeliveryTypes, da = locFTyp).v, "")},
+    ClearCollect(
+        colDshPF,
+        Filter(
+            colDshPrev,
+            (locFDep = "Alle depoter" || dep = locFDep) &&
+            (locFCc = "Alle vognmænd" || ccName = locFCc) &&
+            (locFRt = "Alle ruter" || rt = locFRt) &&
+            (locFTyp = "Alle typer" || typ = wTyp)
+        )
+    )
+);
+// Stops still without a final status more than 2 days after the delivery date, per courier and route
+ClearCollect(
+    colDshPend,
+    SortByColumns(
+        DropColumns(
+            AddColumns(
+                GroupBy(Filter(colDshF, pend > 0 && d <= DateAdd(Today(), -2, TimeUnit.Days)), ccName, cc, rt, dep, g),
+                pn, Sum(g, pend),
+                od, Min(g, d)
+            ),
+            g
+        ),
+        pn,
+        SortOrder.Descending
+    )
+);
 UpdateContext(
     {
+        locPRated: Sum(colDshPF, rated),
+        locPSum: Sum(colDshPF, rsum),
+        locPComp: Sum(colDshPF, comp),
         locKRated: Sum(colDshF, rated),
         locKSum: Sum(colDshF, rsum),
         locKComp: Sum(colDshF, comp),
@@ -197,18 +244,26 @@ def filter_bar():
 
 def kpis():
     avg = f'If(Coalesce(locKRated, 0) = 0, "–", {AVG("locKSum / locKRated")} & " / 5")'
+    tip = '"Ændring i forhold til forrige periode af samme længde (" & locPrevLabel & ")"'
+
+    def dl(kind, cur, prev, ok):
+        return DELTA(kind, cur, prev, ok) + (tip,)
     return box(f"{P}Kpis", [
         kpi_card(f"{P}K1", "star", "Gennemsnitlig vurdering", avg,
                  f'"Baseret på " & {INT("locKRated")} & " vurderinger"', "accent",
-                 '"Sum af accepterede numeriske vurderinger / antal accepterede numeriske vurderinger"'),
+                 '"Sum af accepterede numeriske vurderinger / antal accepterede numeriske vurderinger"',
+                 delta=dl("avg", "locKSum / locKRated", "locPSum / locPRated", "locPrevOk && locKRated > 0 && locPRated > 0")),
         kpi_card(f"{P}K2", "message", "Antal vurderinger", INT("locKRated"),
-                 f'{INT("locKResp")} & " accepterede SMS-svar i alt"', "info"),
+                 f'{INT("locKResp")} & " accepterede SMS-svar i alt"', "info",
+                 delta=dl("pct", "locKRated", "locPRated", "locPrevOk && locPRated > 0")),
         kpi_card(f"{P}K3", "target", "Andel vurderede stop",
                  f'If(Coalesce(locKComp, 0) = 0, "–", {PCT("locKRated / locKComp")})',
                  f'If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop")', "ok",
-                 '"Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"'),
+                 '"Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"',
+                 delta=dl("pp", "locKRated / locKComp", "locPRated / locPComp", "locPrevOk && locKComp > 0 && locPComp > 0")),
         kpi_card(f"{P}K4", "check", "Gennemførte stop", INT("locKComp"),
-                 f'"af " & {INT("locKTot")} & " stop · " & {INT("locKPend")} & " afventer"', "info"),
+                 f'"af " & {INT("locKTot")} & " stop · " & {INT("locKPend")} & " afventer"', "info",
+                 delta=dl("pct", "locKComp", "locPComp", "locPrevOk && locPComp > 0")),
         kpi_card(f"{P}K5", "sms", "Kræver kontrol",
                  INT('CountRows(Filter(colDshReview, IsBlank(ReviewedRating)))') + ' & If(locReviewCapped, "+", "")',
                  f'{INT("CountRows(colDshAwait)")} & " afventer D-scan · " & '
@@ -308,6 +363,30 @@ def quality_card():
     ], 280, minw=300)
 
 
+def pending_card():
+    """Follow-up list: stops without a final status more than 2 days after the delivery date (from the already
+    loaded statistics – no extra server calls). A row opens the courier in Vognmænd."""
+    total = "Sum(colDshPend, pn)"
+    return card(f"{P}Pend", "Afventer bekræftelse", "clock", [
+        gallery(f"{P}PendGal", "colDshPend", 52, [
+            lbl(f"{P}PendName", 'ThisItem.ccName & " · " & ' + ROUTE("ThisItem.rt"), "varT.text", 13,
+                "FontWeight.Semibold", X="12", Y="6", Width="Parent.TemplateWidth - 140", Height="22", Wrap="false"),
+            lbl(f"{P}PendMeta", f'ThisItem.dep & " · ældste " & {DATE("ThisItem.od")} & " (" & '
+                                'DateDiff(ThisItem.od, Today(), TimeUnit.Days) & " dage)"',
+                "varT.muted", 11, X="12", Y="28", Width="Parent.TemplateWidth - 140", Height="18", Wrap="false"),
+            lbl(f"{P}PendN", f'{INT("ThisItem.pn")} & " stop"', "varT.warn", 13, "FontWeight.Semibold",
+                X="Parent.TemplateWidth - 124", Y="0", Width="112", Height="52", Align="Align.Right"),
+            Ctl(f"{P}PendSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",
+                                                   "Width": "Parent.TemplateWidth - 24", "Height": "1"}),
+            ghost_overlay(f"{P}PendHit", 'Set(varOpenCourier, Lower(ThisItem.cc)); Navigate(scrCouriers, ScreenTransition.None)',
+                          '"Åbn " & ThisItem.ccName & " i Vognmænd"', 10),
+        ], FillPortions="1", Visible="CountRows(colDshPend) > 0"),
+        empty_state(f"{P}PendEmpty", "locLoaded && CountRows(colDshPend) = 0", '"Ingen ventende stop"',
+                    '"Alle stop ældre end 2 dage har en endelig status."', "check"),
+    ], 320, subtitle=f'If(CountRows(colDshPend) = 0, "Stop uden endelig status mere end 2 dage efter leveringsdatoen", '
+                     f'{INT(total)} & " stop uden endelig status mere end 2 dage efter leveringsdatoen · klik for at åbne vognmanden")')
+
+
 def two_col(name, a, b, ha, hb, mina, minb):
     # 2 px inner margin so the cards' borders are not clipped at the row edge
     return box(name, [a, b], "Horizontal", gap=16, wrap=True, FillPortions="0", pad=(2, 2, 2, 2),
@@ -338,6 +417,7 @@ def build():
                '"Mindst én uge i perioden ramte grænsen på " & RowLimit & " rækker. Tallene kan være ufuldstændige '
                '– indsnævr perioden eller filtrene."', "warn", "alert"),
         kpis(),
+        pending_card(),
         two_col(f"{P}Row1", trend_card(), dist_card(), 300, 300, 420, 320),
         two_col(f"{P}Row2", depot_card(), courier_card(), 300, 300, 320, 320),
         two_col(f"{P}Row3", volume_card(), quality_card(), 280, 280, 420, 300),
@@ -346,5 +426,5 @@ def build():
     extra = [hidden_button(f"{P}BtnApply", APPLY)]
     name, props, children = build_screen(
         "scrDashboard", P, "dash", "Dashboard", '"Henter data…"', body,
-        overlays=extra, onvisible=ONVISIBLE, load=LOAD)
+        overlays=extra, onvisible=ONVISIBLE, load=LOAD, auto_refresh=True)
     return name, props, children, ONVISIBLE, LOAD, {"BtnApply": APPLY}

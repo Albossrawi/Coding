@@ -24,7 +24,7 @@ If(
 );
 If(
     !locLoaded || IsBlank(locLastRefresh) ||
-    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= varCfg.RefreshMinutes,
+    DateDiff(locLastRefresh, Now(), TimeUnit.Minutes) >= CacheMinutes,
     Select(dshBtnLoad)
 )
 
@@ -38,29 +38,29 @@ If(
     With(
         {wFrom: locFrom, wTo: locTo},
         IfError(
-            Clear(colDshRaw);
-            ForAll(
-                Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
-                With(
-                    {
-                        pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
-                        pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
-                    },
-                    Collect(
-                        colDshRaw,
-                        AddColumns(
-                            ShowColumns(
-                                Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
-                                StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
-                            ),
-                            pIdx, part.Value
+            Set(colDshRaw,
+                Ungroup(
+                    ForAll(
+                        Sequence(RoundUp((DateDiff(wFrom, wTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                        With(
+                            {
+                                pA: DateAdd(wFrom, part.Value * 7, TimeUnit.Days),
+                                pB: DateAdd(wFrom, part.Value * 7 + 7, TimeUnit.Days)
+                            },
+                            AddColumns(
+                                ShowColumns(
+                                    Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wTo),
+                                    StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                                ),
+                                pIdx, part.Value
+                            )
                         )
-                    )
+                    ),
+                    Value
                 )
             );
-            ClearCollect(colDshMeta, AddColumns(GroupBy(colDshRaw, pIdx, pRows), pN, CountRows(pRows)));
-            ClearCollect(
-                colDshStats,
+            Set(colDshMeta, AddColumns(GroupBy(colDshRaw, pIdx, pRows), pN, CountRows(pRows)));
+            Set(colDshStats,
                 ForAll(
                     colDshRaw,
                     {
@@ -89,13 +89,75 @@ If(
                     }
                 )
             );
+            // The previous period of the same length, for the comparison under the KPIs
+            With(
+                {
+                    wPFrom: DateAdd(wFrom, -(DateDiff(wFrom, wTo, TimeUnit.Days) + 1), TimeUnit.Days),
+                    wPTo: DateAdd(wFrom, -1, TimeUnit.Days)
+                },
+                Set(colDshPRaw,
+                    Ungroup(
+                        ForAll(
+                            Sequence(RoundUp((DateDiff(wPFrom, wPTo, TimeUnit.Days) + 1) / 7, 0), 0) As part,
+                            With(
+                                {
+                                    pA: DateAdd(wPFrom, part.Value * 7, TimeUnit.Days),
+                                    pB: DateAdd(wPFrom, part.Value * 7 + 7, TimeUnit.Days)
+                                },
+                                AddColumns(
+                                    ShowColumns(
+                                        Filter('Delivery Statistics', StatisticsDate >= pA && StatisticsDate < pB && StatisticsDate <= wPTo),
+                                        StatisticsDate, Depot, CourierCompany, RouteNumber, DeliveryType, TotalStops, CompletedStops, PendingStops, FailedDeliveries, FailedPickups, UnknownStatusStops, SurveyResponses, RatedResponses, RatingSum, Rating1, Rating2, Rating3, Rating4, Rating5, CommentCount, LastCalculated
+                                    ),
+                                    pIdx, part.Value
+                                )
+                            )
+                        ),
+                        Value
+                    )
+                );
+                Set(colDshPMeta, AddColumns(GroupBy(colDshPRaw, pIdx, pRows), pN, CountRows(pRows)));
+                Set(colDshPrev,
+                    ForAll(
+                        colDshPRaw,
+                        {
+                            d: StatisticsDate,
+                            dep: Coalesce(Depot.Value, "Ukendt"),
+                            cc: Lower(Trim(CourierCompany)),
+                            ccName: With({wCc: Lower(Trim(CourierCompany))}, If(IsBlank(wCc), "Ukendt vognmand", Coalesce(LookUp(colCourierMap, code = wCc).name, "Ukendt vognmand (" & wCc & ")"))),
+                            rt: With({wRk: Coalesce(Trim(RouteNumber), "")}, Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk))),
+                            typ: Coalesce(DeliveryType.Value, "Unknown"),
+                            tot: Coalesce(TotalStops, 0),
+                            comp: Coalesce(CompletedStops, 0),
+                            pend: Coalesce(PendingStops, 0),
+                            fDel: Coalesce(FailedDeliveries, 0),
+                            fPick: Coalesce(FailedPickups, 0),
+                            unk: Coalesce(UnknownStatusStops, 0),
+                            resp: Coalesce(SurveyResponses, 0),
+                            rated: Coalesce(RatedResponses, 0),
+                            rsum: Coalesce(RatingSum, 0),
+                            r1: Coalesce(Rating1, 0),
+                            r2: Coalesce(Rating2, 0),
+                            r3: Coalesce(Rating3, 0),
+                            r4: Coalesce(Rating4, 0),
+                            r5: Coalesce(Rating5, 0),
+                            comm: Coalesce(CommentCount, 0),
+                            calc: LastCalculated
+                        }
+                    )
+                );
+                UpdateContext(
+                    {
+                        locPrevOk: CountRows(Filter(colDshPMeta, pN >= RowLimit)) = 0,
+                        locPrevLabel: Text(wPFrom, "[$-en-US]dd/mm") & "–" & Text(wPTo, "[$-en-US]dd/mm/yyyy")
+                    }
+                )
+            );
             // Survey responses that still need a human (not date bound: the queue is small)
-            ClearCollect(
-                colDshReview,
+            Set(colDshReview,
                 ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "- Needs review"), ID, ReviewedRating)
             );
-            ClearCollect(
-                colDshAwait,
+            Set(colDshAwait,
                 ShowColumns(Filter('Survey Responses', ProcessingStatus.Value = "Awaiting D scan"), ID)
             );
             // Courier filter options from the loaded period
@@ -123,8 +185,7 @@ If(
 // Local filtering + aggregation of the already-loaded statistics (no server calls)
 With(
     {wTyp: Coalesce(LookUp(DeliveryTypes, da = locFTyp).v, "")},
-    ClearCollect(
-        colDshF,
+    Set(colDshF,
         Filter(
             colDshStats,
             (locFDep = "Alle depoter" || dep = locFDep) &&
@@ -134,8 +195,7 @@ With(
         )
     )
 );
-ClearCollect(
-    colDshDaily,
+Set(colDshDaily,
     SortByColumns(
         DropColumns(
             AddColumns(GroupBy(colDshF, d, g), rn, Sum(g, rated), rs, Sum(g, rsum), rp, Sum(g, resp), cp, Sum(g, comp)),
@@ -144,8 +204,7 @@ ClearCollect(
         "d"
     )
 );
-ClearCollect(
-    colDshDepot,
+Set(colDshDepot,
     SortByColumns(
         DropColumns(
             AddColumns(GroupBy(colDshF, dep, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
@@ -154,23 +213,51 @@ ClearCollect(
         "dep"
     )
 );
-ClearCollect(
-    colDshCc,
+Set(colDshCc,
     DropColumns(
         AddColumns(GroupBy(colDshF, ccName, g), rn, Sum(g, rated), rs, Sum(g, rsum), cp, Sum(g, comp), tt, Sum(g, tot)),
         g
     )
 );
-ClearCollect(
-    colDshDist,
-    {k: 5, n: Sum(colDshF, r5)},
+Set(colDshDist,Table({k: 5, n: Sum(colDshF, r5)},
     {k: 4, n: Sum(colDshF, r4)},
     {k: 3, n: Sum(colDshF, r3)},
     {k: 2, n: Sum(colDshF, r2)},
     {k: 1, n: Sum(colDshF, r1)}
+));
+// Same filters on the previous period (comparison under the KPIs)
+With(
+    {wTyp: Coalesce(LookUp(DeliveryTypes, da = locFTyp).v, "")},
+    Set(colDshPF,
+        Filter(
+            colDshPrev,
+            (locFDep = "Alle depoter" || dep = locFDep) &&
+            (locFCc = "Alle vognmænd" || ccName = locFCc) &&
+            (locFRt = "Alle ruter" || rt = locFRt) &&
+            (locFTyp = "Alle typer" || typ = wTyp)
+        )
+    )
+);
+// Stops still without a final status more than 2 days after the delivery date, per courier and route
+Set(colDshPend,
+    SortByColumns(
+        DropColumns(
+            AddColumns(
+                GroupBy(Filter(colDshF, pend > 0 && d <= DateAdd(Today(), -2, TimeUnit.Days)), ccName, cc, rt, dep, g),
+                pn, Sum(g, pend),
+                od, Min(g, d)
+            ),
+            g
+        ),
+        "pn",
+        SortOrder.Descending
+    )
 );
 UpdateContext(
     {
+        locPRated: Sum(colDshPF, rated),
+        locPSum: Sum(colDshPF, rsum),
+        locPComp: Sum(colDshPF, comp),
         locKRated: Sum(colDshF, rated),
         locKSum: Sum(colDshF, rsum),
         locKComp: Sum(colDshF, comp),
