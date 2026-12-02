@@ -16,7 +16,31 @@ python3 tools/build.py
 python3 tools/validate.py
 ```
 
-## 2. Create the app
+## 2A. Recommended: import the packed app (.msapp)
+
+`tools/pack_msapp.py` builds a complete `.msapp` (App formulas + all seven screens) from a **skeleton** exported
+from your environment, using Microsoft's Power Platform CLI (`pac canvas pack`, preview feature):
+
+1. Skeleton (once per environment): blank canvas app (Tablet) → add the six SharePoint lists → Save →
+   File → Save as → This computer. The file contains list metadata only, no list items.
+2. Build:
+
+   ```bash
+   PAC=/path/to/pac python3 tools/pack_msapp.py --skeleton skeleton.msapp --out build/DSV_Customer_Intelligence.msapp
+   ```
+
+   The script validates every `.pa.yaml` against Microsoft's official schema (`pac` itself does not), sets the
+   data row limit to 2000 and turns *Scale to fit* off, then packs. Optionally run
+   `python3 tools/check_schema.py skeleton.msapp` first to compare the list columns with the formulas.
+3. make.powerapps.com → Apps → **Import app → From file (.msapp)** → choose the built file.
+4. Open the app **for editing** in Studio (Microsoft requires this for apps packed from YAML), let it load,
+   check *App checker*, then **Save** and **Publish**. Reconnect the SharePoint connection if Studio asks.
+5. To move between environments, add the app to a solution (Solutions → your solution → Add existing → App →
+   Canvas app) and export/import the solution.
+
+If the import fails, fall back to 2B (paste) – the screens are identical.
+
+## 2B. Alternative: create the app and paste the screens
 1. make.powerapps.com → select the environment → **Create → Blank app → Blank canvas app**, name
    `DSV Customer Intelligence`, format **Tablet**.
 2. **Settings**

@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 backend/pdf/sample-report.*
+build/

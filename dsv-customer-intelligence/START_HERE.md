@@ -46,7 +46,8 @@ A Power Apps canvas app on SharePoint with Power Automate as the backend. Releas
 
 1. Read `DATABASE_SCHEMA.md` → verify the marked assumptions against the live lists (test copy).
 2. `docs/SHAREPOINT_SETUP.md` → create the two new lists, the library, indexes and permissions.
-3. `docs/DEPLOYMENT.md` → create the canvas app, paste App formulas and the seven screens.
+3. `docs/DEPLOYMENT.md` → import the packed `.msapp` (built by `tools/pack_msapp.py` from a skeleton of your
+   environment), or create the app and paste the seven screens.
 4. `docs/FLOW_INTEGRATION_GUIDE.md` and `docs/PDF_FLOW_GUIDE.md` → harden the flows and add the PDF flow.
 5. `docs/ACCEPTANCE_TESTS.md` and `docs/PERFORMANCE_GUIDE.md` §6 → test and benchmark; record in
    `docs/VALIDATION_RESULTS.md`.

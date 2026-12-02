@@ -23,6 +23,9 @@ still has to be done** in Power Apps Studio and Power Automate. Nothing below cl
 | Office Script parser | `node backend/office-scripts/test_parse.js` | 36/36 identical cases pass against the TypeScript port |
 | Office Script types | `tsc --noEmit --strict` (TypeScript 5.6.3, ExcelScript stub) | No errors |
 | KPI card / header fit | Found via the HTML preview: KPI card content (140 px) exceeded the 116 px card and the header overflowed below 480 px | Fixed in `tools/shell.py` (KPI card later compacted to 96 px; status pill/auto icon hidden on narrow screens) and rebuilt |
+| Live list schemas | `python3 tools/check_schema.py skeleton.msapp` (metadata exported from the DSV environment) | All 75 columns used by the formulas exist with the expected types; fixed Delivery Statistics `Depot`/`DeliveryType` (Choice); warning: Survey Responses `ReceivedDate` is date-only |
+| Official pa.yaml schema | `tools/pack_msapp.py` → jsonschema against Microsoft's pa.yaml v3.0 schema | App, EditorState and all 7 screens: 0 errors (negative tests confirmed the check rejects missing `=` and unknown keys) |
+| Packed app | `pac canvas unpack/pack` 2.16.1 (.NET 10.0.15), `--layout SourceCode` | `DSV_Customer_Intelligence.msapp` built: 7 screens + App formulas, LoadFromYaml on, row limit 2000, Scale to fit off. `pac` does not validate YAML (an invalid test file packed "successfully"). Not yet imported into Studio |
 | PDF template | `node backend/pdf/render_sample.js <dir>` (Chromium) | Renders A4 with synthetic data; all placeholders replaced; layout reviewed visually |
 
 Final validator output:

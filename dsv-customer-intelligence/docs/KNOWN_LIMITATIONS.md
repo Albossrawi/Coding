@@ -7,7 +7,10 @@
 * Control version tags (`Label@2.5.1`, `Classic/Button@2.2.0`, `GroupContainer@1.3.0`, …) are the versions emitted
   by Studio in recent releases. If Studio rejects a version on paste, remove the `@x.y.z` suffix in
   `tools/pa.py` and rebuild – Studio then uses its current version.
-* No `.msapp` file is produced (no supported packaging tool available here). The app is assembled by pasting.
+* An importable `.msapp` can be built with `tools/pack_msapp.py` (Power Platform CLI `pac canvas pack`, a
+  **preview** feature) from a skeleton exported from the target environment. `pac` does not validate the YAML;
+  the script validates against Microsoft's pa.yaml v3.0 schema, but formula types and runtime behaviour are only
+  checked when the app is opened in Studio, which Microsoft requires once after import.
 
 ## Data model (checked against the live list schemas on 02/12/2026 with `tools/check_schema.py`)
 * Confirmed: all columns and types, including Delivery Statistics `Depot`/`DeliveryType` as Choice,
