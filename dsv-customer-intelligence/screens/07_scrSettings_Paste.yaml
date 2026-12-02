@@ -1555,8 +1555,6 @@ Screens:
                                                       Width: =240
                                                       Height: =42
                                                       FillPortions: =0
-                                                      AccessibleLabel: |-
-                                                        ="Tema"
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -1837,8 +1835,6 @@ Screens:
                                                       Width: =240
                                                       Height: =42
                                                       FillPortions: =0
-                                                      AccessibleLabel: |-
-                                                        ="Sidemenu"
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
                                                     Children:

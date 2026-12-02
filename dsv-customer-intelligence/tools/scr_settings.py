@@ -241,7 +241,8 @@ def setting_row(name, label, desc, control, ctl_width=160):
     """Title + description on the left, control on the right. A plain (non-wrapping) row: Studio renders
     LayoutWrap combined with LayoutAlignItems.Center incorrectly (content shifted/clipped, measured 02/12/2026).
     The settings columns are at least 420 px wide, which fits 160 px text + 16 px gap + up to 240 px control."""
-    control.props.setdefault("AccessibleLabel", f'"{label}"')
+    if control.ctype.split("@")[0] != "GroupContainer":  # containers have no AccessibleLabel (Studio PA2108)
+        control.props.setdefault("AccessibleLabel", f'"{label}"')
     return box(name, [
         box(name + "T", [
             lbl(name + "L", f'"{label}"', "varT.text", 13, "FontWeight.Semibold", Height="20", Wrap="false"),

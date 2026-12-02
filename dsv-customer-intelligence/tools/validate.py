@@ -28,7 +28,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 COMMON = {"X", "Y", "Width", "Height", "Visible", "DisplayMode", "Tooltip", "FillPortions", "LayoutMinWidth",
-          "LayoutMinHeight", "AlignInContainer", "TabIndex", "ContentLanguage", "AccessibleLabel"}
+          "LayoutMinHeight", "AlignInContainer", "TabIndex", "ContentLanguage"}
+# Confirmed by Studio (PA2108, 02/12/2026): GroupContainer has no AccessibleLabel.
+ACCESSIBLE = {"Label", "Classic/Button", "Classic/TextInput", "Classic/DropDown", "Classic/DatePicker", "Classic/Toggle",
+              "Image", "Gallery", "Rectangle"}
 KNOWN = {
     "Label": {"Text", "Color", "Size", "Font", "FontWeight", "VerticalAlign", "Align", "PaddingLeft", "PaddingRight",
               "PaddingTop", "PaddingBottom", "Fill", "Wrap", "AutoHeight", "OnSelect", "Italic", "Underline",
@@ -171,7 +174,7 @@ def walk_controls(lst, screen, acc, parent_variant=None, parent_props=None):
             if not isinstance(v, str) or not v.startswith("="):
                 err(f"{screen}/{name}.{k}: value must be a formula starting with '='")
                 continue
-            allowed = KNOWN.get(base, set()) | COMMON
+            allowed = KNOWN.get(base, set()) | COMMON | ({"AccessibleLabel"} if base in ACCESSIBLE else set())
             if k not in allowed:
                 err(f"{screen}/{name}: unknown property {k} for {base}")
             acc["formulas"].append((f"{screen}/{name}.{k}", v[1:]))
