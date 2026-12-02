@@ -68,7 +68,8 @@ X-HTTP-Method: MERGE
 Content-Type: application/json;odata=nometadata
 { "RequestStatus": "Processing" }
 ```
-HTTP 412 → another run owns it → *Terminate (Succeeded)*.
+HTTP 412 → another run owns it, or the request was cancelled in the app → *Terminate (Succeeded)*.
+Always re-check that the current status is still `Queued` before claiming; never process `Cancelled` requests.
 
 ## 5. Read data directly from SharePoint (Try)
 

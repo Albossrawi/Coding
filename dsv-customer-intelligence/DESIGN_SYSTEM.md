@@ -17,23 +17,23 @@ active record `varT` — never a hard-coded colour. Switching theme is one `Set(
 
 | Token | DSV (light, default) | Dark (navy night) | Use |
 |---|---|---|---|
-| `bg` | #F2F4F7 | #00112E | Screen background |
-| `card` / `cardA` | #FFFFFF | #04224F (@ 90 %) | Cards, sheets, dialogs |
-| `card2` | #F5F7FA | #0B2E63 | Inner surfaces, table headers |
-| `border` | #DCE2EA | #1B3B6F | 1 px borders, separators |
+| `bg` | #F2F4F7 | #13284A | Screen background |
+| `card` / `cardA` | #FFFFFF | #1C3762 (@ 95 %) | Cards, sheets, dialogs |
+| `card2` | #F5F7FA | #244373 | Inner surfaces, table headers |
+| `border` | #DCE2EA | #33528A | 1 px borders, separators |
 | `text` | #0B1F3A | #F4F7FB | Primary text |
-| `text2` | #4F5F75 | #B3C2D8 | Secondary text |
-| `muted` | #6E7C90 | #7C8FAD | Supporting labels |
+| `text2` | #4F5F75 | #C5D1E3 | Secondary text |
+| `muted` | #6E7C90 | #93A5C2 | Supporting labels |
 | `accent` | **#002664** (DSV navy) | #8DB8F2 | Primary buttons, focus, charts |
 | `info` | #2F67B3 | #93C5FD | Secondary chart series, info states |
 | `ok` / `warn` / `err` | #1B7F4C / #B05E00 / #C4262E | #6EE7B7 / #FBBF24 / #FB7185 | Status only |
 | `*Soft` | 7–8 % alpha of the semantic colour | 12–15 % alpha | Badge / banner / icon-tile backgrounds |
-| `side` | **#002664** | #001A45 | Sidebar (navy in both themes) |
+| `side` | **#002664** | #102A55 | Sidebar (navy in both themes) |
 | `sideText` / `sideText2` / `sideMuted` | #FFFFFF / #C9D4E5 / #8FA3C2 | #F4F7FB / #B3C2D8 / #7C8FAD | Sidebar text and icons |
 | `sideSel` / `sideMark` | #1A3F7D / #FFFFFF | #1E4C8F / #8DB8F2 | Active navigation item / marker |
 | `brand` / `brandText` | #FFFFFF / #002664 | #FFFFFF / #002664 | DSV wordmark tile on the navy sidebar |
 | `hdrLogo` / `hdrLogoText` | #002664 / #FFFFFF | #FFFFFF / #002664 | Wordmark in the header (collapsed sidebar) |
-| `track` | #E3E8EF | #1B3B6F | Progress-bar track |
+| `track` | #E3E8EF | #33528A | Progress-bar track |
 | `scrim` | navy @ 60 % | navy @ 70 % | Behind side panels and dialogs |
 | `h*` | hex strings of the above | | Used inside SVG markup |
 

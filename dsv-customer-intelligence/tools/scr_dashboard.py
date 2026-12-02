@@ -189,11 +189,11 @@ def filter_bar():
                     DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
                 btn(f"{P}BtnNulstil", '"Nulstil"', NULSTIL, "secondary", FillPortions="1",
                     DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-            ], "Horizontal", gap=8, Height="36", AlignInContainer="AlignInContainer.End", Width="200", FillPortions="0",
+            ], "Horizontal", gap=8, Height="40", AlignInContainer="AlignInContainer.End", pad=(2, 2, 2, 2), Width="200", FillPortions="0",
                 LayoutMinWidth="200"),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(7, 150, 56)),
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(7, 150, 60)),
     ], gap=12, pad=(14, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border", FillPortions="0",
-        Height=f"34 + 12 + 16 + {wrap_height(7, 150, 56).replace('Self.Width', '(Self.Width - 32)')}")
+        Height=f"34 + 12 + 16 + {wrap_height(7, 150, 60).replace('Self.Width', '(Self.Width - 32)')}")
 
 
 def kpis():
@@ -215,7 +215,7 @@ def kpis():
                  f'{INT("CountRows(colDshAwait)")} & " afventer D-scan · " & '
                  f'{INT("CountRows(Filter(colDshReview, !IsBlank(ReviewedRating)))")} & " indsendt"', "warn",
                  '"SMS-svar med status Kræver kontrol (alle datoer)"'),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 150, 96))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(5, 150, 110, edge=2))
 
 
 def dist_card():
@@ -310,8 +310,9 @@ def quality_card():
 
 
 def two_col(name, a, b, ha, hb, mina, minb):
-    return box(name, [a, b], "Horizontal", gap=16, wrap=True, FillPortions="0",
-               Height=f"If(Self.Width < {mina} + {minb} + 16, {ha} + {hb} + 16, Max({ha}, {hb}))")
+    # 2 px inner margin so the cards' borders are not clipped at the row edge
+    return box(name, [a, b], "Horizontal", gap=16, wrap=True, FillPortions="0", pad=(2, 2, 2, 2),
+               Height=f"If(Self.Width - 4 < {mina} + {minb} + 16, {ha} + {hb} + 16 + 4, Max({ha}, {hb}) + 4)")
 
 
 def freshness():

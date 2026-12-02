@@ -65,7 +65,8 @@ If(
                     url: Coalesce(ReportUrl, ""),
                     msg: Coalesce(RequestMessage, ""),
                     created: Created,
-                    by: 'Created By'.DisplayName
+                    by: 'Created By'.DisplayName,
+                    byEmail: Lower('Created By'.Email)
                 }
             )
         );
@@ -414,4 +415,26 @@ If(
         )
     );
     UpdateContext({locRptBusy: false})
+)
+
+// =============================================================================
+// rptHistCancel.OnSelect
+// =============================================================================
+// Only a request that is still Queued can be cancelled; re-read first so a request the PDF flow has
+// already claimed (Processing) is never touched. Requires the choice "Cancelled" on RequestStatus.
+With(
+    {r: LookUp('DSV Report Requests', ID = ThisItem.id)},
+    If(
+        IsBlank(r),
+        Notify("Anmodningen findes ikke længere.", NotificationType.Error),
+        r.RequestStatus.Value <> "Queued",
+        Notify("Anmodningen er allerede " & Coalesce(LookUp(ReportStatus, v = r.RequestStatus.Value).da, r.RequestStatus.Value) & " og kan ikke annulleres.", NotificationType.Warning);
+        Select(rptBtnLoad),
+        IfError(
+            Patch('DSV Report Requests', r, {RequestStatus: {Value: "Cancelled"}, RequestMessage: "Annulleret af " & varUserName}),
+            Notify("Anmodningen kunne ikke annulleres: " & FirstError.Message & " – kontrollér at valget 'Cancelled' findes i kolonnen RequestStatus.", NotificationType.Error),
+            Notify("Anmodningen er annulleret.", NotificationType.Success);
+            Select(rptBtnLoad)
+        )
+    )
 )

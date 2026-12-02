@@ -18,6 +18,7 @@ Checks:
      col* collections are created somewhere; varT.* tokens and Ico.* icons exist.
 """
 import glob
+import math
 import os
 import re
 import sys
@@ -65,7 +66,8 @@ KNOWN = {
               "RadiusBottomRight", "BorderColor", "BorderThickness"},
     "Gallery": {"Items", "TemplateSize", "TemplatePadding", "TemplateFill", "ShowScrollbar", "Transition",
                 "BorderThickness", "Fill", "OnSelect", "Default", "WrapCount", "ShowNavigation", "BorderColor",
-                "LoadingSpinner", "LoadingSpinnerColor", "DelayItemLoading"},
+                "LoadingSpinner", "LoadingSpinnerColor", "DelayItemLoading", "FocusedBorderColor",
+                "FocusedBorderThickness"},
     "GroupContainer": {"LayoutDirection", "LayoutAlignItems", "LayoutJustifyContent", "LayoutGap", "PaddingTop",
                        "PaddingRight", "PaddingBottom", "PaddingLeft", "Fill", "DropShadow", "RadiusTopLeft",
                        "RadiusTopRight", "RadiusBottomLeft", "RadiusBottomRight", "BorderColor", "BorderThickness",
@@ -197,6 +199,12 @@ def walk_controls(lst, screen, acc, parent_variant=None, parent_props=None):
         if body.get("Variant") == "AutoLayout" and parent_variant == "AutoLayout" and "Height" not in props \
                 and not height_from_parent:
             err(f"{screen}/{name}: fixed vertical container without Height (Studio default 200)")
+        if base == "Label":
+            h, sz = props.get("Height", "").lstrip("="), props.get("Size", "").lstrip("=")
+            if h.isdigit() and re.fullmatch(r"\d+(\.\d+)?", sz):
+                need = math.ceil(float(sz) * 4 / 3 * 1.25)  # pt -> px, 1.25 line height
+                if int(h) < need:
+                    err(f"{screen}/{name}: label Height {h} < {need} needed for font size {sz} pt")
         acc["names"].append(name)
         walk_controls(body.get("Children", []) or [], screen, acc, body.get("Variant"), props)
 

@@ -64,6 +64,10 @@ def progress(name, pct_expr, color_expr, height=8, **kw):
     ], fill="varT.track", radius=height // 2, **props)
 
 
+FIELD_H = 60  # labelled input (filter bars, forms)
+KPI_H = 110  # KPI card height; rows of KPI cards use wrap_height(n, 150, KPI_H)
+
+
 def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip='""', loaded="locLoaded"):
     hexc = {"accent": "varT.hAccent", "ok": "varT.hOk", "warn": "varT.hWarn", "err": "varT.hErr",
             "info": "varT.hInfo"}[tone]
@@ -76,13 +80,13 @@ def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip
             lbl(name + "Title", f'"{title}"', "varT.text2", 12, FillPortions="1", Height="28",
                 Tooltip=tooltip, Wrap="false"),
         ], "Horizontal", gap=8, Height="28", FillPortions="0", align="LayoutAlignItems.Center"),
-        # compact: 10 + 28 + 2 + 30 + 2 + 14 + 10 = 96 (card height)
+        # 12 + 28 + 4 + 34 + 4 + 16 + 12 = 110 (KPI_H)
         lbl(name + "Val", f'If(!{loaded}, "–", {value_expr})', "varT.text", 24, "FontWeight.Semibold",
-            Height="30", FillPortions="0", Wrap="false"),
+            Height="34", FillPortions="0", Wrap="false"),
         lbl(name + "Sub", f'If(!{loaded}, "Henter data…", {sub_expr})', "varT.muted", 11,
-            Height="14", FillPortions="0", Wrap="false"),
-    ], gap=2, pad=(10, 14, 10, 14), fill="varT.cardA", radius=14, border="varT.border",
-        FillPortions="1", LayoutMinWidth="150", Height="96", shadow="DropShadow.None")
+            Height="16", FillPortions="0", Wrap="false"),
+    ], gap=4, pad=(12, 14, 12, 14), fill="varT.cardA", radius=14, border="varT.border",
+        FillPortions="1", LayoutMinWidth="150", Height=str(KPI_H), shadow="DropShadow.None")
 
 
 def card(name, title, icon_key, children, height, minw=None, actions=None, subtitle=None, **kw):
@@ -154,13 +158,14 @@ def field_label(name, text):
 def field(name, label_text, control, minw=150, width=None):
     """Labelled input in a vertical stack (used in filter bars and forms)."""
     control.props.setdefault("AccessibleLabel", f'"{label_text}"')
-    props = {"Height": "56", "LayoutMinWidth": str(minw)}
+    props = {"Height": str(FIELD_H), "LayoutMinWidth": str(minw)}
     if width:
         props["FillPortions"] = "0"
         props["Width"] = str(width)
     else:
         props["FillPortions"] = "1"
-    return box(name, [field_label(name + "L", label_text), control], gap=4, **props)
+    # 16 label + 4 gap + 36 input + 2 bottom margin (+2 spare); 2 px side margins keep the input border visible
+    return box(name, [field_label(name + "L", label_text), control], gap=4, pad=(0, 2, 2, 2), **props)
 
 
 def kv_row(name, key_text, value_expr, h=22):
@@ -217,7 +222,7 @@ def sidebar(p, key, guard):
                 X="0", Y="0", Width="Parent.Width", Height="Parent.Height"),
         ], fill="varT.brand", radius=10, Width="40", Height="40", AlignInContainer="AlignInContainer.Center"),
         box(f"{p}BrandTxt", [
-            lbl(f"{p}BrandT1", '"Customer Intelligence"', "varT.sideText", 13, "FontWeight.Semibold", Height="18"),
+            lbl(f"{p}BrandT1", '"Customer Intelligence"', "varT.sideText", 13, "FontWeight.Semibold", Height="20"),
             lbl(f"{p}BrandT2", '"Last Mile Operations"', "varT.sideMuted", 11, Height="16"),
         ], gap=0, FillPortions="1", Visible="varSideOpenEff", justify="LayoutJustifyContent.Center"),
     ], "Horizontal", gap=10, pad=(4, 4, 4, 4), Height="52", FillPortions="0",
@@ -272,9 +277,9 @@ def header(p, title, busy_msg, pause_expr):
             lbl(f"{p}HdrCrumb", '"Customer Intelligence  ·  Last Mile Operations"', "varT.muted", 11,
                 Height="16", Visible="App.Width >= 600"),
             lbl(f"{p}HdrTitle", f'"{title}"', "varT.text", "If(App.Width < 600, 18, 22)", "FontWeight.Semibold",
-                Height="30"),
+                Height="34"),
         ], gap=0, FillPortions="1", justify="LayoutJustifyContent.Center", LayoutMinWidth="120",
-            Height="46"),  # 16 breadcrumb + 30 title; explicit because the breadcrumb can be hidden
+            Height="50"),  # 16 breadcrumb + 34 title; explicit because the breadcrumb can be hidden
         box(f"{p}HdrStatus", [
             spinner(f"{p}HdrSpin", 14, Visible="locBusy", AlignInContainer="AlignInContainer.Center"),
             dot(f"{p}HdrDot", 'If(!IsBlank(locError), varT.hErr, locIncomplete, varT.hWarn, varT.hOk)', 8,
@@ -309,7 +314,7 @@ def header(p, title, busy_msg, pause_expr):
                 Tooltip="varUserName"),
         ], fill="varT.accent", radius=16, Width="32", Height="32", AlignInContainer="AlignInContainer.Center"),
     ], "Horizontal", gap=10, pad=(8, 16, 8, 16), fill="varT.cardA", radius=14, border="varT.border",
-        Height="64", FillPortions="0", align="LayoutAlignItems.Center")  # 8 + 16 crumb + 30 title + 8 = 62
+        Height="68", FillPortions="0", align="LayoutAlignItems.Center")  # 8 + 50 titles + 8 = 66
 
 
 def leave_dialog(p, on_leave_cleanup=""):
@@ -399,6 +404,31 @@ def _literal_text(expr):
     return m.group(1) if m else None
 
 
+SCROLLBAR_LANE = 12  # px kept free at the right of scrolling galleries (the scrollbar covered right-aligned text)
+
+
+def _scrollbar_lane(children):
+    for ch in children:
+        if ch is None:
+            continue
+        for k in ("X", "Width"):
+            if k in ch.props and "Parent.TemplateWidth" in ch.props[k]:
+                ch.props[k] = ch.props[k].replace("Parent.TemplateWidth", f"(Parent.TemplateWidth - {SCROLLBAR_LANE})")
+
+
+def _table_head_lane(ctls):
+    """Column headers above a scrolling table: same lane as the rows below them."""
+    for c in ctls:
+        if c is None:
+            continue
+        if c.name.endswith("Head") and c.variant == "ManualLayout":
+            for ch in c.children:
+                for k in ("X", "Width"):
+                    if k in ch.props:
+                        ch.props[k] = ch.props[k].replace("(Parent.Width - 32)", f"(Parent.Width - 32 - {SCROLLBAR_LANE})")
+        _table_head_lane(c.children)
+
+
 def apply_accessibility(ctls, title="Indhold"):
     """Accessibility pass over the whole control tree (App checker rules, measured 02/12/2026):
     * acc-TabIndexShouldBeDefinedForInteractiveControl / acc-FocusBorderShouldBeVisible: decorative controls
@@ -442,6 +472,10 @@ def apply_accessibility(ctls, title="Indhold"):
             props.setdefault("AccessibleLabel", '"Baggrund"' if "Scrim" in c.name else '"Skillelinje"')
         elif t == "Gallery":
             props.setdefault("TabIndex", "0")
+            props.setdefault("FocusedBorderThickness", "1")
+            props.setdefault("FocusedBorderColor", "varT.border")
+            if props.get("ShowScrollbar", "true") == "true":
+                _scrollbar_lane(c.children)
             props.setdefault("AccessibleLabel", '"Navigation"' if c.name.endswith("Nav") else f'"Liste: {title}"')
         elif t.startswith("Classic/") and t != "Classic/Button":
             props.setdefault("AccessibleLabel", props.get("HintText") or f'"{title}"')
@@ -453,6 +487,7 @@ def apply_accessibility(ctls, title="Indhold"):
 
 def render(name, props, children, p):
     apply_accessibility(children)
+    _table_head_lane(children)
     text = emit_screen(name, props, children)
     text = text.replace("varSideOpenEff", "(varSideOpen && App.Width >= 768)")
     return sub(text, p)

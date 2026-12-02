@@ -377,10 +377,10 @@ def build():
     ha = sum(int(x.props["Height"]) for x in col_a) + 16 * (len(col_a) - 1)
     hb = sum(int(x.props["Height"]) for x in col_b) + 16 * (len(col_b) - 1)
     cols = box(f"{P}Cols", [
-        box(f"{P}ColA", col_a, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(ha)),
-        box(f"{P}ColB", col_b, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(hb)),
+        box(f"{P}ColA", col_a, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(ha + 4), pad=(2, 2, 2, 2)),
+        box(f"{P}ColB", col_b, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(hb + 4), pad=(2, 2, 2, 2)),
     ], "Horizontal", gap=16, wrap=True, FillPortions="0",
-        Height=f"If(Self.Width < 856, {ha} + {hb} + 16, {max(ha, hb)})")
+        Height=f"If(Self.Width < 856, {ha + 4} + {hb + 4} + 16, {max(ha, hb) + 4})")
     body = [
         loading_banner(f"{P}Loading", "locBusy", '"Henter indstillinger…"'),
         banner(f"{P}Err", "!IsBlank(locError)", '"Indstillingerne kunne ikke hentes. " & locError', "err", "alertCircle"),

@@ -127,7 +127,7 @@ Screens:
                                     Text: |-
                                       ="DSV"
                                     Color: =varT.brandText
-                                    Size: =10.5
+                                    Size: =11.9
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Bold
@@ -164,7 +164,7 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
-                              Height: =34
+                              Height: =36
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -174,7 +174,7 @@ Screens:
                                     Text: |-
                                       ="Customer Intelligence"
                                     Color: =varT.sideText
-                                    Size: =9.8
+                                    Size: =11
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -183,7 +183,7 @@ Screens:
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
-                                    Height: =18
+                                    Height: =20
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -194,7 +194,7 @@ Screens:
                                     Text: |-
                                       ="Last Mile Operations"
                                     Color: =varT.sideMuted
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -235,6 +235,8 @@ Screens:
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
                         TabIndex: =0
+                        FocusedBorderThickness: =1
+                        FocusedBorderColor: =varT.border
                         AccessibleLabel: |-
                           ="Navigation"
                       Children:
@@ -291,7 +293,7 @@ Screens:
                               Text: =ThisItem.label
                               Color: |-
                                 =If(ThisItem.key = "set", varT.sideOnSel, varT.sideText2)
-                              Size: =9.8
+                              Size: =11
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: |-
@@ -333,7 +335,7 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.accent
+                              FocusedBorderColor: =varT.border
                               FocusedBorderThickness: =1
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
@@ -388,7 +390,7 @@ Screens:
                               Text: |-
                                 ="Skjul menu"
                               Color: =varT.sideMuted
-                              Size: =9
+                              Size: =10.2
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Normal
@@ -416,7 +418,7 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.accent
+                              FocusedBorderColor: =varT.border
                               FocusedBorderThickness: =1
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
@@ -473,7 +475,7 @@ Screens:
                         RadiusBottomRight: =14
                         BorderColor: =varT.border
                         BorderThickness: =1
-                        Height: =64
+                        Height: =68
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
@@ -505,7 +507,7 @@ Screens:
                                     Text: |-
                                       ="DSV"
                                     Color: =varT.hdrLogoText
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Bold
@@ -542,7 +544,7 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
-                              Height: =46
+                              Height: =50
                               LayoutMinHeight: =0
                             Children:
                               - setHdrCrumb:
@@ -551,7 +553,7 @@ Screens:
                                     Text: |-
                                       ="Customer Intelligence  ·  Last Mile Operations"
                                     Color: =varT.muted
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -573,7 +575,7 @@ Screens:
                                     Text: |-
                                       ="Indstillinger"
                                     Color: =varT.text
-                                    Size: =If(App.Width < 600, 13.5, 16.5)
+                                    Size: =If(App.Width < 600, 15.3, 18.7)
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -582,7 +584,7 @@ Screens:
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
-                                    Height: =30
+                                    Height: =34
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -654,7 +656,7 @@ Screens:
                                     Text: |-
                                       =If(locBusy, "Henter indstillinger…", !IsBlank(locError), "Seneste opdatering mislykkedes", IsBlank(locLastRefresh), "Ikke indlæst endnu", "Opdateret " & Text(locLastRefresh, "hh:mm"))
                                     Color: =varT.text2
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -760,7 +762,7 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.accent
+                                    FocusedBorderColor: =varT.border
                                     FocusedBorderThickness: =1
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
@@ -824,7 +826,7 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.accent
+                                    FocusedBorderColor: =varT.border
                                     FocusedBorderThickness: =1
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
@@ -857,7 +859,7 @@ Screens:
                             Properties:
                               Text: =varUserName
                               Color: =varT.text2
-                              Size: =9
+                              Size: =10.2
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Normal
@@ -901,7 +903,7 @@ Screens:
                                   Properties:
                                     Text: =varUserInitials
                                     Color: =varT.onAccent
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -989,7 +991,7 @@ Screens:
                                     Text: |-
                                       ="Henter indstillinger…"
                                     Color: =varT.text2
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1054,7 +1056,7 @@ Screens:
                                     Text: |-
                                       ="Indstillingerne kunne ikke hentes. " & locError
                                     Color: =varT.text
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1120,7 +1122,7 @@ Screens:
                                     Text: |-
                                       ="Du har kun læseadgang til fælles indstillinger. Ændringer kræver administratorrettighed i SharePoint."
                                     Color: =varT.text
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1187,7 +1189,7 @@ Screens:
                                     Text: |-
                                       ="Du har ugemte ændringer."
                                     Color: =varT.text
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1225,7 +1227,7 @@ Screens:
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
-                                    Size: =9
+                                    Size: =10.2
                                     RadiusTopLeft: =10
                                     RadiusTopRight: =10
                                     RadiusBottomLeft: =10
@@ -1260,7 +1262,7 @@ Screens:
                               BorderThickness: =0
                               LayoutWrap: =true
                               FillPortions: =0
-                              Height: =If(Self.Width < 856, 916 + 1032 + 16, 1032)
+                              Height: =If(Self.Width < 856, 920 + 1036 + 16, 1036)
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -1272,10 +1274,10 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
                                     LayoutGap: =16
-                                    PaddingTop: =0
-                                    PaddingRight: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
+                                    PaddingTop: =2
+                                    PaddingRight: =2
+                                    PaddingBottom: =2
+                                    PaddingLeft: =2
                                     Fill: =RGBA(0,0,0,0)
                                     DropShadow: =DropShadow.None
                                     RadiusTopLeft: =0
@@ -1286,7 +1288,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =420
-                                    Height: =916
+                                    Height: =920
                                     LayoutMinHeight: =0
                                   Children:
                                     - setApp:
@@ -1406,7 +1408,7 @@ Screens:
                                                             Text: |-
                                                               ="Udseende"
                                                             Color: =varT.text
-                                                            Size: =11.2
+                                                            Size: =12.8
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -1426,7 +1428,7 @@ Screens:
                                                             Text: |-
                                                               ="Personlige præferencer – gælder for denne session"
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -1496,7 +1498,7 @@ Screens:
                                                             Text: |-
                                                               ="Tema"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -1517,7 +1519,7 @@ Screens:
                                                             Text: |-
                                                               ="DSV-temaet (lyst) er standard. Kan også skiftes fra sidehovedet."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -1598,7 +1600,7 @@ Screens:
                                                                   Text: |-
                                                                     ="DSV lyst"
                                                                   Color: =If(!varDark, varT.onSel, varT.text2)
-                                                                  Size: =9
+                                                                  Size: =10.2
                                                                   Font: |-
                                                                     =Font.'Segoe UI'
                                                                   FontWeight: =If(!varDark, FontWeight.Semibold, FontWeight.Normal)
@@ -1626,7 +1628,7 @@ Screens:
                                                                   PressedFill: =varT.overlayHover
                                                                   BorderColor: =RGBA(0,0,0,0)
                                                                   HoverBorderColor: =RGBA(0,0,0,0)
-                                                                  FocusedBorderColor: =varT.accent
+                                                                  FocusedBorderColor: =varT.border
                                                                   FocusedBorderThickness: =1
                                                                   BorderThickness: =0
                                                                   DisabledFill: =RGBA(0,0,0,0)
@@ -1679,7 +1681,7 @@ Screens:
                                                                   Text: |-
                                                                     ="Mørkt"
                                                                   Color: =If(varDark, varT.onSel, varT.text2)
-                                                                  Size: =9
+                                                                  Size: =10.2
                                                                   Font: |-
                                                                     =Font.'Segoe UI'
                                                                   FontWeight: =If(varDark, FontWeight.Semibold, FontWeight.Normal)
@@ -1707,7 +1709,7 @@ Screens:
                                                                   PressedFill: =varT.overlayHover
                                                                   BorderColor: =RGBA(0,0,0,0)
                                                                   HoverBorderColor: =RGBA(0,0,0,0)
-                                                                  FocusedBorderColor: =varT.accent
+                                                                  FocusedBorderColor: =varT.border
                                                                   FocusedBorderThickness: =1
                                                                   BorderThickness: =0
                                                                   DisabledFill: =RGBA(0,0,0,0)
@@ -1776,7 +1778,7 @@ Screens:
                                                             Text: |-
                                                               ="Sidemenu"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -1797,7 +1799,7 @@ Screens:
                                                             Text: |-
                                                               ="Udvidet viser ikoner og tekst. Kompakt viser kun ikoner med værktøjstip."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -1878,7 +1880,7 @@ Screens:
                                                                   Text: |-
                                                                     ="Udvidet"
                                                                   Color: =If(varSideOpen, varT.onSel, varT.text2)
-                                                                  Size: =9
+                                                                  Size: =10.2
                                                                   Font: |-
                                                                     =Font.'Segoe UI'
                                                                   FontWeight: =If(varSideOpen, FontWeight.Semibold, FontWeight.Normal)
@@ -1905,7 +1907,7 @@ Screens:
                                                                   PressedFill: =varT.overlayHover
                                                                   BorderColor: =RGBA(0,0,0,0)
                                                                   HoverBorderColor: =RGBA(0,0,0,0)
-                                                                  FocusedBorderColor: =varT.accent
+                                                                  FocusedBorderColor: =varT.border
                                                                   FocusedBorderThickness: =1
                                                                   BorderThickness: =0
                                                                   DisabledFill: =RGBA(0,0,0,0)
@@ -1958,7 +1960,7 @@ Screens:
                                                                   Text: |-
                                                                     ="Kompakt"
                                                                   Color: =If(!varSideOpen, varT.onSel, varT.text2)
-                                                                  Size: =9
+                                                                  Size: =10.2
                                                                   Font: |-
                                                                     =Font.'Segoe UI'
                                                                   FontWeight: =If(!varSideOpen, FontWeight.Semibold, FontWeight.Normal)
@@ -1985,7 +1987,7 @@ Screens:
                                                                   PressedFill: =varT.overlayHover
                                                                   BorderColor: =RGBA(0,0,0,0)
                                                                   HoverBorderColor: =RGBA(0,0,0,0)
-                                                                  FocusedBorderColor: =varT.accent
+                                                                  FocusedBorderColor: =varT.border
                                                                   FocusedBorderThickness: =1
                                                                   BorderThickness: =0
                                                                   DisabledFill: =RGBA(0,0,0,0)
@@ -2004,7 +2006,7 @@ Screens:
                                                 Text: |-
                                                   ="Personlige præferencer gemmes kun for den aktuelle session, fordi der endnu ikke er en godkendt lagerplads til brugerindstillinger."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -2136,7 +2138,7 @@ Screens:
                                                             Text: |-
                                                               ="Automatisk opdatering"
                                                             Color: =varT.text
-                                                            Size: =11.2
+                                                            Size: =12.8
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2156,7 +2158,7 @@ Screens:
                                                             Text: |-
                                                               ="Gælder alle sider og alle brugere"
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -2196,7 +2198,7 @@ Screens:
                                                             Text: |-
                                                               =If(varCanEditSettings, "Fælles indstilling", "Kun læseadgang")
                                                             Color: =If(varCanEditSettings, varT.info, varT.muted)
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2267,7 +2269,7 @@ Screens:
                                                             Text: |-
                                                               ="Automatisk opdatering"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2288,7 +2290,7 @@ Screens:
                                                             Text: |-
                                                               ="Når den er slået fra, opdateres data kun manuelt."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -2317,7 +2319,7 @@ Screens:
                                                       Color: =varT.text2
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =32
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
@@ -2383,7 +2385,7 @@ Screens:
                                                             Text: |-
                                                               ="Interval (minutter)"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2404,7 +2406,7 @@ Screens:
                                                             Text: |-
                                                               ="Mellem 1 og 30 minutter. Standard er 5."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -2436,7 +2438,7 @@ Screens:
                                                       BorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =36
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
@@ -2458,7 +2460,7 @@ Screens:
                                                   =If(IsMatch(Trim(setTxtMinutes.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) <= 30, "Gyldigt interval.", "Indtast et helt tal mellem 1 og 30.")
                                                 Color: |-
                                                   =If(IsMatch(Trim(setTxtMinutes.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) <= 30, varT.muted, varT.err)
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -2546,7 +2548,7 @@ Screens:
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
-                                                      Size: =9
+                                                      Size: =10.2
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
                                                       RadiusBottomLeft: =10
@@ -2676,7 +2678,7 @@ Screens:
                                                             Text: |-
                                                               ="Kvalitetsregler"
                                                             Color: =varT.text
-                                                            Size: =11.2
+                                                            Size: =12.8
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2696,7 +2698,7 @@ Screens:
                                                             Text: |-
                                                               ="Styrer kvalitetssignaler på Dashboard, Kundetilfredshed og Vognmænd"
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -2736,7 +2738,7 @@ Screens:
                                                             Text: |-
                                                               =If(varCanEditSettings, "Fælles indstilling", "Kun læseadgang")
                                                             Color: =If(varCanEditSettings, varT.info, varT.muted)
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2807,7 +2809,7 @@ Screens:
                                                             Text: |-
                                                               ="Minimum antal vurderinger"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2828,7 +2830,7 @@ Screens:
                                                             Text: |-
                                                               ="Et kvalitetssignal kræver mindst dette antal gyldige vurderinger."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -2860,7 +2862,7 @@ Screens:
                                                       BorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =36
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
@@ -2931,7 +2933,7 @@ Screens:
                                                             Text: |-
                                                               ="Lavt gennemsnit (under)"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -2952,7 +2954,7 @@ Screens:
                                                             Text: |-
                                                               ="Signal vises, når gennemsnittet er strengt under tærsklen."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -2985,7 +2987,7 @@ Screens:
                                                       BorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =36
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
@@ -3007,7 +3009,7 @@ Screens:
                                                   =If(IsMatch(Trim(setTxtQMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) <= 1000 && IsMatch(Trim(setTxtQThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) <= 5, "Gyldige værdier.", "Minimum: helt tal 1–1.000. Tærskel: 1–5 (komma eller punktum).")
                                                 Color: |-
                                                   =If(IsMatch(Trim(setTxtQMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) <= 1000 && IsMatch(Trim(setTxtQThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) <= 5, varT.muted, varT.err)
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3027,7 +3029,7 @@ Screens:
                                                 Text: |-
                                                   ="Automatiske advarsler over 30 dage (med gentagelsesspærre og tilbagefaldsregistrering) kræver et separat flow og er ikke implementeret."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3116,7 +3118,7 @@ Screens:
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
-                                                      Size: =9
+                                                      Size: =10.2
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
                                                       RadiusBottomLeft: =10
@@ -3138,10 +3140,10 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
                                     LayoutGap: =16
-                                    PaddingTop: =0
-                                    PaddingRight: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
+                                    PaddingTop: =2
+                                    PaddingRight: =2
+                                    PaddingBottom: =2
+                                    PaddingLeft: =2
                                     Fill: =RGBA(0,0,0,0)
                                     DropShadow: =DropShadow.None
                                     RadiusTopLeft: =0
@@ -3152,7 +3154,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =420
-                                    Height: =1032
+                                    Height: =1036
                                     LayoutMinHeight: =0
                                   Children:
                                     - setB:
@@ -3272,7 +3274,7 @@ Screens:
                                                             Text: |-
                                                               ="Bonusregler pr. måned"
                                                             Color: =varT.text
-                                                            Size: =11.2
+                                                            Size: =12.8
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -3292,7 +3294,7 @@ Screens:
                                                             Text: |-
                                                               ="Ændringer gælder kun den valgte måned"
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -3332,7 +3334,7 @@ Screens:
                                                             Text: |-
                                                               =If(varCanEditSettings, "Fælles indstilling", "Kun læseadgang")
                                                             Color: =If(varCanEditSettings, varT.info, varT.muted)
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -3403,7 +3405,7 @@ Screens:
                                                             Text: |-
                                                               ="Måned"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -3424,7 +3426,7 @@ Screens:
                                                             Text: |-
                                                               ="Vælg måneden, reglerne gælder for."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -3460,7 +3462,7 @@ Screens:
                                                       PressedFill: =varT.hover
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =36
                                                       PaddingLeft: =10
                                                       Width: =200
@@ -3524,7 +3526,7 @@ Screens:
                                                       Text: |-
                                                         =If(locBExists, "Der findes en månedsregel (Bonus-" & locBMonthKey & "). Ændringer opdaterer kun den.", "Ingen månedsregel – viser globale/standard regler. Gem for at oprette Bonus-" & locBMonthKey & ".")
                                                       Color: =varT.text2
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -3595,7 +3597,7 @@ Screens:
                                                             Text: |-
                                                               ="Minimum gyldige vurderinger"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -3616,7 +3618,7 @@ Screens:
                                                             Text: |-
                                                               ="Standard: 21."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -3648,7 +3650,7 @@ Screens:
                                                       BorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =36
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
@@ -3719,7 +3721,7 @@ Screens:
                                                             Text: |-
                                                               ="Krævet gennemsnit (strengt over)"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -3740,7 +3742,7 @@ Screens:
                                                             Text: |-
                                                               ="Standard: 4,70. Et gennemsnit på præcis 4,70 kvalificerer ikke."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -3773,7 +3775,7 @@ Screens:
                                                       BorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =36
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
@@ -3844,7 +3846,7 @@ Screens:
                                                             Text: |-
                                                               ="Bonusbeløb pr. køretøj (kr.)"
                                                             Color: =varT.text
-                                                            Size: =9.8
+                                                            Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -3865,7 +3867,7 @@ Screens:
                                                             Text: |-
                                                               ="Standard: 2.000 kr. Bruges kun til visning – ingen udbetaling."
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -3898,7 +3900,7 @@ Screens:
                                                       BorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Height: =36
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
@@ -3920,7 +3922,7 @@ Screens:
                                                   =If(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000 && IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5 && IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000, "Gyldige værdier.", "Vurderinger: helt tal 1–1.000. Gennemsnit: 1 til under 5. Beløb: 0–1.000.000.")
                                                 Color: |-
                                                   =If(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000 && IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5 && IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000, varT.muted, varT.err)
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3982,7 +3984,7 @@ Screens:
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
-                                                      Size: =9
+                                                      Size: =10.2
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
                                                       RadiusBottomLeft: =10
@@ -4048,7 +4050,7 @@ Screens:
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
-                                                      Size: =9
+                                                      Size: =10.2
                                                       RadiusTopLeft: =10
                                                       RadiusTopRight: =10
                                                       RadiusBottomLeft: =10
@@ -4179,7 +4181,7 @@ Screens:
                                                             Text: |-
                                                               ="Systeminformation"
                                                             Color: =varT.text
-                                                            Size: =11.2
+                                                            Size: =12.8
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
@@ -4199,7 +4201,7 @@ Screens:
                                                             Text: |-
                                                               ="Kun visning"
                                                             Color: =varT.muted
-                                                            Size: =8.2
+                                                            Size: =9.3
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Normal
@@ -4244,7 +4246,7 @@ Screens:
                                                       Text: |-
                                                         ="Applikationsversion"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4265,7 +4267,7 @@ Screens:
                                                       Text: |-
                                                         ="DSV Customer Intelligence " & AppVersion
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4310,7 +4312,7 @@ Screens:
                                                       Text: |-
                                                         ="Bruger"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4331,7 +4333,7 @@ Screens:
                                                       Text: |-
                                                         =varUserName & " (" & varUserEmail & ")"
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4376,7 +4378,7 @@ Screens:
                                                       Text: |-
                                                         ="SharePoint-websted"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4396,7 +4398,7 @@ Screens:
                                                     Properties:
                                                       Text: =SiteUrl
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4441,7 +4443,7 @@ Screens:
                                                       Text: |-
                                                         ="Datakilder"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4462,7 +4464,7 @@ Screens:
                                                       Text: |-
                                                         ="Master Deliveries, Survey Responses, Delivery Statistics, Courier Companies, DSV App Settings, DSV Report Requests"
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4507,7 +4509,7 @@ Screens:
                                                       Text: |-
                                                         ="Indstillinger indlæst fra"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4528,7 +4530,7 @@ Screens:
                                                       Text: |-
                                                         =varCfgSource & If(IsBlank(varCfgLoadedAt), "", " · " & Text(varCfgLoadedAt, "[$-en-US]dd/mm/yyyy hh:mm"))
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4573,7 +4575,7 @@ Screens:
                                                       Text: |-
                                                         ="Forbindelse"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4594,7 +4596,7 @@ Screens:
                                                       Text: |-
                                                         =If(!IsBlank(locError), "Fejl ved seneste læsning: " & locError, !IsBlank(varCfgError), varCfgError, "Seneste læsning af DSV App Settings lykkedes")
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4639,7 +4641,7 @@ Screens:
                                                       Text: |-
                                                         ="Vognmandskoder"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4660,7 +4662,7 @@ Screens:
                                                       Text: |-
                                                         =If(IsBlank(varCourierMapError), CountRows(colCourierMap) & " koder indlæst fra Courier Companies", "Fejl: " & varCourierMapError)
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4705,7 +4707,7 @@ Screens:
                                                       Text: |-
                                                         ="Rettigheder"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4726,7 +4728,7 @@ Screens:
                                                       Text: |-
                                                         ="Fælles indstillinger: " & If(varCanEditSettings, "må redigere", "kun læse") & " · SMS-kontrol: " & If(varCanReview, "må indsende karakterer", "kun læse")
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4771,7 +4773,7 @@ Screens:
                                                       Text: |-
                                                         ="Rækkegrænse"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4792,7 +4794,7 @@ Screens:
                                                       Text: |-
                                                         ="Data row limit forventes at være " & RowLimit & " (File > Settings)"
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4837,7 +4839,7 @@ Screens:
                                                       Text: |-
                                                         ="Automatisk opdatering"
                                                       Color: =varT.muted
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4858,7 +4860,7 @@ Screens:
                                                       Text: |-
                                                         =If(varCfg.RefreshEnabled, "Til · hvert " & varCfg.RefreshMinutes & ". minut", "Fra")
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -4878,7 +4880,7 @@ Screens:
                                                 Text: |-
                                                   ="Rettighederne er et hint fra SharePoint (DataSourceInfo). Den egentlige adgangskontrol håndhæves af SharePoint-tilladelserne på listerne."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -5040,7 +5042,7 @@ Screens:
                               Text: |-
                                 ="Ugemte ændringer"
                               Color: =varT.text
-                              Size: =12
+                              Size: =13.6
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Semibold
@@ -5060,7 +5062,7 @@ Screens:
                         Text: |-
                           ="Du har ændringer, der ikke er gemt eller indsendt. Hvis du forlader siden, går ændringerne tabt."
                         Color: =varT.text2
-                        Size: =9.8
+                        Size: =11
                         Font: |-
                           =Font.'Segoe UI'
                         FontWeight: =FontWeight.Normal
@@ -5124,7 +5126,7 @@ Screens:
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Semibold
-                              Size: =9
+                              Size: =10.2
                               RadiusTopLeft: =10
                               RadiusTopRight: =10
                               RadiusBottomLeft: =10
@@ -5169,7 +5171,7 @@ Screens:
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Semibold
-                              Size: =9
+                              Size: =10.2
                               RadiusTopLeft: =10
                               RadiusTopRight: =10
                               RadiusBottomLeft: =10

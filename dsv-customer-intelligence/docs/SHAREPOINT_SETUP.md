@@ -49,7 +49,7 @@ For **Master Deliveries**, **Survey Responses**, **Delivery Statistics** and **C
 | CourierCode | Single line text | |
 | DepotName | Single line text | |
 | MonthStart | Date only | |
-| RequestStatus | Choice | Queued, Processing, Ready, Failed · default Queued · indexed |
+| RequestStatus | Choice | Queued, Processing, Ready, Failed, **Cancelled** · default Queued · indexed |
 | ReportUrl | Single line text (255) | |
 | RequestMessage | Multiple lines of text (plain) | |
 

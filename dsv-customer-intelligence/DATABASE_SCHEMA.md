@@ -149,7 +149,7 @@ Loaded once at start-up into `colCourierMap`. Unknown codes are shown as *Ukendt
 | CourierCode | Single line text | Courier reports: one or more codes, comma separated |
 | DepotName | Single line text | `Alle depoter` or a depot name |
 | MonthStart | Date only | First day of the month |
-| RequestStatus | Choice: Queued, Processing, Ready, Failed | Default Queued |
+| RequestStatus | Choice: Queued, Processing, Ready, Failed, Cancelled | Default Queued. Cancelled = withdrawn in the app while still Queued |
 | ReportUrl | Single line text (or Hyperlink – see note) | Canonical library URL, set only by the flow |
 | RequestMessage | Multiline text | Requester note; the flow writes failure reasons here |
 | Created / Created By | System | |

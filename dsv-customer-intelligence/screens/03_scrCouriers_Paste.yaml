@@ -139,7 +139,7 @@ Screens:
                                     Text: |-
                                       ="DSV"
                                     Color: =varT.brandText
-                                    Size: =10.5
+                                    Size: =11.9
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Bold
@@ -176,7 +176,7 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
-                              Height: =34
+                              Height: =36
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -186,7 +186,7 @@ Screens:
                                     Text: |-
                                       ="Customer Intelligence"
                                     Color: =varT.sideText
-                                    Size: =9.8
+                                    Size: =11
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -195,7 +195,7 @@ Screens:
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
-                                    Height: =18
+                                    Height: =20
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -206,7 +206,7 @@ Screens:
                                     Text: |-
                                       ="Last Mile Operations"
                                     Color: =varT.sideMuted
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -247,6 +247,8 @@ Screens:
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
                         TabIndex: =0
+                        FocusedBorderThickness: =1
+                        FocusedBorderColor: =varT.border
                         AccessibleLabel: |-
                           ="Navigation"
                       Children:
@@ -303,7 +305,7 @@ Screens:
                               Text: =ThisItem.label
                               Color: |-
                                 =If(ThisItem.key = "cc", varT.sideOnSel, varT.sideText2)
-                              Size: =9.8
+                              Size: =11
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: |-
@@ -340,7 +342,7 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.accent
+                              FocusedBorderColor: =varT.border
                               FocusedBorderThickness: =1
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
@@ -395,7 +397,7 @@ Screens:
                               Text: |-
                                 ="Skjul menu"
                               Color: =varT.sideMuted
-                              Size: =9
+                              Size: =10.2
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Normal
@@ -423,7 +425,7 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.accent
+                              FocusedBorderColor: =varT.border
                               FocusedBorderThickness: =1
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
@@ -480,7 +482,7 @@ Screens:
                         RadiusBottomRight: =14
                         BorderColor: =varT.border
                         BorderThickness: =1
-                        Height: =64
+                        Height: =68
                         FillPortions: =0
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
@@ -512,7 +514,7 @@ Screens:
                                     Text: |-
                                       ="DSV"
                                     Color: =varT.hdrLogoText
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Bold
@@ -549,7 +551,7 @@ Screens:
                               BorderThickness: =0
                               FillPortions: =1
                               LayoutMinWidth: =120
-                              Height: =46
+                              Height: =50
                               LayoutMinHeight: =0
                             Children:
                               - vgnHdrCrumb:
@@ -558,7 +560,7 @@ Screens:
                                     Text: |-
                                       ="Customer Intelligence  ·  Last Mile Operations"
                                     Color: =varT.muted
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -580,7 +582,7 @@ Screens:
                                     Text: |-
                                       ="Vognmænd"
                                     Color: =varT.text
-                                    Size: =If(App.Width < 600, 13.5, 16.5)
+                                    Size: =If(App.Width < 600, 15.3, 18.7)
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -589,7 +591,7 @@ Screens:
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
-                                    Height: =30
+                                    Height: =34
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -661,7 +663,7 @@ Screens:
                                     Text: |-
                                       =If(locBusy, "Henter vognmandsstatistik…", !IsBlank(locError), "Seneste opdatering mislykkedes", IsBlank(locLastRefresh), "Ikke indlæst endnu", "Opdateret " & Text(locLastRefresh, "hh:mm"))
                                     Color: =varT.text2
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -767,7 +769,7 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.accent
+                                    FocusedBorderColor: =varT.border
                                     FocusedBorderThickness: =1
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
@@ -831,7 +833,7 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.accent
+                                    FocusedBorderColor: =varT.border
                                     FocusedBorderThickness: =1
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
@@ -864,7 +866,7 @@ Screens:
                             Properties:
                               Text: =varUserName
                               Color: =varT.text2
-                              Size: =9
+                              Size: =10.2
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Normal
@@ -908,7 +910,7 @@ Screens:
                                   Properties:
                                     Text: =varUserInitials
                                     Color: =varT.onAccent
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -972,7 +974,7 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: |-
-                                =28 + With({per: Max(1, Min(5, RoundDown(((Self.Width - 32) + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 56 + (RoundUp(5 / per, 0) - 1) * 12)
+                                =28 + With({per: Max(1, Min(5, RoundDown(If(Coalesce((150 + 12), 0) = 0, 0, ((Self.Width - 32) + 12) / (150 + 12)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 5 / per), 0) * 60 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 5 / per), 0) - 1) * 12 + 0)
                               Visible: =!locDetailOpen
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
@@ -986,9 +988,9 @@ Screens:
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
                                     LayoutGap: =4
                                     PaddingTop: =0
-                                    PaddingRight: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
+                                    PaddingRight: =2
+                                    PaddingBottom: =2
+                                    PaddingLeft: =2
                                     Fill: =RGBA(0,0,0,0)
                                     DropShadow: =DropShadow.None
                                     RadiusTopLeft: =0
@@ -997,7 +999,7 @@ Screens:
                                     RadiusBottomRight: =0
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
-                                    Height: =56
+                                    Height: =60
                                     LayoutMinWidth: =140
                                     FillPortions: =1
                                     LayoutMinHeight: =0
@@ -1008,7 +1010,7 @@ Screens:
                                           Text: |-
                                             ="Fra dato"
                                           Color: =varT.text2
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1041,7 +1043,7 @@ Screens:
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
-                                          Size: =9
+                                          Size: =10.2
                                           Height: =36
                                           PaddingLeft: =10
                                           AccessibleLabel: |-
@@ -1059,9 +1061,9 @@ Screens:
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
                                     LayoutGap: =4
                                     PaddingTop: =0
-                                    PaddingRight: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
+                                    PaddingRight: =2
+                                    PaddingBottom: =2
+                                    PaddingLeft: =2
                                     Fill: =RGBA(0,0,0,0)
                                     DropShadow: =DropShadow.None
                                     RadiusTopLeft: =0
@@ -1070,7 +1072,7 @@ Screens:
                                     RadiusBottomRight: =0
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
-                                    Height: =56
+                                    Height: =60
                                     LayoutMinWidth: =140
                                     FillPortions: =1
                                     LayoutMinHeight: =0
@@ -1081,7 +1083,7 @@ Screens:
                                           Text: |-
                                             ="Til dato"
                                           Color: =varT.text2
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1114,7 +1116,7 @@ Screens:
                                           DateTimeZone: =DateTimeZone.Local
                                           Font: |-
                                             =Font.'Segoe UI'
-                                          Size: =9
+                                          Size: =10.2
                                           Height: =36
                                           PaddingLeft: =10
                                           AccessibleLabel: |-
@@ -1132,9 +1134,9 @@ Screens:
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
                                     LayoutGap: =4
                                     PaddingTop: =0
-                                    PaddingRight: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
+                                    PaddingRight: =2
+                                    PaddingBottom: =2
+                                    PaddingLeft: =2
                                     Fill: =RGBA(0,0,0,0)
                                     DropShadow: =DropShadow.None
                                     RadiusTopLeft: =0
@@ -1143,7 +1145,7 @@ Screens:
                                     RadiusBottomRight: =0
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
-                                    Height: =56
+                                    Height: =60
                                     LayoutMinWidth: =140
                                     FillPortions: =1
                                     LayoutMinHeight: =0
@@ -1154,7 +1156,7 @@ Screens:
                                           Text: |-
                                             ="Depot"
                                           Color: =varT.text2
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1189,7 +1191,7 @@ Screens:
                                           PressedFill: =varT.hover
                                           Font: |-
                                             =Font.'Segoe UI'
-                                          Size: =9
+                                          Size: =10.2
                                           Height: =36
                                           PaddingLeft: =10
                                           AccessibleLabel: |-
@@ -1207,9 +1209,9 @@ Screens:
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
                                     LayoutGap: =4
                                     PaddingTop: =0
-                                    PaddingRight: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
+                                    PaddingRight: =2
+                                    PaddingBottom: =2
+                                    PaddingLeft: =2
                                     Fill: =RGBA(0,0,0,0)
                                     DropShadow: =DropShadow.None
                                     RadiusTopLeft: =0
@@ -1218,7 +1220,7 @@ Screens:
                                     RadiusBottomRight: =0
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
-                                    Height: =56
+                                    Height: =60
                                     LayoutMinWidth: =160
                                     FillPortions: =1
                                     LayoutMinHeight: =0
@@ -1229,7 +1231,7 @@ Screens:
                                           Text: |-
                                             ="Sortering"
                                           Color: =varT.text2
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1265,7 +1267,7 @@ Screens:
                                           PressedFill: =varT.hover
                                           Font: |-
                                             =Font.'Segoe UI'
-                                          Size: =9
+                                          Size: =10.2
                                           Height: =36
                                           PaddingLeft: =10
                                           OnChange: |-
@@ -1284,10 +1286,10 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
                                     LayoutGap: =8
-                                    PaddingTop: =0
-                                    PaddingRight: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
+                                    PaddingTop: =2
+                                    PaddingRight: =2
+                                    PaddingBottom: =2
+                                    PaddingLeft: =2
                                     Fill: =RGBA(0,0,0,0)
                                     DropShadow: =DropShadow.None
                                     RadiusTopLeft: =0
@@ -1296,7 +1298,7 @@ Screens:
                                     RadiusBottomRight: =0
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
-                                    Height: =36
+                                    Height: =40
                                     AlignInContainer: =AlignInContainer.End
                                     Width: =120
                                     FillPortions: =0
@@ -1343,7 +1345,7 @@ Screens:
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
-                                          Size: =9
+                                          Size: =10.2
                                           RadiusTopLeft: =10
                                           RadiusTopRight: =10
                                           RadiusBottomLeft: =10
@@ -1402,7 +1404,7 @@ Screens:
                                     Text: |-
                                       ="Henter vognmandsstatistik…"
                                     Color: =varT.text2
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1467,7 +1469,7 @@ Screens:
                                     Text: |-
                                       ="Data kunne ikke hentes. " & locError
                                     Color: =varT.text
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1505,7 +1507,7 @@ Screens:
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
-                                    Size: =9
+                                    Size: =10.2
                                     RadiusTopLeft: =10
                                     RadiusTopRight: =10
                                     RadiusBottomLeft: =10
@@ -1569,7 +1571,7 @@ Screens:
                                     Text: |-
                                       ="Mindst én uge ramte grænsen på " & RowLimit & " rækker. Tallene kan være ufuldstændige."
                                     Color: =varT.text
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1660,7 +1662,7 @@ Screens:
                                           Text: |-
                                             ="Vognmænd"
                                           Color: =varT.text
-                                          Size: =11.2
+                                          Size: =12.8
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1680,7 +1682,7 @@ Screens:
                                     Text: |-
                                       =Text(CountRows(colVgnList), "[$-en-US]#,##0", "da-DK") & " vognmænd · " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy") & " · klik for detaljer"
                                     Color: =varT.muted
-                                    Size: =8.2
+                                    Size: =9.3
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -1719,7 +1721,7 @@ Screens:
                                           Text: |-
                                             ="Vognmand"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1728,9 +1730,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.0
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.0
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.25
+                                          Width: =(Parent.Width - 32 - 12) * 0.25
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -1740,7 +1742,7 @@ Screens:
                                           Text: |-
                                             ="Stop"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1749,9 +1751,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.25
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.25
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.09
+                                          Width: =(Parent.Width - 32 - 12) * 0.09
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1761,7 +1763,7 @@ Screens:
                                           Text: |-
                                             ="Gennemført"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1770,9 +1772,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.34
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.34
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.11
+                                          Width: =(Parent.Width - 32 - 12) * 0.11
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1782,7 +1784,7 @@ Screens:
                                           Text: |-
                                             ="Afventer"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1791,9 +1793,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.45
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.45
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.09
+                                          Width: =(Parent.Width - 32 - 12) * 0.09
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1803,7 +1805,7 @@ Screens:
                                           Text: |-
                                             ="Vurderinger"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1812,9 +1814,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.54
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.54
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.1
+                                          Width: =(Parent.Width - 32 - 12) * 0.1
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1824,7 +1826,7 @@ Screens:
                                           Text: |-
                                             ="Snit"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1833,9 +1835,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.64
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.64
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.08
+                                          Width: =(Parent.Width - 32 - 12) * 0.08
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1845,7 +1847,7 @@ Screens:
                                           Text: |-
                                             ="Dækning"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1854,9 +1856,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.74
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.74
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.13
+                                          Width: =(Parent.Width - 32 - 12) * 0.13
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -1866,7 +1868,7 @@ Screens:
                                           Text: |-
                                             ="Status"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1875,9 +1877,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32) * 0.88
+                                          X: =16 + (Parent.Width - 32 - 12) * 0.88
                                           Y: =0
-                                          Width: =(Parent.Width - 32) * 0.12
+                                          Width: =(Parent.Width - 32 - 12) * 0.12
                                           Height: =32
                                           Align: =Align.Center
                                           TabIndex: =-1
@@ -1887,7 +1889,7 @@ Screens:
                                   Properties:
                                     Items: |-
                                       =With(
-                                          {wl: AddColumns(colVgnList, av, If(rn = 0, -1, rs / rn))},
+                                          {wl: AddColumns(colVgnList, av, If(rn = 0, -1, If(Coalesce(rn, 0) = 0, 0, rs / rn)))},
                                           Switch(
                                               locSort,
                                               "Flest stop", SortByColumns(wl, "tt", SortOrder.Descending),
@@ -1909,6 +1911,8 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =0
+                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =varT.border
                                     AccessibleLabel: |-
                                       ="Liste: Vognmænd"
                                   Children:
@@ -1953,7 +1957,7 @@ Screens:
                                         Properties:
                                           Text: =ThisItem.ccName
                                           Color: =varT.text
-                                          Size: =9.8
+                                          Size: =11
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1964,7 +1968,7 @@ Screens:
                                           PaddingBottom: =0
                                           X: =54
                                           Y: =7
-                                          Width: =(Parent.TemplateWidth - 24) * 0.25 - 8 - 44
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.25 - 8 - 44
                                           Height: =20
                                           TabIndex: =-1
                                     - vgnLstDeps:
@@ -1973,7 +1977,7 @@ Screens:
                                           Text: |-
                                             =If(IsBlank(ThisItem.deps), "–", ThisItem.deps)
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -1984,7 +1988,7 @@ Screens:
                                           PaddingBottom: =0
                                           X: =54
                                           Y: =27
-                                          Width: =(Parent.TemplateWidth - 24) * 0.25 - 8 - 44
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.25 - 8 - 44
                                           Height: =18
                                           TabIndex: =-1
                                     - vgnLstTt:
@@ -1993,7 +1997,7 @@ Screens:
                                           Text: |-
                                             =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK")
                                           Color: =varT.text
-                                          Size: =9.8
+                                          Size: =11
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2002,9 +2006,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.25
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.25
                                           Y: =0
-                                          Width: =(Parent.TemplateWidth - 24) * 0.09 - 8
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.09 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
@@ -2016,7 +2020,7 @@ Screens:
                                           Text: |-
                                             =Text(ThisItem.cp, "[$-en-US]#,##0", "da-DK")
                                           Color: =varT.text
-                                          Size: =9.8
+                                          Size: =11
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2025,9 +2029,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.34
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.34
                                           Y: =0
-                                          Width: =(Parent.TemplateWidth - 24) * 0.11 - 8
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.11 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
@@ -2039,7 +2043,7 @@ Screens:
                                           Text: |-
                                             =Text(ThisItem.pd, "[$-en-US]#,##0", "da-DK")
                                           Color: =If(ThisItem.pd > 0, varT.warn, varT.text2)
-                                          Size: =9.8
+                                          Size: =11
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2048,9 +2052,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.45
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.45
                                           Y: =0
-                                          Width: =(Parent.TemplateWidth - 24) * 0.09 - 8
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.09 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
@@ -2062,7 +2066,7 @@ Screens:
                                           Text: |-
                                             =Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK")
                                           Color: =varT.text
-                                          Size: =9.8
+                                          Size: =11
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2071,9 +2075,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.54
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.54
                                           Y: =0
-                                          Width: =(Parent.TemplateWidth - 24) * 0.1 - 8
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.1 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
@@ -2083,9 +2087,9 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn), "[$-en-US]0.00", "da-DK"))
+                                            =If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)), "[$-en-US]0.00", "da-DK"))
                                           Color: =varT.text
-                                          Size: =10.5
+                                          Size: =11.9
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2094,9 +2098,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.64
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.64
                                           Y: =0
-                                          Width: =(Parent.TemplateWidth - 24) * 0.08 - 8
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.08 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
@@ -2115,9 +2119,9 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           Height: =6
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.74
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.74
                                           Y: =23
-                                          Width: =(Parent.TemplateWidth - 24) * 0.13 - 8 - 44
+                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 8 - 44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                         Children:
@@ -2137,16 +2141,16 @@ Screens:
                                                 Y: =0
                                                 Height: =Parent.Height
                                                 Width: |-
-                                                  =With({p: Min(1, Max(0, If(ThisItem.cp = 0, 0, ThisItem.rn / ThisItem.cp)))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
+                                                  =With({p: Min(1, Max(0, If(ThisItem.cp = 0, 0, If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp))))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
                                                 Visible: |-
-                                                  =Min(1, Max(0, If(ThisItem.cp = 0, 0, ThisItem.rn / ThisItem.cp))) > 0
+                                                  =Min(1, Max(0, If(ThisItem.cp = 0, 0, If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp)))) > 0
                                     - vgnLstCovT:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(ThisItem.cp = 0, "–", Text((If(ThisItem.cp = 0, 0, ThisItem.rn / ThisItem.cp)) * 100, "[$-en-US]0.0", "da-DK") & " %")
+                                            =If(ThisItem.cp = 0, "–", Text((If(ThisItem.cp = 0, 0, If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp))) * 100, "[$-en-US]0.0", "da-DK") & " %")
                                           Color: =varT.text2
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2155,7 +2159,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.74 + (Parent.TemplateWidth - 24) * 0.13 - 8 - 40
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.74 + ((Parent.TemplateWidth - 12) - 24) * 0.13 - 8 - 40
                                           Y: =0
                                           Width: =48
                                           Height: =52
@@ -2168,7 +2172,7 @@ Screens:
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
-                                            =If(ThisItem.rn = 0 || ThisItem.rn < varCfg.QualityMinReplies, varT.card2, ThisItem.rs / ThisItem.rn < varCfg.QualityThreshold, varT.warnSoft, ThisItem.rs / ThisItem.rn > varCfg.BonusThreshold, varT.okSoft, varT.accentSoft)
+                                            =If(ThisItem.rn = 0 || ThisItem.rn < varCfg.QualityMinReplies, varT.card2, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) < varCfg.QualityThreshold, varT.warnSoft, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) > varCfg.BonusThreshold, varT.okSoft, varT.accentSoft)
                                           DropShadow: =DropShadow.None
                                           RadiusTopLeft: =12
                                           RadiusTopRight: =12
@@ -2176,9 +2180,9 @@ Screens:
                                           RadiusBottomRight: =12
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Width: =Min((Parent.TemplateWidth - 24) * 0.12 - 8, 120)
+                                          Width: =Min(((Parent.TemplateWidth - 12) - 24) * 0.12 - 8, 120)
                                           Height: =24
-                                          X: =12 + (Parent.TemplateWidth - 24) * 0.88 + ((Parent.TemplateWidth - 24) * 0.12 - 8 - Self.Width) / 2
+                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.88 + (((Parent.TemplateWidth - 12) - 24) * 0.12 - 8 - Self.Width) / 2
                                           Y: =14
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -2187,10 +2191,10 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(ThisItem.rn = 0, "Ingen vurderinger", ThisItem.rn < varCfg.QualityMinReplies, "For få svar", ThisItem.rs / ThisItem.rn < varCfg.QualityThreshold, "Kvalitetssignal", ThisItem.rs / ThisItem.rn > varCfg.BonusThreshold, "Stærk", "Stabil")
+                                                  =If(ThisItem.rn = 0, "Ingen vurderinger", ThisItem.rn < varCfg.QualityMinReplies, "For få svar", If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) < varCfg.QualityThreshold, "Kvalitetssignal", If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) > varCfg.BonusThreshold, "Stærk", "Stabil")
                                                 Color: |-
-                                                  =If(ThisItem.rn = 0 || ThisItem.rn < varCfg.QualityMinReplies, varT.muted, ThisItem.rs / ThisItem.rn < varCfg.QualityThreshold, varT.warn, ThisItem.rs / ThisItem.rn > varCfg.BonusThreshold, varT.ok, varT.accent)
-                                                Size: =8.2
+                                                  =If(ThisItem.rn = 0 || ThisItem.rn < varCfg.QualityMinReplies, varT.muted, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) < varCfg.QualityThreshold, varT.warn, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) > varCfg.BonusThreshold, varT.ok, varT.accent)
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -2209,9 +2213,9 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " vurd. · snit " & If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn), "[$-en-US]0.00", "da-DK"))
+                                            =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " vurd. · snit " & If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)), "[$-en-US]0.00", "da-DK"))
                                           Color: =varT.text2
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2222,7 +2226,7 @@ Screens:
                                           PaddingBottom: =0
                                           X: =54
                                           Y: =44
-                                          Width: =Parent.TemplateWidth - 68
+                                          Width: =(Parent.TemplateWidth - 12) - 68
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 820)
@@ -2233,7 +2237,7 @@ Screens:
                                           Fill: =varT.border
                                           X: =12
                                           Y: =Parent.TemplateHeight - 1
-                                          Width: =Parent.TemplateWidth - 24
+                                          Width: =(Parent.TemplateWidth - 12) - 24
                                           Height: =1
                                           TabIndex: =-1
                                           AccessibleLabel: |-
@@ -2263,7 +2267,7 @@ Screens:
                                           PressedFill: =varT.overlayHover
                                           BorderColor: =RGBA(0,0,0,0)
                                           HoverBorderColor: =RGBA(0,0,0,0)
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           FocusedBorderThickness: =1
                                           BorderThickness: =0
                                           DisabledFill: =RGBA(0,0,0,0)
@@ -2274,7 +2278,7 @@ Screens:
                                           RadiusBottomRight: =10
                                           X: =4
                                           Y: =2
-                                          Width: =Parent.TemplateWidth - 8
+                                          Width: =(Parent.TemplateWidth - 12) - 8
                                           Height: =Parent.TemplateHeight - 4
                               - vgnLstEmpty:
                                   Control: GroupContainer@1.5.0
@@ -2328,7 +2332,7 @@ Screens:
                                           Text: |-
                                             ="Ingen vognmænd"
                                           Color: =varT.text2
-                                          Size: =9.8
+                                          Size: =11
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2349,7 +2353,7 @@ Screens:
                                           Text: |-
                                             ="Der er ingen statistik eller aktive vognmænd for de valgte filtre."
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2441,7 +2445,7 @@ Screens:
                                           PressedFill: =varT.overlayHover
                                           BorderColor: =RGBA(0,0,0,0)
                                           HoverBorderColor: =RGBA(0,0,0,0)
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           FocusedBorderThickness: =1
                                           BorderThickness: =0
                                           DisabledFill: =RGBA(0,0,0,0)
@@ -2512,7 +2516,7 @@ Screens:
                                     BorderThickness: =0
                                     FillPortions: =1
                                     LayoutMinWidth: =200
-                                    Height: =46
+                                    Height: =48
                                     LayoutMinHeight: =0
                                   Children:
                                     - vgnDTitle:
@@ -2520,7 +2524,7 @@ Screens:
                                         Properties:
                                           Text: =locSelCc
                                           Color: =varT.text
-                                          Size: =15
+                                          Size: =17
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2529,7 +2533,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =28
+                                          Height: =30
                                           FillPortions: =0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
@@ -2540,7 +2544,7 @@ Screens:
                                           Text: |-
                                             ="Depoter: " & Coalesce(locSelDeps, "–") & "  ·  Koder: " & locSelCodes & "  ·  " & Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy")
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2631,7 +2635,7 @@ Screens:
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
-                                    Size: =9
+                                    Size: =10.2
                                     RadiusTopLeft: =10
                                     RadiusTopRight: =10
                                     RadiusBottomLeft: =10
@@ -2670,7 +2674,7 @@ Screens:
                               Height: =48
                               FillPortions: =0
                               Visible: |-
-                                =locDetailOpen && locDRated >= varCfg.QualityMinReplies && locDSum / locDRated < varCfg.QualityThreshold
+                                =locDetailOpen && locDRated >= varCfg.QualityMinReplies && If(Coalesce(locDRated, 0) = 0, 0, locDSum / locDRated) < varCfg.QualityThreshold
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -2699,7 +2703,7 @@ Screens:
                                     Text: |-
                                       ="Kvalitetssignal: gennemsnittet ligger under " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK") & " med mindst " & varCfg.QualityMinReplies & " vurderinger i perioden."
                                     Color: =varT.text
-                                    Size: =9
+                                    Size: =10.2
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
@@ -2722,10 +2726,10 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
                               LayoutGap: =12
-                              PaddingTop: =0
-                              PaddingRight: =0
-                              PaddingBottom: =0
-                              PaddingLeft: =0
+                              PaddingTop: =2
+                              PaddingRight: =2
+                              PaddingBottom: =2
+                              PaddingLeft: =2
                               Fill: =RGBA(0,0,0,0)
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =0
@@ -2737,7 +2741,7 @@ Screens:
                               LayoutWrap: =true
                               FillPortions: =0
                               Height: |-
-                                =With({per: Max(1, Min(5, RoundDown((Self.Width + 12) / (150 + 12), 0)))}, RoundUp(5 / per, 0) * 96 + (RoundUp(5 / per, 0) - 1) * 12)
+                                =With({per: Max(1, Min(5, RoundDown(If(Coalesce((150 + 12), 0) = 0, 0, ((Self.Width - 4) + 12) / (150 + 12)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 5 / per), 0) * 110 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 5 / per), 0) - 1) * 12 + 4)
                               Visible: =locDetailOpen
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
@@ -2749,10 +2753,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =2
-                                    PaddingTop: =10
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =14
-                                    PaddingBottom: =10
+                                    PaddingBottom: =12
                                     PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2764,7 +2768,7 @@ Screens:
                                     BorderThickness: =1
                                     FillPortions: =1
                                     LayoutMinWidth: =150
-                                    Height: =96
+                                    Height: =110
                                     LayoutMinHeight: =0
                                   Children:
                                     - vgnDK1Top:
@@ -2834,7 +2838,7 @@ Screens:
                                                 Text: |-
                                                   ="Stop i alt"
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -2857,7 +2861,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", Text(locDTot, "[$-en-US]#,##0", "da-DK"))
                                           Color: =varT.text
-                                          Size: =18
+                                          Size: =20.4
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2866,7 +2870,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =30
+                                          Height: =34
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -2878,7 +2882,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "Henter data…", "Leveringer, afhentninger og ombytninger")
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -2887,7 +2891,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =14
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -2900,10 +2904,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =2
-                                    PaddingTop: =10
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =14
-                                    PaddingBottom: =10
+                                    PaddingBottom: =12
                                     PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -2915,7 +2919,7 @@ Screens:
                                     BorderThickness: =1
                                     FillPortions: =1
                                     LayoutMinWidth: =150
-                                    Height: =96
+                                    Height: =110
                                     LayoutMinHeight: =0
                                   Children:
                                     - vgnDK2Top:
@@ -2985,7 +2989,7 @@ Screens:
                                                 Text: |-
                                                   ="Gennemførte stop"
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3008,7 +3012,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", Text(locDComp, "[$-en-US]#,##0", "da-DK"))
                                           Color: =varT.text
-                                          Size: =18
+                                          Size: =20.4
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -3017,7 +3021,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =30
+                                          Height: =34
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3027,9 +3031,9 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", If(Coalesce(locDTot, 0) = 0, "–", Text((locDComp / locDTot) * 100, "[$-en-US]0.0", "da-DK") & " %" & " af alle stop"))
+                                            =If(!locLoaded, "Henter data…", If(Coalesce(locDTot, 0) = 0, "–", Text((If(Coalesce(locDTot, 0) = 0, 0, locDComp / locDTot)) * 100, "[$-en-US]0.0", "da-DK") & " %" & " af alle stop"))
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -3038,7 +3042,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =14
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3051,10 +3055,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =2
-                                    PaddingTop: =10
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =14
-                                    PaddingBottom: =10
+                                    PaddingBottom: =12
                                     PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -3066,7 +3070,7 @@ Screens:
                                     BorderThickness: =1
                                     FillPortions: =1
                                     LayoutMinWidth: =150
-                                    Height: =96
+                                    Height: =110
                                     LayoutMinHeight: =0
                                   Children:
                                     - vgnDK3Top:
@@ -3136,7 +3140,7 @@ Screens:
                                                 Text: |-
                                                   ="Afventer bekræftelse"
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3159,7 +3163,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "–", Text(locDPend, "[$-en-US]#,##0", "da-DK"))
                                           Color: =varT.text
-                                          Size: =18
+                                          Size: =20.4
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -3168,7 +3172,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =30
+                                          Height: =34
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3180,7 +3184,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "Henter data…", "Ikke bekræftet af D-scan endnu")
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -3189,7 +3193,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =14
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3202,10 +3206,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =2
-                                    PaddingTop: =10
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =14
-                                    PaddingBottom: =10
+                                    PaddingBottom: =12
                                     PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -3217,7 +3221,7 @@ Screens:
                                     BorderThickness: =1
                                     FillPortions: =1
                                     LayoutMinWidth: =150
-                                    Height: =96
+                                    Height: =110
                                     LayoutMinHeight: =0
                                   Children:
                                     - vgnDK4Top:
@@ -3287,7 +3291,7 @@ Screens:
                                                 Text: |-
                                                   ="Gennemsnit"
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3308,9 +3312,9 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(Coalesce(locDRated, 0) = 0, "–", Text(locDSum / locDRated, "[$-en-US]0.00", "da-DK") & " / 5"))
+                                            =If(!locLoaded, "–", If(Coalesce(locDRated, 0) = 0, "–", Text(If(Coalesce(locDRated, 0) = 0, 0, locDSum / locDRated), "[$-en-US]0.00", "da-DK") & " / 5"))
                                           Color: =varT.text
-                                          Size: =18
+                                          Size: =20.4
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -3319,7 +3323,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =30
+                                          Height: =34
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3331,7 +3335,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "Henter data…", Text(locDRated, "[$-en-US]#,##0", "da-DK") & " gyldige vurderinger")
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -3340,7 +3344,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =14
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3353,10 +3357,10 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutJustifyContent: =LayoutJustifyContent.Start
-                                    LayoutGap: =2
-                                    PaddingTop: =10
+                                    LayoutGap: =4
+                                    PaddingTop: =12
                                     PaddingRight: =14
-                                    PaddingBottom: =10
+                                    PaddingBottom: =12
                                     PaddingLeft: =14
                                     Fill: =varT.cardA
                                     DropShadow: =DropShadow.None
@@ -3368,7 +3372,7 @@ Screens:
                                     BorderThickness: =1
                                     FillPortions: =1
                                     LayoutMinWidth: =150
-                                    Height: =96
+                                    Height: =110
                                     LayoutMinHeight: =0
                                   Children:
                                     - vgnDK5Top:
@@ -3438,7 +3442,7 @@ Screens:
                                                 Text: |-
                                                   ="Vurderingsdækning"
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3459,9 +3463,9 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "–", If(Coalesce(locDComp, 0) = 0, "–", Text((locDRated / locDComp) * 100, "[$-en-US]0.0", "da-DK") & " %"))
+                                            =If(!locLoaded, "–", If(Coalesce(locDComp, 0) = 0, "–", Text((If(Coalesce(locDComp, 0) = 0, 0, locDRated / locDComp)) * 100, "[$-en-US]0.0", "da-DK") & " %"))
                                           Color: =varT.text
-                                          Size: =18
+                                          Size: =20.4
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -3470,7 +3474,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =30
+                                          Height: =34
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3482,7 +3486,7 @@ Screens:
                                           Text: |-
                                             =If(!locLoaded, "Henter data…", "Vurderinger pr. bekræftet stop")
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -3491,7 +3495,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          Height: =14
+                                          Height: =16
                                           FillPortions: =0
                                           Wrap: =false
                                           LayoutMinWidth: =0
@@ -3505,10 +3509,10 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
                               LayoutGap: =16
-                              PaddingTop: =0
-                              PaddingRight: =0
-                              PaddingBottom: =0
-                              PaddingLeft: =0
+                              PaddingTop: =2
+                              PaddingRight: =2
+                              PaddingBottom: =2
+                              PaddingLeft: =2
                               Fill: =RGBA(0,0,0,0)
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =0
@@ -3519,7 +3523,7 @@ Screens:
                               BorderThickness: =0
                               LayoutWrap: =true
                               FillPortions: =0
-                              Height: =If(Self.Width < 656, 496, 240)
+                              Height: =If(Self.Width - 4 < 656, 500, 244)
                               Visible: =locDetailOpen
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
@@ -3599,7 +3603,7 @@ Screens:
                                                 Text: |-
                                                   ="Stop pr. leveringstype"
                                                 Color: =varT.text
-                                                Size: =11.2
+                                                Size: =12.8
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -3656,7 +3660,7 @@ Screens:
                                                                           {it: Index(sl, Value), before: Sum(FirstN(sl, Value - 1), v)},
                                                                           If(
                                                                               it.v > 0,
-                                                                              "<circle cx='21' cy='21' r='15.9155' fill='none' stroke='" & it.c & "' stroke-width='5' stroke-dasharray='" & Text(it.v / tot * 100, "[$-en-US]0.0", "en-US") & " " & Text(100 - it.v / tot * 100, "[$-en-US]0.0", "en-US") & "' stroke-dashoffset='" & Text(25 - before / tot * 100, "[$-en-US]0.0", "en-US") & "'/>",
+                                                                              "<circle cx='21' cy='21' r='15.9155' fill='none' stroke='" & it.c & "' stroke-width='5' stroke-dasharray='" & Text(If(Coalesce(tot, 0) = 0, 0, it.v / tot) * 100, "[$-en-US]0.0", "en-US") & " " & Text(100 - If(Coalesce(tot, 0) = 0, 0, it.v / tot) * 100, "[$-en-US]0.0", "en-US") & "' stroke-dashoffset='" & Text(25 - If(Coalesce(tot, 0) = 0, 0, before / tot) * 100, "[$-en-US]0.0", "en-US") & "'/>",
                                                                               ""
                                                                           )
                                                                       )
@@ -3691,6 +3695,8 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =0
+                                                FocusedBorderThickness: =1
+                                                FocusedBorderColor: =varT.border
                                                 AccessibleLabel: |-
                                                   ="Liste: Stop pr. leveringstype"
                                               Children:
@@ -3712,7 +3718,7 @@ Screens:
                                                     Properties:
                                                       Text: =ThisItem.k
                                                       Color: =varT.text2
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Normal
@@ -3732,7 +3738,7 @@ Screens:
                                                       Text: |-
                                                         =Text(ThisItem.n, "[$-en-US]#,##0", "da-DK")
                                                       Color: =varT.text
-                                                      Size: =9
+                                                      Size: =10.2
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
@@ -3822,7 +3828,7 @@ Screens:
                                                 Text: |-
                                                   ="Fordeling af vurderinger"
                                                 Color: =varT.text
-                                                Size: =11.2
+                                                Size: =12.8
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -3853,6 +3859,8 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
+                                          FocusedBorderThickness: =1
+                                          FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Fordeling af vurderinger"
                                         Children:
@@ -3862,7 +3870,7 @@ Screens:
                                                 Text: |-
                                                   ="Karakter " & ThisItem.k
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3910,16 +3918,16 @@ Screens:
                                                       Y: =0
                                                       Height: =Parent.Height
                                                       Width: |-
-                                                        =With({p: Min(1, Max(0, If(Sum(colVgnDDist, n) = 0, 0, ThisItem.n / Sum(colVgnDDist, n))))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
+                                                        =With({p: Min(1, Max(0, If(Sum(colVgnDDist, n) = 0, 0, If(Coalesce(Sum(colVgnDDist, n), 0) = 0, 0, ThisItem.n / Sum(colVgnDDist, n)))))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
                                                       Visible: |-
-                                                        =Min(1, Max(0, If(Sum(colVgnDDist, n) = 0, 0, ThisItem.n / Sum(colVgnDDist, n)))) > 0
+                                                        =Min(1, Max(0, If(Sum(colVgnDDist, n) = 0, 0, If(Coalesce(Sum(colVgnDDist, n), 0) = 0, 0, ThisItem.n / Sum(colVgnDDist, n))))) > 0
                                           - vgnDDistN:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
                                                   =Text(ThisItem.n, "[$-en-US]#,##0", "da-DK")
                                                 Color: =varT.text
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -3986,7 +3994,7 @@ Screens:
                                                 Text: |-
                                                   ="Ingen vurderinger"
                                                 Color: =varT.text2
-                                                Size: =9.8
+                                                Size: =11
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4007,7 +4015,7 @@ Screens:
                                                 Text: |-
                                                   ="Vognmanden har ingen vurderinger i perioden."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -4031,10 +4039,10 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
                               LayoutGap: =16
-                              PaddingTop: =0
-                              PaddingRight: =0
-                              PaddingBottom: =0
-                              PaddingLeft: =0
+                              PaddingTop: =2
+                              PaddingRight: =2
+                              PaddingBottom: =2
+                              PaddingLeft: =2
                               Fill: =RGBA(0,0,0,0)
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =0
@@ -4045,7 +4053,7 @@ Screens:
                               BorderThickness: =0
                               LayoutWrap: =true
                               FillPortions: =0
-                              Height: =If(Self.Width < 756, 576, 280)
+                              Height: =If(Self.Width - 4 < 756, 580, 284)
                               Visible: =locDetailOpen
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
@@ -4125,7 +4133,7 @@ Screens:
                                                 Text: |-
                                                   ="Daglig tilfredshed"
                                                 Color: =varT.text
-                                                Size: =11.2
+                                                Size: =12.8
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4145,7 +4153,7 @@ Screens:
                                           Text: |-
                                             ="Kilde: Delivery Statistics"
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -4174,8 +4182,8 @@ Screens:
                                                                 xy: ForAll(
                                                                     pts,
                                                                     {
-                                                                        px: pl + If(n = 1, iw / 2, iw * DateDiff(d0, d, TimeUnit.Days) / span),
-                                                                        py: pt + ih * (5 - rs / rn) / 4
+                                                                        px: pl + If(n = 1, iw / 2, iw * If(Coalesce(span, 0) = 0, 0, DateDiff(d0, d, TimeUnit.Days) / span)),
+                                                                        py: pt + ih * (5 - If(Coalesce(rn, 0) = 0, 0, rs / rn)) / 4
                                                                     }
                                                                 )
                                                             },
@@ -4269,7 +4277,7 @@ Screens:
                                                 Text: |-
                                                   ="Ingen vurderinger"
                                                 Color: =varT.text2
-                                                Size: =9.8
+                                                Size: =11
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4290,7 +4298,7 @@ Screens:
                                                 Text: |-
                                                   ="Dage uden vurderinger vises ikke som 0."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -4381,7 +4389,7 @@ Screens:
                                                 Text: |-
                                                   ="Ruteperformance"
                                                 Color: =varT.text
-                                                Size: =11.2
+                                                Size: =12.8
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4411,6 +4419,8 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
+                                          FocusedBorderThickness: =1
+                                          FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Ruteperformance"
                                         Children:
@@ -4420,7 +4430,7 @@ Screens:
                                                 Text: |-
                                                   =If(IsBlank(ThisItem.rt), "Ukendt rute", "Rute " & ThisItem.rt) & " · " & ThisItem.dep
                                                 Color: =varT.text
-                                                Size: =9.8
+                                                Size: =11
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4431,16 +4441,16 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =0
                                                 Y: =4
-                                                Width: =Parent.TemplateWidth - 100
+                                                Width: =(Parent.TemplateWidth - 12) - 100
                                                 Height: =22
                                                 TabIndex: =-1
                                           - vgnDRtAvg:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn), "[$-en-US]0.00", "da-DK"))
+                                                  =If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)), "[$-en-US]0.00", "da-DK"))
                                                 Color: =varT.text
-                                                Size: =9.8
+                                                Size: =11
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4449,7 +4459,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =Parent.TemplateWidth - 96
+                                                X: =(Parent.TemplateWidth - 12) - 96
                                                 Y: =4
                                                 Width: =96
                                                 Height: =22
@@ -4470,14 +4480,14 @@ Screens:
                                                 Height: =6
                                                 X: =0
                                                 Y: =32
-                                                Width: =Parent.TemplateWidth * 0.5
+                                                Width: =(Parent.TemplateWidth - 12) * 0.5
                                               Children:
                                                 - vgnDRtBarFill:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
-                                                        =If(If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn) >= 4.5, varT.ok, If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn) >= 3.5, varT.accent, If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn) >= 2.5, varT.warn, varT.err)
+                                                        =If(If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)) >= 4.5, varT.ok, If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)) >= 3.5, varT.accent, If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)) >= 2.5, varT.warn, varT.err)
                                                       DropShadow: =DropShadow.None
                                                       RadiusTopLeft: =3
                                                       RadiusTopRight: =3
@@ -4489,16 +4499,16 @@ Screens:
                                                       Y: =0
                                                       Height: =Parent.Height
                                                       Width: |-
-                                                        =With({p: Min(1, Max(0, If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn) / 5))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
+                                                        =With({p: Min(1, Max(0, If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)) / 5))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
                                                       Visible: |-
-                                                        =Min(1, Max(0, If(ThisItem.rn = 0, 0, ThisItem.rs / ThisItem.rn) / 5)) > 0
+                                                        =Min(1, Max(0, If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)) / 5)) > 0
                                           - vgnDRtMeta:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
                                                   =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.cp, "[$-en-US]#,##0", "da-DK") & " gennemf. · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " vurd."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -4507,9 +4517,9 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =Parent.TemplateWidth * 0.5 + 8
+                                                X: =(Parent.TemplateWidth - 12) * 0.5 + 8
                                                 Y: =26
-                                                Width: =Parent.TemplateWidth * 0.5 - 8
+                                                Width: =(Parent.TemplateWidth - 12) * 0.5 - 8
                                                 Height: =20
                                                 Align: =Align.Right
                                                 TabIndex: =-1
@@ -4565,7 +4575,7 @@ Screens:
                                                 Text: |-
                                                   ="Ingen ruter"
                                                 Color: =varT.text2
-                                                Size: =9.8
+                                                Size: =11
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4586,7 +4596,7 @@ Screens:
                                                 Text: |-
                                                   ="Ingen ruter i perioden."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -4610,10 +4620,10 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
                               LayoutGap: =0
-                              PaddingTop: =0
-                              PaddingRight: =0
-                              PaddingBottom: =0
-                              PaddingLeft: =0
+                              PaddingTop: =2
+                              PaddingRight: =2
+                              PaddingBottom: =2
+                              PaddingLeft: =2
                               Fill: =RGBA(0,0,0,0)
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =0
@@ -4623,7 +4633,7 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               FillPortions: =0
-                              Height: =280
+                              Height: =284
                               Visible: =locDetailOpen
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
@@ -4703,7 +4713,7 @@ Screens:
                                                 Text: |-
                                                   ="Bonusforløb (foreløbigt)"
                                                 Color: =varT.text
-                                                Size: =11.2
+                                                Size: =12.8
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4723,7 +4733,7 @@ Screens:
                                           Text: |-
                                             ="Rutegrupper i den valgte periode mod de globale regler: mindst " & varCfg.BonusMinReplies & " vurderinger og snit over " & Text(varCfg.BonusThreshold, "[$-en-US]0.00", "da-DK") & ". Ruter er ikke køretøjer – se Bonusoversigt for månedsregler. Ikke en godkendt udbetaling."
                                           Color: =varT.muted
-                                          Size: =8.2
+                                          Size: =9.3
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
@@ -4755,6 +4765,8 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
+                                          FocusedBorderThickness: =1
+                                          FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Bonusforløb (foreløbigt)"
                                         Children:
@@ -4764,7 +4776,7 @@ Screens:
                                                 Text: |-
                                                   ="Rute " & ThisItem.rt & " · " & ThisItem.dep
                                                 Color: =varT.text
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -4793,14 +4805,14 @@ Screens:
                                                 Height: =8
                                                 X: =156
                                                 Y: =18
-                                                Width: =Parent.TemplateWidth - 156 - 120
+                                                Width: =(Parent.TemplateWidth - 12) - 156 - 120
                                               Children:
                                                 - vgnDBonBarFill:
                                                     Control: GroupContainer@1.5.0
                                                     Variant: ManualLayout
                                                     Properties:
                                                       Fill: |-
-                                                        =If(ThisItem.rn >= varCfg.BonusMinReplies && ThisItem.rs / ThisItem.rn > varCfg.BonusThreshold, varT.ok, varT.accent)
+                                                        =If(ThisItem.rn >= varCfg.BonusMinReplies && If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) > varCfg.BonusThreshold, varT.ok, varT.accent)
                                                       DropShadow: =DropShadow.None
                                                       RadiusTopLeft: =4
                                                       RadiusTopRight: =4
@@ -4812,15 +4824,16 @@ Screens:
                                                       Y: =0
                                                       Height: =Parent.Height
                                                       Width: |-
-                                                        =With({p: Min(1, Max(0, ThisItem.rn / varCfg.BonusMinReplies))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
-                                                      Visible: =Min(1, Max(0, ThisItem.rn / varCfg.BonusMinReplies)) > 0
+                                                        =With({p: Min(1, Max(0, If(Coalesce(varCfg.BonusMinReplies, 0) = 0, 0, ThisItem.rn / varCfg.BonusMinReplies)))}, If(p <= 0, 0, Max(Parent.Height, Parent.Width * p)))
+                                                      Visible: |-
+                                                        =Min(1, Max(0, If(Coalesce(varCfg.BonusMinReplies, 0) = 0, 0, ThisItem.rn / varCfg.BonusMinReplies))) > 0
                                           - vgnDBonVal:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
                                                   =ThisItem.rn & " / " & varCfg.BonusMinReplies & " vurd."
                                                 Color: =varT.text2
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -4829,7 +4842,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =Parent.TemplateWidth - 114
+                                                X: =(Parent.TemplateWidth - 12) - 114
                                                 Y: =0
                                                 Width: =114
                                                 Height: =44
@@ -4843,10 +4856,10 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutJustifyContent: =LayoutJustifyContent.Start
                               LayoutGap: =0
-                              PaddingTop: =0
-                              PaddingRight: =0
-                              PaddingBottom: =0
-                              PaddingLeft: =0
+                              PaddingTop: =2
+                              PaddingRight: =2
+                              PaddingBottom: =2
+                              PaddingLeft: =2
                               Fill: =RGBA(0,0,0,0)
                               DropShadow: =DropShadow.None
                               RadiusTopLeft: =0
@@ -4856,7 +4869,7 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               FillPortions: =0
-                              Height: =If(locCommentsLoaded, 460, 150)
+                              Height: =If(locCommentsLoaded, 464, 154)
                               Visible: =locDetailOpen
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
@@ -4936,7 +4949,7 @@ Screens:
                                                 Text: |-
                                                   ="Kundefeedback"
                                                 Color: =varT.text
-                                                Size: =11.2
+                                                Size: =12.8
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -4981,7 +4994,7 @@ Screens:
                                                 Text: |-
                                                   =If(locCommentsLoaded, CountRows(colVgnComments) & " accepterede svar hentet direkte fra Master Deliveries.", "Kommentarer hentes først, når du beder om det, for at holde siden hurtig.")
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -5082,7 +5095,7 @@ Screens:
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
-                                                Size: =9
+                                                Size: =10.2
                                                 RadiusTopLeft: =10
                                                 RadiusTopRight: =10
                                                 RadiusBottomLeft: =10
@@ -5142,7 +5155,7 @@ Screens:
                                                 Text: |-
                                                   ="Henter kundekommentarer…"
                                                 Color: =varT.text2
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -5207,7 +5220,7 @@ Screens:
                                                 Text: |-
                                                   ="Mindst én dag ramte rækkegrænsen – listen kan være ufuldstændig."
                                                 Color: =varT.text
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -5239,6 +5252,8 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
+                                          FocusedBorderThickness: =1
+                                          FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Kundefeedback"
                                         Children:
@@ -5265,7 +5280,7 @@ Screens:
                                                       Text: |-
                                                         =If(IsBlank(ThisItem.rating), "–", Mod(ThisItem.rating, 1) = 0, Text(ThisItem.rating, "[$-en-US]0", "da-DK"), Text(ThisItem.rating, "[$-en-US]0.0#", "da-DK"))
                                                       Color: =If(IsBlank(ThisItem.rating), varT.muted, varT.text)
-                                                      Size: =10.5
+                                                      Size: =11.9
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
@@ -5286,7 +5301,7 @@ Screens:
                                                 Text: |-
                                                   =If(IsBlank(ThisItem.comment), "Ingen kommentar", ThisItem.comment)
                                                 Color: =If(IsBlank(ThisItem.comment), varT.muted, varT.text)
-                                                Size: =9
+                                                Size: =10.2
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -5297,7 +5312,7 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =56
                                                 Y: =6
-                                                Width: =Parent.TemplateWidth - 56
+                                                Width: =(Parent.TemplateWidth - 12) - 56
                                                 Height: =34
                                                 Wrap: =true
                                                 TabIndex: =-1
@@ -5307,7 +5322,7 @@ Screens:
                                                 Text: |-
                                                   =ThisItem.ship & " · " & Text(ThisItem.d, "[$-en-US]dd/mm/yyyy") & " · " & ThisItem.dep & " · rute " & ThisItem.rt
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal
@@ -5318,7 +5333,7 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =56
                                                 Y: =40
-                                                Width: =Parent.TemplateWidth - 56
+                                                Width: =(Parent.TemplateWidth - 12) - 56
                                                 Height: =18
                                                 TabIndex: =-1
                                     - vgnDCmEmpty:
@@ -5373,7 +5388,7 @@ Screens:
                                                 Text: |-
                                                   ="Ingen svar"
                                                 Color: =varT.text2
-                                                Size: =9.8
+                                                Size: =11
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -5394,7 +5409,7 @@ Screens:
                                                 Text: |-
                                                   ="Ingen accepterede svar for vognmanden i perioden."
                                                 Color: =varT.muted
-                                                Size: =8.2
+                                                Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Normal

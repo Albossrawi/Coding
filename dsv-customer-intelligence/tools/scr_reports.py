@@ -65,7 +65,8 @@ LOAD = """If(
                     url: Coalesce(ReportUrl, ""),
                     msg: Coalesce(RequestMessage, ""),
                     created: Created,
-                    by: 'Created By'.DisplayName
+                    by: 'Created By'.DisplayName,
+                    byEmail: Lower('Created By'.Email)
                 }
             )
         );
@@ -245,6 +246,25 @@ OPEN_PDF = """If(
     Notify("Linket er afvist: PDF'en skal ligge i det godkendte bibliotek DSV Reports.", NotificationType.Error)
 )"""
 
+CANCEL = """// Only a request that is still Queued can be cancelled; re-read first so a request the PDF flow has
+// already claimed (Processing) is never touched. Requires the choice "Cancelled" on RequestStatus.
+With(
+    {r: LookUp('DSV Report Requests', ID = ThisItem.id)},
+    If(
+        IsBlank(r),
+        Notify("Anmodningen findes ikke længere.", NotificationType.Error),
+        r.RequestStatus.Value <> "Queued",
+        Notify("Anmodningen er allerede " & Coalesce(LookUp(ReportStatus, v = r.RequestStatus.Value).da, r.RequestStatus.Value) & " og kan ikke annulleres.", NotificationType.Warning);
+        Select(%P%BtnLoad),
+        IfError(
+            Patch('DSV Report Requests', r, {RequestStatus: {Value: "Cancelled"}, RequestMessage: "Annulleret af " & varUserName}),
+            Notify("Anmodningen kunne ikke annulleres: " & FirstError.Message & " – kontrollér at valget 'Cancelled' findes i kolonnen RequestStatus.", NotificationType.Error),
+            Notify("Anmodningen er annulleret.", NotificationType.Success);
+            Select(%P%BtnLoad)
+        )
+    )
+)"""
+
 RETRY = report_request("ThisItem.kind", "ThisItem.sender", "ThisItem.codes", "ThisItem.dep", "ThisItem.month",
                        '"Nyt forsøg af " & ThisItem.key & " (" & varUserName & ")"',
                        after=";\n                            Select(%P%BtnLoad)")
@@ -258,9 +278,9 @@ UI_ST = (f'If(ThisItem.st = "Ready" && !({PDF_OK}), "Klar – link afvist", '
 def tone(st, soft=False):
     if soft:
         return (f'Switch({st}, "Klar", varT.okSoft, "Mislykkedes", varT.errSoft, "Klar – link afvist", varT.errSoft, '
-                f'"I kø – ikke startet", varT.warnSoft, "Behandles", varT.accentSoft, varT.infoSoft)')
+                f'"I kø – ikke startet", varT.warnSoft, "Behandles", varT.accentSoft, "Annulleret", varT.card2, varT.infoSoft)')
     return (f'Switch({st}, "Klar", varT.ok, "Mislykkedes", varT.err, "Klar – link afvist", varT.err, '
-            f'"I kø – ikke startet", varT.warn, "Behandles", varT.accent, varT.info)')
+            f'"I kø – ikke startet", varT.warn, "Behandles", varT.accent, "Annulleret", varT.muted, varT.info)')
 
 
 def kind_tab(name, kind, label, icon_key):
@@ -300,16 +320,16 @@ def request_card():
                     f"Select({P}BtnSendersLoad)", "secondary",
                     Visible="locSendersKey <> locMonthKey || CountRows(colRptSenders) = 0",
                     DisplayMode="If(locSendersBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-            ], gap=4, FillPortions="1", LayoutMinWidth="200", Height="56", Visible='locKind = "Customer"'),
+            ], gap=4, FillPortions="1", LayoutMinWidth="200", Height="60", pad=(0, 2, 2, 2), Visible='locKind = "Customer"'),
             box(f"{P}FCc", [
                 lbl(f"{P}FCcL", '"Vognmand"', "varT.text2", 11, "FontWeight.Semibold", Height="16", FillPortions="0"),
                 dropdown(f"{P}DdCc", cc_items, "locRptCc",
                          OnChange=f"UpdateContext({{locRptCc: {P}DdCc.Selected.Value, locPrevReady: false}})"),
-            ], gap=4, FillPortions="1", LayoutMinWidth="200", Height="56", Visible='locKind = "Courier"'),
+            ], gap=4, FillPortions="1", LayoutMinWidth="200", Height="60", pad=(0, 2, 2, 2), Visible='locKind = "Courier"'),
             field(f"{P}FDep", "Depot", dropdown(f"{P}DdDep", "DepotOptions", "locRptDep",
                                                OnChange=f"UpdateContext({{locRptDep: {P}DdDep.Selected.Value, locPrevReady: false}})"),
                   150),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(3, 200, 56)),
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(3, 200, 60)),
         lbl(f"{P}ReqHint", 'Switch(locKind, '
                            '"Customer", "Kun leveringer fra den valgte afsender medtages. Ingen SMS-kommentarer, adresser eller telefonnumre i rapporten.", '
                            '"Courier", "Månedlig performance for vognmanden. Foreløbige rutebonusser vises ikke som godkendte udbetalinger.", '
@@ -325,7 +345,7 @@ def request_card():
             spinner_placeholder(),
         ], "Horizontal", gap=10, Height="36", FillPortions="0"),
     ], f"16 + 28 + 12 + {wrap_height(3, 150, 40, 8).replace('Self.Width', '(Self.Width - 32)')} + 12 + "
-       f"{wrap_height(3, 200, 56).replace('Self.Width', '(Self.Width - 32)')} + 12 + 32 + 12 + "
+       f"{wrap_height(3, 200, 60).replace('Self.Width', '(Self.Width - 32)')} + 12 + 32 + 12 + "
        f"If(locKind = \"Customer\" && locSendersIncomplete, 60, 0) + 36 + 16")
 
 
@@ -352,7 +372,7 @@ def preview_card():
             kpi_card(f"{P}PK4", "star", "Kundetilfredshed",
                      f'If(Coalesce(locPRated, 0) = 0, "–", {AVG("locPSum / locPRated")} & " / 5")',
                      f'{INT("locPRated")} & " gyldige vurderinger"', "accent", loaded="locPrevReady"),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(4, 150, 96)),
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(4, 150, 110, edge=2)),
         box(f"{P}PrevRow", [
             box(f"{P}PrevDist", [
                 lbl(f"{P}PrevDistT", '"Fordeling af vurderinger"', "varT.text", 13, "FontWeight.Semibold", Height="20",
@@ -380,7 +400,7 @@ def preview_card():
         ], "Horizontal", gap=24, wrap=True, FillPortions="0", Height="If(Self.Width < 584, 380, 180)",
             Visible="locPrevReady"),
     ], f"16 + 28 + 12 + 16 + 12 + If(locPrevReady && locPrevIncomplete, 60, 0) + "
-       f"{wrap_height(4, 150, 96).replace('Self.Width', '(Self.Width - 32)')} + "
+       f"{wrap_height(4, 150, 110, edge=2).replace('Self.Width', '(Self.Width - 32)')} + "
        f"If(locPrevReady, 12 + If(Self.Width - 32 < 584, 380, 180), 0) + 16")
 
 
@@ -406,13 +426,16 @@ def history_card():
                 Visible=f'ThisItem.st = "Ready" && {PDF_OK}'),
             btn(f"{P}HistRetry", '"Prøv igen"', RETRY, "secondary", X="Parent.TemplateWidth - 132", Y="24", Width="120",
                 Visible='ThisItem.st = "Failed"', DisplayMode="If(locRptBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
+            btn(f"{P}HistCancel", '"Annullér"', CANCEL, "secondary", X="Parent.TemplateWidth - 132", Y="24", Width="120",
+                Visible='ThisItem.st = "Queued" && (ThisItem.byEmail = Lower(varUserEmail) || varCanEditSettings)',
+                Tooltip='"Annullér anmodningen, så PDF-flowet ikke laver rapporten"'),
             Ctl(f"{P}HistSpin", "Image@2.2.3", {  # spinner only while a backend could plausibly be working
                 "Image": ("\"data:image/svg+xml;utf8,\" & EncodeUrl(\"<svg xmlns='http://www.w3.org/2000/svg' width='24' "
                           "height='24' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='9' stroke='\" & "
                           "varT.hBorder & \"' stroke-width='2.5'/><path d='M21 12a9 9 0 0 0-9-9' stroke='\" & varT.hAccent & "
                           "\"' stroke-width='2.5' stroke-linecap='round'><animateTransform attributeName='transform' "
                           "type='rotate' from='0 12 12' to='360 12 12' dur='0.9s' repeatCount='indefinite'/></path></svg>\")"),
-                "ImagePosition": "ImagePosition.Fit", "X": "Parent.TemplateWidth - 40", "Y": "32", "Width": "18",
+                "ImagePosition": "ImagePosition.Fit", "X": "Parent.TemplateWidth - 318", "Y": "33", "Width": "18",
                 "Height": "18", "Visible": '(ThisItem.st = "Queued" && DateDiff(ThisItem.created, Now(), TimeUnit.Minutes) < 10) || ThisItem.st = "Processing"'}),
             Ctl(f"{P}HistSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",
                                                    "Width": "Parent.TemplateWidth - 24", "Height": "1"}),
@@ -449,4 +472,5 @@ def build():
         "scrReports", P, "rpt", "Kunderapporter", '"Henter rapporter…"', body,
         overlays=[hidden_button(f"{P}BtnSendersLoad", LOAD_SENDERS), poll], onvisible=ONVISIBLE, load=LOAD)
     return name, props, children, ONVISIBLE, LOAD, {"BtnSendersLoad": LOAD_SENDERS, "BtnPreview": PREVIEW,
-                                                    "BtnCreate": CREATE, "HistOpen": OPEN_PDF, "HistRetry": RETRY}
+                                                    "BtnCreate": CREATE, "HistOpen": OPEN_PDF, "HistRetry": RETRY,
+                                                    "HistCancel": CANCEL}

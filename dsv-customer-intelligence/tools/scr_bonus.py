@@ -177,9 +177,9 @@ def filter_bar():
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", gap=8, Height="36", AlignInContainer="AlignInContainer.End", Width="120", FillPortions="0", LayoutMinWidth="120"),
+        ], "Horizontal", gap=8, Height="40", AlignInContainer="AlignInContainer.End", pad=(2, 2, 2, 2), Width="120", FillPortions="0", LayoutMinWidth="120"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
-        FillPortions="0", Height=f"28 + {wrap_height(5, 150, 56).replace('Self.Width', '(Self.Width - 32)')}")
+        FillPortions="0", Height=f"28 + {wrap_height(5, 150, 60).replace('Self.Width', '(Self.Width - 32)')}")
 
 
 def rules_strip():
@@ -213,7 +213,7 @@ def kpis():
                  '"Snit på eller under " & ' + AVG("locRules.thr"), "warn"),
         kpi_card(f"{P}K5", "unlink", "Ukendt rute", INT("locKUnknown"),
                  '"Kan ikke kvalificere"', "err"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 150, 96))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(5, 150, 110, edge=2))
 
 
 def table_card():

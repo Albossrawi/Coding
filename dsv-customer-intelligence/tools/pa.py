@@ -106,7 +106,8 @@ def fix_fx(text):
         i = k
 
 
-PT_PER_PX = 0.75  # Power Apps font Size is in points; the design (and the HTML preview) is specified in px.
+PT_PER_PX = 0.85  # Power Apps font Size is in points. 0.75 = exact px size; 0.85 = ~13 % larger for readability
+                  # (requested 02/12/2026). tools/validate.py checks every label height against this factor.
 
 
 def px_to_pt(value):
@@ -122,10 +123,100 @@ def px_to_pt(value):
     return v
 
 
+def _match_back(text, j):
+    """Start index of the primary expression ending at text[j] (inclusive)."""
+    k = j
+    if text[k] == ")":
+        depth = 0
+        while k >= 0:
+            if text[k] == ")":
+                depth += 1
+            elif text[k] == "(":
+                depth -= 1
+                if depth == 0:
+                    break
+            k -= 1
+        k -= 1
+        while k >= 0 and (text[k].isalnum() or text[k] in "_."):
+            k -= 1
+        return k + 1
+    while k >= 0 and (text[k].isalnum() or text[k] in "_.@"):
+        k -= 1
+    return k + 1
+
+
+def _match_fwd(text, i):
+    """End index (exclusive) of the primary expression starting at text[i]."""
+    k = i
+    while k < len(text) and (text[k].isalnum() or text[k] in "_.@"):
+        k += 1
+    if k < len(text) and text[k] == "(":
+        depth = 0
+        while k < len(text):
+            if text[k] == "(":
+                depth += 1
+            elif text[k] == ")":
+                depth -= 1
+                if depth == 0:
+                    return k + 1
+            k += 1
+    return k
+
+
+def safe_divisions(text):
+    """Rewrite every `a / b` whose divisor is not a numeric literal to
+    `If(Coalesce(b, 0) = 0, 0, a / b)`. Guarantees that no formula can raise "division by zero", including
+    Studio's design-time evaluation of gallery templates with blank ThisItem values (Runtime errors,
+    App checker 02/12/2026). String literals and // comments are left untouched."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == '"':
+            j = i + 1
+            while j < n:
+                if text[j] == '"':
+                    if j + 1 < n and text[j + 1] == '"':
+                        j += 2
+                        continue
+                    break
+                j += 1
+            out.append(text[i:j + 1])
+            i = j + 1
+            continue
+        if text.startswith("//", i):
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+            out.append(text[i:j])
+            i = j
+            continue
+        if ch == "/":
+            # left operand: last primary already emitted
+            done = "".join(out)
+            lj = len(done) - 1
+            while lj >= 0 and done[lj] == " ":
+                lj -= 1
+            ri = i + 1
+            while ri < n and text[ri] == " ":
+                ri += 1
+            if lj >= 0 and ri < n and (done[lj].isalnum() or done[lj] in "_)") and \
+                    (text[ri].isalpha() or text[ri] in "_("):
+                ls = _match_back(done, lj)
+                re_ = _match_fwd(text, ri)
+                left, right = done[ls:lj + 1], text[ri:re_]
+                right = safe_divisions(right)
+                if not re.fullmatch(r"\d+(\.\d+)?", right):
+                    out = [done[:ls], f"If(Coalesce({right}, 0) = 0, 0, {left} / {right})"]
+                    i = re_
+                    continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
 def _emit_value(key, value, ind):
     if key == "Size":
         value = px_to_pt(value)
-    s = "=" + fix_fx(str(value).strip("\n"))
+    s = "=" + safe_divisions(fix_fx(str(value).strip("\n")))
     pad = " " * ind
     if "\n" not in s and _SAFE_PLAIN.match(s) and ": " not in s and not s.endswith(":"):
         return [f"{pad}{key}: {s}"]
@@ -359,7 +450,9 @@ def ghost_overlay(name, onselect, tooltip='""', radius=10, **kw):
         "PressedFill": "varT.overlayHover",
         "BorderColor": "RGBA(0,0,0,0)",
         "HoverBorderColor": "RGBA(0,0,0,0)",
-        "FocusedBorderColor": "varT.accent",
+        # keyboard focus stays visible (accessibility) but in the subtle border colour, so a mouse click
+        # does not draw a strong frame around cards and rows
+        "FocusedBorderColor": "varT.border",
         "FocusedBorderThickness": "1",
         "BorderThickness": "0",
         "DisabledFill": "RGBA(0,0,0,0)",
@@ -505,11 +598,13 @@ def timer(name, duration, start, on_end):
 # ---------------------------------------------------------------------------
 # Layout helpers (formula strings)
 # ---------------------------------------------------------------------------
-def wrap_height(n, minw, itemh, gap=12):
-    """Height of a wrapping auto-layout row with n items of minimum width minw."""
+def wrap_height(n, minw, itemh, gap=12, edge=0):
+    """Height of a wrapping auto-layout row with n items of minimum width minw. `edge` is the row's inner
+    margin on every side (used so that the 1 px border of a child at the edge is not clipped)."""
+    w = f"(Self.Width - {2 * edge})" if edge else "Self.Width"
     return (
-        f"With({{per: Max(1, Min({n}, RoundDown((Self.Width + {gap}) / ({minw} + {gap}), 0)))}}, "
-        f"RoundUp({n} / per, 0) * {itemh} + (RoundUp({n} / per, 0) - 1) * {gap})"
+        f"With({{per: Max(1, Min({n}, RoundDown(({w} + {gap}) / ({minw} + {gap}), 0)))}}, "
+        f"RoundUp({n} / per, 0) * {itemh} + (RoundUp({n} / per, 0) - 1) * {gap} + {2 * edge})"
     )
 
 

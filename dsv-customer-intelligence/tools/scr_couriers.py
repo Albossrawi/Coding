@@ -277,9 +277,9 @@ def filter_bar():
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", gap=8, Height="36", AlignInContainer="AlignInContainer.End", Width="120", FillPortions="0", LayoutMinWidth="120"),
+        ], "Horizontal", gap=8, Height="40", AlignInContainer="AlignInContainer.End", pad=(2, 2, 2, 2), Width="120", FillPortions="0", LayoutMinWidth="120"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
-        FillPortions="0", Height=f"28 + {wrap_height(5, 150, 56).replace('Self.Width', '(Self.Width - 32)')}",
+        FillPortions="0", Height=f"28 + {wrap_height(5, 150, 60).replace('Self.Width', '(Self.Width - 32)')}",
         Visible="!locDetailOpen")
 
 
@@ -353,7 +353,7 @@ def detail_header():
             AlignInContainer="AlignInContainer.Center"),
         icon_tile(f"{P}DTile", "truck", AlignInContainer="AlignInContainer.Center", Width="44", Height="44"),
         box(f"{P}DTitles", [
-            lbl(f"{P}DTitle", "locSelCc", "varT.text", 20, "FontWeight.Semibold", Height="28"),
+            lbl(f"{P}DTitle", "locSelCc", "varT.text", 20, "FontWeight.Semibold", Height="30"),
             lbl(f"{P}DSub", '"Depoter: " & Coalesce(locSelDeps, "–") & "  ·  Koder: " & locSelCodes & "  ·  " & '
                             'Text(locFrom, "[$-en-US]dd/mm/yyyy") & " – " & Text(locTo, "[$-en-US]dd/mm/yyyy")',
                 "varT.muted", 11, Height="18"),
@@ -378,7 +378,7 @@ def detail_kpis():
                  f'{INT("locDRated")} & " gyldige vurderinger"', "accent"),
         kpi_card(f"{P}DK5", "target", "Vurderingsdækning", f'If(Coalesce(locDComp, 0) = 0, "–", {PCT("locDRated / locDComp")})',
                  '"Vurderinger pr. bekræftet stop"', "info"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(5, 150, 96), Visible="locDetailOpen")
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(5, 150, 110, edge=2), Visible="locDetailOpen")
 
 
 def types_card():
@@ -507,13 +507,14 @@ def build():
                '"Kvalitetssignal: gennemsnittet ligger under " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK") & '
                '" med mindst " & varCfg.QualityMinReplies & " vurderinger i perioden."', "warn", "alert"),
         detail_kpis(),
+        # 2 px inner margins keep the cards' borders visible
         box(f"{P}DRow1", [types_card(), dist_card()], "Horizontal", gap=16, wrap=True, FillPortions="0",
-            Height="If(Self.Width < 656, 496, 240)", Visible="locDetailOpen"),
+            pad=(2, 2, 2, 2), Height="If(Self.Width - 4 < 656, 500, 244)", Visible="locDetailOpen"),
         box(f"{P}DRow2", [daily_card(), routes_card()], "Horizontal", gap=16, wrap=True, FillPortions="0",
-            Height="If(Self.Width < 756, 576, 280)", Visible="locDetailOpen"),
-        box(f"{P}DRow3", [bonus_card()], FillPortions="0", Height="280", Visible="locDetailOpen"),
-        box(f"{P}DRow4", [comments_card()], FillPortions="0", Height="If(locCommentsLoaded, 460, 150)",
-            Visible="locDetailOpen"),
+            pad=(2, 2, 2, 2), Height="If(Self.Width - 4 < 756, 580, 284)", Visible="locDetailOpen"),
+        box(f"{P}DRow3", [bonus_card()], FillPortions="0", pad=(2, 2, 2, 2), Height="284", Visible="locDetailOpen"),
+        box(f"{P}DRow4", [comments_card()], FillPortions="0", pad=(2, 2, 2, 2),
+            Height="If(locCommentsLoaded, 464, 154)", Visible="locDetailOpen"),
     ]
     name, props, children = build_screen(
         "scrCouriers", P, "cc", "Vognmænd", '"Henter vognmandsstatistik…"', body,
