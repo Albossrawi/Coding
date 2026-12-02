@@ -1,6 +1,6 @@
 """scrBonus — Bonusoversigt: provisional monthly route-group eligibility (NOT approved payouts)."""
 from pa import box, mbox, lbl, icon, btn, gallery, hidden_button, dropdown, wrap_height, Ctl, ghost_overlay
-from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
+from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    badge)
 from fx import ROUTE, INT, AVG, DKK, load_accepted
 
@@ -177,9 +177,9 @@ def filter_bar():
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", gap=8, Height="40", AlignInContainer="AlignInContainer.End", pad=(2, 2, 2, 2), Width="120", FillPortions="0", LayoutMinWidth="120"),
+        ], "Horizontal", gap=8, Height=str(FIELD_H), align="LayoutAlignItems.End", pad=(2, 2, 2, 2), Width="120", FillPortions="0", LayoutMinWidth="120"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
-        FillPortions="0", Height=f"28 + {wrap_height(5, 150, 60).replace('Self.Width', '(Self.Width - 32)')}")
+        FillPortions="0", Height="auto")
 
 
 def rules_strip():
@@ -198,7 +198,7 @@ def rules_strip():
         chip(f"{P}RThr", "target", "Krævet gennemsnit", '"Over " & ' + AVG("locRules.thr")),
         chip(f"{P}RSrc", "settings", "Regelkilde", "locRules.src"),
     ], "Horizontal", gap=16, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
-        FillPortions="0", Height=f"28 + {wrap_height(4, 180, 44, 16).replace('Self.Width', '(Self.Width - 32)')}")
+        FillPortions="0", Height="auto")
 
 
 def kpis():
@@ -213,7 +213,7 @@ def kpis():
                  '"Snit på eller under " & ' + AVG("locRules.thr"), "warn"),
         kpi_card(f"{P}K5", "unlink", "Ukendt rute", INT("locKUnknown"),
                  '"Kan ikke kvalificere"', "err"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(5, 150, 110, edge=2))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height="auto")
 
 
 def table_card():

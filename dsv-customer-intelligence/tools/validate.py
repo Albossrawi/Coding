@@ -183,6 +183,11 @@ def walk_controls(lst, screen, acc, parent_variant=None, parent_props=None):
         if props.get("LayoutWrap") == "=true" and props.get("LayoutAlignItems", "=LayoutAlignItems.Stretch") \
                 != "=LayoutAlignItems.Stretch":
             err(f"{screen}/{name}: LayoutWrap with non-Stretch LayoutAlignItems (renders shifted/clipped in Studio)")
+        if (parent_props or {}).get("LayoutWrap") == "=true" and props.get("AlignInContainer", "=AlignInContainer.SetByContainer") \
+                not in ("=AlignInContainer.SetByContainer", "=AlignInContainer.Stretch"):
+            # measured 02/12/2026: an unstretched item makes the lines of a wrapped row unequal (fields cut off)
+            err(f"{screen}/{name}: item of a wrapping row must be stretched (AlignInContainer)")
+        acc.setdefault("tree", {})[name] = (props, acc.get("_parent"), parent_props or {})
         if parent_variant == "AutoLayout":
             for k, dflt in (("FillPortions", "1"), ("LayoutMinWidth", "150"), ("LayoutMinHeight", "40")):
                 if k not in props:
@@ -206,7 +211,47 @@ def walk_controls(lst, screen, acc, parent_variant=None, parent_props=None):
                 if int(h) < need:
                     err(f"{screen}/{name}: label Height {h} < {need} needed for font size {sz} pt")
         acc["names"].append(name)
+        outer = acc.get("_parent")
+        acc["_parent"] = name
         walk_controls(body.get("Children", []) or [], screen, acc, body.get("Variant"), props)
+        acc["_parent"] = outer
+
+
+def check_height_refs(screen, tree):
+    """Heights computed from other controls' heights (growing texts, wrapping rows) must reference controls
+    whose height is their own: not an ancestor, not stretched by a row, not inside a wrapping row, no cycles."""
+    refs = {}
+    for name, (props, parent, pprops) in tree.items():
+        refs[name] = set(re.findall(r"\b(\w+)\.Height\b", strip_strings(props.get("Height", ""))[0])) - {"Self", "Parent"}
+        for m in refs[name]:
+            if m not in tree:
+                err(f"{screen}/{name}: Height references unknown control {m}")
+                continue
+            a = parent
+            while a:
+                if a == m:
+                    err(f"{screen}/{name}: Height references its ancestor {m} (circular layout)")
+                a = tree[a][1] if a in tree else None
+            mp, _, mpp = tree[m]
+            stretched = (mpp.get("LayoutDirection") == "=LayoutDirection.Horizontal"
+                         and mpp.get("LayoutAlignItems", "=LayoutAlignItems.Stretch") == "=LayoutAlignItems.Stretch"
+                         and mp.get("AlignInContainer", "=AlignInContainer.SetByContainer")
+                         in ("=AlignInContainer.SetByContainer", "=AlignInContainer.Stretch"))
+            if stretched or mpp.get("LayoutWrap") == "=true":
+                err(f"{screen}/{name}: Height references {m}, whose height is set by its row (stretched)")
+    state = {}
+
+    def visit(n, path):
+        state[n] = 1
+        for m in refs.get(n, ()):
+            if state.get(m) == 1:
+                err(f"{screen}: circular Height references {' -> '.join(path + [m])}")
+            elif m in refs and not state.get(m):
+                visit(m, path + [m])
+        state[n] = 2
+    for n in refs:
+        if not state.get(n):
+            visit(n, [n])
 
 
 def tokens(code, pattern):
@@ -253,6 +298,7 @@ def main():
                 err(f"{sname}: unknown screen property {k}")
             acc["formulas"].append((f"{sname}.{k}", v[1:]))
         walk_controls(sbody.get("Children", []), sname, acc)
+        check_height_refs(sname, acc.get("tree", {}))
         screens[sname] = acc
         for n in acc["names"] + [sname]:
             if n in all_names:

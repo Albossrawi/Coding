@@ -1,6 +1,6 @@
 """scrDashboard — executive survey dashboard (aggregates from 'Delivery Statistics')."""
 from pa import box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, wrap_height, Ctl, IMAGE
-from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, badge,
+from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, badge,
                    icon_tile)
 from fx import INT, AVG, PCT, DT, load_stats, area_chart, column_chart, RATING_TONE
 
@@ -189,15 +189,14 @@ def filter_bar():
                     DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
                 btn(f"{P}BtnNulstil", '"Nulstil"', NULSTIL, "secondary", FillPortions="1",
                     DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-            ], "Horizontal", gap=8, Height="40", AlignInContainer="AlignInContainer.End", pad=(2, 2, 2, 2), Width="200", FillPortions="0",
+            ], "Horizontal", gap=8, Height=str(FIELD_H), align="LayoutAlignItems.End", pad=(2, 2, 2, 2), Width="200", FillPortions="0",
                 LayoutMinWidth="200"),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(7, 150, 60)),
-    ], gap=12, pad=(14, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border", FillPortions="0",
-        Height=f"34 + 12 + 16 + {wrap_height(7, 150, 60).replace('Self.Width', '(Self.Width - 32)')}")
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height="auto"),
+    ], gap=12, pad=(14, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border", FillPortions="0")
 
 
 def kpis():
-    avg = f'If(Coalesce(locKRated, 0) = 0, "Ingen vurderinger", {AVG("locKSum / locKRated")} & " / 5")'
+    avg = f'If(Coalesce(locKRated, 0) = 0, "–", {AVG("locKSum / locKRated")} & " / 5")'
     return box(f"{P}Kpis", [
         kpi_card(f"{P}K1", "star", "Gennemsnitlig vurdering", avg,
                  f'"Baseret på " & {INT("locKRated")} & " vurderinger"', "accent",
@@ -215,7 +214,7 @@ def kpis():
                  f'{INT("CountRows(colDshAwait)")} & " afventer D-scan · " & '
                  f'{INT("CountRows(Filter(colDshReview, !IsBlank(ReviewedRating)))")} & " indsendt"', "warn",
                  '"SMS-svar med status Kræver kontrol (alle datoer)"'),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(5, 150, 110, edge=2))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height="auto")
 
 
 def dist_card():
@@ -233,7 +232,7 @@ def dist_card():
         empty_state(f"{P}DistEmpty", f"locLoaded && {total} = 0", '"Ingen vurderinger"',
                     '"Der er ingen accepterede vurderinger med de valgte filtre."', "bars"),
         lbl(f"{P}DistNote", '"Kategori 5 = 4,5–5,0 · 4 = 3,5–4,49 · 3 = 2,5–3,49 · 2 = 1,5–2,49 · 1 = under 1,5"',
-            "varT.muted", 10, Height="16", FillPortions="0", Wrap="true"),
+            "varT.muted", 10, Height="16", auto=True),
     ], 300, minw=320)
 
 
@@ -312,7 +311,9 @@ def quality_card():
 def two_col(name, a, b, ha, hb, mina, minb):
     # 2 px inner margin so the cards' borders are not clipped at the row edge
     return box(name, [a, b], "Horizontal", gap=16, wrap=True, FillPortions="0", pad=(2, 2, 2, 2),
-               Height=f"If(Self.Width - 4 < {mina} + {minb} + 16, {ha} + {hb} + 16 + 4, Max({ha}, {hb}) + 4)")
+               # stacked (narrow): the lines share the row height equally (measured in Studio), so each line gets
+               # the taller card's height and neither card is cut off
+               Height=f"If(Self.Width - 4 < {mina} + {minb} + 16, 2 * Max({ha}, {hb}) + 16 + 4, Max({ha}, {hb}) + 4)")
 
 
 def freshness():

@@ -102,14 +102,18 @@ def card(name, title, icon_key, children, height, minw=None, actions=None, subti
               align="LayoutAlignItems.Center")
     kids = [hdr]
     if subtitle:
-        kids.append(lbl(name + "HSub", subtitle, "varT.muted", 11, Height="16", FillPortions="0"))
+        kids.append(lbl(name + "HSub", subtitle, "varT.muted", 11, Height="16", auto=True))
     kids += children
-    props = {"Height": str(height), "FillPortions": "0" if minw is None else "1"}
+    props = {"FillPortions": "0" if minw is None else "1"}
+    if height is not None:  # None: box() computes the height from the (fixed or growing) content
+        props["Height"] = str(height)
     if minw:
         props["LayoutMinWidth"] = str(minw)
     props.update(kw)
-    return box(name, kids, gap=10, pad=(14, 14, 14, 14), fill="varT.cardA", radius=14,
-               border="varT.border", **props)
+    c = box(name, kids, gap=10, pad=(14, 14, 14, 14), fill="varT.cardA", radius=14,
+            border="varT.border", **props)
+    assert "Height" in c.props, f"{name}: content height could not be computed (flexible child?)"
+    return c
 
 
 def banner(name, visible, text_expr, tone="warn", icon_key="alert", action=None):
@@ -121,12 +125,13 @@ def banner(name, visible, text_expr, tone="warn", icon_key="alert", action=None)
     }[tone]
     kids = [
         icon(name + "Ico", icon_key, colors[1], 18, AlignInContainer="AlignInContainer.Center"),
-        lbl(name + "Txt", text_expr, "varT.text", 12, FillPortions="1", Height="40", Wrap="true"),
+        lbl(name + "Txt", text_expr, "varT.text", 12, Height="20", auto=True, FillPortions="1"),
     ]
     if action:
         kids.append(action)
+    # grows with the text when the window is narrow (auto-height label)
     return box(name, kids, "Horizontal", gap=10, pad=(6, 12, 6, 12), fill=colors[2], radius=12,
-               border=colors[0], Height="48", FillPortions="0", Visible=visible,
+               border=colors[0], Height=f"Max(48, {name}Txt.Height + 16)", FillPortions="0", Visible=visible,
                align="LayoutAlignItems.Center")
 
 
@@ -141,12 +146,13 @@ def loading_banner(name, visible, text_expr):
 def empty_state(name, visible, title_expr, sub_expr, icon_key="inbox", **kw):
     props = {"Visible": visible, "Height": "120", "FillPortions": "0"}
     props.update(kw)
+    if str(props["Height"]).isdigit():  # 16 + 28 + 6 + 20 + 6 + text + 16
+        props["Height"] = f"Max({props['Height']}, 92 + {name}S.Height)"
     return box(name, [
         icon(name + "Ico", icon_key, "varT.hMuted", 28, AlignInContainer="AlignInContainer.Center"),
         lbl(name + "T", title_expr, "varT.text2", 13, "FontWeight.Semibold", Align="Align.Center",
             Height="20", FillPortions="0"),
-        lbl(name + "S", sub_expr, "varT.muted", 11, Align="Align.Center", Height="32", Wrap="true",
-            FillPortions="0"),
+        lbl(name + "S", sub_expr, "varT.muted", 11, Align="Align.Center", Height="16", auto=True),
     ], gap=6, pad=(16, 16, 16, 16), align="LayoutAlignItems.Stretch", justify="LayoutJustifyContent.Center",
         **props)
 
@@ -169,10 +175,12 @@ def field(name, label_text, control, minw=150, width=None):
 
 
 def kv_row(name, key_text, value_expr, h=22):
+    """Key/value row; the value wraps onto more lines when the window is narrow and the row grows with it."""
     return box(name, [
-        lbl(name + "K", f'"{key_text}"', "varT.muted", 12, Width="150", FillPortions="0", Height=str(h)),
-        lbl(name + "V", value_expr, "varT.text", 12, FillPortions="1", Height=str(h)),
-    ], "Horizontal", gap=8, Height=str(h), FillPortions="0")
+        lbl(name + "K", f'"{key_text}"', "varT.muted", 12, Width="150", FillPortions="0", Height=str(h),
+            VerticalAlign="VerticalAlign.Top", PaddingTop="2"),
+        lbl(name + "V", value_expr, "varT.text", 12, FillPortions="1", Height=str(h), auto=True, PaddingTop="2"),
+    ], "Horizontal", gap=8, Height="auto", FillPortions="0", align="LayoutAlignItems.Start")
 
 
 # ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 """scrSMS — SMS-kontrol: operational review workspace for incoming survey responses."""
 from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, text_input, wrap_height, Ctl,
                 ghost_overlay)
-from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, icon_tile, kv_row,
+from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, icon_tile, kv_row,
                    badge)
 from fx import ROUTE, INT, DATE, DT, RATING, TYPE_DA, CCNAME
 
@@ -286,7 +286,7 @@ def kpis():
         ], FillPortions="1", LayoutMinWidth="150", Height="110"))
     cards = wrapped
     return box(f"{P}Kpis", cards, "Horizontal", gap=12, wrap=True, FillPortions="0",
-               pad=(2, 2, 2, 2), Height=wrap_height(7, 150, 110, edge=2))
+               pad=(2, 2, 2, 2), Height="auto")
 
 
 def filter_bar():
@@ -309,9 +309,9 @@ def filter_bar():
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", Height="40", AlignInContainer="AlignInContainer.End", pad=(2, 2, 2, 2), Width="120", FillPortions="0", LayoutMinWidth="120"),
+        ], "Horizontal", Height=str(FIELD_H), align="LayoutAlignItems.End", pad=(2, 2, 2, 2), Width="120", FillPortions="0", LayoutMinWidth="120"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
-        FillPortions="0", Height=f"28 + {wrap_height(5, 160, 60).replace('Self.Width', '(Self.Width - 32)')}")
+        FillPortions="0", Height="auto")
 
 
 COLS = [("Modtaget", 0.00, 0.13, "Left"), ("Status", 0.13, 0.16, "Center"), ("Forsendelse", 0.29, 0.14, "Left"),
@@ -422,7 +422,7 @@ def panel():
                                                    'Text(locSelReviewed, "[$-en-US]0.0#", "da-DK") & " / 5" & '
                                                    'If(IsBlank(locSelReviewedAt), "", " (" & '
                                                    + DT("locSelReviewedAt") + ' & ")"))'),
-            kv_row(f"{P}PF5", "Behandlingsnoter", 'If(IsBlank(locSelNotes), "–", locSelNotes)', 44),
+            kv_row(f"{P}PF5", "Behandlingsnoter", 'If(IsBlank(locSelNotes), "–", locSelNotes)'),
         ], gap=6, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.border", FillPortions="0",
             Height="24 + 4 * 22 + 44 + 4 * 6"),
         box(f"{P}PMatch", [

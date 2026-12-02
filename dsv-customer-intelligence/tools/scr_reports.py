@@ -1,5 +1,5 @@
 """scrReports — Kunderapporter: on-demand PDF report requests, preview and history."""
-from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, dropdown, wrap_height, Ctl, ghost_overlay, TIMER)
+from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, dropdown, wrap_height, wrap_exact, Ctl, ghost_overlay, TIMER)
 from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    badge)
 from fx import INT, AVG, PCT, DATE, DT, load_stats, report_request, RATING_TONE
@@ -306,7 +306,7 @@ def request_card():
             kind_tab(f"{P}KindCust", "Customer", "Kunderapport", "users"),
             kind_tab(f"{P}KindCc", "Courier", "Vognmandsrapport", "truck"),
             kind_tab(f"{P}KindInt", "Internal", "Intern rapport", "shield"),
-        ], "Horizontal", gap=8, wrap=True, FillPortions="0", Height=wrap_height(3, 150, 40, 8)),
+        ], "Horizontal", gap=8, wrap=True, FillPortions="0", Height="auto"),
         box(f"{P}ReqFields", [
             field(f"{P}FMonth", "Måned", dropdown(f"{P}DdMonth", "ShowColumns(MonthOptions, Value)", "locMonthLabel",
                                                   OnChange=month_onchange), 160),
@@ -329,12 +329,15 @@ def request_card():
             field(f"{P}FDep", "Depot", dropdown(f"{P}DdDep", "DepotOptions", "locRptDep",
                                                OnChange=f"UpdateContext({{locRptDep: {P}DdDep.Selected.Value, locPrevReady: false}})"),
                   150),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", Height=wrap_height(3, 200, 60)),
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0",
+            # exact line count for the fields visible for the chosen report type (month 160, sender/courier 200, depot 150)
+            Height=f'If(locKind = "Internal", {wrap_exact([160, 150], 60, 12, "Self.Width")}, '
+                   f'{wrap_exact([160, 200, 150], 60, 12, "Self.Width")})'),
         lbl(f"{P}ReqHint", 'Switch(locKind, '
                            '"Customer", "Kun leveringer fra den valgte afsender medtages. Ingen SMS-kommentarer, adresser eller telefonnumre i rapporten.", '
                            '"Courier", "Månedlig performance for vognmanden. Foreløbige rutebonusser vises ikke som godkendte udbetalinger.", '
                            '"Samlet leveringsperformance, kundetilfredshed, depotfordeling og kvalitetssignaler (intern brug).")',
-            "varT.muted", 11, Height="32", Wrap="true", FillPortions="0"),
+            "varT.muted", 11, Height="16", auto=True),
         banner(f"{P}SendInc", 'locKind = "Customer" && locSendersIncomplete',
                '"Kundelisten kan være ufuldstændig (mindst én dag ramte rækkegrænsen)."', "warn", "alert"),
         box(f"{P}ReqBtns", [
@@ -344,9 +347,7 @@ def request_card():
                 DisplayMode='If(locRptBusy || (locKind = "Customer" && IsBlank(locSender)) || (locKind = "Courier" && IsBlank(locRptCc)), DisplayMode.Disabled, DisplayMode.Edit)'),
             spinner_placeholder(),
         ], "Horizontal", gap=10, Height="36", FillPortions="0"),
-    ], f"16 + 28 + 12 + {wrap_height(3, 150, 40, 8).replace('Self.Width', '(Self.Width - 32)')} + 12 + "
-       f"{wrap_height(3, 200, 60).replace('Self.Width', '(Self.Width - 32)')} + 12 + 32 + 12 + "
-       f"If(locKind = \"Customer\" && locSendersIncomplete, 60, 0) + 36 + 16")
+    ], None)  # height from the content (wrapping rows and texts grow on narrow windows)
 
 
 def spinner_placeholder():
@@ -372,7 +373,7 @@ def preview_card():
             kpi_card(f"{P}PK4", "star", "Kundetilfredshed",
                      f'If(Coalesce(locPRated, 0) = 0, "–", {AVG("locPSum / locPRated")} & " / 5")',
                      f'{INT("locPRated")} & " gyldige vurderinger"', "accent", loaded="locPrevReady"),
-        ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(4, 150, 110, edge=2)),
+        ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height="auto"),
         box(f"{P}PrevRow", [
             box(f"{P}PrevDist", [
                 lbl(f"{P}PrevDistT", '"Fordeling af vurderinger"', "varT.text", 13, "FontWeight.Semibold", Height="20",
@@ -399,9 +400,7 @@ def preview_card():
             ], gap=8, FillPortions="1", LayoutMinWidth="280"),
         ], "Horizontal", gap=24, wrap=True, FillPortions="0", Height="If(Self.Width < 584, 380, 180)",
             Visible="locPrevReady"),
-    ], f"16 + 28 + 12 + 16 + 12 + If(locPrevReady && locPrevIncomplete, 60, 0) + "
-       f"{wrap_height(4, 150, 110, edge=2).replace('Self.Width', '(Self.Width - 32)')} + "
-       f"If(locPrevReady, 12 + If(Self.Width - 32 < 584, 380, 180), 0) + 16")
+    ], None)  # height from the content
 
 
 def history_card():

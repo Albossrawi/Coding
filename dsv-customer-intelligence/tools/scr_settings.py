@@ -206,17 +206,18 @@ def section(name, title, icon_key, subtitle, rows, height, admin=True, actions=N
             icon_tile(name + "Tile", icon_key, AlignInContainer="AlignInContainer.Center"),
             box(name + "HT", [
                 lbl(name + "HTitle", f'"{title}"', "varT.text", 15, "FontWeight.Semibold", Height="22"),
-                lbl(name + "HSub", f'"{subtitle}"', "varT.muted", 11, Height="16"),
-            ], gap=0, FillPortions="1", justify="LayoutJustifyContent.Center"),
+                lbl(name + "HSub", f'"{subtitle}"', "varT.muted", 11, Height="16", auto=True),
+            ], gap=0, FillPortions="1"),
         ] + ([badge(name + "Lock", 'If(varCanEditSettings, "Fælles indstilling", "Kun læseadgang")',
                     "If(varCanEditSettings, varT.info, varT.muted)", "If(varCanEditSettings, varT.infoSoft, varT.card2)",
                     AlignInContainer="AlignInContainer.Center")] if admin else []),
-            "Horizontal", gap=12, Height="40", FillPortions="0", align="LayoutAlignItems.Center"),
+            "Horizontal", gap=12, Height="auto", FillPortions="0", align="LayoutAlignItems.Center"),
     ] + rows
     if actions:
-        kids.append(box(name + "Act", actions, "Horizontal", gap=8, Height="36", FillPortions="0",
+        # 2 px margin: a button border on the container edge is clipped
+        kids.append(box(name + "Act", actions, "Horizontal", gap=8, pad=(2, 2, 2, 2), Height="36", FillPortions="0",
                         justify="LayoutJustifyContent.End"))
-    # Height is computed by box() from the children (all fixed-height); `height` is kept only for reference.
+    # Height is computed by box() from the children's real heights (texts wrap on narrow windows).
     return box(name, kids, gap=14, pad=(16, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border",
                FillPortions="0")
 
@@ -226,15 +227,16 @@ def seg(name, options):
     kids = []
     for i, (label, sel, onsel, ico) in enumerate(options):
         kids.append(mbox(f"{name}{i}", [
-            icon(f"{name}{i}Ico", ico, f"If({sel}, varT.hOnSel, varT.hText2)", 16, X="12",
-                 Y="(Parent.Height - 16) / 2"),  # centred on the real height, not an assumed one
-            lbl(f"{name}{i}Lbl", f'"{label}"', f"If({sel}, varT.onSel, varT.text2)", 12,
-                f"If({sel}, FontWeight.Semibold, FontWeight.Normal)", X="34", Y="0", Width="Parent.Width - 38",
-                Height="Parent.Height"),
-            ghost_overlay(f"{name}{i}Hit", onsel, f'"{label}"', 8),
-        ], fill=f"If({sel}, varT.sel, RGBA(0,0,0,0))", radius=8, FillPortions="1", Height="36"))
-    return box(name, kids, "Horizontal", gap=4, pad=(2, 2, 2, 2), fill="varT.card2", radius=10, border="varT.border",
-               Width="240", Height="42", FillPortions="0")
+            icon(f"{name}{i}Ico", ico, f"If({sel}, varT.hOnSel, varT.hText2)", 14, X="10",
+                 Y="(Parent.Height - 14) / 2"),  # centred on the real height, not an assumed one
+            lbl(f"{name}{i}Lbl", f'"{label}"', f"If({sel}, varT.onSel, varT.text2)", 11,
+                f"If({sel}, FontWeight.Semibold, FontWeight.Normal)", X="30", Y="0", Width="Parent.Width - 32",
+                Height="Parent.Height", Wrap="false"),
+            ghost_overlay(f"{name}{i}Hit", onsel, f'"{label}"', 6),
+        ], fill=f"If({sel}, varT.sel, RGBA(0,0,0,0))", radius=6, FillPortions="1", Height="28"))
+    # Compact 34 px switch, same height as the inputs; explicitly centred in its row (see pa.box)
+    return box(name, kids, "Horizontal", gap=2, pad=(3, 3, 3, 3), fill="varT.card2", radius=8, border="varT.border",
+               Width="210", Height="34", FillPortions="0", align="LayoutAlignItems.Center")
 
 
 def setting_row(name, label, desc, control, ctl_width=160):
@@ -243,18 +245,19 @@ def setting_row(name, label, desc, control, ctl_width=160):
     The settings columns are at least 420 px wide, which fits 160 px text + 16 px gap + up to 240 px control."""
     if control.ctype.split("@")[0] != "GroupContainer":  # containers have no AccessibleLabel (Studio PA2108)
         control.props.setdefault("AccessibleLabel", f'"{label}"')
+    # Row height = the taller of the text block (description wraps on narrow windows) and the control.
     return box(name, [
         box(name + "T", [
             lbl(name + "L", f'"{label}"', "varT.text", 13, "FontWeight.Semibold", Height="20", Wrap="false"),
-            lbl(name + "D", f'"{desc}"', "varT.muted", 11, Height="30", Wrap="true", VerticalAlign="VerticalAlign.Top"),
-        ], gap=2, FillPortions="1", LayoutMinWidth="160", justify="LayoutJustifyContent.Center"),
+            lbl(name + "D", f'"{desc}"', "varT.muted", 11, Height="16", auto=True),
+        ], gap=2, FillPortions="1", LayoutMinWidth="160"),
         control,
-    ], "Horizontal", gap=16, Height="56", FillPortions="0", align="LayoutAlignItems.Center")
+    ], "Horizontal", gap=16, Height="auto", FillPortions="0", align="LayoutAlignItems.Center")
 
 
 def validation(name, valid_expr, ok_text, bad_text):
     return lbl(name, f'If({valid_expr}, "{ok_text}", "{bad_text}")', f"If({valid_expr}, varT.muted, varT.err)", 11,
-               Height="16", FillPortions="0")
+               Height="16", auto=True)
 
 
 def appearance():
@@ -270,8 +273,7 @@ def appearance():
                         ("Kompakt", "!varSideOpen", "Set(varSideOpen, false)", "chevronsLeft"),
                     ]), 240),
         lbl(f"{P}AppNote", '"Personlige præferencer gemmes kun for den aktuelle session, fordi der endnu ikke er en '
-                           'godkendt lagerplads til brugerindstillinger."', "varT.muted", 11, Height="30", Wrap="true",
-            FillPortions="0"),
+                           'godkendt lagerplads til brugerindstillinger."', "varT.muted", 11, Height="16", auto=True),
     ], 40 + 14 + 52 + 14 + 52 + 14 + 30 + 32, admin=False)
 
 
@@ -285,7 +287,7 @@ def refresh_section():
                                BorderColor=f"If({VALID_REFRESH}, varT.border, varT.err)"), 120),
         validation(f"{P}RefVal", VALID_REFRESH, "Gyldigt interval.", "Indtast et helt tal mellem 1 og 30."),
     ], 40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 36 + 32, actions=[
-        btn(f"{P}BtnSaveRef", 'If(locSaving, "Gemmer…", "Gem opdatering")', SAVE_REFRESH, "primary", Width="160",
+        btn(f"{P}BtnSaveRef", 'If(locSaving, "Gemmer…", "Gem opdatering")', SAVE_REFRESH, "primary", Width="140", Height="32",
             DisplayMode=f"If(varCanEditSettings && !locSaving && {DIRTY_REFRESH}, DisplayMode.Edit, DisplayMode.Disabled)"),
     ])
 
@@ -302,10 +304,9 @@ def quality_section():
         validation(f"{P}QVal", f"{VALID_QMIN} && {VALID_QTHR}", "Gyldige værdier.",
                    "Minimum: helt tal 1–1.000. Tærskel: 1–5 (komma eller punktum)."),
         lbl(f"{P}QNote", '"Automatiske advarsler over 30 dage (med gentagelsesspærre og tilbagefaldsregistrering) kræver et '
-                         'separat flow og er ikke implementeret."', "varT.muted", 11, Height="30", Wrap="true",
-            FillPortions="0"),
+                         'separat flow og er ikke implementeret."', "varT.muted", 11, Height="16", auto=True),
     ], 40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 30 + 14 + 36 + 32, actions=[
-        btn(f"{P}BtnSaveQ", 'If(locSaving, "Gemmer…", "Gem kvalitetsregler")', SAVE_QUALITY, "primary", Width="180",
+        btn(f"{P}BtnSaveQ", 'If(locSaving, "Gemmer…", "Gem kvalitetsregler")', SAVE_QUALITY, "primary", Width="160", Height="32",
             DisplayMode=f"If(varCanEditSettings && !locSaving && {DIRTY_QUALITY}, DisplayMode.Edit, DisplayMode.Disabled)"),
     ])
 
@@ -325,9 +326,9 @@ def bonus_section():
                  AlignInContainer="AlignInContainer.Center"),
             lbl(f"{P}BSrcTxt", 'If(locBExists, "Der findes en månedsregel (Bonus-" & locBMonthKey & "). Ændringer opdaterer kun den.", '
                                '"Ingen månedsregel – viser globale/standard regler. Gem for at oprette Bonus-" & locBMonthKey & ".")',
-                "varT.text2", 12, FillPortions="1", Height="32", Wrap="true"),
-        ], "Horizontal", gap=8, pad=(4, 10, 4, 10), fill="If(locBExists, varT.okSoft, varT.infoSoft)", radius=10,
-            Height="40", FillPortions="0", align="LayoutAlignItems.Center"),
+                "varT.text2", 12, FillPortions="1", Height="20", auto=True),
+        ], "Horizontal", gap=8, pad=(8, 10, 8, 10), fill="If(locBExists, varT.okSoft, varT.infoSoft)", radius=10,
+            Height="auto", FillPortions="0", align="LayoutAlignItems.Center"),
         setting_row(f"{P}BMinR", "Minimum gyldige vurderinger", "Standard: 21.",
                     text_input(f"{P}TxtBMin", "Text(locBMin)", '"21"', Width="120", DisplayMode=edit,
                                BorderColor=f"If({VALID_BMIN}, varT.border, varT.err)"), 120),
@@ -340,9 +341,9 @@ def bonus_section():
         validation(f"{P}BVal", f"{VALID_BMIN} && {VALID_BTHR} && {VALID_BAMT}", "Gyldige værdier.",
                    "Vurderinger: helt tal 1–1.000. Gennemsnit: 1 til under 5. Beløb: 0–1.000.000."),
     ], 40 + 14 + 52 + 14 + 40 + 14 + 52 * 3 + 14 * 3 + 16 + 14 + 36 + 32, actions=[
-        btn(f"{P}BtnBLoad", '"Hent regler"', f"Select({P}BtnBonusLoad)", "secondary", Width="130",
+        btn(f"{P}BtnBLoad", '"Hent regler"', f"Select({P}BtnBonusLoad)", "secondary", Width="110", Height="32",
             DisplayMode=f"If({DIRTY_BONUS} || locSaving, DisplayMode.Disabled, DisplayMode.Edit)"),
-        btn(f"{P}BtnSaveB", 'If(locSaving, "Gemmer…", "Gem månedsregel")', SAVE_BONUS, "primary", Width="170",
+        btn(f"{P}BtnSaveB", 'If(locSaving, "Gemmer…", "Gem månedsregel")', SAVE_BONUS, "primary", Width="150", Height="32",
             DisplayMode=f"If(varCanEditSettings && !locSaving && ({DIRTY_BONUS} || !locBExists), DisplayMode.Edit, DisplayMode.Disabled)"),
     ])
 
@@ -352,19 +353,18 @@ def system_section():
         kv_row(f"{P}S1", "Applikationsversion", '"DSV Customer Intelligence " & AppVersion'),
         kv_row(f"{P}S2", "Bruger", 'varUserName & " (" & varUserEmail & ")"'),
         kv_row(f"{P}S3", "SharePoint-websted", "SiteUrl"),
-        kv_row(f"{P}S4", "Datakilder", '"Master Deliveries, Survey Responses, Delivery Statistics, Courier Companies, DSV App Settings, DSV Report Requests"', 40),
+        kv_row(f"{P}S4", "Datakilder", '"Master Deliveries, Survey Responses, Delivery Statistics, Courier Companies, DSV App Settings, DSV Report Requests"'),
         kv_row(f"{P}S5", "Indstillinger indlæst fra", 'varCfgSource & If(IsBlank(varCfgLoadedAt), "", " · " & ' + DT("varCfgLoadedAt") + ')'),
         kv_row(f"{P}S6", "Forbindelse", 'If(!IsBlank(locError), "Fejl ved seneste læsning: " & locError, !IsBlank(varCfgError), varCfgError, '
-                                        '"Seneste læsning af DSV App Settings lykkedes")', 40),
+                                        '"Seneste læsning af DSV App Settings lykkedes")'),
         kv_row(f"{P}S7", "Vognmandskoder", 'If(IsBlank(varCourierMapError), CountRows(colCourierMap) & " koder indlæst fra Courier Companies", "Fejl: " & varCourierMapError)'),
         kv_row(f"{P}S8", "Rettigheder", '"Fælles indstillinger: " & If(varCanEditSettings, "må redigere", "kun læse") & '
-                                        '" · SMS-kontrol: " & If(varCanReview, "må indsende karakterer", "kun læse")', 40),
+                                        '" · SMS-kontrol: " & If(varCanReview, "må indsende karakterer", "kun læse")'),
         kv_row(f"{P}S9", "Rækkegrænse", '"Data row limit forventes at være " & RowLimit & " (File > Settings)"'),
         kv_row(f"{P}S10", "Automatisk opdatering", 'If(varCfg.RefreshEnabled, "Til · hvert " & varCfg.RefreshMinutes & ". minut", "Fra")'),
     ]
     note = lbl(f"{P}SNote", '"Rettighederne er et hint fra SharePoint (DataSourceInfo). Den egentlige adgangskontrol håndhæves '
-                            'af SharePoint-tilladelserne på listerne."', "varT.muted", 11, Height="30", Wrap="true",
-               FillPortions="0")
+                            'af SharePoint-tilladelserne på listerne."', "varT.muted", 11, Height="16", auto=True)
     return section(f"{P}Sys", "Systeminformation", "database", "Kun visning", rows + [note],
                    40 + 14 + 22 * 7 + 40 * 3 + 14 * 11 + 30 + 32, admin=False)
 
@@ -373,14 +373,20 @@ def build():
     col_a = [appearance(), refresh_section(), quality_section()]
     col_b = [bonus_section(), system_section()]
     for sec in col_a + col_b:
-        assert sec.props.get("Height", "").isdigit(), f"{sec.name}: content height could not be computed"
-    ha = sum(int(x.props["Height"]) for x in col_a) + 16 * (len(col_a) - 1)
-    hb = sum(int(x.props["Height"]) for x in col_b) + 16 * (len(col_b) - 1)
+        assert "Height" in sec.props, f"{sec.name}: content height could not be computed"
+    # Column content heights from the sections' real heights (sections grow when texts wrap).
+    ha = " + ".join(f"{x.name}.Height" for x in col_a) + f" + {16 * (len(col_a) - 1) + 4}"
+    hb = " + ".join(f"{x.name}.Height" for x in col_b) + f" + {16 * (len(col_b) - 1) + 4}"
+    # Measured in Studio (filter bar, 02/12/2026): when a wrapping row breaks into several lines, the stretched
+    # items do not keep their own heights - the row height is shared equally between the lines. Both columns
+    # therefore get the taller column's height, so neither is cut off when they stack on narrow windows.
     cols = box(f"{P}Cols", [
-        box(f"{P}ColA", col_a, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(ha + 4), pad=(2, 2, 2, 2)),
-        box(f"{P}ColB", col_b, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(hb + 4), pad=(2, 2, 2, 2)),
+        box(f"{P}ColA", col_a, gap=16, FillPortions="1", LayoutMinWidth="420", pad=(2, 2, 2, 2),
+            Height=f"Max({ha}, {hb})"),
+        box(f"{P}ColB", col_b, gap=16, FillPortions="1", LayoutMinWidth="420", pad=(2, 2, 2, 2),
+            Height=f"Max({ha}, {hb})"),
     ], "Horizontal", gap=16, wrap=True, FillPortions="0",
-        Height=f"If(Self.Width < 856, {ha + 4} + {hb + 4} + 16, {max(ha, hb) + 4})")
+        Height=f"With({{wH: Max({ha}, {hb})}}, If(Self.Width < 856, 2 * wH + 16, wH))")
     body = [
         loading_banner(f"{P}Loading", "locBusy", '"Henter indstillinger…"'),
         banner(f"{P}Err", "!IsBlank(locError)", '"Indstillingerne kunne ikke hentes. " & locError', "err", "alertCircle"),
@@ -390,7 +396,7 @@ def build():
         box(f"{P}Dirty", [
             icon(f"{P}DirtyIco", "alert", "varT.hWarn", 18, AlignInContainer="AlignInContainer.Center"),
             lbl(f"{P}DirtyTxt", '"Du har ugemte ændringer."', "varT.text", 12, FillPortions="1", Height="32"),
-            btn(f"{P}BtnUndo", '"Fortryd ændringer"', UNDO, "secondary", Width="160",
+            btn(f"{P}BtnUndo", '"Fortryd ændringer"', UNDO, "secondary", Width="150", Height="32",
                 AlignInContainer="AlignInContainer.Center"),
         ], "Horizontal", gap=10, pad=(6, 12, 6, 12), fill="varT.warnSoft", radius=12, border="varT.warn", Height="48",
             FillPortions="0", Visible=GUARD, align="LayoutAlignItems.Center"),

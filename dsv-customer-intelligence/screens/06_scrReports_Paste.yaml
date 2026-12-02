@@ -178,6 +178,7 @@ Screens:
                               FillPortions: =1
                               Visible: =(varSideOpen && App.Width >= 768)
                               Height: =36
+                              AlignInContainer: =AlignInContainer.Center
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -553,6 +554,7 @@ Screens:
                               FillPortions: =1
                               LayoutMinWidth: =120
                               Height: =50
+                              AlignInContainer: =AlignInContainer.Center
                               LayoutMinHeight: =0
                             Children:
                               - rptHdrCrumb:
@@ -1033,7 +1035,7 @@ Screens:
                               RadiusBottomRight: =12
                               BorderColor: =varT.err
                               BorderThickness: =1
-                              Height: =48
+                              Height: =Max(48, rptErrTxt.Height + 16)
                               FillPortions: =0
                               Visible: =!IsBlank(locError)
                               LayoutMinWidth: =0
@@ -1068,13 +1070,14 @@ Screens:
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
-                                    VerticalAlign: =VerticalAlign.Middle
+                                    VerticalAlign: =VerticalAlign.Top
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
+                                    Height: =20
                                     FillPortions: =1
-                                    Height: =40
+                                    AutoHeight: =true
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -1135,7 +1138,7 @@ Screens:
                               RadiusBottomRight: =12
                               BorderColor: =varT.info
                               BorderThickness: =1
-                              Height: =48
+                              Height: =Max(48, rptInfoTxt.Height + 16)
                               FillPortions: =0
                               Visible: =true
                               LayoutMinWidth: =0
@@ -1170,13 +1173,14 @@ Screens:
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
-                                    VerticalAlign: =VerticalAlign.Middle
+                                    VerticalAlign: =VerticalAlign.Top
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
+                                    Height: =20
                                     FillPortions: =1
-                                    Height: =40
+                                    AutoHeight: =true
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -1201,7 +1205,7 @@ Screens:
                               RadiusBottomRight: =12
                               BorderColor: =varT.warn
                               BorderThickness: =1
-                              Height: =48
+                              Height: =Max(48, rptStuckTxt.Height + 16)
                               FillPortions: =0
                               Visible: |-
                                 =CountRows(Filter(colRptHist, st = "Queued" && DateDiff(created, Now(), TimeUnit.Minutes) >= 10)) > 0
@@ -1237,13 +1241,14 @@ Screens:
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
-                                    VerticalAlign: =VerticalAlign.Middle
+                                    VerticalAlign: =VerticalAlign.Top
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
+                                    Height: =20
                                     FillPortions: =1
-                                    Height: =40
+                                    AutoHeight: =true
                                     Wrap: =true
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -1268,9 +1273,8 @@ Screens:
                               RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
-                              Height: |-
-                                =16 + 28 + 12 + With({per: Max(1, Min(3, RoundDown(If(Coalesce((150 + 8), 0) = 0, 0, ((Self.Width - 32) + 8) / (150 + 8)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) * 40 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) - 1) * 8 + 0) + 12 + With({per: Max(1, Min(3, RoundDown(If(Coalesce((200 + 12), 0) = 0, 0, ((Self.Width - 32) + 12) / (200 + 12)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) * 60 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) - 1) * 12 + 0) + 12 + 32 + 12 + If(locKind = "Customer" && locSendersIncomplete, 60, 0) + 36 + 16
                               FillPortions: =0
+                              Height: =Max(0, 28 + 10 + rptKinds.Height + 10 + rptReqFields.Height + 10 + rptReqHint.Height + 10 + If(rptSendInc.Visible, rptSendInc.Height + 10, 0) + 36 + 10 - 10) + 28
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -1361,7 +1365,7 @@ Screens:
                                     LayoutWrap: =true
                                     FillPortions: =0
                                     Height: |-
-                                      =With({per: Max(1, Min(3, RoundDown(If(Coalesce((150 + 8), 0) = 0, 0, (Self.Width + 8) / (150 + 8)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) * 40 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) - 1) * 8 + 0)
+                                      =With({wW: (Self.Width - 0)}, With({wL: If(wW >= 466, 1, wW >= 308, 2, 3)}, wL * 40 + (wL - 1) * 8 + 0))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                   Children:
@@ -1640,7 +1644,7 @@ Screens:
                                     LayoutWrap: =true
                                     FillPortions: =0
                                     Height: |-
-                                      =With({per: Max(1, Min(3, RoundDown(If(Coalesce((200 + 12), 0) = 0, 0, (Self.Width + 12) / (200 + 12)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) * 60 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 3 / per), 0) - 1) * 12 + 0)
+                                      =If(locKind = "Internal", With({wW: Self.Width}, With({wL: If(wW >= 322, 1, 2)}, wL * 60 + (wL - 1) * 12 + 0)), With({wW: Self.Width}, With({wL: If(wW >= 534, 1, wW >= 362, 2, 3)}, wL * 60 + (wL - 1) * 12 + 0)))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                   Children:
@@ -2005,12 +2009,13 @@ Screens:
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Normal
-                                    VerticalAlign: =VerticalAlign.Middle
+                                    VerticalAlign: =VerticalAlign.Top
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     PaddingBottom: =0
-                                    Height: =32
+                                    Height: =16
+                                    AutoHeight: =true
                                     Wrap: =true
                                     FillPortions: =0
                                     LayoutMinWidth: =0
@@ -2036,7 +2041,7 @@ Screens:
                                     RadiusBottomRight: =12
                                     BorderColor: =varT.warn
                                     BorderThickness: =1
-                                    Height: =48
+                                    Height: =Max(48, rptSendIncTxt.Height + 16)
                                     FillPortions: =0
                                     Visible: |-
                                       =locKind = "Customer" && locSendersIncomplete
@@ -2072,13 +2077,14 @@ Screens:
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
-                                          VerticalAlign: =VerticalAlign.Middle
+                                          VerticalAlign: =VerticalAlign.Top
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
+                                          Height: =20
                                           FillPortions: =1
-                                          Height: =40
+                                          AutoHeight: =true
                                           Wrap: =true
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
@@ -2436,9 +2442,8 @@ Screens:
                               RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
-                              Height: |-
-                                =16 + 28 + 12 + 16 + 12 + If(locPrevReady && locPrevIncomplete, 60, 0) + With({per: Max(1, Min(4, RoundDown(If(Coalesce((150 + 12), 0) = 0, 0, (((Self.Width - 32) - 4) + 12) / (150 + 12)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 4 / per), 0) * 110 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 4 / per), 0) - 1) * 12 + 4) + If(locPrevReady, 12 + If(Self.Width - 32 < 584, 380, 180), 0) + 16
                               FillPortions: =0
+                              Height: =Max(0, 28 + 10 + 16 + 10 + If(rptPrevInc.Visible, rptPrevInc.Height + 10, 0) + rptPrevKpis.Height + 10 + If(rptPrevRow.Visible, rptPrevRow.Height + 10, 0) - 10) + 28
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -2546,7 +2551,7 @@ Screens:
                                     RadiusBottomRight: =12
                                     BorderColor: =varT.warn
                                     BorderThickness: =1
-                                    Height: =48
+                                    Height: =Max(48, rptPrevIncTxt.Height + 16)
                                     FillPortions: =0
                                     Visible: =locPrevReady && locPrevIncomplete
                                     LayoutMinWidth: =0
@@ -2581,13 +2586,14 @@ Screens:
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
-                                          VerticalAlign: =VerticalAlign.Middle
+                                          VerticalAlign: =VerticalAlign.Top
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
+                                          Height: =20
                                           FillPortions: =1
-                                          Height: =40
+                                          AutoHeight: =true
                                           Wrap: =true
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
@@ -2615,7 +2621,7 @@ Screens:
                                     LayoutWrap: =true
                                     FillPortions: =0
                                     Height: |-
-                                      =With({per: Max(1, Min(4, RoundDown(If(Coalesce((150 + 12), 0) = 0, 0, ((Self.Width - 4) + 12) / (150 + 12)), 0)))}, RoundUp(If(Coalesce(per, 0) = 0, 0, 4 / per), 0) * 110 + (RoundUp(If(Coalesce(per, 0) = 0, 0, 4 / per), 0) - 1) * 12 + 4)
+                                      =With({wW: (Self.Width - 4)}, With({wL: If(wW >= 636, 1, wW >= 312, 2, 4)}, wL * 110 + (wL - 1) * 12 + 4))
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                   Children:
@@ -3518,8 +3524,8 @@ Screens:
                               RadiusBottomRight: =14
                               BorderColor: =varT.border
                               BorderThickness: =1
-                              Height: =560
                               FillPortions: =0
+                              Height: =560
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:
@@ -4002,7 +4008,7 @@ Screens:
                                     BorderThickness: =0
                                     Visible: |-
                                       =locLoaded && CountRows(colRptHist) = 0
-                                    Height: =120
+                                    Height: =Max(120, 92 + rptHistEmptyS.Height)
                                     FillPortions: =0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
@@ -4057,13 +4063,14 @@ Screens:
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Normal
-                                          VerticalAlign: =VerticalAlign.Middle
+                                          VerticalAlign: =VerticalAlign.Top
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
                                           Align: =Align.Center
-                                          Height: =32
+                                          Height: =16
+                                          AutoHeight: =true
                                           Wrap: =true
                                           FillPortions: =0
                                           LayoutMinWidth: =0

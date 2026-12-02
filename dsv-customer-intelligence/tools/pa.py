@@ -261,7 +261,9 @@ def walk(ctl):
 # ---------------------------------------------------------------------------
 # Primitive builders
 # ---------------------------------------------------------------------------
-def lbl(name, text, color="varT.text", size=13, weight="FontWeight.Normal", **kw):
+def lbl(name, text, color="varT.text", size=13, weight="FontWeight.Normal", auto=False, **kw):
+    """auto=True: the label grows with its wrapped text (AutoHeight); `Height` is then only the one-line fallback.
+    Containers holding such labels compute their Height from the label's real Height (see box())."""
     props = {
         "Text": text,
         "Color": color,
@@ -275,6 +277,9 @@ def lbl(name, text, color="varT.text", size=13, weight="FontWeight.Normal", **kw
         "PaddingBottom": "0",
     }
     props.update(kw)
+    if auto:
+        props.update({"AutoHeight": "true", "Wrap": "true", "VerticalAlign": "VerticalAlign.Top"})
+        props.setdefault("FillPortions", "0")  # in a vertical stack; a value label in a row passes FillPortions 1
     return Ctl(name, LABEL, props)
 
 
@@ -366,22 +371,110 @@ def box(name, children=None, direction="Vertical", gap=0, pad=(0, 0, 0, 0), fill
     # override smaller Width/Height values, so every child gets explicit minimums of 0 unless a minimum was
     # set on purpose (e.g. LayoutMinWidth for responsive wrapping).
     size_key = "Width" if direction == "Horizontal" else "Height"
+    item_align = {"LayoutAlignItems.Center": "AlignInContainer.Center", "LayoutAlignItems.Start": "AlignInContainer.Start",
+                  "LayoutAlignItems.End": "AlignInContainer.End"}.get(align)
     for ch in (children or []):
         if ch is None:
             continue
+        # A container child of a Center/Start/End row was rendered stretched to the row height (segmented control
+        # in Indstillinger: 42 px box drawn 56 px, 02/12/2026). The alignment is therefore set explicitly.
+        if item_align and ch.ctype == CONTAINER:
+            ch.props.setdefault("AlignInContainer", item_align)
         if "FillPortions" not in ch.props:
             ch.props["FillPortions"] = "0" if size_key in ch.props else "1"
         ch.props.setdefault("LayoutMinWidth", "0")
         ch.props.setdefault("LayoutMinHeight", "0")
     # A container without Height defaults to 200 px in Studio. A vertical stack whose children all have a
-    # fixed numeric height gets its exact content height.
-    if direction == "Vertical" and "Height" not in props:
-        kids = [c for c in (children or []) if c is not None]
-        if kids and all(c.props.get("FillPortions") == "0" and str(c.props.get("Height", "")).isdigit()
-                        and "Visible" not in c.props for c in kids):
-            total = sum(int(c.props["Height"]) for c in kids) + gap * (len(kids) - 1) + pad[0] + pad[2]
-            props["Height"] = str(total)
-    return Ctl(name, CONTAINER, props, children, variant="AutoLayout")
+    # fixed height gets its exact content height: a number when everything is fixed, otherwise a formula over
+    # the children's real heights (auto-height labels, nested stacks) and visibility.
+    # Height="auto" on a horizontal (non-stretch) row = tallest child + padding.
+    kids = [c for c in (children or []) if c is not None]
+    grows = False
+    if direction == "Vertical" and "Height" not in props and not scroll:  # scroll areas fill the screen
+        h = content_height(kids, gap, pad)
+        if h is not None:
+            props["Height"] = h
+            grows = not h.isdigit()
+    elif props.get("Height") == "auto" and wrap:
+        # Exact line count for the real minimum widths (greedy wrapping, as Studio does). All lines must be the
+        # same height: Studio shares a wrapping row's height equally between its lines (measured 02/12/2026).
+        assert not any("Visible" in c.props for c in kids), f"{name}: hidden items change the line count"
+        hs = {str(c.props.get("Height")) for c in kids}
+        assert len(hs) == 1 and hs.pop().isdigit(), f"{name}: wrapping items need one fixed height ({hs})"
+        props["Height"] = wrap_exact([min_width(c) for c in kids], int(kids[0].props["Height"]), gap,
+                                     f"(Self.Width - {pad[1] + pad[3]})", pad[0] + pad[2])
+        grows = True
+    elif props.get("Height") == "auto":
+        assert direction == "Horizontal" and align != "LayoutAlignItems.Stretch", name
+        parts = [child_height(c) for c in kids if "Height" in c.props]
+        props["Height"] = f"Max({', '.join(parts)}) + {pad[0] + pad[2]}"
+        grows = True
+    c = Ctl(name, CONTAINER, props, children, variant="AutoLayout")
+    c.grows = grows
+    return c
+
+
+def grows(c):
+    """True for content whose height follows its text: auto-height labels and stacks/rows containing them."""
+    return c.props.get("AutoHeight") == "true" or getattr(c, "grows", False)
+
+
+def min_width(c):
+    """The width an item needs on a line: its fixed Width, else its LayoutMinWidth."""
+    if c.props.get("FillPortions") == "0" and str(c.props.get("Width", "")).isdigit():
+        return int(c.props["Width"])
+    mw = str(c.props.get("LayoutMinWidth", "0"))
+    assert mw.isdigit(), (c.name, mw)
+    return int(mw)
+
+
+def wrap_lines(widths, gap, avail):
+    """Number of lines when items of these minimum widths are wrapped greedily into `avail` px."""
+    lines, used = 1, -1
+    for w in widths:
+        need = w if used < 0 else used + gap + w
+        if used >= 0 and need > avail:
+            lines, used = lines + 1, w
+        else:
+            used = need
+    return lines
+
+
+def wrap_exact(widths, itemh, gap, width_expr, extra=0):
+    """Height formula of a wrapping row: exact line count for every available width (step function)."""
+    cands = sorted({sum(widths[i:j + 1]) + gap * (j - i) for i in range(len(widths)) for j in range(i, len(widths))},
+                   reverse=True)
+    steps = []
+    for c in cands:
+        n = wrap_lines(widths, gap, c)
+        if steps and steps[-1][1] == n:
+            steps[-1] = (c, n)  # same line count: extend the step down to this width
+        else:
+            steps.append((c, n))
+    last = len(widths)
+    conds = ", ".join(f"wW >= {c}, {n}" for c, n in steps if n != last)
+    lines = f"If({conds}, {last})" if conds else str(last)
+    return (f"With({{wW: {width_expr}}}, With({{wL: {lines}}}, wL * {itemh} + (wL - 1) * {gap} + {extra}))")
+
+
+def child_height(c):
+    """A child's height as a number or as a reference to its real (rendered) height."""
+    h = str(c.props.get("Height", ""))
+    return h if h.isdigit() and not grows(c) else f"{c.name}.Height"
+
+
+def content_height(kids, gap, pad):
+    """Height of a vertical stack: None if a child flexes (FillPortions 1) or depends on its parent's height."""
+    if not kids or any(c.props.get("FillPortions") != "0" or "Height" not in c.props
+                       or "Parent." in str(c.props["Height"]) for c in kids):
+        return None
+    if all(child_height(c).isdigit() and "Visible" not in c.props for c in kids):
+        return str(sum(int(c.props["Height"]) for c in kids) + gap * (len(kids) - 1) + pad[0] + pad[2])
+    terms = []
+    for c in kids:
+        t = f"{child_height(c)} + {gap}" if gap else child_height(c)
+        terms.append(f"If({c.name}.Visible, {t}, 0)" if "Visible" in c.props else t)
+    return f"Max(0, {' + '.join(terms)} - {gap}) + {pad[0] + pad[2]}"
 
 
 def mbox(name, children=None, fill="RGBA(0,0,0,0)", radius=0, border=None, shadow="DropShadow.None", **kw):

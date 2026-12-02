@@ -1,7 +1,7 @@
 """scrFeedback — Kundetilfredshed: live accepted ratings from 'Master Deliveries'."""
 from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, text_input, wrap_height,
                 Ctl, IMAGE, ghost_overlay)
-from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
+from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    kv_row, badge)
 from fx import (ROUTE, INT, AVG, PCT, DATE, DT, RATING, CCNAME, TYPE_DA, load_accepted, load_stats, area_chart,
                 column_chart, RATING_TONE)
@@ -223,15 +223,15 @@ def filter_bar():
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
             btn(f"{P}BtnNulstil", '"Nulstil"', NULSTIL, "secondary", FillPortions="1",
                 DisplayMode="If(locBusy, DisplayMode.Disabled, DisplayMode.Edit)"),
-        ], "Horizontal", gap=8, Height="40", AlignInContainer="AlignInContainer.End", pad=(2, 2, 2, 2), Width="200", FillPortions="0", LayoutMinWidth="200"),
+        ], "Horizontal", gap=8, Height=str(FIELD_H), align="LayoutAlignItems.End", pad=(2, 2, 2, 2), Width="200", FillPortions="0", LayoutMinWidth="200"),
     ], "Horizontal", gap=12, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
-        FillPortions="0", Height=f"28 + {wrap_height(5, 150, 60).replace('Self.Width', '(Self.Width - 32)')}")
+        FillPortions="0", Height="auto")
 
 
 def kpis():
     return box(f"{P}Kpis", [
         kpi_card(f"{P}K1", "smile", "Kundetilfredshed",
-                 f'If(Coalesce(locKRated, 0) = 0, "Ingen vurderinger", {AVG("locKSum / locKRated")} & " / 5")',
+                 f'If(Coalesce(locKRated, 0) = 0, "–", {AVG("locKSum / locKRated")} & " / 5")',
                  '"Live fra Master Deliveries"', "accent"),
         kpi_card(f"{P}K2", "star", "Vurderinger", INT("locKRated"), '"Gyldige numeriske vurderinger (1–5)"', "info"),
         kpi_card(f"{P}K3", "check", "Accepterede svar", INT("locKAcc"),
@@ -245,7 +245,7 @@ def kpis():
                  "warn"),
         kpi_card(f"{P}K6", "message", "Svar med tekst", INT("locKText"),
                  '"Svar hvor parseren har udskilt en kommentar"', "info"),
-    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height=wrap_height(6, 150, 110, edge=2))
+    ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height="auto")
 
 
 def dist_card():
@@ -262,7 +262,7 @@ def dist_card():
         empty_state(f"{P}DistEmpty", f"locLoaded && {total} = 0", '"Ingen vurderinger"',
                     '"Ingen numeriske vurderinger med de valgte filtre."', "bars"),
         lbl(f"{P}DistNote", '"Kategorier bruges kun til visning – gennemsnit beregnes altid af de oprindelige decimaltal."',
-            "varT.muted", 10, Height="28", FillPortions="0", Wrap="true"),
+            "varT.muted", 10, Height="16", auto=True),
     ], 300, minw=320)
 
 
@@ -375,8 +375,7 @@ def table_card():
             dropdown(f"{P}DdRating", '["Alle karakterer", "5", "4", "3", "2", "1", "Uden karakter"]', "locFRating",
                      OnChange=f"UpdateContext({{locFRating: {P}DdRating.Selected.Value}})", FillPortions="1"),
         ], "Horizontal", Width="180", FillPortions="0", Height="38", LayoutMinWidth="160"),
-    ], "Horizontal", gap=10, wrap=True, FillPortions="0",
-        Height="If(Self.Width < 420, 86, 38)")
+    ], "Horizontal", gap=10, wrap=True, FillPortions="0", Height="auto")
     return card(f"{P}TblCard", "Kundesvar", "message", [
         tools,
         lbl(f"{P}TblScope",
@@ -450,7 +449,7 @@ def side_panel():
         btn(f"{P}PnlShowContact", 'If(locShowContact, "Skjul telefonnummer", "Vis telefonnummer")',
             "UpdateContext({locShowContact: !locShowContact})", "secondary", FillPortions="0"),
         section(f"{P}PnlRem", "Registrerede bemærkninger", "info", [
-            kv_row(f"{P}PnlR15", "Begrundelse", f'Coalesce({d}.Begrund, "Ingen bemærkninger")', 40),
+            kv_row(f"{P}PnlR15", "Begrundelse", f'Coalesce({d}.Begrund, "Ingen bemærkninger")'),
         ], 40),
     ], gap=12, pad=(4, 20, 20, 20), scroll=True, FillPortions="1")
     head = box(f"{P}PnlHead", [
