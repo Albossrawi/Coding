@@ -43,6 +43,11 @@ List **DSV Report Requests**.
 > Rename every action exactly as written in **bold** below (… → Rename). The expressions refer to these names.
 > Spaces in names become `_` in expressions (e.g. **Get settings** → `body('Get_settings')`).
 
+> **Pagination limit.** Standard Power Automate licences allow a pagination threshold of at most **5,000**
+> (`InvalidPaginationPolicy … Maximum: '5000'`, seen 02/12/2026); premium licences allow 100,000. Threshold and
+> `pageLimit` must be equal. A month that reaches the limit is refused as possibly incomplete – never reported with
+> partial numbers. If that happens, the reads must be changed to batches (SharePoint REST with `$skiptoken`).
+
 ### 1.1 Variables (top level, directly under the trigger)
 
 | Action | Name | Type | Value |
@@ -118,7 +123,7 @@ Add a **Scope** named **Try** and put the following actions inside it.
    * **Get items – Get deliveries**: List **Master Deliveries**,
      Filter Query:
      `DeliveryDate ge '@{outputs('MonthStart')}' and DeliveryDate lt '@{outputs('MonthEnd')}' and Sender eq '@{replace(outputs('Request')?['sender'], '''', '''''')}'`
-     Top Count `5000`. Settings → **Pagination On**, Threshold **100000**.
+     Top Count `5000`. Settings → **Pagination On**, Threshold **5000**.
    * **Select – Delivery rows**: From `body('Get_deliveries')?['value']`, Map:
 
      | Key | Value |
@@ -135,7 +140,7 @@ Add a **Scope** named **Try** and put the following actions inside it.
    **No** branch (Delivery Statistics, courier and internal reports):
    * **Get items – Get statistics**: List **Delivery Statistics**,
      Filter Query `StatisticsDate ge '@{outputs('MonthStart')}' and StatisticsDate lt '@{outputs('MonthEnd')}'`,
-     Top Count `5000`, **Pagination On**, Threshold **100000**.
+     Top Count `5000`, **Pagination On**, Threshold **5000**.
    * **Select – Stat rows**: From `body('Get_statistics')?['value']`, Map:
 
      | Key | Value |
@@ -162,7 +167,7 @@ Add a **Scope** named **Try** and put the following actions inside it.
    | requestJson | `string(outputs('Request'))` |
    | rowsJson | `variables('RowsJson')` |
    | rowCount | `variables('RowCount')` |
-   | pageLimit | `100000` (must equal the pagination threshold) |
+   | pageLimit | `5000` (must equal the pagination threshold) |
    | couriersJson | `string(body('Couriers'))` |
    | settingsJson | `string(outputs('Settings'))` |
    | generatedAt | `convertFromUtc(utcNow(), 'Romance Standard Time', 'dd/MM/yyyy HH:mm')` |
@@ -213,7 +218,7 @@ Save the flow.
 | 2 | Customer report for a sender with deliveries | Only that sender's stops; no names, addresses, phones or SMS texts |
 | 3 | Courier report from Vognmænd → *Opret PDF* | Only that courier's codes; routes table; no bonus payouts |
 | 4 | Create a request and press *Annullér* immediately | *Annulleret*; the flow run ends *Succeeded* without a PDF |
-| 5 | Temporarily set pageLimit to `10` in **Build report** | *Mislykkedes* with "Datagrundlaget ramte læsegrænsen…"; set it back to `100000` |
+| 5 | Temporarily set pageLimit to `10` in **Build report** | *Mislykkedes* with "Datagrundlaget ramte læsegrænsen…"; set it back to `5000` |
 | 6 | Turn off the OneDrive connection (or rename the temp folder) | *Mislykkedes* with "Teknisk fejl i PDF-flowet …" |
 
 Sample output from the same script with synthetic data: `backend/pdf/samples/`.
