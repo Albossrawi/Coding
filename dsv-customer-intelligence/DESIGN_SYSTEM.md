@@ -126,7 +126,7 @@ Implemented once in `tools/shell.py` and generated identically onto every screen
 Power Apps auto-layout facts (measured in Studio, enforced by `tools/pa.py` and `tools/validate.py`):
 `Size` is in points (design px × 0.75); a child without `FillPortions` gets 1; every child has default
 `LayoutMinWidth` 150 and `LayoutMinHeight` 40, which override smaller sizes, so the generator sets both to 0 unless a
-minimum is intended; a container without `Height` is 200 px tall; `SortByColumns` needs column names as text.
+minimum is intended; a container without `Height` is 200 px tall; `SortByColumns` needs column names as text; `LayoutWrap` must be combined with `LayoutAlignItems.Stretch` (wrap + Center renders shifted and clipped).
 
 Rules: every primary layout uses auto-layout containers (no manual positioning except inside gallery rows,
 badges, progress bars and overlays); wrapping rows compute their own height from their width

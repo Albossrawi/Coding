@@ -175,6 +175,9 @@ def walk_controls(lst, screen, acc, parent_variant=None, parent_props=None):
             if k not in allowed:
                 err(f"{screen}/{name}: unknown property {k} for {base}")
             acc["formulas"].append((f"{screen}/{name}.{k}", v[1:]))
+        if props.get("LayoutWrap") == "=true" and props.get("LayoutAlignItems", "=LayoutAlignItems.Stretch") \
+                != "=LayoutAlignItems.Stretch":
+            err(f"{screen}/{name}: LayoutWrap with non-Stretch LayoutAlignItems (renders shifted/clipped in Studio)")
         if parent_variant == "AutoLayout":
             for k, dflt in (("FillPortions", "1"), ("LayoutMinWidth", "150"), ("LayoutMinHeight", "40")):
                 if k not in props:

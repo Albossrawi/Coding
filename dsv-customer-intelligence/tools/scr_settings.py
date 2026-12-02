@@ -218,8 +218,9 @@ def section(name, title, icon_key, subtitle, rows, height, admin=True, actions=N
     if actions:
         kids.append(box(name + "Act", actions, "Horizontal", gap=8, Height="36", FillPortions="0",
                         justify="LayoutJustifyContent.End"))
+    # Height is computed by box() from the children (all fixed-height); `height` is kept only for reference.
     return box(name, kids, gap=14, pad=(16, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border",
-               FillPortions="0", Height=str(height))
+               FillPortions="0")
 
 
 def seg(name, options):
@@ -234,18 +235,20 @@ def seg(name, options):
             ghost_overlay(f"{name}{i}Hit", onsel, f'"{label}"', 8),
         ], fill=f"If({sel}, varT.sel, RGBA(0,0,0,0))", radius=8, FillPortions="1", Height="36"))
     return box(name, kids, "Horizontal", gap=4, pad=(2, 2, 2, 2), fill="varT.card2", radius=10, border="varT.border",
-               Width="300", Height="42", FillPortions="0")
+               Width="240", Height="42", FillPortions="0")
 
 
 def setting_row(name, label, desc, control, ctl_width=160):
+    """Title + description on the left, control on the right. A plain (non-wrapping) row: Studio renders
+    LayoutWrap combined with LayoutAlignItems.Center incorrectly (content shifted/clipped, measured 02/12/2026).
+    The settings columns are at least 420 px wide, which fits 160 px text + 16 px gap + up to 240 px control."""
     return box(name, [
         box(name + "T", [
-            lbl(name + "L", f'"{label}"', "varT.text", 13, "FontWeight.Semibold", Height="20"),
-            lbl(name + "D", f'"{desc}"', "varT.muted", 11, Height="30", Wrap="true"),
-        ], gap=2, FillPortions="1", LayoutMinWidth="220", justify="LayoutJustifyContent.Center"),
+            lbl(name + "L", f'"{label}"', "varT.text", 13, "FontWeight.Semibold", Height="20", Wrap="false"),
+            lbl(name + "D", f'"{desc}"', "varT.muted", 11, Height="30", Wrap="true", VerticalAlign="VerticalAlign.Top"),
+        ], gap=2, FillPortions="1", LayoutMinWidth="160", justify="LayoutJustifyContent.Center"),
         control,
-    ], "Horizontal", gap=16, wrap=True, Height=f"If(Self.Width < 220 + {ctl_width} + 16, 100, 52)", FillPortions="0",
-        align="LayoutAlignItems.Center")
+    ], "Horizontal", gap=16, Height="56", FillPortions="0", align="LayoutAlignItems.Center")
 
 
 def validation(name, valid_expr, ok_text, bad_text):
@@ -259,12 +262,12 @@ def appearance():
                     seg(f"{P}SegTheme", [
                         ("DSV lyst", "!varDark", "Set(varDark, false); Set(varT, ThemeLight)", "sun"),
                         ("Mørkt", "varDark", "Set(varDark, true); Set(varT, ThemeDark)", "moon"),
-                    ]), 300),
+                    ]), 240),
         setting_row(f"{P}AppSide", "Sidemenu", "Udvidet viser ikoner og tekst. Kompakt viser kun ikoner med værktøjstip.",
                     seg(f"{P}SegSide", [
                         ("Udvidet", "varSideOpen", "Set(varSideOpen, true)", "layout"),
                         ("Kompakt", "!varSideOpen", "Set(varSideOpen, false)", "chevronsLeft"),
-                    ]), 300),
+                    ]), 240),
         lbl(f"{P}AppNote", '"Personlige præferencer gemmes kun for den aktuelle session, fordi der endnu ikke er en '
                            'godkendt lagerplads til brugerindstillinger."', "varT.muted", 11, Height="30", Wrap="true",
             FillPortions="0"),
@@ -366,6 +369,17 @@ def system_section():
 
 
 def build():
+    col_a = [appearance(), refresh_section(), quality_section()]
+    col_b = [bonus_section(), system_section()]
+    for sec in col_a + col_b:
+        assert sec.props.get("Height", "").isdigit(), f"{sec.name}: content height could not be computed"
+    ha = sum(int(x.props["Height"]) for x in col_a) + 16 * (len(col_a) - 1)
+    hb = sum(int(x.props["Height"]) for x in col_b) + 16 * (len(col_b) - 1)
+    cols = box(f"{P}Cols", [
+        box(f"{P}ColA", col_a, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(ha)),
+        box(f"{P}ColB", col_b, gap=16, FillPortions="1", LayoutMinWidth="420", Height=str(hb)),
+    ], "Horizontal", gap=16, wrap=True, FillPortions="0",
+        Height=f"If(Self.Width < 856, {ha} + {hb} + 16, {max(ha, hb)})")
     body = [
         loading_banner(f"{P}Loading", "locBusy", '"Henter indstillinger…"'),
         banner(f"{P}Err", "!IsBlank(locError)", '"Indstillingerne kunne ikke hentes. " & locError', "err", "alertCircle"),
@@ -379,20 +393,7 @@ def build():
                 AlignInContainer="AlignInContainer.Center"),
         ], "Horizontal", gap=10, pad=(6, 12, 6, 12), fill="varT.warnSoft", radius=12, border="varT.warn", Height="48",
             FillPortions="0", Visible=GUARD, align="LayoutAlignItems.Center"),
-        box(f"{P}Cols", [
-            box(f"{P}ColA", [appearance(), refresh_section(), quality_section()], gap=16, FillPortions="1",
-                LayoutMinWidth="420",
-                Height=str((40 + 14 + 52 + 14 + 52 + 14 + 30 + 32) + (40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 36 + 32)
-                           + (40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 30 + 14 + 36 + 32) + 32)),
-            box(f"{P}ColB", [bonus_section(), system_section()], gap=16, FillPortions="1", LayoutMinWidth="420",
-                Height=str((40 + 14 + 52 + 14 + 40 + 14 + 52 * 3 + 14 * 3 + 16 + 14 + 36 + 32)
-                           + (40 + 14 + 22 * 7 + 40 * 3 + 14 * 11 + 30 + 32) + 16)),
-        ], "Horizontal", gap=16, wrap=True, FillPortions="0",
-            Height="If(Self.Width < 856, " + "{a} + {b} + 16, Max({a}, {b}))".format(
-                a=(40 + 14 + 52 + 14 + 52 + 14 + 30 + 32) + (40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 36 + 32)
-                  + (40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 30 + 14 + 36 + 32) + 32,
-                b=(40 + 14 + 52 + 14 + 40 + 14 + 52 * 3 + 14 * 3 + 16 + 14 + 36 + 32)
-                  + (40 + 14 + 22 * 7 + 40 * 3 + 14 * 11 + 30 + 32) + 16)),
+        cols,
     ]
     name, props, children = build_screen(
         "scrSettings", P, "set", "Indstillinger", '"Henter indstillinger…"', body,
