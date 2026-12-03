@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Shipment Scanner</string>
+    <string name="settings">Settings</string>
+    <string name="show_browser">Show myDSV browser</string>
+    <string name="hide_browser">Hide browser</string>
+    <string name="login_needed">Log in to myDSV in the browser below, then tap Resume.</string>
+    <string name="resume">Resume</string>
+    <string name="manual_hint">Type or paste an SSCC</string>
+    <string name="look_up">Look up</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="clear_all">Clear all</string>
+</resources>
