@@ -273,8 +273,8 @@ def quality_section():
                                Width="120", DisplayMode=edit, BorderColor=f"If({VALID_QTHR}, varT.border, varT.err)"), 120),
         validation(f"{P}QVal", f"{VALID_QMIN} && {VALID_QTHR}", "Gyldige værdier.",
                    "Minimum: helt tal 1–1.000. Tærskel: 1–5 (komma eller punktum)."),
-        lbl(f"{P}QNote", '"Automatiske advarsler over 30 dage (med gentagelsesspærre og tilbagefaldsregistrering) kræver et '
-                         'separat flow og er ikke implementeret."', "varT.muted", 11, Height="16", auto=True),
+        lbl(f"{P}QNote", '"E-mail-advarsler: flowet DSV Quality Alerts vurderer hver morgen de seneste 30 dage med disse regler og '
+                         'skriver til vognmanden (DSV i CC) ved ny advarsel, påmindelse efter 30 dage, tilbagefald og genopretning."', "varT.muted", 11, Height="16", auto=True),
     ], 40 + 14 + 52 + 14 + 52 + 14 + 16 + 14 + 30 + 14 + 36 + 32, actions=[
         btn(f"{P}BtnSaveQ", 'If(locSaving, "Gemmer…", "Gem kvalitetsregler")', SAVE_QUALITY, "primary", Width="160", Height="32",
             DisplayMode=f"If(varCanEditSettings && !locSaving && {DIRTY_QUALITY}, DisplayMode.Edit, DisplayMode.Disabled)"),

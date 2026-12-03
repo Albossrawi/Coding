@@ -3226,7 +3226,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Automatiske advarsler over 30 dage (med gentagelsesspærre og tilbagefaldsregistrering) kræver et separat flow og er ikke implementeret."
+                                                  ="E-mail-advarsler: flowet DSV Quality Alerts vurderer hver morgen de seneste 30 dage med disse regler og skriver til vognmanden (DSV i CC) ved ny advarsel, påmindelse efter 30 dage, tilbagefald og genopretning."
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
