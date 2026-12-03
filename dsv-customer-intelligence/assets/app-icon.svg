@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#002664"/>
+  <!-- speech bubble = customer feedback -->
+  <path d="M120 118h272a40 40 0 0 1 40 40v168a40 40 0 0 1-40 40H226l-74 62v-62h-32a40 40 0 0 1-40-40V158a40 40 0 0 1 40-40z" fill="#FFFFFF"/>
+  <!-- rising bars = insight -->
+  <rect x="150" y="262" width="44" height="66" rx="8" fill="#8DB8F2"/>
+  <rect x="214" y="222" width="44" height="106" rx="8" fill="#4F86D6"/>
+  <rect x="278" y="182" width="44" height="146" rx="8" fill="#002664"/>
+  <!-- star = satisfaction -->
+  <path d="M368 150l13.5 27.4 30.2 4.4-21.9 21.3 5.2 30.1L368 219l-27 14.2 5.2-30.1-21.9-21.3 30.2-4.4z" fill="#F2B84B"/>
+</svg>
