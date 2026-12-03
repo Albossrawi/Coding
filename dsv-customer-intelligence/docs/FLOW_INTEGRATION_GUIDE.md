@@ -231,7 +231,10 @@ Average for display only: `if(equals(rated,0), null, div(ratingSum, rated))` –
 * Only if every date succeeded: `Watermark = T` (the run start, so changes made during the run are picked up
   next time). Never advance after a partial failure.
 
-## 7. Quality alerts (Future – not implemented)
-Evaluate a trailing 30-day window per courier (≥ QualityMinReplies and average < QualityThreshold), store the last
-alert date per courier to suppress repeats within 30 days, and record recovery/relapse. The app shows the rules
-but does **not** claim that alerts are sent.
+## 7. Quality alerts — flow "DSV Quality Alerts"
+Built as a separate scheduled flow; step-by-step guide: `QUALITY_ALERT_FLOW_GUIDE.md`. Once a day it evaluates the
+30 whole days before today per courier (≥ QualityMinReplies and average strictly < QualityThreshold), keeps each
+courier's state in the list **DSV Quality Alerts** (last e-mailed warning, recovery date, relapse count), suppresses
+repeat warnings for 30 days, records recovery and relapse, and sends one summary e-mail only when something changed.
+The rules are in `backend/office-scripts/EvaluateQualityAlerts.ts` (tested). Status: not yet deployed — the app does
+not claim that alerts are sent until the flow has passed the guide's tests.

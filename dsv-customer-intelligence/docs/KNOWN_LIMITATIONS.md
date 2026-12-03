@@ -36,8 +36,10 @@
   courier/internal requests the app-side duplicate check may not match and a duplicate request can be created
   (harmless: a second PDF). The flow can add its own check.
 * **Theme and sidebar preferences** persist for the session only (no approved per-user storage).
-* **Quality alerts** (30-day trailing window, suppression, relapse) are not implemented; only the rules and the
-  on-screen indicators are.
+* **Quality alerts** (30-day trailing window, 30-day repeat suppression, relapse and recovery, daily summary e-mail)
+  are built as the flow *DSV Quality Alerts* (`docs/QUALITY_ALERT_FLOW_GUIDE.md`); the rule engine is tested, the
+  flow is **not yet deployed or tested** in the DSV tenant. Until it is, only the rules and on-screen indicators work.
+  The window uses Delivery Statistics, so it reflects ratings once *Calculate Delivery Statistics* has run.
 * **Incremental statistics** with watermark is designed but not deployed.
 * **Concurrent reviewers** are fully protected only once the review flow's version check (FLOW guide §4.3) is
   implemented; the app's re-read narrows but cannot close the same-second race.

@@ -19,6 +19,7 @@ A Power Apps canvas app on SharePoint with Power Automate as the backend. Releas
 | `docs/SHAREPOINT_SETUP.md` | Lists, indexes, groups, permissions, GDPR notes |
 | `docs/FLOW_INTEGRATION_GUIDE.md` | The six existing flows: idempotency, parser, matching, early replies, concurrency, statistics optimisation |
 | `docs/PDF_FLOW_GUIDE.md` | The new on-demand PDF flow, step by step with expressions |
+| `docs/QUALITY_ALERT_FLOW_GUIDE.md` | The daily quality-alert flow (30 days, repeat suppression, relapse/recovery, summary e-mail) |
 | `docs/PERFORMANCE_GUIDE.md` | Delegation, partitions, settings, benchmark procedure |
 | `docs/ACCEPTANCE_TESTS.md` | 35 acceptance tests (none marked as passed at runtime) |
 | `docs/KNOWN_LIMITATIONS.md` | Limitations and assumptions |

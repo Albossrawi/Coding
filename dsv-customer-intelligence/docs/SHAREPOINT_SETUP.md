@@ -62,6 +62,11 @@ Index `Created` as well (history query).
 * Sharing: site setting / library → *disable sharing links* for members where possible; the flow never creates
   sharing links and the app opens only canonical library URLs.
 
+## 4b. New list: DSV Quality Alerts
+
+One item per courier with an alert history, written only by the flow *DSV Quality Alerts*. Columns and settings:
+`QUALITY_ALERT_FLOW_GUIDE.md` §0.1 (Title = courier code, unique; versioning on).
+
 ## 5. Permissions (enforced by SharePoint, not by the app)
 
 Create SharePoint groups:
@@ -83,6 +88,7 @@ Create SharePoint groups:
 | DSV App Settings | Read | Read | Read | **Contribute** | Read |
 | DSV Report Requests | Read | Read | **Add + Read** ² | Contribute | Contribute |
 | DSV Reports | Read ³ | Read ³ | Read | Read | Contribute |
+| DSV Quality Alerts | Read | Read | Read | Read | Contribute |
 
 ¹ SharePoint cannot restrict editing to one column. The app writes only `ReviewedRating`; the review flow
 validates the value, rejects conflicting reviews (version check) and never trusts other columns edited by users.
