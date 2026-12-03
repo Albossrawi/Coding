@@ -232,7 +232,7 @@ Average for display only: `if(equals(rated,0), null, div(ratingSum, rated))` –
   next time). Never advance after a partial failure.
 
 ## 7. Quality alerts — flow "DSV Quality Alerts"
-Built as a separate scheduled flow; step-by-step guide: `QUALITY_ALERT_FLOW_GUIDE.md`. Once a day it evaluates the
+Built as a separate scheduled flow; build: `QUALITY_ALERT_FLOW_GUIDE.md`, rules: `QUALITY_ALERTS_RULES.md`. Once a day it evaluates the
 30 whole days before today per courier (≥ QualityMinReplies and average strictly < QualityThreshold), keeps each
 courier's state in the list **DSV Quality Alerts** (last e-mailed warning, recovery date, relapse count), suppresses
 repeat warnings for 30 days, records recovery and relapse, and e-mails the courier (Courier Companies.AlertEmail, DSV

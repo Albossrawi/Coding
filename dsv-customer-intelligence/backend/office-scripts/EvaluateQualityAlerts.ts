@@ -2,10 +2,11 @@
  * Office Script: EvaluateQualityAlerts
  *
  * Alert engine for the daily Power Automate flow "DSV Quality Alerts" (docs/QUALITY_ALERT_FLOW_GUIDE.md).
- * The flow reads 60 days of Delivery Statistics (30-day window + the 30 days before it, for the trend), the
- * individual ratings of the 30-day window from Master Deliveries, the alert state list and the couriers, passes
- * them here as JSON, sends the e-mails in `mails` (one per courier, to the courier with DSV in CC) and then writes
- * back the state changes in `changes`. The workbook the script runs against is not read or written.
+ * The flow passes SharePoint's Get items output as JSON: 60 days of Delivery Statistics (30-day window + the 30 days
+ * before it, for the trend), the settings, the couriers, the alert state (one JSON text) and – through a Select
+ * that keeps only non-personal columns – the individual ratings of the window from Master Deliveries. The flow
+ * sends the e-mails in `mails` (one per courier, to the courier with DSV in CC) and, when `changeCount` > 0, saves
+ * `newStateJson` back. The workbook the script runs against is not read or written.
  *
  * Rules (same quality rule as the app):
  *  - Window: the 30 whole days before `today` (windowStart <= date < today, Danish dates).
@@ -34,27 +35,31 @@
  * Tested by backend/office-scripts/test_alerts.js (node).
  */
 
-/** Compact Delivery Statistics row. r1..r5 = rating bins (1 <1.5, 2 <2.5, 3 <3.5, 4 <4.5, 5 >=4.5). */
+/** Delivery Statistics row after normalisation. r1..r5 = rating bins (1 <1.5, 2 <2.5, 3 <3.5, 4 <4.5, 5 >=4.5). */
 interface AlertStatRow {
   d: string; cc: string; dep: string; rt: string; rated: number; rsum: number;
   r1: number; r2: number; r3: number; r4: number; r5: number;
 }
 
+/** A raw SharePoint item (Get items → value[]): any column, read by name. */
+interface SpItem { [column: string]: string | number | boolean | null | SpChoice | undefined; }
+interface SpChoice { Value: string; }
+
 /** Compact Master Deliveries row with a rating (no recipient data). */
 interface AlertRatingRow { d: string; cc: string; dep: string; rt: string; stop: number | null; ship: string; st: string; ss: string; r: number | null; }
 
-/** One item of the SharePoint list "DSV Quality Alerts" (dates as yyyy-mm-dd or ""). */
+/** One courier in the saved state (DSV Quality Alerts → StateJson). Dates as yyyy-mm-dd or "". */
 interface AlertState {
-  id: number; code: string; state: string; since: string; lastAlert: string; lastNotice: string;
-  recovered: string; relapses: number;
+  code: string; name: string; state: string; since: string; lastAlert: string; lastNotice: string;
+  recovered: string; relapses: number; event: string; eventDate: string; average: number; rated: number;
 }
 
 interface AlertCourier { code: string; name: string; email: string; }
 interface AlertSettings { qualityMinReplies: number; qualityThreshold: number; }
 
-/** A write the flow must perform. id > 0: Update item; id = 0: Create item. Dates are "" when blank. */
+/** One state change made today (also merged into newStateJson). */
 interface AlertChange {
-  id: number; code: string; name: string; state: string; since: string; lastAlert: string; lastNotice: string;
+  code: string; name: string; state: string; since: string; lastAlert: string; lastNotice: string;
   recovered: string; relapses: number; event: string; eventDate: string; average: number; rated: number;
   notify: boolean;
 }
@@ -72,7 +77,7 @@ interface AlertMail { code: string; to: string; cc: string; subject: string; htm
 
 interface AlertResult {
   ok: boolean; error: string; changes: AlertChange[]; changeCount: number; notices: AlertNotice[]; noticeCount: number;
-  mails: AlertMail[]; mailCount: number; summary: string;
+  mails: AlertMail[]; mailCount: number; newStateJson: string; summary: string;
 }
 
 function main(
@@ -154,7 +159,7 @@ const TEXTS: { [kind: string]: { subject: string; title: string; intro: string; 
 interface Acc { rated: number; rsum: number; dist: number[]; }
 
 function alertFail(msg: string): AlertResult {
-  return { ok: false, error: msg, changes: [], changeCount: 0, notices: [], noticeCount: 0, mails: [], mailCount: 0, summary: msg };
+  return { ok: false, error: msg, changes: [], changeCount: 0, notices: [], noticeCount: 0, mails: [], mailCount: 0, newStateJson: "", summary: msg };
 }
 
 function evaluateAlerts(
@@ -171,16 +176,28 @@ function evaluateAlerts(
   let rows: AlertStatRow[] = [];
   let ratings: AlertRatingRow[] = [];
   let states: AlertState[] = [];
-  try { rows = JSON.parse(statsJson || "[]") as AlertStatRow[]; } catch (e) { return alertFail("Statistikken kunne ikke læses (statsJson)."); }
+  try { rows = (JSON.parse(statsJson || "[]") as SpItem[]).map(statRow); } catch (e) { return alertFail("Statistikken kunne ikke læses (statsJson)."); }
   try { ratings = JSON.parse(ratingsJson || "[]") as AlertRatingRow[]; } catch (e) { return alertFail("Vurderingerne kunne ikke læses (ratingsJson)."); }
-  try { states = JSON.parse(stateJson || "[]") as AlertState[]; } catch (e) { return alertFail("Advarselslisten kunne ikke læses (stateJson)."); }
+  try {
+    const st = (stateJson || "").trim();
+    states = st ? JSON.parse(st) as AlertState[] : [];
+    if (!Array.isArray(states)) { return alertFail("StateJson i DSV Quality Alerts er ikke en liste. Sæt den til [] for at starte forfra."); }
+  } catch (e) { return alertFail("StateJson i DSV Quality Alerts kunne ikke læses. Sæt den til [] for at starte forfra."); }
   let couriers: AlertCourier[] = [];
-  try { couriers = JSON.parse(couriersJson || "[]") as AlertCourier[]; } catch (e) { couriers = []; }
+  try {
+    couriers = (JSON.parse(couriersJson || "[]") as SpItem[]).map((x) => ({
+      code: txt(x.CourierCode !== undefined ? x.CourierCode : x.code), name: txt(x.Title !== undefined ? x.Title : x.name),
+      email: txt(x.AlertEmail !== undefined ? x.AlertEmail : x.email),
+    }));
+  } catch (e) { couriers = []; }
   const settings: AlertSettings = { qualityMinReplies: 6, qualityThreshold: 4 };
   try {
-    const s = JSON.parse(settingsJson || "{}") as AlertSettings;
-    if (s && Number(s.qualityMinReplies) > 0) { settings.qualityMinReplies = Number(s.qualityMinReplies); }
-    if (s && Number(s.qualityThreshold) > 0) { settings.qualityThreshold = Number(s.qualityThreshold); }
+    const parsed = JSON.parse(settingsJson || "{}") as SpItem | SpItem[];
+    const g: SpItem = Array.isArray(parsed) ? (parsed[0] || {}) : parsed;
+    const minR = Number(g.QualityMinReplies !== undefined ? g.QualityMinReplies : g.qualityMinReplies);
+    const thr = Number(g.QualityThreshold !== undefined ? g.QualityThreshold : g.qualityThreshold);
+    if (minR > 0) { settings.qualityMinReplies = minR; }
+    if (thr > 0) { settings.qualityThreshold = thr; }
   } catch (e) { /* defaults */ }
 
   const norm = (c: string): string => (c || "").trim().toLowerCase();
@@ -227,7 +244,7 @@ function evaluateAlerts(
   const lowRatings: { [code: string]: AlertRating[] } = {};
   for (const x of ratings) {
     const code = norm(x.cc);
-    const d = dateOnly(x.d);
+    const d = cphDate(x.d);
     const r = typeof x.r === "number" ? x.r : Number(x.r);
     const done = ["Done", "Delivered"].indexOf((x.st || "").trim()) >= 0;
     if (!code || !d || d < windowStart || d >= today || !done || (x.ss || "").trim() !== "Received") { continue; }
@@ -245,9 +262,10 @@ function evaluateAlerts(
     const code = norm(s.code);
     if (code && !byCode[code]) {
       byCode[code] = {
-        id: Number(s.id) || 0, code: code, state: (s.state || "").trim() === "Alert" ? "Alert" : "OK",
-        since: dateOnly(s.since), lastAlert: dateOnly(s.lastAlert), lastNotice: (s.lastNotice || "").trim(),
-        recovered: dateOnly(s.recovered), relapses: Number(s.relapses) || 0,
+        code: code, name: txt(s.name), state: txt(s.state) === "Alert" ? "Alert" : "OK",
+        since: dateOnly(s.since), lastAlert: dateOnly(s.lastAlert), lastNotice: txt(s.lastNotice),
+        recovered: dateOnly(s.recovered), relapses: Number(s.relapses) || 0, event: txt(s.event),
+        eventDate: dateOnly(s.eventDate), average: Number(s.average) || 0, rated: Number(s.rated) || 0,
       };
     }
   }
@@ -263,7 +281,7 @@ function evaluateAlerts(
     const p = byCode[code];
     const courier = courierOf(code);
     const base: AlertChange = {
-      id: p ? p.id : 0, code: code, name: courier.name, state: p ? p.state : "OK", since: p ? p.since : "",
+      code: code, name: courier.name, state: p ? p.state : "OK", since: p ? p.since : "",
       lastAlert: p ? p.lastAlert : "", lastNotice: p ? p.lastNotice : "", recovered: p ? p.recovered : "",
       relapses: p ? p.relapses : 0, event: "", eventDate: today, average: round2(avg), rated: a.rated, notify: false,
     };
@@ -286,6 +304,11 @@ function evaluateAlerts(
     if (!base.event) { continue; }
     if (base.notify && base.event !== "Recovery") { base.lastAlert = today; base.lastNotice = "Alert"; }
     changes.push(base);
+    byCode[code] = {
+      code: code, name: base.name, state: base.state, since: base.since, lastAlert: base.lastAlert, lastNotice: base.lastNotice,
+      recovered: base.recovered, relapses: base.relapses, event: base.event, eventDate: base.eventDate,
+      average: base.average, rated: base.rated,
+    };
     if (base.notify) {
       notices.push(buildNotice(base, courier.email, a, prev[code], routes[code], routeDepots[code], lowRatings[code] || [], settings));
     }
@@ -298,6 +321,7 @@ function evaluateAlerts(
   return {
     ok: true, error: "", changes: changes, changeCount: changes.length, notices: notices, noticeCount: notices.length,
     mails: mails, mailCount: mails.length,
+    newStateJson: JSON.stringify(Object.keys(byCode).sort().map((k) => byCode[k])),
     summary: changes.length + " ændring(er), " + mails.length + " e-mail(s) (ny " + count("New") + ", tilbagefald " +
       count("Relapse") + ", påmindelse " + count("Reminder") + ", genoprettet " + count("Recovery") + ")" +
       (notices.some((n) => !n.email) ? "; uden e-mail-adresse: " + notices.filter((n) => !n.email).map((n) => n.code).join(", ") : "") +
@@ -349,7 +373,7 @@ function fillText(t: string, c: AlertChange, s: AlertSettings): string {
 
 function courierMail(n: AlertNotice, s: AlertSettings, windowStart: string, today: string, cc: string, test: string): AlertMail {
   const ch: AlertChange = {
-    id: 0, code: n.code, name: n.name, state: "", since: n.since, lastAlert: "", lastNotice: "", recovered: "",
+    code: n.code, name: n.name, state: "", since: n.since, lastAlert: "", lastNotice: "", recovered: "",
     relapses: n.relapses, event: n.kind, eventDate: today, average: n.average, rated: n.rated, notify: true,
   };
   const t = TEXTS[n.kind];
@@ -469,6 +493,44 @@ function routeLabel(rt: string): string {
   const v = (i > 0 ? v0.substring(0, i) : v0).trim();
   if (!v || v === "Ukendt") { return "Ukendt rute"; }
   return /^\d+$/.test(v) ? "Rute " + v : v;
+}
+
+/** Raw Delivery Statistics item (or an already compact row) → AlertStatRow. */
+function statRow(x: SpItem): AlertStatRow {
+  const g = (raw: string, compact: string): string | number | boolean | null | SpChoice | undefined =>
+    x[raw] !== undefined ? x[raw] : x[compact];
+  return {
+    d: cphDate(g("StatisticsDate", "d")), cc: txt(g("CourierCompany", "cc")), dep: txt(g("Depot", "dep")),
+    rt: txt(g("RouteNumber", "rt")), rated: Number(g("RatedResponses", "rated")) || 0, rsum: Number(g("RatingSum", "rsum")) || 0,
+    r1: Number(g("Rating1", "r1")) || 0, r2: Number(g("Rating2", "r2")) || 0, r3: Number(g("Rating3", "r3")) || 0,
+    r4: Number(g("Rating4", "r4")) || 0, r5: Number(g("Rating5", "r5")) || 0,
+  };
+}
+
+/** Text of a SharePoint value: plain text, number or a Choice ({ Value }). */
+function txt(v: string | number | boolean | null | SpChoice | undefined): string {
+  if (v === null || v === undefined) { return ""; }
+  if (typeof v === "object") { return ((v as SpChoice).Value || "").toString().trim(); }
+  return v.toString().trim();
+}
+
+/**
+ * Danish calendar date of a SharePoint date value. "2026-11-10" stays as is; a UTC timestamp such as
+ * "2026-11-09T23:00:00Z" (a date-only column on a Danish site) becomes 2026-11-10 (CET/CEST rules).
+ */
+function cphDate(v: string | number | boolean | null | SpChoice | undefined): string {
+  const s = txt(v);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(s)) { return ""; }
+  if (!/T\d{2}:\d{2}/.test(s) || !/(Z|[+-]\d{2}:?\d{2})$/.test(s)) { return s.substring(0, 10); }
+  const t = Date.parse(s);
+  if (isNaN(t)) { return s.substring(0, 10); }
+  const y = new Date(t).getUTCFullYear();
+  const lastSunday = (month: number): number => {           // 01:00 UTC on the last Sunday of the month
+    const d = new Date(Date.UTC(y, month + 1, 0, 1));
+    return d.getTime() - d.getUTCDay() * 86400000;
+  };
+  const summer = t >= lastSunday(2) && t < lastSunday(9);
+  return new Date(t + (summer ? 2 : 1) * 3600000).toISOString().substring(0, 10);
 }
 
 function dateOnly(v: string): string {

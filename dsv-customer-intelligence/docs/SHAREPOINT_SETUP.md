@@ -64,8 +64,8 @@ Index `Created` as well (history query).
 
 ## 4b. New list: DSV Quality Alerts
 
-One item per courier with an alert history, written only by the flow *DSV Quality Alerts*. Columns and settings:
-`QUALITY_ALERT_FLOW_GUIDE.md` §0.1 (Title = courier code, unique; versioning on).
+One item `State` with the column **StateJson** (multiple lines, plain text) holding every courier's alert state,
+written only by the flow *DSV Quality Alerts* (`QUALITY_ALERT_FLOW_GUIDE.md` §0). Versioning on.
 
 Courier Companies gets one extra column for this flow: **AlertEmail** (single line of text, `;`-separated).
 

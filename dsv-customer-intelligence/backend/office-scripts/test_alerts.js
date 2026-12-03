@@ -6,7 +6,7 @@ const ts = require("typescript");
 const src = fs.readFileSync(path.join(__dirname, "EvaluateQualityAlerts.ts"), "utf8");
 const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
 const mod = {};
-new Function("exports", js + "\nexports.evaluateAlerts = evaluateAlerts;")(mod);
+new Function("exports", js + "\nexports.evaluateAlerts = evaluateAlerts; exports.cphDate = cphDate;")(mod);
 const couriers = [{ code: "ikast", name: "Ikast Flytteforretning", email: "drift@ikast.example" },
   { code: "dk", name: "D&K <Transport>", email: "" }, { code: "vt", name: "Vejen Trans", email: "leder@vt.example; ,kontor@vt.example" }];
 const CC = "driftleder@dsv.example";
@@ -43,8 +43,8 @@ let r = run([
   R("", "2026-11-15", 10, 1.0),
 ], [], T);
 check("new ok", r.ok, true);
-check("new changes", r.changes.map((c) => [c.id, c.code, c.event, c.state, c.since, c.lastAlert, c.lastNotice, c.notify]),
-  [[0, "ikast", "New", "Alert", T, T, "Alert", true]]);
+check("new changes", r.changes.map((c) => [c.code, c.event, c.state, c.since, c.lastAlert, c.lastNotice, c.notify]),
+  [["ikast", "New", "Alert", T, T, "Alert", true]]);
 check("new notices", r.notices.map((n) => [n.kind, n.code, n.average, n.rated]), [["New", "ikast", 3.5, 7]]);
 check("one mail to courier, DSV in cc", r.mails.map((m) => [m.code, m.to, m.cc]), [["ikast", "drift@ikast.example", CC]]);
 check("subject", r.mails[0].subject, "DSV kvalitetsadvarsel – Ikast Flytteforretning");
@@ -65,14 +65,14 @@ check("no address note", r.mails[0].html.includes("har ingen e-mail-adresse i li
 check("summary names missing", r.summary.includes("uden e-mail-adresse: dk"), true);
 
 // 3. suppression / reminder
-const alertState = (lastAlert, extra = {}) => [{ id: 7, code: "ikast", state: "Alert", since: "2026-11-01", lastAlert,
+const alertState = (lastAlert, extra = {}) => [{ code: "ikast", state: "Alert", since: "2026-11-01", lastAlert,
   lastNotice: "Alert", recovered: "", relapses: 0, ...extra }];
 const below = [R("ikast", "2026-11-20", 8, 3.0)];
 r = run(below, alertState("2026-11-04"), T);
 check("suppressed within 30 days", [r.changeCount, r.mailCount], [0, 0]);
 r = run(below, alertState("2026-11-03"), T);
-check("reminder after 30 days", r.changes.map((c) => [c.id, c.event, c.state, c.since, c.lastAlert, c.notify]),
-  [[7, "Reminder", "Alert", "2026-11-01", T, true]]);
+check("reminder after 30 days", r.changes.map((c) => [c.event, c.state, c.since, c.lastAlert, c.notify]),
+  [["Reminder", "Alert", "2026-11-01", T, true]]);
 check("reminder text", r.mails[0].html.includes("under DSV's krav på 4,00 siden 01/11/2026"), true);
 r = run(below, alertState("2026-11-03T00:00:00Z"), T);
 check("date with time accepted", r.changes.map((c) => c.event), ["Reminder"]);
@@ -86,7 +86,7 @@ check("recovery mail", [r.mails[0].subject, r.mails[0].html.includes("Næste skr
   ["DSV: kvaliteten er tilbage over kravet – tak, Ikast Flytteforretning", true, false]);
 
 // 5. relapse
-const okState = (lastAlert, lastNotice) => [{ id: 7, code: "ikast", state: "OK", since: "2026-11-01", lastAlert, lastNotice,
+const okState = (lastAlert, lastNotice) => [{ code: "ikast", state: "OK", since: "2026-11-01", lastAlert, lastNotice,
   recovered: "2026-11-28", relapses: 2 }];
 r = run(below, okState("2026-11-25", "Recovery"), T);
 check("relapse silent", r.changes.map((c) => [c.event, c.state, c.since, c.relapses, c.lastAlert, c.lastNotice, c.notify]),
@@ -97,7 +97,7 @@ check("relapse mailed", r.changes.map((c) => [c.event, c.relapses, c.lastAlert, 
   [["Relapse", 3, T, "Alert", true]]);
 
 // 6. flapping
-r = run(healthy, [{ id: 7, code: "ikast", state: "Alert", since: "2026-12-01", lastAlert: "2026-11-25", lastNotice: "Recovery",
+r = run(healthy, [{ code: "ikast", state: "Alert", since: "2026-12-01", lastAlert: "2026-11-25", lastNotice: "Recovery",
   recovered: "2026-11-28", relapses: 3 }], T);
 check("flap recovery silent", r.changes.map((c) => [c.event, c.state, c.recovered, c.notify]), [["Recovery", "OK", T, false]]);
 check("flap no mail", r.mailCount, 0);
@@ -119,11 +119,11 @@ check("bad json", mod.evaluateAlerts("{x", 1, "[]", 0, 5000, "[]", "[]", "{}", T
 
 // 9. settings, sort, duplicates, address cleaning, test mode
 r = run([R("dk", "2026-11-10", 6, 4.5), R("vt", "2026-11-10", 6, 3.9), R("ikast", "2026-11-10", 6, 3.2)],
-  [{ id: 3, code: "VT", state: "OK", since: "", lastAlert: "", lastNotice: "", recovered: "", relapses: 0 },
-   { id: 9, code: "vt", state: "Alert", since: "", lastAlert: "", lastNotice: "", recovered: "", relapses: 0 }], T,
+  [{ code: "VT", state: "OK", since: "", lastAlert: "", lastNotice: "", recovered: "", relapses: 0 },
+   { code: "vt", state: "Alert", since: "", lastAlert: "", lastNotice: "", recovered: "", relapses: 0 }], T,
   { settings: { qualityMinReplies: 6, qualityThreshold: 4.6 }, cc: "a@dsv.example, b@dsv.example" });
 check("custom threshold order", r.notices.map((n) => [n.kind, n.code]), [["New", "ikast"], ["New", "vt"], ["New", "dk"]]);
-check("first duplicate wins", r.changes.find((c) => c.code === "vt").id, 3);
+check("first duplicate wins", r.changes.find((c) => c.code === "vt").event, "New");
 check("addresses cleaned", r.mails.find((m) => m.code === "vt").to, "leder@vt.example;kontor@vt.example");
 check("cc cleaned", r.mails[0].cc, "a@dsv.example;b@dsv.example");
 check("no undefined/NaN", r.mails.some((m) => /undefined|NaN|\{[a-z]+\}/.test(m.html + m.subject)), false);
@@ -134,9 +134,38 @@ check("summary test mode", r.summary.includes("TESTTILSTAND"), true);
 
 // 10. idempotent
 const first = run(below, [], T);
-const st = first.changes.map((c) => ({ id: 1, code: c.code, state: c.state, since: c.since, lastAlert: c.lastAlert,
-  lastNotice: c.lastNotice, recovered: c.recovered, relapses: c.relapses }));
-check("rerun same day", run(below, st, T).changeCount, 0);
+const again = run(below, JSON.parse(first.newStateJson), T);
+check("rerun same day", [again.changeCount, again.mailCount], [0, 0]);
+check("state carried over", again.newStateJson, first.newStateJson);
+
+// 10b. state JSON: merge keeps untouched couriers, stores event details; empty/invalid state
+r = run(below, [{ code: "zzz", name: "Old", state: "OK", since: "", lastAlert: "2026-01-01", lastNotice: "Recovery",
+  recovered: "2026-02-01", relapses: 1, event: "Recovery", eventDate: "2026-02-01", average: 4.2, rated: 9 }], T);
+check("merged state", JSON.parse(r.newStateJson).map((x) => [x.code, x.state, x.event, x.eventDate, x.average, x.rated]),
+  [["ikast", "Alert", "New", T, 3, 8], ["zzz", "OK", "Recovery", "2026-02-01", 4.2, 9]]);
+check("empty state text ok", mod.evaluateAlerts(JSON.stringify(below), 1, "[]", 0, 5000, "", "[]", "{}", T, CC, "").ok, true);
+check("invalid state refused", mod.evaluateAlerts(JSON.stringify(below), 1, "[]", 0, 5000, "{x", "[]", "{}", T, CC, "").error.includes("Sæt den til []"), true);
+
+// 10c. raw SharePoint shapes (Get items value[] passed directly)
+const rawStats = [{ "@odata.etag": "\"1\"", ID: 4, StatisticsDate: "2026-11-09T23:00:00Z", CourierCompany: "ikast",
+  Depot: { "@odata.type": "#x", Id: 1, Value: "Vejen" }, RouteNumber: "Skanikast7 - 10-11", RatedResponses: 8, RatingSum: 24,
+  Rating1: 0, Rating2: 0, Rating3: 8, Rating4: 0, Rating5: 0 }];
+const rawCouriers = [{ ID: 1, Title: "Ikast Flytteforretning", CourierCode: "ikast", AlertEmail: "a@ikast.example", Active: true }];
+const rawSettings = [{ ID: 1, Title: "Global", QualityMinReplies: 8, QualityThreshold: 3.5 }];
+r = mod.evaluateAlerts(JSON.stringify(rawStats), 1, "[]", 0, 5000, "[]", JSON.stringify(rawCouriers), JSON.stringify(rawSettings), T, CC, "");
+check("raw: settings used (3,00 < 3,50, 8 ratings)", r.notices.map((n) => [n.code, n.name, n.average, n.rated, n.depots]),
+  [["ikast", "Ikast Flytteforretning", 3, 8, "Vejen"]]);
+check("raw: route + date converted", [r.notices[0].routes[0].route, r.mails[0].to], ["Skanikast7", "a@ikast.example"]);
+check("raw: min 9 -> no signal", mod.evaluateAlerts(JSON.stringify(rawStats), 1, "[]", 0, 5000, "[]", "[]",
+  JSON.stringify([{ QualityMinReplies: 9 }]), T, CC, "").changeCount, 0);
+check("cphDate", ["2026-11-09T23:00:00Z", "2026-06-30T22:00:00Z", "2026-06-30T21:59:00Z", "2026-03-29T00:30:00Z",
+  "2026-10-25T00:30:00Z", "2026-11-10", "2026-11-10T00:00:00", "", "x"].map(mod.cphDate),
+  ["2026-11-10", "2026-07-01", "2026-06-30", "2026-03-29", "2026-10-25", "2026-11-10", "2026-11-10", "", ""]);
+// window edge with UTC timestamps: 2026-11-02T23:00Z = 3 Nov (in window), 2026-12-02T23:00Z = 3 Dec (today, excluded)
+r = run([{ ...R("ikast", "x", 7, 3), d: "2026-11-02T23:00:00Z" }], [], T);
+check("UTC edge start in window", r.changeCount, 1);
+r = run([{ ...R("ikast", "x", 7, 3), d: "2026-12-02T23:00:00Z" }], [], T);
+check("UTC edge today excluded", r.changeCount, 0);
 
 // 11. details: routes, trend, distribution, route hints
 r = run([
@@ -213,8 +242,8 @@ const sampleRatings = [
   M("dk", "2026-11-09", 3.5, "DK14 - 09-11", 9, "40014460", "Roskilde"),
 ];
 r = run(sample,
-  [{ id: 2, code: "dk", state: "Alert", since: "2026-10-20", lastAlert: "2026-11-01", lastNotice: "Alert", recovered: "", relapses: 1 },
-   { id: 3, code: "vt", state: "Alert", since: "2026-11-20", lastAlert: "2026-11-20", lastNotice: "Alert", recovered: "", relapses: 0 }],
+  [{ code: "dk", state: "Alert", since: "2026-10-20", lastAlert: "2026-11-01", lastNotice: "Alert", recovered: "", relapses: 1 },
+   { code: "vt", state: "Alert", since: "2026-11-20", lastAlert: "2026-11-20", lastNotice: "Alert", recovered: "", relapses: 0 }],
   T, { ratings: sampleRatings });
 for (const m of r.mails) {
   fs.writeFileSync(path.join(out, "alert-email-" + m.code + ".html"),
