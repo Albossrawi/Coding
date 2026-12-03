@@ -14,6 +14,20 @@ All rules live in the Office Script `backend/office-scripts/EvaluateQualityAlert
 | Window | The 30 whole days before today (Danish date): `WindowStart ≤ StatisticsDate < Today`. Today is not included, because today's ratings are still coming in. |
 | Signal | At least **QualityMinReplies** (default 6) valid ratings **and** an average **strictly below** **QualityThreshold** (default 4,00). Average = Σ RatingSum / Σ RatedResponses. |
 | Too few ratings | No signal: the courier's state is left as it is (no warning, no recovery, no reminder). |
+| Trend | The 30 days before the window are read only to show "De 30 dage før: …" in the e-mail. |
+
+### What the e-mail contains
+
+A header with the period and rule, an overview table (one line per courier), then one block per courier:
+key figures (30-day average, valid ratings, low ratings 1–2 with %), the trend against the 30 days before, the
+rating distribution 1–5 ★, the **5 routes with the lowest average** (route without date suffix, depot, ratings,
+average in red when below the threshold, low ratings), **"Hvad skal du gøre?"** with recommended actions and a
+button **Åbn i appen** (deep link, if AppUrl is set). Sample: `backend/office-scripts/alert-email-sample.html`.
+
+Actions are fixed texts per event in the `ACTIONS` block at the top of the script, so DSV can change the wording.
+Two hints are added from the data: when one route has at least 2 low ratings and at least half of them, the e-mail
+says to start with that route; when low ratings are spread over 3 or more routes, it points to a general issue
+at the courier. Recipients' comments (SMS texts) are never put in the e-mail; the reader opens them in the app.
 
 | Event | When | E-mail |
 |---|---|---|
@@ -90,7 +104,7 @@ Use the same service account as the PDF flow (SharePoint, Excel Online (Business
 | Action (Compose) | Inputs |
 |---|---|
 | **Today** | `convertFromUtc(utcNow(), 'Romance Standard Time', 'yyyy-MM-dd')` |
-| **WindowStart** | `addDays(outputs('Today'), -30, 'yyyy-MM-dd')` |
+| **ReadStart** | `addDays(outputs('Today'), -60, 'yyyy-MM-dd')` (30-day window + the 30 days before it, for the trend in the e-mail) |
 | **Recipients** | Plain text, addresses separated by `;`, e.g. `driftleder1@dsv.com;driftleder2@dsv.com` |
 | **AppUrl** | Plain text: the web link from 0.3, or leave empty |
 
@@ -114,7 +128,7 @@ Use the same service account as the PDF flow (SharePoint, Excel Online (Business
 5. **Get items – Get statistics**: List **Delivery Statistics**, Filter Query:
 
    ```
-   StatisticsDate ge '@{outputs('WindowStart')}' and StatisticsDate lt '@{outputs('Today')}' and RatedResponses gt 0
+   StatisticsDate ge '@{outputs('ReadStart')}' and StatisticsDate lt '@{outputs('Today')}' and RatedResponses gt 0
    ```
    Top Count `5000`. Settings → **Pagination On**, Threshold **5000**.
    (Only rows with ratings are read, which keeps the read small. If SharePoint ever answers with a list-view
@@ -125,8 +139,15 @@ Use the same service account as the PDF flow (SharePoint, Excel Online (Business
    |---|---|
    | d | `if(contains(string(item()?['StatisticsDate']), 'T'), convertFromUtc(item()?['StatisticsDate'], 'Romance Standard Time', 'yyyy-MM-dd'), substring(string(item()?['StatisticsDate']), 0, 10))` |
    | cc | `coalesce(item()?['CourierCompany'], '')` |
+   | dep | `coalesce(item()?['Depot']?['Value'], '')` |
+   | rt | `coalesce(item()?['RouteNumber'], '')` |
    | rated | `coalesce(item()?['RatedResponses'], 0)` |
    | rsum | `coalesce(item()?['RatingSum'], 0)` |
+   | r1 | `coalesce(item()?['Rating1'], 0)` |
+   | r2 | `coalesce(item()?['Rating2'], 0)` |
+   | r3 | `coalesce(item()?['Rating3'], 0)` |
+   | r4 | `coalesce(item()?['Rating4'], 0)` |
+   | r5 | `coalesce(item()?['Rating5'], 0)` |
 
 ### 1.4 Current alert state
 
