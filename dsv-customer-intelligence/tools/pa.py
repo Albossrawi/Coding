@@ -351,6 +351,7 @@ def icon(name, icon_key, color="varT.hText2", size=18, tooltip=None, onselect=No
         props["Tooltip"] = tooltip
     if onselect:
         props["OnSelect"] = onselect
+        props["FocusedBorderThickness"] = "0"
     props.update(kw)
     return Ctl(name, IMAGE, props)
 
@@ -557,8 +558,9 @@ def btn(name, text, onselect, kind="primary", **kw):
         "DisabledFill": "varT.card2",
         "DisabledColor": "varT.muted",
         "DisabledBorderColor": "varT.border",
-        "FocusedBorderColor": "varT.accent",
-        "FocusedBorderThickness": "2",
+        # no focus frame after a click (user request 03/12/2026): focused = normal border
+        "FocusedBorderColor": border,
+        "FocusedBorderThickness": "1",
         "Font": FONT,
         "FontWeight": "FontWeight.Semibold",
         "Size": "12",
@@ -585,10 +587,9 @@ def ghost_overlay(name, onselect, tooltip='""', radius=10, **kw):
         "PressedFill": "varT.overlayHover",
         "BorderColor": "RGBA(0,0,0,0)",
         "HoverBorderColor": "RGBA(0,0,0,0)",
-        # keyboard focus stays visible (accessibility) but in the subtle border colour, so a mouse click
-        # does not draw a strong frame around cards and rows
-        "FocusedBorderColor": "varT.border",
-        "FocusedBorderThickness": "1",
+        # no focus frame around cards and rows after a click
+        "FocusedBorderColor": "RGBA(0,0,0,0)",
+        "FocusedBorderThickness": "0",
         "BorderThickness": "0",
         "DisabledFill": "RGBA(0,0,0,0)",
         "DisabledBorderColor": "RGBA(0,0,0,0)",
@@ -614,7 +615,7 @@ def text_input(name, default, hint, **kw):
         "HoverFill": "varT.input",
         "BorderColor": "varT.border",
         "HoverBorderColor": "varT.accent",
-        "FocusedBorderColor": "varT.accent",
+        "FocusedBorderColor": "varT.border",
         "FocusedBorderThickness": "1",
         "BorderThickness": "1",
         "Font": FONT,
@@ -639,7 +640,7 @@ def dropdown(name, items, default, **kw):
         "HoverFill": "varT.hover",
         "BorderColor": "varT.border",
         "HoverBorderColor": "varT.accent",
-        "FocusedBorderColor": "varT.accent",
+        "FocusedBorderColor": "varT.border",
         "BorderThickness": "1",
         "ChevronBackground": "varT.input",
         "ChevronFill": "varT.text2",
@@ -666,7 +667,7 @@ def datepicker(name, default, **kw):
         "Fill": "varT.input",
         "Color": "varT.text",
         "BorderColor": "varT.border",
-        "FocusedBorderColor": "varT.accent",
+        "FocusedBorderColor": "varT.border",
         "BorderThickness": "1",
         "IconFill": "varT.text2",
         "IconBackground": "varT.input",
@@ -707,6 +708,7 @@ def gallery(name, items, template_size, children, variant="Vertical", **kw):
         "ShowScrollbar": "true",
         "Transition": "Transition.None",
         "BorderThickness": "0",
+        "FocusedBorderThickness": "0",
         "Fill": "RGBA(0,0,0,0)",
     }
     props.update(kw)

@@ -3,7 +3,7 @@ calculated by the backend flow; the in-app preview was removed 02/12/2026 to kee
 from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, dropdown, wrap_height, wrap_exact, Ctl, ghost_overlay, TIMER)
 from shell import (build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    badge)
-from fx import INT, AVG, PCT, DATE, DT, load_stats, report_request, RATING_TONE
+from fx import INT, AVG, PCT, DATE, DT, load_stats, report_request, RATING_TONE, SENDER as SENDER_NAME
 
 P = "rpt"
 
@@ -108,7 +108,8 @@ If(
                     Value
                 )
             );
-            ClearCollect(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), Sender), Value));
+            // one entry per customer group ("Ellos Denmark A/S (1)/(2)/(3)" -> "Ellos Denmark A/S")
+            ClearCollect(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), %GROUP%), Value));
             UpdateContext(
                 {
                     locSendersKey: locMonthKey,
@@ -121,7 +122,7 @@ If(
         )
     );
     UpdateContext({locSendersBusy: false})
-)"""
+)""".replace("%GROUP%", SENDER_NAME("Sender"))
 
 CODES = 'If(locKind = "Courier", Concat(Filter(colCourierMap, name = locRptCc), code, ","), "")'
 SENDER = 'If(locKind = "Customer", locSender, "")'
@@ -208,6 +209,7 @@ def request_card():
             box(f"{P}FSender", [
                 lbl(f"{P}FSenderL", '"Kunde (afsender)"', "varT.text2", 11, "FontWeight.Semibold", Height="16",
                     FillPortions="0"),
+                # customer groups; the flow reads every Sender of the group (startswith + check in the script)
                 dropdown(f"{P}DdSender", "colRptSenders", "locSender",
                          OnChange=f"UpdateContext({{locSender: {P}DdSender.Selected.Value}})",
                          Visible="locSendersKey = locMonthKey && CountRows(colRptSenders) > 0"),
@@ -260,7 +262,7 @@ def history_card():
             lbl(f"{P}HistT1", 'Coalesce(LookUp(ReportKinds, v = ThisItem.kind).da, ThisItem.kind) & " · " & '
                               'Text(ThisItem.month, "mmmm yyyy", "da-DK")', "varT.text", 13, "FontWeight.Semibold",
                 X="60", Y="8", Width="Parent.TemplateWidth - 60 - 300", Height="20"),
-            lbl(f"{P}HistT2", 'Switch(ThisItem.kind, "Customer", ThisItem.sender, "Courier", "Vognmand: " & ThisItem.codes, '
+            lbl(f"{P}HistT2", 'Switch(ThisItem.kind, "Customer", ' + SENDER_NAME("ThisItem.sender") + ', "Courier", "Vognmand: " & ThisItem.codes, '
                               '"Alle") & " · " & Coalesce(ThisItem.dep, "Alle depoter")', "varT.text2", 11, X="60", Y="28",
                 Width="Parent.TemplateWidth - 60 - 300", Height="18"),
             lbl(f"{P}HistT3", f'{DT("ThisItem.created")} & " · " & ThisItem.by & " · " & ThisItem.key & '

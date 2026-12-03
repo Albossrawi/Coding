@@ -54,6 +54,15 @@ interface AlertState {
   recovered: string; relapses: number; event: string; eventDate: string; average: number; rated: number;
 }
 
+/**
+ * One recorded event (the app shows the log under Vognmænd). mail: "Vognmand" (sent to the courier), "DSV" (no
+ * courier address – sent to DSV), "Test" (test mode – sent to the test recipient only) or "" (recorded, no e-mail).
+ */
+interface AlertEvent { date: string; code: string; name: string; event: string; average: number; rated: number; mail: string; }
+
+/** Saved state: StateJson = { couriers, log } (log newest first). A bare array (first version) is read as couriers. */
+interface AlertStore { couriers: AlertState[]; log: AlertEvent[]; }
+
 interface AlertCourier { code: string; name: string; email: string; }
 interface AlertSettings { qualityMinReplies: number; qualityThreshold: number; }
 
@@ -102,6 +111,7 @@ const REPEAT_DAYS = 30;
 const WINDOW_DAYS = 30;
 const MAX_ROUTES = 5;
 const MAX_RATINGS = 10;
+const MAX_LOG = 300;              // events kept in the log (StateJson must stay well below 63,999 characters)
 
 /** Signature at the bottom of every e-mail. */
 const SIGNATURE = "Med venlig hilsen<br>DSV Last Mile – drift";
@@ -178,10 +188,15 @@ function evaluateAlerts(
   let states: AlertState[] = [];
   try { rows = (JSON.parse(statsJson || "[]") as SpItem[]).map(statRow); } catch (e) { return alertFail("Statistikken kunne ikke læses (statsJson)."); }
   try { ratings = JSON.parse(ratingsJson || "[]") as AlertRatingRow[]; } catch (e) { return alertFail("Vurderingerne kunne ikke læses (ratingsJson)."); }
+  let log: AlertEvent[] = [];
   try {
     const st = (stateJson || "").trim();
-    states = st ? JSON.parse(st) as AlertState[] : [];
-    if (!Array.isArray(states)) { return alertFail("StateJson i DSV Quality Alerts er ikke en liste. Sæt den til [] for at starte forfra."); }
+    const parsed = (st ? JSON.parse(st) : []) as AlertStore | AlertState[];
+    if (Array.isArray(parsed)) { states = parsed; }
+    else if (parsed && Array.isArray(parsed.couriers)) {
+      states = parsed.couriers;
+      log = Array.isArray(parsed.log) ? parsed.log : [];
+    } else { return alertFail("StateJson i DSV Quality Alerts har et ukendt format. Sæt den til [] for at starte forfra."); }
   } catch (e) { return alertFail("StateJson i DSV Quality Alerts kunne ikke læses. Sæt den til [] for at starte forfra."); }
   let couriers: AlertCourier[] = [];
   try {
@@ -273,6 +288,7 @@ function evaluateAlerts(
   const codes = Object.keys(cur).concat(Object.keys(byCode).filter((c) => !cur[c])).sort();
   const changes: AlertChange[] = [];
   const notices: AlertNotice[] = [];
+  const newEvents: AlertEvent[] = [];
   for (const code of codes) {
     const a = cur[code];
     if (!a || a.rated < settings.qualityMinReplies) { continue; }          // no signal -> unchanged
@@ -304,6 +320,10 @@ function evaluateAlerts(
     if (!base.event) { continue; }
     if (base.notify && base.event !== "Recovery") { base.lastAlert = today; base.lastNotice = "Alert"; }
     changes.push(base);
+    newEvents.push({
+      date: today, code: code, name: base.name, event: base.event, average: base.average, rated: base.rated,
+      mail: !base.notify ? "" : test ? "Test" : courier.email ? "Vognmand" : "DSV",
+    });
     byCode[code] = {
       code: code, name: base.name, state: base.state, since: base.since, lastAlert: base.lastAlert, lastNotice: base.lastNotice,
       recovered: base.recovered, relapses: base.relapses, event: base.event, eventDate: base.eventDate,
@@ -321,7 +341,10 @@ function evaluateAlerts(
   return {
     ok: true, error: "", changes: changes, changeCount: changes.length, notices: notices, noticeCount: notices.length,
     mails: mails, mailCount: mails.length,
-    newStateJson: JSON.stringify(Object.keys(byCode).sort().map((k) => byCode[k])),
+    newStateJson: JSON.stringify({
+      couriers: Object.keys(byCode).sort().map((k) => byCode[k]),
+      log: newEvents.concat(log).slice(0, MAX_LOG),
+    }),
     summary: changes.length + " ændring(er), " + mails.length + " e-mail(s) (ny " + count("New") + ", tilbagefald " +
       count("Relapse") + ", påmindelse " + count("Reminder") + ", genoprettet " + count("Recovery") + ")" +
       (notices.some((n) => !n.email) ? "; uden e-mail-adresse: " + notices.filter((n) => !n.email).map((n) => n.code).join(", ") : "") +

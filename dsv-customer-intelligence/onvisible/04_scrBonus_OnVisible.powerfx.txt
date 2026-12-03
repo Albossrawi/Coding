@@ -160,7 +160,7 @@ Set(colBnGroups,
                 state: If(
                     locIncomplete, "Kan ikke vurderes",
                     gUnknown, "Ukendt rute",
-                    gn < locRules.minR, "Mangler vurderinger",
+                    gn < locRules.minR, "Mangler målinger",
                     gs / gn <= locRules.thr, "Under gennemsnitskrav",
                     "Opfylder foreløbigt"
                 )
@@ -172,7 +172,7 @@ UpdateContext(
     {
         locKGroups: CountRows(colBnGroups),
         locKOk: CountRows(Filter(colBnGroups, state = "Opfylder foreløbigt")),
-        locKNeed: CountRows(Filter(colBnGroups, state = "Mangler vurderinger")),
+        locKNeed: CountRows(Filter(colBnGroups, state = "Mangler målinger")),
         locKBelow: CountRows(Filter(colBnGroups, state = "Under gennemsnitskrav")),
         locKUnknown: CountRows(Filter(colBnGroups, state = "Ukendt rute"))
     }

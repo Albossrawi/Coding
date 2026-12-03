@@ -10,7 +10,10 @@ Daily flow that e-mails couriers below the quality threshold (DSV in CC). Rules,
 2. **Courier Companies**: add column **AlertEmail** (Single line of text). Fill in the courier leaders' addresses
    (several with `;`).
 3. **Script**: open `/DSV-Report-Engine/ReportEngine.xlsx` → Automate → New script → paste
-   `backend/office-scripts/EvaluateQualityAlerts.ts` → save as **EvaluateQualityAlerts**.
+   `backend/office-scripts/EvaluateQualityAlerts.ts` → save as **EvaluateQualityAlerts**. After an update of the file,
+   paste it again (select all, replace, save).
+4. **App**: in Power Apps Studio → Data → Add data → SharePoint → the site → **DSV Quality Alerts**. The app reads
+   the log from `StateJson` for the card *Kvalitetsadvarsler* on Vognmænd (read only; users need *Read* on the list).
 
 ## 1. Flow
 

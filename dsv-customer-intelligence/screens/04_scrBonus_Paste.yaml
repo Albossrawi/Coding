@@ -236,12 +236,12 @@ Screens:
                         ShowScrollbar: =false
                         Transition: =Transition.None
                         BorderThickness: =0
+                        FocusedBorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
                         TabIndex: =0
-                        FocusedBorderThickness: =1
                         FocusedBorderColor: =varT.border
                         AccessibleLabel: |-
                           ="Navigation"
@@ -336,8 +336,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -419,8 +419,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -724,8 +724,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -788,8 +788,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -988,7 +988,7 @@ Screens:
                                           HoverFill: =varT.hover
                                           BorderColor: =varT.border
                                           HoverBorderColor: =varT.accent
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           ChevronBackground: =varT.input
                                           ChevronFill: =varT.text2
@@ -1063,7 +1063,7 @@ Screens:
                                           HoverFill: =varT.hover
                                           BorderColor: =varT.border
                                           HoverBorderColor: =varT.accent
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           ChevronBackground: =varT.input
                                           ChevronFill: =varT.text2
@@ -1138,7 +1138,7 @@ Screens:
                                           HoverFill: =varT.hover
                                           BorderColor: =varT.border
                                           HoverBorderColor: =varT.accent
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           ChevronBackground: =varT.input
                                           ChevronFill: =varT.text2
@@ -1207,14 +1207,14 @@ Screens:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
                                           Items: |-
-                                            =["Alle", "Opfylder foreløbigt", "Mangler vurderinger", "Under gennemsnitskrav", "Ukendt rute"]
+                                            =["Alle", "Opfylder foreløbigt", "Mangler målinger", "Under gennemsnitskrav", "Ukendt rute"]
                                           Default: =locFState
                                           Fill: =varT.input
                                           Color: =varT.text
                                           HoverFill: =varT.hover
                                           BorderColor: =varT.border
                                           HoverBorderColor: =varT.accent
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           ChevronBackground: =varT.input
                                           ChevronFill: =varT.text2
@@ -1292,7 +1292,7 @@ Screens:
                                           DisabledColor: =varT.muted
                                           DisabledBorderColor: =varT.border
                                           FocusedBorderColor: =varT.accent
-                                          FocusedBorderThickness: =2
+                                          FocusedBorderThickness: =1
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1521,8 +1521,8 @@ Screens:
                                     DisabledFill: =varT.card2
                                     DisabledColor: =varT.muted
                                     DisabledBorderColor: =varT.border
-                                    FocusedBorderColor: =varT.accent
-                                    FocusedBorderThickness: =2
+                                    FocusedBorderColor: =varT.border
+                                    FocusedBorderThickness: =1
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -1851,7 +1851,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Minimum gyldige vurderinger"
+                                                  ="Minimum gyldige tilfredshedsmålinger"
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -1871,7 +1871,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =locRules.minR & " vurderinger"
+                                                  =locRules.minR & " tilfredshedsmålinger"
                                                 Color: =varT.text
                                                 Size: =12.8
                                                 Font: |-
@@ -2301,7 +2301,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", "Depot × vognmand × rute med vurderinger")
+                                            =If(!locLoaded, "Henter data…", "Depot × vognmand × rute med tilfredshedsmålinger")
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -2559,7 +2559,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Mangler vurderinger"
+                                                  ="Mangler målinger"
                                                 Color: =varT.text2
                                                 Size: =10.2
                                                 Font: |-
@@ -2603,7 +2603,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", "Under " & locRules.minR & " gyldige vurderinger")
+                                            =If(!locLoaded, "Henter data…", "Under " & locRules.minR & " gyldige tilfredshedsmålinger")
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -3015,7 +3015,7 @@ Screens:
                                   Control: Label@2.5.1
                                   Properties:
                                     Text: |-
-                                      ="Data: " & Text(locMonthStart, "[$-en-US]dd/mm/yyyy") & " – " & Text(Coalesce(locDataTo, locMonthStart), "[$-en-US]dd/mm/yyyy") & " · gyldige vurderinger på bekræftede leveringer · sorteret efter antal vurderinger"
+                                      ="Data: " & Text(locMonthStart, "[$-en-US]dd/mm/yyyy") & " – " & Text(Coalesce(locDataTo, locMonthStart), "[$-en-US]dd/mm/yyyy") & " · gyldige tilfredshedsmålinger på bekræftede leveringer · sorteret efter antal tilfredshedsmålinger"
                                     Color: =varT.muted
                                     Size: =9.3
                                     Font: |-
@@ -3117,7 +3117,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            ="Vurderinger"
+                                            ="Målinger"
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -3249,7 +3249,7 @@ Screens:
                                               colBnGroups,
                                               locFState = "Alle" ||
                                               (locFState = "Opfylder foreløbigt" && state = "Opfylder foreløbigt") ||
-                                              (locFState = "Mangler vurderinger" && state = "Mangler vurderinger") ||
+                                              (locFState = "Mangler målinger" && state = "Mangler målinger") ||
                                               (locFState = "Under gennemsnitskrav" && state = "Under gennemsnitskrav") ||
                                               (locFState = "Ukendt rute" && state = "Ukendt rute")
                                           ),
@@ -3263,12 +3263,12 @@ Screens:
                                     ShowScrollbar: =true
                                     Transition: =Transition.None
                                     BorderThickness: =0
+                                    FocusedBorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =0
-                                    FocusedBorderThickness: =1
                                     FocusedBorderColor: =varT.border
                                     AccessibleLabel: |-
                                       ="Liste: Rutegrupper"
@@ -3475,7 +3475,7 @@ Screens:
                                         Variant: ManualLayout
                                         Properties:
                                           Fill: |-
-                                            =Switch(ThisItem.state, "Opfylder foreløbigt", varT.okSoft, "Mangler vurderinger", varT.accentSoft, "Under gennemsnitskrav", varT.warnSoft, varT.card2)
+                                            =Switch(ThisItem.state, "Opfylder foreløbigt", varT.okSoft, "Mangler målinger", varT.accentSoft, "Under gennemsnitskrav", varT.warnSoft, varT.card2)
                                           DropShadow: =DropShadow.None
                                           RadiusTopLeft: =12
                                           RadiusTopRight: =12
@@ -3495,7 +3495,7 @@ Screens:
                                               Properties:
                                                 Text: =ThisItem.state
                                                 Color: |-
-                                                  =Switch(ThisItem.state, "Opfylder foreløbigt", varT.ok, "Mangler vurderinger", varT.accent, "Under gennemsnitskrav", varT.warn, varT.muted)
+                                                  =Switch(ThisItem.state, "Opfylder foreløbigt", varT.ok, "Mangler målinger", varT.accent, "Under gennemsnitskrav", varT.warn, varT.muted)
                                                 Size: =9.3
                                                 Font: |-
                                                   =Font.'Segoe UI'
@@ -3676,7 +3676,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            ="Ingen gyldige vurderinger for de valgte filtre i måneden."
+                                            ="Ingen gyldige tilfredshedsmålinger for de valgte filtre i måneden."
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -3725,7 +3725,7 @@ Screens:
                               state: If(
                                   locIncomplete, "Kan ikke vurderes",
                                   gUnknown, "Ukendt rute",
-                                  gn < locRules.minR, "Mangler vurderinger",
+                                  gn < locRules.minR, "Mangler målinger",
                                   If(Coalesce(gn, 0) = 0, 0, gs / gn) <= locRules.thr, "Under gennemsnitskrav",
                                   "Opfylder foreløbigt"
                               )
@@ -3737,7 +3737,7 @@ Screens:
                   {
                       locKGroups: CountRows(colBnGroups),
                       locKOk: CountRows(Filter(colBnGroups, state = "Opfylder foreløbigt")),
-                      locKNeed: CountRows(Filter(colBnGroups, state = "Mangler vurderinger")),
+                      locKNeed: CountRows(Filter(colBnGroups, state = "Mangler målinger")),
                       locKBelow: CountRows(Filter(colBnGroups, state = "Under gennemsnitskrav")),
                       locKUnknown: CountRows(Filter(colBnGroups, state = "Ukendt rute"))
                   }

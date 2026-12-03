@@ -235,12 +235,12 @@ Screens:
                         ShowScrollbar: =false
                         Transition: =Transition.None
                         BorderThickness: =0
+                        FocusedBorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
                         TabIndex: =0
-                        FocusedBorderThickness: =1
                         FocusedBorderColor: =varT.border
                         AccessibleLabel: |-
                           ="Navigation"
@@ -335,8 +335,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -418,8 +418,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -763,8 +763,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -827,8 +827,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -1142,7 +1142,7 @@ Screens:
                                                 Fill: =varT.input
                                                 Color: =varT.text
                                                 BorderColor: =varT.border
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 IconFill: =varT.text2
                                                 IconBackground: =varT.input
@@ -1215,7 +1215,7 @@ Screens:
                                                 Fill: =varT.input
                                                 Color: =varT.text
                                                 BorderColor: =varT.border
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 IconFill: =varT.text2
                                                 IconBackground: =varT.input
@@ -1286,7 +1286,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -1361,7 +1361,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -1437,7 +1437,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -1512,7 +1512,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -1600,7 +1600,7 @@ Screens:
                                                 DisabledColor: =varT.muted
                                                 DisabledBorderColor: =varT.border
                                                 FocusedBorderColor: =varT.accent
-                                                FocusedBorderThickness: =2
+                                                FocusedBorderThickness: =1
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -1646,8 +1646,8 @@ Screens:
                                                 DisabledFill: =varT.card2
                                                 DisabledColor: =varT.muted
                                                 DisabledBorderColor: =varT.border
-                                                FocusedBorderColor: =varT.accent
-                                                FocusedBorderThickness: =2
+                                                FocusedBorderColor: =varT.border
+                                                FocusedBorderThickness: =1
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -1809,8 +1809,8 @@ Screens:
                                     DisabledFill: =varT.card2
                                     DisabledColor: =varT.muted
                                     DisabledBorderColor: =varT.border
-                                    FocusedBorderColor: =varT.accent
-                                    FocusedBorderThickness: =2
+                                    FocusedBorderColor: =varT.border
+                                    FocusedBorderThickness: =1
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -2006,12 +2006,12 @@ Screens:
                                                       Y: =(Parent.Height - 16) / 2
                                                       TabIndex: =-1
                                                       AccessibleLabel: |-
-                                                        ="Vurdering"
+                                                        ="Tilfredshed"
                                           - dshK1Title:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Gennemsnitlig vurdering"
+                                                  ="Gennemsnitlig tilfredshed"
                                                 Color: =varT.text2
                                                 Size: =10.2
                                                 Font: |-
@@ -2025,7 +2025,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =28
                                                 Tooltip: |-
-                                                  ="Sum af accepterede numeriske vurderinger / antal accepterede numeriske vurderinger"
+                                                  ="Sum af accepterede numeriske tilfredshedsmålinger / antal accepterede numeriske tilfredshedsmålinger"
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
@@ -2106,7 +2106,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", "Baseret på " & Text(locKRated, "[$-en-US]#,##0", "da-DK") & " vurderinger")
+                                            =If(!locLoaded, "Henter data…", "Baseret på " & Text(locKRated, "[$-en-US]#,##0", "da-DK") & " tilfredshedsmålinger")
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -2213,7 +2213,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Antal vurderinger"
+                                                  ="Antal målinger"
                                                 Color: =varT.text2
                                                 Size: =10.2
                                                 Font: |-
@@ -2415,7 +2415,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Andel vurderede stop"
+                                                  ="Andel målte stop"
                                                 Color: =varT.text2
                                                 Size: =10.2
                                                 Font: |-
@@ -2429,7 +2429,7 @@ Screens:
                                                 FillPortions: =1
                                                 Height: =28
                                                 Tooltip: |-
-                                                  ="Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"
+                                                  ="Antal gyldige numeriske tilfredshedsmålinger / antal bekræftede gennemførte stop (Done/Delivered)"
                                                 Wrap: =false
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
@@ -2510,7 +2510,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop"))
+                                            =If(!locLoaded, "Henter data…", If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i perioden", "Tilfredshedsmålinger pr. bekræftet stop"))
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -3002,13 +3002,13 @@ Screens:
                                     ShowScrollbar: =true
                                     Transition: =Transition.None
                                     BorderThickness: =0
+                                    FocusedBorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
                                     Visible: =CountRows(colDshPend) > 0
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =0
-                                    FocusedBorderThickness: =1
                                     FocusedBorderColor: =varT.border
                                     AccessibleLabel: |-
                                       ="Liste: Afventer bekræftelse"
@@ -3101,8 +3101,8 @@ Screens:
                                           PressedFill: =varT.overlayHover
                                           BorderColor: =RGBA(0,0,0,0)
                                           HoverBorderColor: =RGBA(0,0,0,0)
-                                          FocusedBorderColor: =varT.border
-                                          FocusedBorderThickness: =1
+                                          FocusedBorderColor: =RGBA(0,0,0,0)
+                                          FocusedBorderThickness: =0
                                           BorderThickness: =0
                                           DisabledFill: =RGBA(0,0,0,0)
                                           DisabledBorderColor: =RGBA(0,0,0,0)
@@ -3323,7 +3323,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            ="Daglig gennemsnitlig vurdering (1–5) · dage uden vurderinger udelades"
+                                            ="Daglig gennemsnitlig tilfredshed (1–5) · dage uden tilfredshedsmålinger udelades"
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -3449,7 +3449,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Ingen vurderinger i perioden"
+                                                  ="Ingen tilfredshedsmålinger i perioden"
                                                 Color: =varT.text2
                                                 Size: =11
                                                 Font: |-
@@ -3470,7 +3470,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Dage uden vurderinger vises ikke som 0."
+                                                  ="Dage uden tilfredshedsmålinger vises ikke som 0."
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -3562,7 +3562,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Fordeling af vurderinger"
+                                                  ="Fordeling af tilfredshedsmålinger"
                                                 Color: =varT.text
                                                 Size: =12.8
                                                 Font: |-
@@ -3589,16 +3589,16 @@ Screens:
                                           ShowScrollbar: =false
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           Visible: =Sum(colDshDist, n) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
-                                            ="Liste: Fordeling af vurderinger"
+                                            ="Liste: Fordeling af tilfredshedsmålinger"
                                         Children:
                                           - dshDistK:
                                               Control: Label@2.5.1
@@ -3728,7 +3728,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Ingen vurderinger"
+                                                  ="Ingen tilfredshedsmålinger"
                                                 Color: =varT.text2
                                                 Size: =11
                                                 Font: |-
@@ -3749,7 +3749,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Der er ingen accepterede vurderinger med de valgte filtre."
+                                                  ="Der er ingen accepterede tilfredshedsmålinger med de valgte filtre."
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -3916,12 +3916,12 @@ Screens:
                                           ShowScrollbar: =true
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Kundetilfredshed pr. depot"
@@ -4207,7 +4207,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            ="Top 8 efter gennemsnit · kun vognmænd med vurderinger"
+                                            ="Top 8 efter gennemsnit · kun vognmænd med tilfredshedsmålinger"
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -4237,12 +4237,12 @@ Screens:
                                           ShowScrollbar: =true
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Vognmandsperformance"
@@ -4395,7 +4395,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Ingen vurderede vognmænd"
+                                                  ="Ingen målte vognmænd"
                                                 Color: =varT.text2
                                                 Size: =11
                                                 Font: |-
@@ -4416,7 +4416,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Ingen vognmænd har vurderinger med de valgte filtre."
+                                                  ="Ingen vognmænd har tilfredshedsmålinger med de valgte filtre."
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -4804,7 +4804,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            ="Mindst " & varCfg.QualityMinReplies & " vurderinger og gennemsnit under " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK")
+                                            ="Mindst " & varCfg.QualityMinReplies & " tilfredshedsmålinger og gennemsnit under " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK")
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -4832,12 +4832,12 @@ Screens:
                                           ShowScrollbar: =true
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Kvalitetssignaler"

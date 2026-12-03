@@ -231,12 +231,12 @@ Screens:
                         ShowScrollbar: =false
                         Transition: =Transition.None
                         BorderThickness: =0
+                        FocusedBorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
                         TabIndex: =0
-                        FocusedBorderThickness: =1
                         FocusedBorderColor: =varT.border
                         AccessibleLabel: |-
                           ="Navigation"
@@ -336,8 +336,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -419,8 +419,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -724,8 +724,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -788,8 +788,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -1186,8 +1186,8 @@ Screens:
                                     DisabledFill: =varT.card2
                                     DisabledColor: =varT.muted
                                     DisabledBorderColor: =varT.border
-                                    FocusedBorderColor: =varT.accent
-                                    FocusedBorderThickness: =2
+                                    FocusedBorderColor: =varT.border
+                                    FocusedBorderThickness: =1
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -1252,7 +1252,7 @@ Screens:
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
                                     FillPortions: =1
-                                    LayoutMinWidth: =420
+                                    LayoutMinWidth: =360
                                     Height: =Max(setB.Height + setRef.Height + 20, setQ.Height + setSys.Height + 20)
                                     LayoutMinHeight: =0
                                   Children:
@@ -1497,8 +1497,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setBMonthRD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setBMonthRL.Height + 2 + setBMonthRD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -1512,13 +1512,14 @@ Screens:
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -1555,7 +1556,7 @@ Screens:
                                                       HoverFill: =varT.hover
                                                       BorderColor: =varT.border
                                                       HoverBorderColor: =varT.accent
-                                                      FocusedBorderColor: =varT.accent
+                                                      FocusedBorderColor: =varT.border
                                                       BorderThickness: =1
                                                       ChevronBackground: =varT.input
                                                       ChevronFill: =varT.text2
@@ -1569,7 +1570,7 @@ Screens:
                                                       Size: =10.2
                                                       Height: =36
                                                       PaddingLeft: =10
-                                                      Width: =200
+                                                      Width: =180
                                                       OnChange: |-
                                                         =With({mSel: LookUp(MonthOptions, Value = setDdBMonth.Selected.Value)}, UpdateContext({locBMonthLabel: mSel.Value, locBMonthKey: mSel.key})); Select(setBtnBonusLoad)
                                                       DisplayMode: |-
@@ -1692,8 +1693,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setBMinRD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setBMinRL.Height + 2 + setBMinRD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -1701,19 +1702,20 @@ Screens:
                                                           Control: Label@2.5.1
                                                           Properties:
                                                             Text: |-
-                                                              ="Minimum gyldige vurderinger"
+                                                              ="Minimum gyldige tilfredshedsmålinger"
                                                             Color: =varT.text
                                                             Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -1752,7 +1754,7 @@ Screens:
                                                       BorderColor: |-
                                                         =If(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000, varT.border, varT.err)
                                                       HoverBorderColor: =varT.accent
-                                                      FocusedBorderColor: =varT.accent
+                                                      FocusedBorderColor: =varT.border
                                                       FocusedBorderThickness: =1
                                                       BorderThickness: =1
                                                       Font: |-
@@ -1767,7 +1769,7 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       AccessibleLabel: |-
-                                                        ="Minimum gyldige vurderinger"
+                                                        ="Minimum gyldige tilfredshedsmålinger"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
@@ -1818,8 +1820,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setBThrRD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setBThrRL.Height + 2 + setBThrRD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -1833,13 +1835,14 @@ Screens:
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -1879,7 +1882,7 @@ Screens:
                                                       BorderColor: |-
                                                         =If(IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5, varT.border, varT.err)
                                                       HoverBorderColor: =varT.accent
-                                                      FocusedBorderColor: =varT.accent
+                                                      FocusedBorderColor: =varT.border
                                                       FocusedBorderThickness: =1
                                                       BorderThickness: =1
                                                       Font: |-
@@ -1945,8 +1948,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setBAmtRD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setBAmtRL.Height + 2 + setBAmtRD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -1960,13 +1963,14 @@ Screens:
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -2006,7 +2010,7 @@ Screens:
                                                       BorderColor: |-
                                                         =If(IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000, varT.border, varT.err)
                                                       HoverBorderColor: =varT.accent
-                                                      FocusedBorderColor: =varT.accent
+                                                      FocusedBorderColor: =varT.border
                                                       FocusedBorderThickness: =1
                                                       BorderThickness: =1
                                                       Font: |-
@@ -2030,7 +2034,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000 && IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5 && IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000, "Gyldige værdier.", "Vurderinger: helt tal 1–1.000. Gennemsnit: 1 til under 5. Beløb: 0–1.000.000.")
+                                                  =If(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000 && IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5 && IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000, "Gyldige værdier.", "Tilfredshedsmålinger: helt tal 1–1.000. Gennemsnit: 1 til under 5. Beløb: 0–1.000.000.")
                                                 Color: |-
                                                   =If(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000 && IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5 && IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000, varT.muted, varT.err)
                                                 Size: =9.3
@@ -2092,8 +2096,8 @@ Screens:
                                                       DisabledFill: =varT.card2
                                                       DisabledColor: =varT.muted
                                                       DisabledBorderColor: =varT.border
-                                                      FocusedBorderColor: =varT.accent
-                                                      FocusedBorderThickness: =2
+                                                      FocusedBorderColor: =varT.border
+                                                      FocusedBorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
@@ -2121,7 +2125,7 @@ Screens:
                                                             !varCanEditSettings,
                                                             Notify("Du har ikke rettighed til at ændre fælles indstillinger. Kontakt en administrator.", NotificationType.Error),
                                                             !(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000),
-                                                            Notify("Minimum gyldige vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+                                                            Notify("Minimum gyldige tilfredshedsmålinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
                                                             !(IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5),
                                                             Notify("Krævet gennemsnit skal være mindst 1 og under 5, fx 4,70.", NotificationType.Warning),
                                                             !(IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000),
@@ -2159,7 +2163,7 @@ Screens:
                                                       DisabledColor: =varT.muted
                                                       DisabledBorderColor: =varT.border
                                                       FocusedBorderColor: =varT.accent
-                                                      FocusedBorderThickness: =2
+                                                      FocusedBorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
@@ -2418,8 +2422,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setRefOnD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setRefOnL.Height + 2 + setRefOnD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -2433,13 +2437,14 @@ Screens:
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -2536,8 +2541,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setRefMinD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setRefMinL.Height + 2 + setRefMinD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -2551,13 +2556,14 @@ Screens:
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -2596,7 +2602,7 @@ Screens:
                                                       BorderColor: |-
                                                         =If(IsMatch(Trim(setTxtMinutes.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtMinutes.Text), ",", "."), "en-US"), Blank()) <= 30, varT.border, varT.err)
                                                       HoverBorderColor: =varT.accent
-                                                      FocusedBorderColor: =varT.accent
+                                                      FocusedBorderColor: =varT.border
                                                       FocusedBorderThickness: =1
                                                       BorderThickness: =1
                                                       Font: |-
@@ -2709,7 +2715,7 @@ Screens:
                                                       DisabledColor: =varT.muted
                                                       DisabledBorderColor: =varT.border
                                                       FocusedBorderColor: =varT.accent
-                                                      FocusedBorderThickness: =2
+                                                      FocusedBorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
@@ -2747,7 +2753,7 @@ Screens:
                                     BorderColor: =RGBA(0,0,0,0)
                                     BorderThickness: =0
                                     FillPortions: =1
-                                    LayoutMinWidth: =420
+                                    LayoutMinWidth: =360
                                     Height: =Max(setB.Height + setRef.Height + 20, setQ.Height + setSys.Height + 20)
                                     LayoutMinHeight: =0
                                   Children:
@@ -2992,8 +2998,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setQMinRD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setQMinRL.Height + 2 + setQMinRD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -3001,19 +3007,20 @@ Screens:
                                                           Control: Label@2.5.1
                                                           Properties:
                                                             Text: |-
-                                                              ="Minimum antal vurderinger"
+                                                              ="Minimum antal tilfredshedsmålinger"
                                                             Color: =varT.text
                                                             Size: =11
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -3022,7 +3029,7 @@ Screens:
                                                           Control: Label@2.5.1
                                                           Properties:
                                                             Text: |-
-                                                              ="Et kvalitetssignal kræver mindst dette antal gyldige vurderinger."
+                                                              ="Et kvalitetssignal kræver mindst dette antal gyldige tilfredshedsmålinger."
                                                             Color: =varT.muted
                                                             Size: =9.3
                                                             Font: |-
@@ -3052,7 +3059,7 @@ Screens:
                                                       BorderColor: |-
                                                         =If(IsMatch(Trim(setTxtQMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) <= 1000, varT.border, varT.err)
                                                       HoverBorderColor: =varT.accent
-                                                      FocusedBorderColor: =varT.accent
+                                                      FocusedBorderColor: =varT.border
                                                       FocusedBorderThickness: =1
                                                       BorderThickness: =1
                                                       Font: |-
@@ -3067,7 +3074,7 @@ Screens:
                                                       Width: =120
                                                       DisplayMode: =If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)
                                                       AccessibleLabel: |-
-                                                        ="Minimum antal vurderinger"
+                                                        ="Minimum antal tilfredshedsmålinger"
                                                       FillPortions: =0
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
@@ -3118,8 +3125,8 @@ Screens:
                                                       BorderColor: =RGBA(0,0,0,0)
                                                       BorderThickness: =0
                                                       FillPortions: =1
-                                                      LayoutMinWidth: =160
-                                                      Height: =Max(0, 20 + 2 + setQThrRD.Height + 2 - 2) + 0
+                                                      LayoutMinWidth: =120
+                                                      Height: =Max(0, setQThrRL.Height + 2 + setQThrRD.Height + 2 - 2) + 0
                                                       AlignInContainer: =AlignInContainer.Center
                                                       LayoutMinHeight: =0
                                                     Children:
@@ -3133,13 +3140,14 @@ Screens:
                                                             Font: |-
                                                               =Font.'Segoe UI'
                                                             FontWeight: =FontWeight.Semibold
-                                                            VerticalAlign: =VerticalAlign.Middle
+                                                            VerticalAlign: =VerticalAlign.Top
                                                             PaddingLeft: =0
                                                             PaddingRight: =0
                                                             PaddingTop: =0
                                                             PaddingBottom: =0
                                                             Height: =20
-                                                            Wrap: =false
+                                                            AutoHeight: =true
+                                                            Wrap: =true
                                                             FillPortions: =0
                                                             LayoutMinWidth: =0
                                                             LayoutMinHeight: =0
@@ -3179,7 +3187,7 @@ Screens:
                                                       BorderColor: |-
                                                         =If(IsMatch(Trim(setTxtQThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) <= 5, varT.border, varT.err)
                                                       HoverBorderColor: =varT.accent
-                                                      FocusedBorderColor: =varT.accent
+                                                      FocusedBorderColor: =varT.border
                                                       FocusedBorderThickness: =1
                                                       BorderThickness: =1
                                                       Font: |-
@@ -3279,7 +3287,7 @@ Screens:
                                                             !varCanEditSettings,
                                                             Notify("Du har ikke rettighed til at ændre fælles indstillinger. Kontakt en administrator.", NotificationType.Error),
                                                             !(IsMatch(Trim(setTxtQMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) <= 1000),
-                                                            Notify("Minimum antal vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+                                                            Notify("Minimum antal tilfredshedsmålinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
                                                             !(IsMatch(Trim(setTxtQThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) <= 5),
                                                             Notify("Tærsklen skal være et tal mellem 1 og 5, fx 4,00.", NotificationType.Warning),
                                                             UpdateContext({locSaving: true});
@@ -3314,7 +3322,7 @@ Screens:
                                                       DisabledColor: =varT.muted
                                                       DisabledBorderColor: =varT.border
                                                       FocusedBorderColor: =varT.accent
-                                                      FocusedBorderThickness: =2
+                                                      FocusedBorderThickness: =1
                                                       Font: |-
                                                         =Font.'Segoe UI'
                                                       FontWeight: =FontWeight.Semibold
@@ -4414,8 +4422,8 @@ Screens:
                               DisabledFill: =varT.card2
                               DisabledColor: =varT.muted
                               DisabledBorderColor: =varT.border
-                              FocusedBorderColor: =varT.accent
-                              FocusedBorderThickness: =2
+                              FocusedBorderColor: =varT.border
+                              FocusedBorderThickness: =1
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Semibold
@@ -4459,8 +4467,8 @@ Screens:
                               DisabledFill: =varT.card2
                               DisabledColor: =varT.muted
                               DisabledBorderColor: =varT.border
-                              FocusedBorderColor: =varT.accent
-                              FocusedBorderThickness: =2
+                              FocusedBorderColor: =varT.err
+                              FocusedBorderThickness: =1
                               Font: |-
                                 =Font.'Segoe UI'
                               FontWeight: =FontWeight.Semibold

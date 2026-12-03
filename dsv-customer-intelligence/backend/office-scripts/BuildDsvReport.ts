@@ -33,7 +33,14 @@ interface ReportRequest {
 }
 
 /** Compact Master Deliveries row (customer reports). */
-interface DeliveryRow { d: string; dep: string; st: string; ss: string; r: number | null; }
+interface DeliveryRow { d: string; dep: string; st: string; ss: string; r: number | null; snd?: string; }
+
+/** Customer group: "Ellos Denmark A/S (2)" -> "Ellos Denmark A/S" (same rule as the app). */
+function senderGroup(s: string): string {
+  const t = (s || "").trim();
+  const m = /^(.+?)\s*\(\d+\)$/.exec(t);
+  return m ? m[1].trim() : t;
+}
 
 /** Compact Delivery Statistics row (courier and internal reports). */
 interface StatRow {
@@ -116,7 +123,10 @@ function buildReport(
   try { parsed = JSON.parse(rowsJson || "[]") as (DeliveryRow | StatRow)[]; } catch (e) { return fail("Data kunne ikke læses (rowsJson)."); }
 
   if (kind === "Customer") {
+    // The flow reads with startswith(Sender, group); keep only this group (drops other names with the same prefix)
+    const group = senderGroup(req.sender);
     for (const raw of parsed as DeliveryRow[]) {
+      if (typeof raw.snd === "string" && senderGroup(raw.snd) !== group) { continue; }
       if (!inMonth(raw.d) || !depotOk(raw.dep || "Ukendt")) { continue; }
       const done = raw.st === "Done" || raw.st === "Delivered";
       const r = typeof raw.r === "number" ? raw.r : null;

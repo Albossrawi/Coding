@@ -109,7 +109,8 @@ If(
                     Value
                 )
             );
-            Set(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), Sender), Value));
+            // one entry per customer group ("Ellos Denmark A/S (1)/(2)/(3)" -> "Ellos Denmark A/S")
+            Set(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), With({wSn: Trim(Sender)}, Coalesce(LookUp(SenderNames, raw = wSn).name, Trim(Match(wSn, "^(?<g>.+?)\s*\(\d+\)$").g), wSn))), Value));
             UpdateContext(
                 {
                     locSendersKey: locMonthKey,

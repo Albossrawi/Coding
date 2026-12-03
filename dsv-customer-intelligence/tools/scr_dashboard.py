@@ -249,17 +249,17 @@ def kpis():
     def dl(kind, cur, prev, ok):
         return DELTA(kind, cur, prev, ok) + (tip,)
     return box(f"{P}Kpis", [
-        kpi_card(f"{P}K1", "star", "Gennemsnitlig vurdering", avg,
-                 f'"Baseret på " & {INT("locKRated")} & " vurderinger"', "accent",
-                 '"Sum af accepterede numeriske vurderinger / antal accepterede numeriske vurderinger"',
+        kpi_card(f"{P}K1", "star", "Gennemsnitlig tilfredshed", avg,
+                 f'"Baseret på " & {INT("locKRated")} & " tilfredshedsmålinger"', "accent",
+                 '"Sum af accepterede numeriske tilfredshedsmålinger / antal accepterede numeriske tilfredshedsmålinger"',
                  delta=dl("avg", "locKSum / locKRated", "locPSum / locPRated", "locPrevOk && locKRated > 0 && locPRated > 0")),
-        kpi_card(f"{P}K2", "message", "Antal vurderinger", INT("locKRated"),
+        kpi_card(f"{P}K2", "message", "Antal målinger", INT("locKRated"),
                  f'{INT("locKResp")} & " accepterede SMS-svar i alt"', "info",
                  delta=dl("pct", "locKRated", "locPRated", "locPrevOk && locPRated > 0")),
-        kpi_card(f"{P}K3", "target", "Andel vurderede stop",
+        kpi_card(f"{P}K3", "target", "Andel målte stop",
                  f'If(Coalesce(locKComp, 0) = 0, "–", {PCT("locKRated / locKComp")})',
-                 f'If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i perioden", "Vurderinger pr. bekræftet stop")', "ok",
-                 '"Antal gyldige numeriske vurderinger / antal bekræftede gennemførte stop (Done/Delivered)"',
+                 f'If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i perioden", "Tilfredshedsmålinger pr. bekræftet stop")', "ok",
+                 '"Antal gyldige numeriske tilfredshedsmålinger / antal bekræftede gennemførte stop (Done/Delivered)"',
                  delta=dl("pp", "locKRated / locKComp", "locPRated / locPComp", "locPrevOk && locKComp > 0 && locPComp > 0")),
         kpi_card(f"{P}K4", "check", "Gennemførte stop", INT("locKComp"),
                  f'"af " & {INT("locKTot")} & " stop · " & {INT("locKPend")} & " afventer"', "info",
@@ -281,11 +281,11 @@ def dist_card():
         lbl(f"{P}DistN", f'{INT("ThisItem.n")} & "  ·  " & If({total} = 0, "0,0 %", {PCT(f"ThisItem.n / {total}")})',
             "varT.text", 12, X="Parent.TemplateWidth - 100", Y="0", Width="100", Height="28", Align="Align.Right"),
     ]
-    return card(f"{P}Dist", "Fordeling af vurderinger", "bars", [
+    return card(f"{P}Dist", "Fordeling af tilfredshedsmålinger", "bars", [
         gallery(f"{P}DistGal", "colDshDist", 36, row, FillPortions="1", ShowScrollbar="false",
                 Visible=f"{total} > 0"),
-        empty_state(f"{P}DistEmpty", f"locLoaded && {total} = 0", '"Ingen vurderinger"',
-                    '"Der er ingen accepterede vurderinger med de valgte filtre."', "bars"),
+        empty_state(f"{P}DistEmpty", f"locLoaded && {total} = 0", '"Ingen tilfredshedsmålinger"',
+                    '"Der er ingen accepterede tilfredshedsmålinger med de valgte filtre."', "bars"),
         lbl(f"{P}DistNote", '"Kategori 5 = 4,5–5,0 · 4 = 3,5–4,49 · 3 = 2,5–3,49 · 2 = 1,5–2,49 · 1 = under 1,5"',
             "varT.muted", 10, Height="16", auto=True),
     ], 300, minw=320)
@@ -296,9 +296,9 @@ def trend_card():
         Ctl(f"{P}TrendImg", IMAGE, {"Image": area_chart("colDshDaily"), "ImagePosition": "ImagePosition.Fit",
                                      "FillPortions": "1", "Visible": "CountRows(Filter(colDshDaily, rn > 0)) > 0"}),
         empty_state(f"{P}TrendEmpty", "locLoaded && CountRows(Filter(colDshDaily, rn > 0)) = 0",
-                    '"Ingen vurderinger i perioden"', '"Dage uden vurderinger vises ikke som 0."', "trend"),
+                    '"Ingen tilfredshedsmålinger i perioden"', '"Dage uden tilfredshedsmålinger vises ikke som 0."', "trend"),
     ], 300, minw=420, FillPortions="2",
-        subtitle='"Daglig gennemsnitlig vurdering (1–5) · dage uden vurderinger udelades"')
+        subtitle='"Daglig gennemsnitlig tilfredshed (1–5) · dage uden tilfredshedsmålinger udelades"')
 
 
 def perf_gallery(name, items, key_col, show_cov=True):
@@ -331,8 +331,8 @@ def courier_card():
                      "FirstN(SortByColumns(AddColumns(Filter(colDshCc, rn > 0), av, rs / rn), av, SortOrder.Descending, rn, SortOrder.Descending), 8)",
                      "ccName"),
         empty_state(f"{P}CcEmpty", "locLoaded && CountRows(Filter(colDshCc, rn > 0)) = 0",
-                    '"Ingen vurderede vognmænd"', '"Ingen vognmænd har vurderinger med de valgte filtre."', "truck"),
-    ], 300, minw=320, subtitle='"Top 8 efter gennemsnit · kun vognmænd med vurderinger"')
+                    '"Ingen målte vognmænd"', '"Ingen vognmænd har tilfredshedsmålinger med de valgte filtre."', "truck"),
+    ], 300, minw=320, subtitle='"Top 8 efter gennemsnit · kun vognmænd med tilfredshedsmålinger"')
 
 
 def volume_card():
@@ -348,7 +348,7 @@ def quality_card():
     q = ("SortByColumns(AddColumns(Filter(colDshCc, rn >= varCfg.QualityMinReplies && rs / rn < varCfg.QualityThreshold),"
          " av, rs / rn), av, SortOrder.Ascending)")
     return card(f"{P}Q", "Kvalitetssignaler", "alert", [
-        lbl(f"{P}QRule", f'"Mindst " & varCfg.QualityMinReplies & " vurderinger og gennemsnit under " & '
+        lbl(f"{P}QRule", f'"Mindst " & varCfg.QualityMinReplies & " tilfredshedsmålinger og gennemsnit under " & '
                          f'{AVG("varCfg.QualityThreshold")}', "varT.muted", 11, Height="16", FillPortions="0"),
         gallery(f"{P}QGal", q, 44, [
             icon(f"{P}QGalIco", "alert", "varT.hWarn", 16, X="0", Y="14"),

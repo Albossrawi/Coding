@@ -57,7 +57,14 @@ signature. A recovery e-mail has no list of low ratings.
 
 ## State
 
-All courier state is one JSON text in the list **DSV Quality Alerts**, item `State`, column `StateJson`: one entry per
-courier with an alert history (state, since, last e-mailed warning, last notice, recovery date, relapse count, last
-event with date, average and number of ratings). The script returns the merged state; the flow saves it only when
-something changed, so each version of the item is one day with events. To start over, set `StateJson` to `[]`.
+All courier state is one JSON text in the list **DSV Quality Alerts**, item `State`, column `StateJson`:
+`{"couriers": [...], "log": [...]}`.
+* `couriers`: one entry per courier with an alert history (state, since, last e-mailed warning, last notice, recovery
+  date, relapse count, last event with date, average and number of ratings).
+* `log`: every event (new, reminder, relapse, recovery), newest first, at most 300 entries: date, courier code and name,
+  event, average, number of ratings, and who got the e-mail (`Vognmand`, `DSV` = no courier address, `Test`, or empty =
+  no e-mail because of the 30-day repeat block). No recipient data. The app shows this log on **Vognmænd →
+  Kvalitetsadvarsler** (all couriers, or only the selected courier in the detail view).
+
+The script returns the merged state; the flow saves it only when something changed, so each version of the item is one
+day with events. To start over, set `StateJson` to `[]` (the old array format is also still read and converted).

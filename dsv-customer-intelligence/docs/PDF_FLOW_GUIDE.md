@@ -119,10 +119,11 @@ Add a **Scope** named **Try** and put the following actions inside it.
    `code` = `item()?['CourierCode']`, `name` = `item()?['Title']`.
 5. **Condition – Is customer report**: `outputs('Request')?['kind']` *is equal to* `Customer`.
 
-   **Yes** branch (Master Deliveries, only this sender):
+   **Yes** branch (Master Deliveries, only this customer; numbered variants such as `Ellos Denmark A/S (1)`, `(2)`, `(3)`
+   are one customer, so the read uses `startswith` and the script keeps only the exact group):
    * **Get items – Get deliveries**: List **Master Deliveries**,
      Filter Query:
-     `DeliveryDate ge '@{outputs('MonthStart')}' and DeliveryDate lt '@{outputs('MonthEnd')}' and Sender eq '@{replace(outputs('Request')?['sender'], '''', '''''')}'`
+     `DeliveryDate ge '@{outputs('MonthStart')}' and DeliveryDate lt '@{outputs('MonthEnd')}' and startswith(Sender, '@{replace(outputs('Request')?['sender'], '''', '''''')}')`
      Top Count `5000`. Settings → **Pagination On**, Threshold **5000**.
    * **Select – Delivery rows**: From `body('Get_deliveries')?['value']`, Map:
 
@@ -133,6 +134,7 @@ Add a **Scope** named **Try** and put the following actions inside it.
      | st | `coalesce(item()?['DeliveryStatus']?['Value'], '')` |
      | ss | `coalesce(item()?['SurveyStatus']?['Value'], '')` |
      | r | `item()?['SurveyRating']` |
+     | snd | `item()?['Sender']` |
 
    * **Set variable** RowsJson = `string(body('Delivery_rows'))`
    * **Set variable** RowCount = `length(body('Get_deliveries')?['value'])`

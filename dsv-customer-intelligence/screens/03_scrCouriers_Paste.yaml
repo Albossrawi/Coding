@@ -246,12 +246,12 @@ Screens:
                         ShowScrollbar: =false
                         Transition: =Transition.None
                         BorderThickness: =0
+                        FocusedBorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
                         TabIndex: =0
-                        FocusedBorderThickness: =1
                         FocusedBorderColor: =varT.border
                         AccessibleLabel: |-
                           ="Navigation"
@@ -346,8 +346,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -429,8 +429,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -734,8 +734,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -798,8 +798,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -1001,7 +1001,7 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
@@ -1074,7 +1074,7 @@ Screens:
                                           Fill: =varT.input
                                           Color: =varT.text
                                           BorderColor: =varT.border
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           IconFill: =varT.text2
                                           IconBackground: =varT.input
@@ -1145,7 +1145,7 @@ Screens:
                                           HoverFill: =varT.hover
                                           BorderColor: =varT.border
                                           HoverBorderColor: =varT.accent
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           ChevronBackground: =varT.input
                                           ChevronFill: =varT.text2
@@ -1214,14 +1214,14 @@ Screens:
                                         Control: Classic/DropDown@2.3.1
                                         Properties:
                                           Items: |-
-                                            =["Flest stop", "Højeste gennemsnit", "Laveste gennemsnit", "Flest vurderinger", "Navn"]
+                                            =["Flest stop", "Højeste gennemsnit", "Laveste gennemsnit", "Flest målinger", "Navn"]
                                           Default: =locSort
                                           Fill: =varT.input
                                           Color: =varT.text
                                           HoverFill: =varT.hover
                                           BorderColor: =varT.border
                                           HoverBorderColor: =varT.accent
-                                          FocusedBorderColor: =varT.accent
+                                          FocusedBorderColor: =varT.border
                                           BorderThickness: =1
                                           ChevronBackground: =varT.input
                                           ChevronFill: =varT.text2
@@ -1305,7 +1305,7 @@ Screens:
                                           DisabledColor: =varT.muted
                                           DisabledBorderColor: =varT.border
                                           FocusedBorderColor: =varT.accent
-                                          FocusedBorderThickness: =2
+                                          FocusedBorderThickness: =1
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -1467,8 +1467,8 @@ Screens:
                                     DisabledFill: =varT.card2
                                     DisabledColor: =varT.muted
                                     DisabledBorderColor: =varT.border
-                                    FocusedBorderColor: =varT.accent
-                                    FocusedBorderThickness: =2
+                                    FocusedBorderColor: =varT.border
+                                    FocusedBorderThickness: =1
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -1769,7 +1769,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            ="Vurderinger"
+                                            ="Målinger"
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -1861,7 +1861,7 @@ Screens:
                                               "Flest stop", SortByColumns(wl, "tt", SortOrder.Descending),
                                               "Højeste gennemsnit", SortByColumns(wl, "av", SortOrder.Descending),
                                               "Laveste gennemsnit", SortByColumns(Filter(wl, rn > 0), "av", SortOrder.Ascending),
-                                              "Flest vurderinger", SortByColumns(wl, "rn", SortOrder.Descending),
+                                              "Flest målinger", SortByColumns(wl, "rn", SortOrder.Descending),
                                               SortByColumns(wl, "ccName")
                                           )
                                       )
@@ -1872,12 +1872,12 @@ Screens:
                                     ShowScrollbar: =true
                                     Transition: =Transition.None
                                     BorderThickness: =0
+                                    FocusedBorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =0
-                                    FocusedBorderThickness: =1
                                     FocusedBorderColor: =varT.border
                                     AccessibleLabel: |-
                                       ="Liste: Vognmænd"
@@ -2157,7 +2157,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(ThisItem.rn = 0, "Ingen vurderinger", ThisItem.rn < varCfg.QualityMinReplies, "For få svar", If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) < varCfg.QualityThreshold, "Kvalitetssignal", If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) > varCfg.BonusThreshold, "Stærk", "Stabil")
+                                                  =If(ThisItem.rn = 0, "Ingen målinger", ThisItem.rn < varCfg.QualityMinReplies, "For få svar", If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) < varCfg.QualityThreshold, "Kvalitetssignal", If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) > varCfg.BonusThreshold, "Stærk", "Stabil")
                                                 Color: |-
                                                   =If(ThisItem.rn = 0 || ThisItem.rn < varCfg.QualityMinReplies, varT.muted, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) < varCfg.QualityThreshold, varT.warn, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn) > varCfg.BonusThreshold, varT.ok, varT.accent)
                                                 Size: =9.3
@@ -2179,7 +2179,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " vurd. · snit " & If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)), "[$-en-US]0.00", "da-DK"))
+                                            =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " målinger · snit " & If(ThisItem.rn = 0, "–", Text(If(ThisItem.rn = 0, 0, If(Coalesce(ThisItem.rn, 0) = 0, 0, ThisItem.rs / ThisItem.rn)), "[$-en-US]0.00", "da-DK"))
                                           Color: =varT.text2
                                           Size: =9.3
                                           Font: |-
@@ -2233,8 +2233,8 @@ Screens:
                                           PressedFill: =varT.overlayHover
                                           BorderColor: =RGBA(0,0,0,0)
                                           HoverBorderColor: =RGBA(0,0,0,0)
-                                          FocusedBorderColor: =varT.border
-                                          FocusedBorderThickness: =1
+                                          FocusedBorderColor: =RGBA(0,0,0,0)
+                                          FocusedBorderThickness: =0
                                           BorderThickness: =0
                                           DisabledFill: =RGBA(0,0,0,0)
                                           DisabledBorderColor: =RGBA(0,0,0,0)
@@ -2412,8 +2412,8 @@ Screens:
                                           PressedFill: =varT.overlayHover
                                           BorderColor: =RGBA(0,0,0,0)
                                           HoverBorderColor: =RGBA(0,0,0,0)
-                                          FocusedBorderColor: =varT.border
-                                          FocusedBorderThickness: =1
+                                          FocusedBorderColor: =RGBA(0,0,0,0)
+                                          FocusedBorderThickness: =0
                                           BorderThickness: =0
                                           DisabledFill: =RGBA(0,0,0,0)
                                           DisabledBorderColor: =RGBA(0,0,0,0)
@@ -2599,7 +2599,7 @@ Screens:
                                     DisabledColor: =varT.muted
                                     DisabledBorderColor: =varT.border
                                     FocusedBorderColor: =varT.accent
-                                    FocusedBorderThickness: =2
+                                    FocusedBorderThickness: =1
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -2669,7 +2669,7 @@ Screens:
                                   Control: Label@2.5.1
                                   Properties:
                                     Text: |-
-                                      ="Kvalitetssignal: gennemsnittet ligger under " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK") & " med mindst " & varCfg.QualityMinReplies & " vurderinger i perioden."
+                                      ="Kvalitetssignal: gennemsnittet ligger under " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK") & " med mindst " & varCfg.QualityMinReplies & " tilfredshedsmålinger i perioden."
                                     Color: =varT.text
                                     Size: =10.2
                                     Font: |-
@@ -3253,7 +3253,7 @@ Screens:
                                                       Y: =(Parent.Height - 16) / 2
                                                       TabIndex: =-1
                                                       AccessibleLabel: |-
-                                                        ="Vurdering"
+                                                        ="Tilfredshed"
                                           - vgnDK4Title:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3302,7 +3302,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", Text(locDRated, "[$-en-US]#,##0", "da-DK") & " gyldige vurderinger")
+                                            =If(!locLoaded, "Henter data…", Text(locDRated, "[$-en-US]#,##0", "da-DK") & " gyldige tilfredshedsmålinger")
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -3409,7 +3409,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Vurderingsdækning"
+                                                  ="Måledækning"
                                                 Color: =varT.text2
                                                 Size: =10.2
                                                 Font: |-
@@ -3453,7 +3453,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", "Vurderinger pr. bekræftet stop")
+                                            =If(!locLoaded, "Henter data…", "Tilfredshedsmålinger pr. bekræftet stop")
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -3659,12 +3659,12 @@ Screens:
                                                 ShowScrollbar: =false
                                                 Transition: =Transition.None
                                                 BorderThickness: =0
+                                                FocusedBorderThickness: =0
                                                 Fill: =RGBA(0,0,0,0)
                                                 FillPortions: =1
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =0
-                                                FocusedBorderThickness: =1
                                                 FocusedBorderColor: =varT.border
                                                 AccessibleLabel: |-
                                                   ="Liste: Stop pr. leveringstype"
@@ -3795,7 +3795,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Fordeling af vurderinger"
+                                                  ="Fordeling af tilfredshedsmålinger"
                                                 Color: =varT.text
                                                 Size: =12.8
                                                 Font: |-
@@ -3822,16 +3822,16 @@ Screens:
                                           ShowScrollbar: =false
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           Visible: =Sum(colVgnDDist, n) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
-                                            ="Liste: Fordeling af vurderinger"
+                                            ="Liste: Fordeling af tilfredshedsmålinger"
                                         Children:
                                           - vgnDDistK:
                                               Control: Label@2.5.1
@@ -3961,7 +3961,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Ingen vurderinger"
+                                                  ="Ingen tilfredshedsmålinger"
                                                 Color: =varT.text2
                                                 Size: =11
                                                 Font: |-
@@ -3982,7 +3982,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Vognmanden har ingen vurderinger i perioden."
+                                                  ="Vognmanden har ingen tilfredshedsmålinger i perioden."
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -4247,7 +4247,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Ingen vurderinger"
+                                                  ="Ingen tilfredshedsmålinger"
                                                 Color: =varT.text2
                                                 Size: =11
                                                 Font: |-
@@ -4268,7 +4268,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  ="Dage uden vurderinger vises ikke som 0."
+                                                  ="Dage uden tilfredshedsmålinger vises ikke som 0."
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -4387,12 +4387,12 @@ Screens:
                                           ShowScrollbar: =true
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Ruteperformance"
@@ -4705,7 +4705,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            ="Rutegrupper i den valgte periode mod de globale regler: mindst " & varCfg.BonusMinReplies & " vurderinger og snit over " & Text(varCfg.BonusThreshold, "[$-en-US]0.00", "da-DK") & ". Ruter er ikke køretøjer – se Bonusoversigt for månedsregler. Ikke en godkendt udbetaling."
+                                            ="Rutegrupper i den valgte periode mod de globale regler: mindst " & varCfg.BonusMinReplies & " tilfredshedsmålinger og snit over " & Text(varCfg.BonusThreshold, "[$-en-US]0.00", "da-DK") & ". Ruter er ikke køretøjer – se Bonusoversigt for månedsregler. Ikke en godkendt udbetaling."
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -4734,12 +4734,12 @@ Screens:
                                           ShowScrollbar: =true
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Bonusforløb (foreløbigt)"
@@ -5071,8 +5071,8 @@ Screens:
                                                 DisabledFill: =varT.card2
                                                 DisabledColor: =varT.muted
                                                 DisabledBorderColor: =varT.border
-                                                FocusedBorderColor: =varT.accent
-                                                FocusedBorderThickness: =2
+                                                FocusedBorderColor: =varT.border
+                                                FocusedBorderThickness: =1
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -5228,13 +5228,13 @@ Screens:
                                           ShowScrollbar: =true
                                           Transition: =Transition.None
                                           BorderThickness: =0
+                                          FocusedBorderThickness: =0
                                           Fill: =RGBA(0,0,0,0)
                                           FillPortions: =1
                                           Visible: =locCommentsLoaded
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =0
-                                          FocusedBorderThickness: =1
                                           FocusedBorderColor: =varT.border
                                           AccessibleLabel: |-
                                             ="Liste: Kundefeedback"
@@ -5408,6 +5408,677 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                        - vgnAlRow:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutJustifyContent: =LayoutJustifyContent.Start
+                              LayoutGap: =0
+                              PaddingTop: =2
+                              PaddingRight: =2
+                              PaddingBottom: =2
+                              PaddingLeft: =2
+                              Fill: =RGBA(0,0,0,0)
+                              DropShadow: =DropShadow.None
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              BorderColor: =RGBA(0,0,0,0)
+                              BorderThickness: =0
+                              FillPortions: =0
+                              Height: =vgnAl.Height + 4
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                            Children:
+                              - vgnAl:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutJustifyContent: =LayoutJustifyContent.Start
+                                    LayoutGap: =10
+                                    PaddingTop: =14
+                                    PaddingRight: =14
+                                    PaddingBottom: =14
+                                    PaddingLeft: =14
+                                    Fill: =varT.cardA
+                                    DropShadow: =DropShadow.None
+                                    RadiusTopLeft: =14
+                                    RadiusTopRight: =14
+                                    RadiusBottomLeft: =14
+                                    RadiusBottomRight: =14
+                                    BorderColor: =varT.border
+                                    BorderThickness: =1
+                                    FillPortions: =0
+                                    Height: |-
+                                      =If(CountRows(FirstN(If(locDetailOpen, Filter(colVgnAlerts, cc in Split(Lower(locSelCodes), ",")), colVgnAlerts), 100)) = 0, 230, Min(560, 150 + CountRows(FirstN(If(locDetailOpen, Filter(colVgnAlerts, cc in Split(Lower(locSelCodes), ",")), colVgnAlerts), 100)) * 54))
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                  Children:
+                                    - vgnAlHdr:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =10
+                                          PaddingTop: =0
+                                          PaddingRight: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
+                                          Height: =28
+                                          FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                        Children:
+                                          - vgnAlHIco:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                Image: |-
+                                                  ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hAccent & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.alert & "</svg>")
+                                                ImagePosition: =ImagePosition.Fit
+                                                Width: =18
+                                                Height: =18
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
+                                          - vgnAlHTitle:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Kvalitetsadvarsler"
+                                                Color: =varT.text
+                                                Size: =12.8
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                FillPortions: =1
+                                                Height: =24
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                    - vgnAlScope:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Text: |-
+                                            =If(locDetailOpen, "Advarsler for " & locSelCc, "Alle vognmænd") & " · sendt af flowet DSV Quality Alerts · nyeste først"
+                                          Color: =varT.muted
+                                          Size: =9.3
+                                          Font: |-
+                                            =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Normal
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          Height: =16
+                                          FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          TabIndex: =-1
+                                    - vgnAlErr:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =10
+                                          PaddingTop: =6
+                                          PaddingRight: =12
+                                          PaddingBottom: =6
+                                          PaddingLeft: =12
+                                          Fill: =varT.warnSoft
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          BorderColor: =varT.warn
+                                          BorderThickness: =1
+                                          Height: =Max(48, vgnAlErrTxt.Height + 16)
+                                          FillPortions: =0
+                                          Visible: =locAlertsError
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                        Children:
+                                          - vgnAlErrIco:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                Image: |-
+                                                  ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hWarn & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.alert & "</svg>")
+                                                ImagePosition: =ImagePosition.Fit
+                                                Width: =18
+                                                Height: =18
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
+                                          - vgnAlErrTxt:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Advarselsloggen kunne ikke læses (DSV Quality Alerts → StateJson)."
+                                                Color: =varT.text
+                                                Size: =10.2
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Top
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Height: =20
+                                                FillPortions: =1
+                                                AutoHeight: =true
+                                                Wrap: =true
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                    - vgnAlHead:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: ManualLayout
+                                        Properties:
+                                          Fill: =varT.card2
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =10
+                                          RadiusTopRight: =10
+                                          RadiusBottomLeft: =10
+                                          RadiusBottomRight: =10
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
+                                          Height: =32
+                                          FillPortions: =0
+                                          Visible: |-
+                                            =vgnAlGal.Width >= 640 && CountRows(FirstN(If(locDetailOpen, Filter(colVgnAlerts, cc in Split(Lower(locSelCodes), ",")), colVgnAlerts), 100)) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                        Children:
+                                          - vgnAlH0:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Dato"
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =16 + (Parent.Width - 32 - 12) * 0.0
+                                                Y: =0
+                                                Width: =(Parent.Width - 32 - 12) * 0.13
+                                                Height: =32
+                                                Align: =Align.Left
+                                                TabIndex: =-1
+                                          - vgnAlH1:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Vognmand"
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =16 + (Parent.Width - 32 - 12) * 0.13
+                                                Y: =0
+                                                Width: =(Parent.Width - 32 - 12) * 0.25
+                                                Height: =32
+                                                Align: =Align.Left
+                                                TabIndex: =-1
+                                          - vgnAlH2:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Hændelse"
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =16 + (Parent.Width - 32 - 12) * 0.38
+                                                Y: =0
+                                                Width: =(Parent.Width - 32 - 12) * 0.17
+                                                Height: =32
+                                                Align: =Align.Left
+                                                TabIndex: =-1
+                                          - vgnAlH3:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Gennemsnit"
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =16 + (Parent.Width - 32 - 12) * 0.55
+                                                Y: =0
+                                                Width: =(Parent.Width - 32 - 12) * 0.12
+                                                Height: =32
+                                                Align: =Align.Right
+                                                TabIndex: =-1
+                                          - vgnAlH4:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Målinger"
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =16 + (Parent.Width - 32 - 12) * 0.67
+                                                Y: =0
+                                                Width: =(Parent.Width - 32 - 12) * 0.11
+                                                Height: =32
+                                                Align: =Align.Right
+                                                TabIndex: =-1
+                                          - vgnAlH5:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="E-mail"
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =16 + (Parent.Width - 32 - 12) * 0.8
+                                                Y: =0
+                                                Width: =(Parent.Width - 32 - 12) * 0.2
+                                                Height: =32
+                                                Align: =Align.Left
+                                                TabIndex: =-1
+                                    - vgnAlGal:
+                                        Control: Gallery@2.15.0
+                                        Variant: Vertical
+                                        Properties:
+                                          Items: |-
+                                            =FirstN(If(locDetailOpen, Filter(colVgnAlerts, cc in Split(Lower(locSelCodes), ",")), colVgnAlerts), 100)
+                                          TemplateSize: |-
+                                            =If(Self.Width >= 640, 44, 54)
+                                          TemplatePadding: =0
+                                          TemplateFill: =RGBA(0,0,0,0)
+                                          ShowScrollbar: =true
+                                          Transition: =Transition.None
+                                          BorderThickness: =0
+                                          FocusedBorderThickness: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          FillPortions: =1
+                                          Visible: |-
+                                            =CountRows(FirstN(If(locDetailOpen, Filter(colVgnAlerts, cc in Split(Lower(locSelCodes), ",")), colVgnAlerts), 100)) > 0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          TabIndex: =0
+                                          FocusedBorderColor: =varT.border
+                                          AccessibleLabel: |-
+                                            ="Liste: Kvalitetsadvarsler"
+                                        Children:
+                                          - vgnAlD:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.d, "[$-en-US]dd/mm/yyyy")
+                                                Color: =varT.text
+                                                Size: =10.2
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0
+                                                Y: =0
+                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 8
+                                                Height: =44
+                                                Visible: |-
+                                                  =Parent.TemplateWidth >= 640
+                                                TabIndex: =-1
+                                          - vgnAlN:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: =ThisItem.name
+                                                Color: =varT.text
+                                                Size: =10.2
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.13
+                                                Y: =0
+                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.25 - 8
+                                                Height: =44
+                                                Visible: |-
+                                                  =Parent.TemplateWidth >= 640
+                                                TabIndex: =-1
+                                          - vgnAlEv:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: ManualLayout
+                                              Properties:
+                                                Fill: |-
+                                                  =Switch(ThisItem.ev, "Recovery", varT.okSoft, "Reminder", varT.warnSoft, varT.errSoft)
+                                                DropShadow: =DropShadow.None
+                                                RadiusTopLeft: =12
+                                                RadiusTopRight: =12
+                                                RadiusBottomLeft: =12
+                                                RadiusBottomRight: =12
+                                                BorderColor: =RGBA(0,0,0,0)
+                                                BorderThickness: =0
+                                                Width: |-
+                                                  =Len(Switch(ThisItem.ev, "New", "Ny advarsel", "Reminder", "Påmindelse", "Relapse", "Tilbagefald", "Recovery", "Genoprettet", ThisItem.ev)) * 6.6 + 22
+                                                Height: =24
+                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.38
+                                                Y: =10
+                                                Visible: |-
+                                                  =Parent.TemplateWidth >= 640
+                                              Children:
+                                                - vgnAlEvTxt:
+                                                    Control: Label@2.5.1
+                                                    Properties:
+                                                      Text: |-
+                                                        =Switch(ThisItem.ev, "New", "Ny advarsel", "Reminder", "Påmindelse", "Relapse", "Tilbagefald", "Recovery", "Genoprettet", ThisItem.ev)
+                                                      Color: |-
+                                                        =Switch(ThisItem.ev, "Recovery", varT.ok, "Reminder", varT.warn, varT.err)
+                                                      Size: =9.3
+                                                      Font: |-
+                                                        =Font.'Segoe UI'
+                                                      FontWeight: =FontWeight.Semibold
+                                                      VerticalAlign: =VerticalAlign.Middle
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      PaddingBottom: =0
+                                                      Align: =Align.Center
+                                                      X: =0
+                                                      Y: =0
+                                                      Width: =Parent.Width
+                                                      Height: =Parent.Height
+                                                      TabIndex: =-1
+                                          - vgnAlAvg:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.avg, "[$-en-US]0.00", "da-DK")
+                                                Color: =varT.text
+                                                Size: =10.2
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.55
+                                                Y: =0
+                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.12 - 8
+                                                Height: =44
+                                                Align: =Align.Right
+                                                Visible: |-
+                                                  =Parent.TemplateWidth >= 640
+                                                TabIndex: =-1
+                                          - vgnAlCnt:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.n, "[$-en-US]#,##0", "da-DK")
+                                                Color: =varT.text
+                                                Size: =10.2
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.67
+                                                Y: =0
+                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.11 - 8
+                                                Height: =44
+                                                Align: =Align.Right
+                                                Visible: |-
+                                                  =Parent.TemplateWidth >= 640
+                                                TabIndex: =-1
+                                          - vgnAlMail:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =Switch(ThisItem.mail, "Vognmand", "Sendt til vognmanden", "DSV", "Sendt til DSV (ingen adresse)", "Test", "Test – kun til testmodtager", "Ingen e-mail (gentagelsesspærre)")
+                                                Color: =If(IsBlank(ThisItem.mail), varT.muted, varT.text2)
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.8
+                                                Y: =0
+                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.2 - 8
+                                                Height: =44
+                                                Visible: |-
+                                                  =Parent.TemplateWidth >= 640
+                                                TabIndex: =-1
+                                          - vgnAlNarT:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =ThisItem.name & " · " & Switch(ThisItem.ev, "New", "Ny advarsel", "Reminder", "Påmindelse", "Relapse", "Tilbagefald", "Recovery", "Genoprettet", ThisItem.ev)
+                                                Color: =varT.text
+                                                Size: =10.2
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =12
+                                                Y: =6
+                                                Width: =(Parent.TemplateWidth - 12) - 24
+                                                Height: =20
+                                                Visible: |-
+                                                  =!(Parent.TemplateWidth >= 640)
+                                                TabIndex: =-1
+                                          - vgnAlNarM:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.d, "[$-en-US]dd/mm/yyyy") & " · snit " & Text(ThisItem.avg, "[$-en-US]0.00", "da-DK") & " · " & Text(ThisItem.n, "[$-en-US]#,##0", "da-DK") & " målinger · " & Switch(ThisItem.mail, "Vognmand", "Sendt til vognmanden", "DSV", "Sendt til DSV (ingen adresse)", "Test", "Test – kun til testmodtager", "Ingen e-mail (gentagelsesspærre)")
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                X: =12
+                                                Y: =28
+                                                Width: =(Parent.TemplateWidth - 12) - 24
+                                                Height: =18
+                                                Visible: |-
+                                                  =!(Parent.TemplateWidth >= 640)
+                                                TabIndex: =-1
+                                          - vgnAlSep:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                Fill: =varT.border
+                                                X: =12
+                                                Y: =Parent.TemplateHeight - 1
+                                                Width: =(Parent.TemplateWidth - 12) - 24
+                                                Height: =1
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Skillelinje"
+                                    - vgnAlEmpty:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutGap: =6
+                                          PaddingTop: =16
+                                          PaddingRight: =16
+                                          PaddingBottom: =16
+                                          PaddingLeft: =16
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
+                                          Visible: |-
+                                            =CountRows(FirstN(If(locDetailOpen, Filter(colVgnAlerts, cc in Split(Lower(locSelCodes), ",")), colVgnAlerts), 100)) = 0
+                                          Height: =Max(120, 92 + vgnAlEmptyS.Height)
+                                          FillPortions: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                        Children:
+                                          - vgnAlEmptyIco:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                Image: |-
+                                                  ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" & varT.hMuted & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>" & Ico.alert & "</svg>")
+                                                ImagePosition: =ImagePosition.Fit
+                                                Width: =28
+                                                Height: =28
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Advarsel"
+                                          - vgnAlEmptyT:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  ="Ingen advarsler"
+                                                Color: =varT.text2
+                                                Size: =11
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Align: =Align.Center
+                                                Height: =20
+                                                FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
+                                          - vgnAlEmptyS:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(locDetailOpen, "Der er ikke sendt kvalitetsadvarsler til denne vognmand.", "Der er endnu ikke sendt kvalitetsadvarsler.")
+                                                Color: =varT.muted
+                                                Size: =9.3
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Top
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Align: =Align.Center
+                                                Height: =16
+                                                AutoHeight: =true
+                                                Wrap: =true
+                                                FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
       - vgnBtnApply:
           Control: Classic/Button@2.2.0
           Properties:
@@ -5521,6 +6192,46 @@ Screens:
             Y: =0
             Width: =10
             Height: =10
+      - vgnBtnAlerts:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: |-
+              ="load"
+            OnSelect: |-
+              =With(
+                  {wJ: Trim(Coalesce(LookUp('DSV Quality Alerts', Title = "State", StateJson), ""))},
+                  Clear(colVgnAlerts);
+                  UpdateContext({locAlertsError: false});
+                  If(
+                      StartsWith(wJ, "{"),
+                      IfError(
+                          Collect(
+                              colVgnAlerts,
+                              ForAll(
+                                  Table(ParseJSON(wJ).log) As e,
+                                  With(
+                                      {wD: Text(e.Value.date)},
+                                      {
+                                          d: Date(Value(Left(wD, 4)), Value(Mid(wD, 6, 2)), Value(Mid(wD, 9, 2))),
+                                          cc: Lower(Text(e.Value.code)),
+                                          name: Text(e.Value.name),
+                                          ev: Text(e.Value.event),
+                                          avg: Value(e.Value.average),
+                                          n: Value(e.Value.rated),
+                                          mail: Text(e.Value.mail)
+                                      }
+                                  )
+                              )
+                          ),
+                          UpdateContext({locAlertsError: true})
+                      )
+                  )
+              )
+            Visible: =false
+            X: =0
+            Y: =0
+            Width: =10
+            Height: =10
       - vgnBtnLoad:
           Control: Classic/Button@2.2.0
           Properties:
@@ -5595,6 +6306,7 @@ Screens:
                           UpdateContext({locError: FirstError.Message})
                       )
                   );
+                  Select(vgnBtnAlerts);
                   UpdateContext({locBusy: false})
               )
             Visible: =false

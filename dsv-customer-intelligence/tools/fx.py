@@ -75,6 +75,13 @@ def RT_KEY(expr):
             f'Trim(If(Coalesce(Find(" - ", wRk), 0) > 0, Left(wRk, Find(" - ", wRk) - 1), wRk)))')
 
 
+def SENDER(expr):
+    """Customer group of a Sender: "Ellos Denmark A/S (2)" -> "Ellos Denmark A/S" (numbered variants form one
+    customer; same rule as BuildDsvReport.senderGroup). App.Formulas SenderNames can override single names."""
+    return (f'With({{wSn: Trim({expr})}}, Coalesce(LookUp(SenderNames, raw = wSn).name, '
+            f'Trim(Match(wSn, "^(?<g>.+?)\\s*\\(\\d+\\)$").g), wSn))')
+
+
 def ROUTE(expr):
     """Route label: the route name without date suffix ("Skanikast7"). Only a bare number gets "Rute " in front
     ("7" -> "Rute 7"); names are shown as they are, so "Rute 7" never becomes "Rute Rute 7"."""

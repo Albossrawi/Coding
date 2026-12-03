@@ -22,6 +22,15 @@ RowLimit = 2000;
 // button always reload. Independent of automatic refresh (Dashboard and SMS-kontrol only).
 CacheMinutes = 10;
 
+// Customers: numbered variants of a Sender are shown and reported as one customer,
+// e.g. "Ellos Denmark A/S (1)", "(2)", "(3)" -> "Ellos Denmark A/S" (also Jem & Fix). Rule in the app and in the report script.
+// Exceptions only: {raw: "<exact Sender in Master Deliveries>", name: "<customer name to show>"}.
+// A renamed customer is shown with the new name, but its PDF report still reads by the numbered-name rule.
+// The first row is a placeholder and never matches.
+SenderNames = Table(
+    {raw: "-", name: "-"}
+);
+
 // Fallback rules used when 'DSV App Settings' has no Global / monthly record.
 DefaultCfg = {
     RefreshEnabled: true,

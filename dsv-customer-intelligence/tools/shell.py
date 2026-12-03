@@ -403,7 +403,7 @@ def build_screen(name, p, key, title, busy_msg, body_children, overlays=(), onvi
 ICON_LABELS = {
     "dash": "Dashboard", "smile": "Tilfredshed", "truck": "Vognmand", "award": "Bonus", "sms": "SMS",
     "report": "Rapport", "settings": "Indstillinger", "refresh": "Opdater", "sun": "Lyst tema", "moon": "Mørkt tema",
-    "user": "Bruger", "users": "Kunder", "star": "Vurdering", "message": "Besked", "check": "Gennemført",
+    "user": "Bruger", "users": "Kunder", "star": "Tilfredshed", "message": "Besked", "check": "Gennemført",
     "clock": "Afventer", "alert": "Advarsel", "alertCircle": "Fejl", "x": "Luk", "search": "Søg", "filter": "Filter",
     "calendar": "Kalender", "pin": "Depot", "warehouse": "Depot", "route": "Rute", "package": "Forsendelse",
     "chevronLeft": "Tilbage", "chevronsLeft": "Skjul menu", "chevronsRight": "Udvid menu", "trend": "Udvikling",

@@ -144,7 +144,7 @@ SAVE_QUALITY = f"""If(
     !varCanEditSettings,
     {NO_PERM},
     !({VALID_QMIN}),
-    Notify("Minimum antal vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+    Notify("Minimum antal tilfredshedsmålinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
     !({VALID_QTHR}),
     Notify("Tærsklen skal være et tal mellem 1 og 5, fx 4,00.", NotificationType.Warning),
     UpdateContext({{locSaving: true}});
@@ -171,7 +171,7 @@ SAVE_BONUS = f"""If(
     !varCanEditSettings,
     {NO_PERM},
     !({VALID_BMIN}),
-    Notify("Minimum gyldige vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+    Notify("Minimum gyldige tilfredshedsmålinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
     !({VALID_BTHR}),
     Notify("Krævet gennemsnit skal være mindst 1 og under 5, fx 4,70.", NotificationType.Warning),
     !({VALID_BAMT}),
@@ -227,15 +227,16 @@ def section(name, title, icon_key, subtitle, rows, height, admin=True, actions=N
 def setting_row(name, label, desc, control, ctl_width=160):
     """Title + description on the left, control on the right. A plain (non-wrapping) row: Studio renders
     LayoutWrap combined with LayoutAlignItems.Center incorrectly (content shifted/clipped, measured 02/12/2026).
-    The settings columns are at least 420 px wide, which fits 160 px text + 16 px gap + up to 240 px control."""
+    The settings columns are at least 360 px wide: 120 px text (wraps) + 16 px gap + up to 180 px control + 36 px
+    card padding, so nothing overflows (and gets clipped) on narrow windows."""
     if control.ctype.split("@")[0] != "GroupContainer":  # containers have no AccessibleLabel (Studio PA2108)
         control.props.setdefault("AccessibleLabel", f'"{label}"')
     # Row height = the taller of the text block (description wraps on narrow windows) and the control.
     return box(name, [
         box(name + "T", [
-            lbl(name + "L", f'"{label}"', "varT.text", 13, "FontWeight.Semibold", Height="20", Wrap="false"),
+            lbl(name + "L", f'"{label}"', "varT.text", 13, "FontWeight.Semibold", Height="20", auto=True),
             lbl(name + "D", f'"{desc}"', "varT.muted", 11, Height="16", auto=True),
-        ], gap=2, FillPortions="1", LayoutMinWidth="160"),
+        ], gap=2, FillPortions="1", LayoutMinWidth="120"),
         control,
     ], "Horizontal", gap=16, Height="auto", FillPortions="0", align="LayoutAlignItems.Center")
 
@@ -265,7 +266,7 @@ def refresh_section():
 def quality_section():
     edit = "If(varCanEditSettings && !locSaving, DisplayMode.Edit, DisplayMode.Disabled)"
     return section(f"{P}Q", "Kvalitetsregler", "alert", "Styrer kvalitetssignaler på Dashboard, Kundetilfredshed og Vognmænd", [
-        setting_row(f"{P}QMinR", "Minimum antal vurderinger", "Et kvalitetssignal kræver mindst dette antal gyldige vurderinger.",
+        setting_row(f"{P}QMinR", "Minimum antal tilfredshedsmålinger", "Et kvalitetssignal kræver mindst dette antal gyldige tilfredshedsmålinger.",
                     text_input(f"{P}TxtQMin", "Text(varCfg.QualityMinReplies)", '"6"', Width="120", DisplayMode=edit,
                                BorderColor=f"If({VALID_QMIN}, varT.border, varT.err)"), 120),
         setting_row(f"{P}QThrR", "Lavt gennemsnit (under)", "Signal vises, når gennemsnittet er strengt under tærsklen.",
@@ -288,9 +289,9 @@ def bonus_section():
                     f"Select({P}BtnBonusLoad)")
     return section(f"{P}B", "Bonusregler pr. måned", "award", "Ændringer gælder kun den valgte måned", [
         setting_row(f"{P}BMonthR", "Måned", "Vælg måneden, reglerne gælder for.",
-                    dropdown(f"{P}DdBMonth", "ShowColumns(MonthOptions, Value)", "locBMonthLabel", Width="200",
+                    dropdown(f"{P}DdBMonth", "ShowColumns(MonthOptions, Value)", "locBMonthLabel", Width="180",
                              OnChange=month_change,
-                             DisplayMode=f"If({DIRTY_BONUS} || locSaving, DisplayMode.Disabled, DisplayMode.Edit)"), 200),
+                             DisplayMode=f"If({DIRTY_BONUS} || locSaving, DisplayMode.Disabled, DisplayMode.Edit)"), 180),
         box(f"{P}BSrc", [
             icon(f"{P}BSrcIco", "If(locBExists, Ico.check, Ico.info)", "If(locBExists, varT.hOk, varT.hInfo)", 16,
                  AlignInContainer="AlignInContainer.Center"),
@@ -299,7 +300,7 @@ def bonus_section():
                 "varT.text2", 12, FillPortions="1", Height="20", auto=True),
         ], "Horizontal", gap=8, pad=(8, 10, 8, 10), fill="If(locBExists, varT.okSoft, varT.infoSoft)", radius=10,
             Height="auto", FillPortions="0", align="LayoutAlignItems.Center"),
-        setting_row(f"{P}BMinR", "Minimum gyldige vurderinger", "Standard: 21.",
+        setting_row(f"{P}BMinR", "Minimum gyldige tilfredshedsmålinger", "Standard: 21.",
                     text_input(f"{P}TxtBMin", "Text(locBMin)", '"21"', Width="120", DisplayMode=edit,
                                BorderColor=f"If({VALID_BMIN}, varT.border, varT.err)"), 120),
         setting_row(f"{P}BThrR", "Krævet gennemsnit (strengt over)", "Standard: 4,70. Et gennemsnit på præcis 4,70 kvalificerer ikke.",
@@ -309,7 +310,7 @@ def bonus_section():
                     text_input(f"{P}TxtBAmt", 'Text(locBAmt, "[$-en-US]0", "da-DK")', '"2000"', Width="120",
                                DisplayMode=edit, BorderColor=f"If({VALID_BAMT}, varT.border, varT.err)"), 120),
         validation(f"{P}BVal", f"{VALID_BMIN} && {VALID_BTHR} && {VALID_BAMT}", "Gyldige værdier.",
-                   "Vurderinger: helt tal 1–1.000. Gennemsnit: 1 til under 5. Beløb: 0–1.000.000."),
+                   "Tilfredshedsmålinger: helt tal 1–1.000. Gennemsnit: 1 til under 5. Beløb: 0–1.000.000."),
     ], 40 + 14 + 52 + 14 + 40 + 14 + 52 * 3 + 14 * 3 + 16 + 14 + 36 + 32, actions=[
         btn(f"{P}BtnBLoad", '"Hent regler"', f"Select({P}BtnBonusLoad)", "secondary", Width="110", Height="32",
             DisplayMode=f"If({DIRTY_BONUS} || locSaving, DisplayMode.Disabled, DisplayMode.Edit)"),
@@ -351,9 +352,9 @@ def build():
     # items do not keep their own heights - the row height is shared equally between the lines. Both columns
     # therefore get the taller column's height, so neither is cut off when they stack on narrow windows.
     cols = box(f"{P}Cols", [
-        box(f"{P}ColA", col_a, gap=16, FillPortions="1", LayoutMinWidth="420", pad=(2, 2, 2, 2),
+        box(f"{P}ColA", col_a, gap=16, FillPortions="1", LayoutMinWidth="360", pad=(2, 2, 2, 2),
             Height=f"Max({ha}, {hb})"),
-        box(f"{P}ColB", col_b, gap=16, FillPortions="1", LayoutMinWidth="420", pad=(2, 2, 2, 2),
+        box(f"{P}ColB", col_b, gap=16, FillPortions="1", LayoutMinWidth="360", pad=(2, 2, 2, 2),
             Height=f"Max({ha}, {hb})"),
     ], "Horizontal", gap=16, wrap=True, FillPortions="0",
         Height=f"With({{wH: Max({ha}, {hb})}}, If(Self.Width < 856, 2 * wH + 16, wH))")

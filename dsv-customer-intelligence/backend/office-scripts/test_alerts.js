@@ -141,10 +141,27 @@ check("state carried over", again.newStateJson, first.newStateJson);
 // 10b. state JSON: merge keeps untouched couriers, stores event details; empty/invalid state
 r = run(below, [{ code: "zzz", name: "Old", state: "OK", since: "", lastAlert: "2026-01-01", lastNotice: "Recovery",
   recovered: "2026-02-01", relapses: 1, event: "Recovery", eventDate: "2026-02-01", average: 4.2, rated: 9 }], T);
-check("merged state", JSON.parse(r.newStateJson).map((x) => [x.code, x.state, x.event, x.eventDate, x.average, x.rated]),
+check("merged state", JSON.parse(r.newStateJson).couriers.map((x) => [x.code, x.state, x.event, x.eventDate, x.average, x.rated]),
   [["ikast", "Alert", "New", T, 3, 8], ["zzz", "OK", "Recovery", "2026-02-01", 4.2, 9]]);
 check("empty state text ok", mod.evaluateAlerts(JSON.stringify(below), 1, "[]", 0, 5000, "", "[]", "{}", T, CC, "").ok, true);
 check("invalid state refused", mod.evaluateAlerts(JSON.stringify(below), 1, "[]", 0, 5000, "{x", "[]", "{}", T, CC, "").error.includes("Sæt den til []"), true);
+
+// 10d. log: one event per change, newest first, mail target recorded, kept across runs, capped
+const C = (r) => JSON.parse(r.newStateJson).couriers, L = (r) => JSON.parse(r.newStateJson).log;
+let h1 = run(below, [], T);
+check("log new", L(h1), [{ date: T, code: "ikast", name: "Ikast Flytteforretning", event: "New", average: 3, rated: 8, mail: "Vognmand" }]);
+let st2 = JSON.parse(h1.newStateJson); st2.couriers[0].lastAlert = "2026-10-01";
+let h2 = run(healthy, st2, "2026-12-04");
+check("log appended", L(h2).map((e) => [e.date, e.event, e.mail]), [["2026-12-04", "Recovery", "Vognmand"], [T, "New", "Vognmand"]]);
+check("log silent relapse", L(run(below, okState("2026-11-25", "Recovery"), T))[0].mail, "");
+check("log test mode", L(run(below, [], T, { test: "mig@dsv.example" }))[0].mail, "Test");
+check("log no address", L(run([R("dk", "2026-11-10", 7, 3)], [], T))[0].mail, "DSV");
+const bigLog = { couriers: [], log: Array.from({ length: 400 }, () => ({ date: "2026-01-01", code: "x", name: "X", event: "New", average: 3, rated: 6, mail: "" })) };
+check("log capped at 300", L(run(below, bigLog, T)).length, 300);
+check("legacy array state read", C(run(below, okState("2026-10-01", "Recovery"), T))[0].relapses, 3);
+check("unknown state format refused", mod.evaluateAlerts("[]", 0, "[]", 0, 5000, '{"x":1}', "[]", "{}", T, CC, "").ok, false);
+check("state size (16 couriers, full log) < 40k chars", JSON.stringify({ couriers: Array.from({ length: 16 }, () => C(h1)[0]),
+  log: bigLog.log.slice(0, 300) }).length < 40000, true);
 
 // 10c. raw SharePoint shapes (Get items value[] passed directly)
 const rawStats = [{ "@odata.etag": "\"1\"", ID: 4, StatisticsDate: "2026-11-09T23:00:00Z", CourierCompany: "ikast",

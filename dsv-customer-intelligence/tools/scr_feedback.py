@@ -3,7 +3,7 @@ from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, d
                 Ctl, IMAGE, ghost_overlay)
 from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    kv_row, badge)
-from fx import (ROUTE, INT, AVG, PCT, DATE, DT, RATING, CCNAME, TYPE_DA, load_accepted, load_stats, area_chart,
+from fx import (ROUTE, SENDER, INT, AVG, PCT, DATE, DT, RATING, CCNAME, TYPE_DA, load_accepted, load_stats, area_chart,
                 column_chart, RATING_TONE)
 from scr_dashboard import perf_gallery, two_col
 
@@ -161,7 +161,7 @@ TABLE_ITEMS = """SortByColumns(
 COLS = [
     ("Forsendelse", "ThisItem.ship", 0.00, 0.13, "Left"),
     ("Leveret", DATE("ThisItem.d"), 0.13, 0.09, "Left"),
-    ("Afsender", "ThisItem.sender", 0.22, 0.12, "Left"),
+    ("Afsender", SENDER("ThisItem.sender"), 0.22, 0.12, "Left"),
     ("Vognmand", "ThisItem.ccName", 0.34, 0.13, "Left"),
     ("Depot", "ThisItem.dep", 0.47, 0.09, "Left"),
     ("Rute", ROUTE("ThisItem.rt"), 0.56, 0.06, "Left"),
@@ -192,7 +192,7 @@ def kpis():
         kpi_card(f"{P}K1", "smile", "Kundetilfredshed",
                  f'If(Coalesce(locKRated, 0) = 0, "–", {AVG("locKSum / locKRated")} & " / 5")',
                  '"Live fra Master Deliveries"', "accent"),
-        kpi_card(f"{P}K2", "star", "Vurderinger", INT("locKRated"), '"Gyldige numeriske vurderinger (1–5)"', "info"),
+        kpi_card(f"{P}K2", "star", "Målinger", INT("locKRated"), '"Gyldige numeriske tilfredshedsmålinger (1–5)"', "info"),
         kpi_card(f"{P}K3", "check", "Accepterede svar", INT("locKAcc"),
                  f'{INT("locKAcc - locKRated")} & " uden numerisk karakter"', "ok"),
         kpi_card(f"{P}K4", "target", "Svar pr. bekræftet stop",
@@ -310,7 +310,7 @@ def side_panel():
                     Height="Parent.Height"),
             ], fill="varT.accentSoft", radius=14, Width="72", Height="64", FillPortions="0"),
             box(f"{P}PnlRatingTxt", [
-                lbl(f"{P}PnlRatingT1", 'If(locSel.hasRating, "Accepteret vurdering (af 5)", "Svar uden numerisk karakter")',
+                lbl(f"{P}PnlRatingT1", 'If(locSel.hasRating, "Accepteret tilfredshedsmåling (af 5)", "Svar uden numerisk karakter")',
                     "varT.text", 13, "FontWeight.Semibold", Height="20"),
                 lbl(f"{P}PnlRatingT2", '"Modtaget " & ' + DT("locSel.respAt"), "varT.muted", 11, Height="18"),
             ], gap=2, FillPortions="1", justify="LayoutJustifyContent.Center"),
@@ -324,7 +324,7 @@ def side_panel():
         section(f"{P}PnlShip", "Forsendelse", "package", [
             kv_row(f"{P}PnlR1", "Forsendelsesnr.", "locSel.ship"),
             kv_row(f"{P}PnlR2", "Reference", f'Coalesce({d}.ShipmentReference, "–")'),
-            kv_row(f"{P}PnlR3", "Afsender", 'Coalesce(locSel.sender, "–")'),
+            kv_row(f"{P}PnlR3", "Afsender", 'Coalesce(' + SENDER("locSel.sender") + ', "–")'),
             kv_row(f"{P}PnlR4", "Leveringstype", TYPE_DA("locSel.typ")),
             kv_row(f"{P}PnlR5", "Status", f'Coalesce({d}.DeliveryStatus.Value, "–")'),
         ]),
@@ -371,7 +371,7 @@ def side_panel():
 def build():
     body = [
         filter_bar(),
-        loading_banner(f"{P}Loading", "locBusy", '"Opdaterer vurderinger…"'),
+        loading_banner(f"{P}Loading", "locBusy", '"Opdaterer tilfredshedsmålinger…"'),
         banner(f"{P}Err", "!IsBlank(locError)", '"Data kunne ikke hentes. " & locError', "err", "alertCircle",
                btn(f"{P}ErrRetry", '"Prøv igen"', f"Select({P}BtnLoad)", "secondary", Width="100",
                    AlignInContainer="AlignInContainer.Center")),
@@ -382,7 +382,7 @@ def build():
         table_card(),
     ]
     name, props, children = build_screen(
-        "scrFeedback", P, "fb", "Kundetilfredshed", '"Opdaterer vurderinger…"', body,
+        "scrFeedback", P, "fb", "Kundetilfredshed", '"Opdaterer tilfredshedsmålinger…"', body,
         overlays=[side_panel(), hidden_button(f"{P}BtnApply", APPLY)], onvisible=ONVISIBLE, load=LOAD,
         pause="locPanel")
     return name, props, children, ONVISIBLE, LOAD, {"BtnApply": APPLY, "Tbl row OnSelect": OPEN_PANEL}

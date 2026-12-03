@@ -125,7 +125,7 @@ If(
     !varCanEditSettings,
     Notify("Du har ikke rettighed til at ændre fælles indstillinger. Kontakt en administrator.", NotificationType.Error),
     !(IsMatch(Trim(setTxtQMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQMin.Text), ",", "."), "en-US"), Blank()) <= 1000),
-    Notify("Minimum antal vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+    Notify("Minimum antal tilfredshedsmålinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
     !(IsMatch(Trim(setTxtQThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtQThr.Text), ",", "."), "en-US"), Blank()) <= 5),
     Notify("Tærsklen skal være et tal mellem 1 og 5, fx 4,00.", NotificationType.Warning),
     UpdateContext({locSaving: true});
@@ -155,7 +155,7 @@ If(
     !varCanEditSettings,
     Notify("Du har ikke rettighed til at ændre fælles indstillinger. Kontakt en administrator.", NotificationType.Error),
     !(IsMatch(Trim(setTxtBMin.Text), "[0-9]+") && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBMin.Text), ",", "."), "en-US"), Blank()) <= 1000),
-    Notify("Minimum gyldige vurderinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
+    Notify("Minimum gyldige tilfredshedsmålinger skal være et helt tal mellem 1 og 1.000.", NotificationType.Warning),
     !(IsMatch(Trim(setTxtBThr.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) >= 1 && IfError(Value(Substitute(Trim(setTxtBThr.Text), ",", "."), "en-US"), Blank()) < 5),
     Notify("Krævet gennemsnit skal være mindst 1 og under 5, fx 4,70.", NotificationType.Warning),
     !(IsMatch(Trim(setTxtBAmt.Text), "[0-9]+([.,][0-9]+)?") && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) >= 0 && IfError(Value(Substitute(Trim(setTxtBAmt.Text), ",", "."), "en-US"), Blank()) <= 1000000),

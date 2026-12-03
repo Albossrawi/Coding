@@ -111,6 +111,7 @@ If(
             UpdateContext({locError: FirstError.Message})
         )
     );
+    Select(vgnBtnAlerts);
     UpdateContext({locBusy: false})
 )
 
@@ -211,6 +212,39 @@ UpdateContext(
         locDRated: Sum(colVgnD, rated),
         locDSum: Sum(colVgnD, rsum)
     }
+)
+
+// =============================================================================
+// vgnBtnAlerts.OnSelect
+// =============================================================================
+With(
+    {wJ: Trim(Coalesce(LookUp('DSV Quality Alerts', Title = "State", StateJson), ""))},
+    Clear(colVgnAlerts);
+    UpdateContext({locAlertsError: false});
+    If(
+        StartsWith(wJ, "{"),
+        IfError(
+            Collect(
+                colVgnAlerts,
+                ForAll(
+                    Table(ParseJSON(wJ).log) As e,
+                    With(
+                        {wD: Text(e.Value.date)},
+                        {
+                            d: Date(Value(Left(wD, 4)), Value(Mid(wD, 6, 2)), Value(Mid(wD, 9, 2))),
+                            cc: Lower(Text(e.Value.code)),
+                            name: Text(e.Value.name),
+                            ev: Text(e.Value.event),
+                            avg: Value(e.Value.average),
+                            n: Value(e.Value.rated),
+                            mail: Text(e.Value.mail)
+                        }
+                    )
+                )
+            ),
+            UpdateContext({locAlertsError: true})
+        )
+    )
 )
 
 // =============================================================================

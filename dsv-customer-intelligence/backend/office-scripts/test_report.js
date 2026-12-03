@@ -35,6 +35,20 @@ check("customer rated", r.html.includes("8 gyldige vurderinger"), true);
 check("customer average", r.html.includes("4,75 / 5"), true);
 check("customer html-escaped", r.html.includes("Eksempel &lt;Møbler&gt; A/S") && !r.html.includes("<Møbler>"), true);
 check("customer no placeholders", r.html.includes("{{"), false);
+// customer group: "Ellos Denmark A/S (1)/(2)/(3)" form one customer; same-prefix names are dropped
+const grp = [
+  { d: "2026-11-03", dep: "Vejen", st: "Done", ss: "Received", r: 5, snd: "Ellos Denmark A/S (1)" },
+  { d: "2026-11-04", dep: "Vejen", st: "Done", ss: "Received", r: 3, snd: "Ellos Denmark A/S (2)" },
+  { d: "2026-11-05", dep: "Vejen", st: "Done", ss: "Not received", r: null, snd: "Ellos Denmark A/S(3)" },
+  { d: "2026-11-05", dep: "Vejen", st: "Done", ss: "Received", r: 1, snd: "Ellos Denmark A/S" },
+  { d: "2026-11-06", dep: "Vejen", st: "Done", ss: "Received", r: 1, snd: "Ellos Denmark A/S Retur" }];
+r = run({ ...req, sender: "Ellos Denmark A/S", key: "RPT-TEST-G" }, grp);
+check("group ok", r.ok, true);
+check("group total (other prefix dropped)", /Stop i alt<\/div><div class="kpi-value">4</.test(r.html), true);
+check("group average", r.html.includes("3,00 / 5"), true);
+r = run({ ...req, sender: "Ellos Denmark A/S (2)", key: "RPT-TEST-G2" }, grp);
+check("group from numbered name", /Stop i alt<\/div><div class="kpi-value">4</.test(r.html), true);
+
 fs.mkdirSync(process.argv[2] || "/tmp", { recursive: true });
 const out = process.argv[2] || "/tmp";
 fs.writeFileSync(path.join(out, "report-customer.html"), r.html);

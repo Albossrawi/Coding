@@ -110,7 +110,7 @@ ClearCollect(
                 state: If(
                     locIncomplete, "Kan ikke vurderes",
                     gUnknown, "Ukendt rute",
-                    gn < locRules.minR, "Mangler vurderinger",
+                    gn < locRules.minR, "Mangler målinger",
                     gs / gn <= locRules.thr, "Under gennemsnitskrav",
                     "Opfylder foreløbigt"
                 )
@@ -122,7 +122,7 @@ UpdateContext(
     {
         locKGroups: CountRows(colBnGroups),
         locKOk: CountRows(Filter(colBnGroups, state = "Opfylder foreløbigt")),
-        locKNeed: CountRows(Filter(colBnGroups, state = "Mangler vurderinger")),
+        locKNeed: CountRows(Filter(colBnGroups, state = "Mangler målinger")),
         locKBelow: CountRows(Filter(colBnGroups, state = "Under gennemsnitskrav")),
         locKUnknown: CountRows(Filter(colBnGroups, state = "Ukendt rute"))
     }
@@ -140,9 +140,9 @@ ANVEND = """With(
     )
 )"""
 
-STATE_COLOR = ('Switch(ThisItem.state, "Opfylder foreløbigt", varT.ok, "Mangler vurderinger", varT.accent, '
+STATE_COLOR = ('Switch(ThisItem.state, "Opfylder foreløbigt", varT.ok, "Mangler målinger", varT.accent, '
                '"Under gennemsnitskrav", varT.warn, varT.muted)')
-STATE_SOFT = ('Switch(ThisItem.state, "Opfylder foreløbigt", varT.okSoft, "Mangler vurderinger", varT.accentSoft, '
+STATE_SOFT = ('Switch(ThisItem.state, "Opfylder foreløbigt", varT.okSoft, "Mangler målinger", varT.accentSoft, '
               '"Under gennemsnitskrav", varT.warnSoft, varT.card2)')
 # Progress bar: green only when the group meets ALL preliminary criteria. A sufficient count with a too low
 # average is shown in warning colour, never as "approved".
@@ -153,7 +153,7 @@ ITEMS = """SortByColumns(
         colBnGroups,
         locFState = "Alle" ||
         (locFState = "Opfylder foreløbigt" && state = "Opfylder foreløbigt") ||
-        (locFState = "Mangler vurderinger" && state = "Mangler vurderinger") ||
+        (locFState = "Mangler målinger" && state = "Mangler målinger") ||
         (locFState = "Under gennemsnitskrav" && state = "Under gennemsnitskrav") ||
         (locFState = "Ukendt rute" && state = "Ukendt rute")
     ),
@@ -162,7 +162,7 @@ ITEMS = """SortByColumns(
 )"""
 
 COLS = [("Vognmand", 0.00, 0.20, "Left"), ("Depot", 0.20, 0.10, "Left"), ("Rute", 0.30, 0.07, "Left"),
-        ("Vurderinger", 0.37, 0.10, "Right"), ("Krav", 0.47, 0.06, "Right"), ("Snit", 0.53, 0.08, "Right"),
+        ("Målinger", 0.37, 0.10, "Right"), ("Krav", 0.47, 0.06, "Right"), ("Snit", 0.53, 0.08, "Right"),
         ("Mangler", 0.61, 0.08, "Right"), ("Fremdrift", 0.70, 0.13, "Left"), ("Status", 0.84, 0.16, "Center")]
 
 
@@ -172,7 +172,7 @@ def filter_bar():
         field(f"{P}FDep", "Depot", dropdown(f"{P}DdDep", "DepotOptions", "locFDep"), 140),
         field(f"{P}FCc", "Vognmand", dropdown(f"{P}DdCc", "colBnCcOpt", "locFCc"), 170),
         field(f"{P}FState", "Status", dropdown(
-            f"{P}DdState", '["Alle", "Opfylder foreløbigt", "Mangler vurderinger", "Under gennemsnitskrav", "Ukendt rute"]',
+            f"{P}DdState", '["Alle", "Opfylder foreløbigt", "Mangler målinger", "Under gennemsnitskrav", "Ukendt rute"]',
             "locFState", OnChange=f"UpdateContext({{locFState: {P}DdState.Selected.Value}})"), 170),
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
@@ -194,7 +194,7 @@ def rules_strip():
 
     return box(f"{P}Rules", [
         chip(f"{P}RAmt", "coins", "Bonusbeløb pr. køretøj", DKK("locRules.amt")),
-        chip(f"{P}RMin", "hash", "Minimum gyldige vurderinger", 'locRules.minR & " vurderinger"'),
+        chip(f"{P}RMin", "hash", "Minimum gyldige tilfredshedsmålinger", 'locRules.minR & " tilfredshedsmålinger"'),
         chip(f"{P}RThr", "target", "Krævet gennemsnit", '"Over " & ' + AVG("locRules.thr")),
         chip(f"{P}RSrc", "settings", "Regelkilde", "locRules.src"),
     ], "Horizontal", gap=16, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
@@ -204,11 +204,11 @@ def rules_strip():
 def kpis():
     return box(f"{P}Kpis", [
         kpi_card(f"{P}K1", "route", "Rutegrupper", INT("locKGroups"),
-                 '"Depot × vognmand × rute med vurderinger"', "info"),
+                 '"Depot × vognmand × rute med tilfredshedsmålinger"', "info"),
         kpi_card(f"{P}K2", "award", "Opfylder foreløbigt", INT("locKOk"),
                  '"Foreløbig – ikke godkendt udbetaling"', "ok"),
-        kpi_card(f"{P}K3", "clock", "Mangler vurderinger", INT("locKNeed"),
-                 '"Under " & locRules.minR & " gyldige vurderinger"', "accent"),
+        kpi_card(f"{P}K3", "clock", "Mangler målinger", INT("locKNeed"),
+                 '"Under " & locRules.minR & " gyldige tilfredshedsmålinger"', "accent"),
         kpi_card(f"{P}K4", "alert", "Under gennemsnitskrav", INT("locKBelow"),
                  '"Snit på eller under " & ' + AVG("locRules.thr"), "warn"),
         kpi_card(f"{P}K5", "unlink", "Ukendt rute", INT("locKUnknown"),
@@ -262,14 +262,14 @@ def table_card():
     ]
     return card(f"{P}Tbl", "Rutegrupper", "route", [
         lbl(f"{P}TblScope", '"Data: " & Text(locMonthStart, "[$-en-US]dd/mm/yyyy") & " – " & '
-                            'Text(Coalesce(locDataTo, locMonthStart), "[$-en-US]dd/mm/yyyy") & " · gyldige vurderinger på '
-                            'bekræftede leveringer · sorteret efter antal vurderinger"', "varT.muted", 11, Height="16",
+                            'Text(Coalesce(locDataTo, locMonthStart), "[$-en-US]dd/mm/yyyy") & " · gyldige tilfredshedsmålinger på '
+                            'bekræftede leveringer · sorteret efter antal tilfredshedsmålinger"', "varT.muted", 11, Height="16",
             FillPortions="0"),
         mbox(f"{P}TblHead", hdr, fill="varT.card2", radius=10, Height="32", FillPortions="0",
              Visible=f"{P}TblGal.Width >= 860"),
         gallery(f"{P}TblGal", ITEMS, "If(Self.Width >= 860, 46, 66)", cells, FillPortions="1"),
         empty_state(f"{P}TblEmpty", f"locLoaded && {P}TblGal.AllItemsCount = 0", '"Ingen rutegrupper"',
-                    '"Ingen gyldige vurderinger for de valgte filtre i måneden."', "route"),
+                    '"Ingen gyldige tilfredshedsmålinger for de valgte filtre i måneden."', "route"),
     ], 640)
 
 

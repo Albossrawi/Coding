@@ -62,7 +62,40 @@ LOAD = """If(
             UpdateContext({locError: FirstError.Message})
         )
     );
+    Select(%P%BtnAlerts);
     UpdateContext({locBusy: false})
+)"""
+
+# Quality alert log written by the flow "DSV Quality Alerts": one item (Title "State"), StateJson = {couriers, log}.
+# One small read; the log is newest first and capped at 300 events by the flow's script.
+LOAD_ALERTS = """With(
+    {wJ: Trim(Coalesce(LookUp('DSV Quality Alerts', Title = "State", StateJson), ""))},
+    Clear(colVgnAlerts);
+    UpdateContext({locAlertsError: false});
+    If(
+        StartsWith(wJ, "{"),
+        IfError(
+            Collect(
+                colVgnAlerts,
+                ForAll(
+                    Table(ParseJSON(wJ).log) As e,
+                    With(
+                        {wD: Text(e.Value.date)},
+                        {
+                            d: Date(Value(Left(wD, 4)), Value(Mid(wD, 6, 2)), Value(Mid(wD, 9, 2))),
+                            cc: Lower(Text(e.Value.code)),
+                            name: Text(e.Value.name),
+                            ev: Text(e.Value.event),
+                            avg: Value(e.Value.average),
+                            n: Value(e.Value.rated),
+                            mail: Text(e.Value.mail)
+                        }
+                    )
+                )
+            ),
+            UpdateContext({locAlertsError: true})
+        )
+    )
 )"""
 
 APPLY = """ClearCollect(
@@ -274,12 +307,12 @@ LIST_ITEMS = """With(
         "Flest stop", SortByColumns(wl, tt, SortOrder.Descending),
         "Højeste gennemsnit", SortByColumns(wl, av, SortOrder.Descending),
         "Laveste gennemsnit", SortByColumns(Filter(wl, rn > 0), av, SortOrder.Ascending),
-        "Flest vurderinger", SortByColumns(wl, rn, SortOrder.Descending),
+        "Flest målinger", SortByColumns(wl, rn, SortOrder.Descending),
         SortByColumns(wl, ccName)
     )
 )"""
 
-STATUS_TEXT = ("If(ThisItem.rn = 0, \"Ingen vurderinger\", ThisItem.rn < varCfg.QualityMinReplies, \"For få svar\", "
+STATUS_TEXT = ("If(ThisItem.rn = 0, \"Ingen målinger\", ThisItem.rn < varCfg.QualityMinReplies, \"For få svar\", "
                "ThisItem.rs / ThisItem.rn < varCfg.QualityThreshold, \"Kvalitetssignal\", "
                "ThisItem.rs / ThisItem.rn > varCfg.BonusThreshold, \"Stærk\", \"Stabil\")")
 STATUS_COLOR = ("If(ThisItem.rn = 0 || ThisItem.rn < varCfg.QualityMinReplies, varT.muted, "
@@ -295,7 +328,7 @@ def TYPE_HEX(k):
 
 # (header, start, width, align)
 LCOLS = [("Vognmand", 0.00, 0.25, "Left"), ("Stop", 0.25, 0.09, "Right"), ("Gennemført", 0.34, 0.11, "Right"),
-         ("Afventer", 0.45, 0.09, "Right"), ("Vurderinger", 0.54, 0.10, "Right"), ("Snit", 0.64, 0.08, "Right"),
+         ("Afventer", 0.45, 0.09, "Right"), ("Målinger", 0.54, 0.10, "Right"), ("Snit", 0.64, 0.08, "Right"),
          ("Dækning", 0.74, 0.13, "Left"), ("Status", 0.88, 0.12, "Center")]
 
 
@@ -305,7 +338,7 @@ def filter_bar():
         field(f"{P}FTo", "Til dato", datepicker(f"{P}DpTo", "locTo"), 140),
         field(f"{P}FDep", "Depot", dropdown(f"{P}DdDep", "DepotOptions", "locFDep"), 140),
         field(f"{P}FSort", "Sortering", dropdown(
-            f"{P}DdSort", '["Flest stop", "Højeste gennemsnit", "Laveste gennemsnit", "Flest vurderinger", "Navn"]',
+            f"{P}DdSort", '["Flest stop", "Højeste gennemsnit", "Laveste gennemsnit", "Flest målinger", "Navn"]',
             "locSort", OnChange=f"UpdateContext({{locSort: {P}DdSort.Selected.Value}})"), 160),
         box(f"{P}FBtns", [
             btn(f"{P}BtnAnvend", '"Anvend"', ANVEND, "primary", FillPortions="1",
@@ -353,7 +386,7 @@ def list_card():
         badge(f"{P}LstSt", STATUS_TEXT, STATUS_COLOR, STATUS_SOFT, width_expr=f"Min({W(0.12)}, 120)",
               X=f"{X(0.88)} + ({W(0.12)} - Self.Width) / 2", Y="14", Visible=wide),
         # Narrow layout (phone / small tablet)
-        lbl(f"{P}LstNar", f'{INT("ThisItem.tt")} & " stop · " & {INT("ThisItem.rn")} & " vurd. · snit " & '
+        lbl(f"{P}LstNar", f'{INT("ThisItem.tt")} & " stop · " & {INT("ThisItem.rn")} & " målinger · snit " & '
                           f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text2", 11, X="54", Y="44",
             Width="Parent.TemplateWidth - 68", Height="18", Visible=f"!({wide})"),
         Ctl(f"{P}LstSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",
@@ -408,9 +441,9 @@ def detail_kpis():
                  '"Ikke bekræftet af D-scan endnu"', "warn"),
         kpi_card(f"{P}DK4", "star", "Gennemsnit",
                  f'If(Coalesce(locDRated, 0) = 0, "–", {AVG("locDSum / locDRated")} & " / 5")',
-                 f'{INT("locDRated")} & " gyldige vurderinger"', "accent"),
-        kpi_card(f"{P}DK5", "target", "Vurderingsdækning", f'If(Coalesce(locDComp, 0) = 0, "–", {PCT("locDRated / locDComp")})',
-                 '"Vurderinger pr. bekræftet stop"', "info"),
+                 f'{INT("locDRated")} & " gyldige tilfredshedsmålinger"', "accent"),
+        kpi_card(f"{P}DK5", "target", "Måledækning", f'If(Coalesce(locDComp, 0) = 0, "–", {PCT("locDRated / locDComp")})',
+                 '"Tilfredshedsmålinger pr. bekræftet stop"', "info"),
     ], "Horizontal", gap=12, wrap=True, FillPortions="0", pad=(2, 2, 2, 2), Height="auto", Visible="locDetailOpen")
 
 
@@ -435,7 +468,7 @@ def types_card():
 
 def dist_card():
     total = "Sum(colVgnDDist, n)"
-    return card(f"{P}DDist", "Fordeling af vurderinger", "bars", [
+    return card(f"{P}DDist", "Fordeling af tilfredshedsmålinger", "bars", [
         gallery(f"{P}DDistGal", "colVgnDDist", 32, [
             lbl(f"{P}DDistK", '"Karakter " & ThisItem.k', "varT.text2", 12, X="0", Y="0", Width="76", Height="28"),
             progress(f"{P}DDistBar", f"If({total} = 0, 0, ThisItem.n / {total})", RATING_TONE("ThisItem.k"), 10,
@@ -443,7 +476,7 @@ def dist_card():
             lbl(f"{P}DDistN", INT("ThisItem.n"), "varT.text", 12, X="Parent.TemplateWidth - 66", Y="0", Width="66",
                 Height="28", Align="Align.Right"),
         ], FillPortions="1", ShowScrollbar="false", Visible=f"{total} > 0"),
-        empty_state(f"{P}DDistEmpty", f"{total} = 0", '"Ingen vurderinger"', '"Vognmanden har ingen vurderinger i perioden."',
+        empty_state(f"{P}DDistEmpty", f"{total} = 0", '"Ingen tilfredshedsmålinger"', '"Vognmanden har ingen tilfredshedsmålinger i perioden."',
                     "bars"),
     ], 240, minw=320)
 
@@ -452,8 +485,8 @@ def daily_card():
     return card(f"{P}DDay", "Daglig tilfredshed", "trend", [
         Ctl(f"{P}DDayImg", IMAGE, {"Image": area_chart("colVgnDDaily"), "ImagePosition": "ImagePosition.Fit",
                                    "FillPortions": "1", "Visible": "CountRows(Filter(colVgnDDaily, rn > 0)) > 0"}),
-        empty_state(f"{P}DDayEmpty", "CountRows(Filter(colVgnDDaily, rn > 0)) = 0", '"Ingen vurderinger"',
-                    '"Dage uden vurderinger vises ikke som 0."', "trend"),
+        empty_state(f"{P}DDayEmpty", "CountRows(Filter(colVgnDDaily, rn > 0)) = 0", '"Ingen tilfredshedsmålinger"',
+                    '"Dage uden tilfredshedsmålinger vises ikke som 0."', "trend"),
     ], 280, minw=420, FillPortions="2", subtitle='"Kilde: Delivery Statistics"')
 
 
@@ -480,7 +513,7 @@ def bonus_card():
     return card(f"{P}DBon", "Bonusforløb (foreløbigt)", "award", [
         lbl(f"{P}DBonNote",
             '"Rutegrupper i den valgte periode mod de globale regler: mindst " & varCfg.BonusMinReplies & '
-            '" vurderinger og snit over " & Text(varCfg.BonusThreshold, "[$-en-US]0.00", "da-DK") & '
+            '" tilfredshedsmålinger og snit over " & Text(varCfg.BonusThreshold, "[$-en-US]0.00", "da-DK") & '
             '". Ruter er ikke køretøjer – se Bonusoversigt for månedsregler. Ikke en godkendt udbetaling."',
             "varT.muted", 11, Height="32", FillPortions="0", Wrap="true"),
         gallery(f"{P}DBonGal", items, 44, [
@@ -493,6 +526,66 @@ def bonus_card():
                 X="Parent.TemplateWidth - 114", Y="0", Width="114", Height="44", Align="Align.Right"),
         ], FillPortions="1"),
     ], 280, minw=320)
+
+
+# ----------------------------------------------------------------------------- quality alert log
+ALERT_ITEMS = 'FirstN(If(locDetailOpen, Filter(colVgnAlerts, cc in Split(Lower(locSelCodes), ",")), colVgnAlerts), 100)'
+ACOLS = [("Dato", 0.00, 0.13, "Left"), ("Vognmand", 0.13, 0.25, "Left"), ("Hændelse", 0.38, 0.17, "Left"),
+         ("Gennemsnit", 0.55, 0.12, "Right"), ("Målinger", 0.67, 0.11, "Right"), ("E-mail", 0.80, 0.20, "Left")]
+EV_TEXT = 'Switch(ThisItem.ev, "New", "Ny advarsel", "Reminder", "Påmindelse", "Relapse", "Tilbagefald", "Recovery", "Genoprettet", ThisItem.ev)'
+EV_COLOR = 'Switch(ThisItem.ev, "Recovery", varT.ok, "Reminder", varT.warn, varT.err)'
+EV_SOFT = 'Switch(ThisItem.ev, "Recovery", varT.okSoft, "Reminder", varT.warnSoft, varT.errSoft)'
+MAIL_TEXT = ('Switch(ThisItem.mail, "Vognmand", "Sendt til vognmanden", "DSV", "Sendt til DSV (ingen adresse)", '
+             '"Test", "Test – kun til testmodtager", "Ingen e-mail (gentagelsesspærre)")')
+
+
+def alerts_card():
+    wide = "Parent.TemplateWidth >= 640"
+    hdr = [lbl(f"{P}AlH{i}", f'"{h}"', "varT.muted", 11, "FontWeight.Semibold",
+               X=f"16 + (Parent.Width - 32) * {s}", Y="0", Width=f"(Parent.Width - 32) * {w}", Height="32",
+               Align=f"Align.{a}") for i, (h, s, w, a) in enumerate(ACOLS)]
+    tw = "(Parent.TemplateWidth - 24)"
+
+    def X(s):
+        return f"12 + {tw} * {s}"
+
+    def W(w):
+        return f"{tw} * {w} - 8"
+
+    cells = [
+        lbl(f"{P}AlD", DATE("ThisItem.d"), "varT.text", 12, X=X(0), Y="0", Width=W(0.13), Height="44", Visible=wide),
+        lbl(f"{P}AlN", "ThisItem.name", "varT.text", 12, "FontWeight.Semibold", X=X(0.13), Y="0", Width=W(0.25),
+            Height="44", Visible=wide),
+        badge(f"{P}AlEv", EV_TEXT, EV_COLOR, EV_SOFT, X=X(0.38), Y="10", Visible=wide),
+        lbl(f"{P}AlAvg", AVG("ThisItem.avg"), "varT.text", 12, X=X(0.55), Y="0", Width=W(0.12), Height="44",
+            Align="Align.Right", Visible=wide),
+        lbl(f"{P}AlCnt", INT("ThisItem.n"), "varT.text", 12, X=X(0.67), Y="0", Width=W(0.11), Height="44",
+            Align="Align.Right", Visible=wide),
+        lbl(f"{P}AlMail", MAIL_TEXT, 'If(IsBlank(ThisItem.mail), varT.muted, varT.text2)', 11, X=X(0.80), Y="0",
+            Width=W(0.20), Height="44", Visible=wide),
+        lbl(f"{P}AlNarT", f'ThisItem.name & " · " & {EV_TEXT}', "varT.text", 12, "FontWeight.Semibold", X="12", Y="6",
+            Width="Parent.TemplateWidth - 24", Height="20", Visible=f"!({wide})"),
+        lbl(f"{P}AlNarM", f'{DATE("ThisItem.d")} & " · snit " & {AVG("ThisItem.avg")} & " · " & {INT("ThisItem.n")} & '
+                          f'" målinger · " & {MAIL_TEXT}', "varT.muted", 11, X="12", Y="28",
+            Width="Parent.TemplateWidth - 24", Height="18", Visible=f"!({wide})"),
+        Ctl(f"{P}AlSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "12", "Y": "Parent.TemplateHeight - 1",
+                                             "Width": "Parent.TemplateWidth - 24", "Height": "1"}),
+    ]
+    n = f"CountRows({ALERT_ITEMS})"
+    return card(f"{P}Al", "Kvalitetsadvarsler", "alert", [
+        lbl(f"{P}AlScope", 'If(locDetailOpen, "Advarsler for " & locSelCc, "Alle vognmænd") & '
+                           '" · sendt af flowet DSV Quality Alerts · nyeste først"', "varT.muted", 11,
+            Height="16", FillPortions="0"),
+        banner(f"{P}AlErr", "locAlertsError", '"Advarselsloggen kunne ikke læses (DSV Quality Alerts → StateJson)."',
+               "warn", "alert"),
+        mbox(f"{P}AlHead", hdr, fill="varT.card2", radius=10, Height="32", FillPortions="0",
+             Visible=f"{P}AlGal.Width >= 640 && {n} > 0"),
+        gallery(f"{P}AlGal", ALERT_ITEMS, "If(Self.Width >= 640, 44, 54)", cells, FillPortions="1",
+                Visible=f"{n} > 0"),
+        empty_state(f"{P}AlEmpty", f"{n} = 0", '"Ingen advarsler"',
+                    'If(locDetailOpen, "Der er ikke sendt kvalitetsadvarsler til denne vognmand.", '
+                    '"Der er endnu ikke sendt kvalitetsadvarsler.")', "alert"),
+    ], f"If({n} = 0, 230, Min(560, 150 + {n} * 54))")
 
 
 def comments_card():
@@ -538,7 +631,7 @@ def build():
         detail_header(),
         banner(f"{P}DQ", "locDetailOpen && locDRated >= varCfg.QualityMinReplies && locDSum / locDRated < varCfg.QualityThreshold",
                '"Kvalitetssignal: gennemsnittet ligger under " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK") & '
-               '" med mindst " & varCfg.QualityMinReplies & " vurderinger i perioden."', "warn", "alert"),
+               '" med mindst " & varCfg.QualityMinReplies & " tilfredshedsmålinger i perioden."', "warn", "alert"),
         detail_kpis(),
         # 2 px inner margins keep the cards' borders visible
         box(f"{P}DRow1", [types_card(), dist_card()], "Horizontal", gap=16, wrap=True, FillPortions="0",
@@ -548,10 +641,12 @@ def build():
         box(f"{P}DRow3", [bonus_card()], FillPortions="0", pad=(2, 2, 2, 2), Height="284", Visible="locDetailOpen"),
         box(f"{P}DRow4", [comments_card()], FillPortions="0", pad=(2, 2, 2, 2),
             Height="If(locCommentsLoaded, 464, 154)", Visible="locDetailOpen"),
+        box(f"{P}AlRow", [alerts_card()], FillPortions="0", pad=(2, 2, 2, 2), Height=f"{P}Al.Height + 4"),
     ]
     name, props, children = build_screen(
         "scrCouriers", P, "cc", "Vognmænd", '"Henter vognmandsstatistik…"', body,
-        overlays=[hidden_button(f"{P}BtnApply", APPLY), hidden_button(f"{P}BtnDetail", DETAIL)],
+        overlays=[hidden_button(f"{P}BtnApply", APPLY), hidden_button(f"{P}BtnDetail", DETAIL),
+                  hidden_button(f"{P}BtnAlerts", LOAD_ALERTS)],
         onvisible=ONVISIBLE, load=LOAD)
-    return name, props, children, ONVISIBLE, LOAD, {"BtnApply": APPLY, "BtnDetail": DETAIL,
+    return name, props, children, ONVISIBLE, LOAD, {"BtnApply": APPLY, "BtnDetail": DETAIL, "BtnAlerts": LOAD_ALERTS,
                                                     "DCmBtn (load comments)": LOAD_COMMENTS}

@@ -241,12 +241,12 @@ Screens:
                         ShowScrollbar: =false
                         Transition: =Transition.None
                         BorderThickness: =0
+                        FocusedBorderThickness: =0
                         Fill: =RGBA(0,0,0,0)
                         FillPortions: =1
                         LayoutMinWidth: =0
                         LayoutMinHeight: =0
                         TabIndex: =0
-                        FocusedBorderThickness: =1
                         FocusedBorderColor: =varT.border
                         AccessibleLabel: |-
                           ="Navigation"
@@ -341,8 +341,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -424,8 +424,8 @@ Screens:
                               PressedFill: =varT.sideHover
                               BorderColor: =RGBA(0,0,0,0)
                               HoverBorderColor: =RGBA(0,0,0,0)
-                              FocusedBorderColor: =varT.border
-                              FocusedBorderThickness: =1
+                              FocusedBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderThickness: =0
                               BorderThickness: =0
                               DisabledFill: =RGBA(0,0,0,0)
                               DisabledBorderColor: =RGBA(0,0,0,0)
@@ -729,8 +729,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -793,8 +793,8 @@ Screens:
                                     PressedFill: =varT.overlayHover
                                     BorderColor: =RGBA(0,0,0,0)
                                     HoverBorderColor: =RGBA(0,0,0,0)
-                                    FocusedBorderColor: =varT.border
-                                    FocusedBorderThickness: =1
+                                    FocusedBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderThickness: =0
                                     BorderThickness: =0
                                     DisabledFill: =RGBA(0,0,0,0)
                                     DisabledBorderColor: =RGBA(0,0,0,0)
@@ -1057,8 +1057,8 @@ Screens:
                                     DisabledFill: =varT.card2
                                     DisabledColor: =varT.muted
                                     DisabledBorderColor: =varT.border
-                                    FocusedBorderColor: =varT.accent
-                                    FocusedBorderThickness: =2
+                                    FocusedBorderColor: =varT.border
+                                    FocusedBorderThickness: =1
                                     Font: |-
                                       =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
@@ -1397,8 +1397,8 @@ Screens:
                                                 PressedFill: =varT.overlayHover
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 HoverBorderColor: =RGBA(0,0,0,0)
-                                                FocusedBorderColor: =varT.border
-                                                FocusedBorderThickness: =1
+                                                FocusedBorderColor: =RGBA(0,0,0,0)
+                                                FocusedBorderThickness: =0
                                                 BorderThickness: =0
                                                 DisabledFill: =RGBA(0,0,0,0)
                                                 DisabledBorderColor: =RGBA(0,0,0,0)
@@ -1481,8 +1481,8 @@ Screens:
                                                 PressedFill: =varT.overlayHover
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 HoverBorderColor: =RGBA(0,0,0,0)
-                                                FocusedBorderColor: =varT.border
-                                                FocusedBorderThickness: =1
+                                                FocusedBorderColor: =RGBA(0,0,0,0)
+                                                FocusedBorderThickness: =0
                                                 BorderThickness: =0
                                                 DisabledFill: =RGBA(0,0,0,0)
                                                 DisabledBorderColor: =RGBA(0,0,0,0)
@@ -1565,8 +1565,8 @@ Screens:
                                                 PressedFill: =varT.overlayHover
                                                 BorderColor: =RGBA(0,0,0,0)
                                                 HoverBorderColor: =RGBA(0,0,0,0)
-                                                FocusedBorderColor: =varT.border
-                                                FocusedBorderThickness: =1
+                                                FocusedBorderColor: =RGBA(0,0,0,0)
+                                                FocusedBorderThickness: =0
                                                 BorderThickness: =0
                                                 DisabledFill: =RGBA(0,0,0,0)
                                                 DisabledBorderColor: =RGBA(0,0,0,0)
@@ -1660,7 +1660,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -1739,7 +1739,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -1781,8 +1781,8 @@ Screens:
                                                 DisabledFill: =varT.card2
                                                 DisabledColor: =varT.muted
                                                 DisabledBorderColor: =varT.border
-                                                FocusedBorderColor: =varT.accent
-                                                FocusedBorderThickness: =2
+                                                FocusedBorderColor: =varT.border
+                                                FocusedBorderThickness: =1
                                                 Font: |-
                                                   =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
@@ -1857,7 +1857,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -1934,7 +1934,7 @@ Screens:
                                                 HoverFill: =varT.hover
                                                 BorderColor: =varT.border
                                                 HoverBorderColor: =varT.accent
-                                                FocusedBorderColor: =varT.accent
+                                                FocusedBorderColor: =varT.border
                                                 BorderThickness: =1
                                                 ChevronBackground: =varT.input
                                                 ChevronFill: =varT.text2
@@ -2151,7 +2151,7 @@ Screens:
                                           DisabledColor: =varT.muted
                                           DisabledBorderColor: =varT.border
                                           FocusedBorderColor: =varT.accent
-                                          FocusedBorderThickness: =2
+                                          FocusedBorderThickness: =1
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2305,12 +2305,12 @@ Screens:
                                     ShowScrollbar: =true
                                     Transition: =Transition.None
                                     BorderThickness: =0
+                                    FocusedBorderThickness: =0
                                     Fill: =RGBA(0,0,0,0)
                                     FillPortions: =1
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =0
-                                    FocusedBorderThickness: =1
                                     FocusedBorderColor: =varT.border
                                     AccessibleLabel: |-
                                       ="Liste: Rapporthistorik"
@@ -2373,7 +2373,7 @@ Screens:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =Switch(ThisItem.kind, "Customer", ThisItem.sender, "Courier", "Vognmand: " & ThisItem.codes, "Alle") & " · " & Coalesce(ThisItem.dep, "Alle depoter")
+                                            =Switch(ThisItem.kind, "Customer", With({wSn: Trim(ThisItem.sender)}, Coalesce(LookUp(SenderNames, raw = wSn).name, Trim(Match(wSn, "^(?<g>.+?)\s*\(\d+\)$").g), wSn)), "Courier", "Vognmand: " & ThisItem.codes, "Alle") & " · " & Coalesce(ThisItem.dep, "Alle depoter")
                                           Color: =varT.text2
                                           Size: =9.3
                                           Font: |-
@@ -2476,7 +2476,7 @@ Screens:
                                           DisabledColor: =varT.muted
                                           DisabledBorderColor: =varT.border
                                           FocusedBorderColor: =varT.accent
-                                          FocusedBorderThickness: =2
+                                          FocusedBorderThickness: =1
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2566,8 +2566,8 @@ Screens:
                                           DisabledFill: =varT.card2
                                           DisabledColor: =varT.muted
                                           DisabledBorderColor: =varT.border
-                                          FocusedBorderColor: =varT.accent
-                                          FocusedBorderThickness: =2
+                                          FocusedBorderColor: =varT.border
+                                          FocusedBorderThickness: =1
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2621,8 +2621,8 @@ Screens:
                                           DisabledFill: =varT.card2
                                           DisabledColor: =varT.muted
                                           DisabledBorderColor: =varT.border
-                                          FocusedBorderColor: =varT.accent
-                                          FocusedBorderThickness: =2
+                                          FocusedBorderColor: =varT.border
+                                          FocusedBorderThickness: =1
                                           Font: |-
                                             =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
@@ -2788,7 +2788,8 @@ Screens:
                                   Value
                               )
                           );
-                          Set(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), Sender), Value));
+                          // one entry per customer group ("Ellos Denmark A/S (1)/(2)/(3)" -> "Ellos Denmark A/S")
+                          Set(colRptSenders, Sort(Distinct(Filter(colRptSendRaw, !IsBlank(Sender)), With({wSn: Trim(Sender)}, Coalesce(LookUp(SenderNames, raw = wSn).name, Trim(Match(wSn, "^(?<g>.+?)\s*\(\d+\)$").g), wSn))), Value));
                           UpdateContext(
                               {
                                   locSendersKey: locMonthKey,
