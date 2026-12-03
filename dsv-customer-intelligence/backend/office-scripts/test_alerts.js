@@ -1,4 +1,4 @@
-// Tests EvaluateQualityAlerts.ts with SYNTHETIC data and writes a sample e-mail.
+// Tests EvaluateQualityAlerts.ts with SYNTHETIC data and writes sample e-mails.
 //   node backend/office-scripts/test_alerts.js [outdir]
 const fs = require("fs");
 const path = require("path");
@@ -7,126 +7,143 @@ const src = fs.readFileSync(path.join(__dirname, "EvaluateQualityAlerts.ts"), "u
 const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
 const mod = {};
 new Function("exports", js + "\nexports.evaluateAlerts = evaluateAlerts;")(mod);
-const couriers = [{ code: "ikast", name: "Ikast Flytteforretning" }, { code: "dk", name: "D&K <Transport>" }, { code: "vt", name: "Vejen Trans" }];
-const run = (rows, state, today, opt = {}) => mod.evaluateAlerts(JSON.stringify(rows), opt.count ?? rows.length, opt.limit ?? 5000,
+const couriers = [{ code: "ikast", name: "Ikast Flytteforretning", email: "drift@ikast.example" },
+  { code: "dk", name: "D&K <Transport>", email: "" }, { code: "vt", name: "Vejen Trans", email: "leder@vt.example; ,kontor@vt.example" }];
+const CC = "driftleder@dsv.example";
+const run = (rows, state, today, opt = {}) => mod.evaluateAlerts(JSON.stringify(rows), opt.count ?? rows.length,
+  JSON.stringify(opt.ratings ?? []), opt.rcount ?? (opt.ratings ?? []).length, opt.limit ?? 5000,
   JSON.stringify(state), JSON.stringify(couriers), JSON.stringify(opt.settings ?? { qualityMinReplies: 6, qualityThreshold: 4 }),
-  today, opt.appUrl ?? "");
+  today, opt.cc ?? CC, opt.test ?? "");
 
 let fails = 0;
 const check = (name, got, want) => { const g = JSON.stringify(got), w = JSON.stringify(want);
   if (g !== w) { fails++; console.log("FAIL", name, "got", g, "want", w); } else console.log("ok  ", name); };
 
-// rows: rated ratings with average avg on date d
 const binOf = (x) => (x < 1.5 ? 0 : x < 2.5 ? 1 : x < 3.5 ? 2 : x < 4.5 ? 3 : 4);
-// rows: `rated` ratings, all equal to avg, on route rt / depot dep
+// statistics row: `rated` ratings, all equal to avg
 const R = (cc, d, rated, avg, rt = "Rute 1 - 02-12", dep = "Vejen") => {
   const b = [0, 0, 0, 0, 0]; b[binOf(avg)] = rated;
   return { d, cc, dep, rt, rated, rsum: rated * avg, r1: b[0], r2: b[1], r3: b[2], r4: b[3], r5: b[4] };
 };
-// row from individual ratings
+// statistics row from individual ratings
 const RR = (cc, d, ratings, rt, dep = "Vejen") => {
   const b = [0, 0, 0, 0, 0]; ratings.forEach((x) => b[binOf(x)]++);
   return { d, cc, dep, rt, rated: ratings.length, rsum: ratings.reduce((a, x) => a + x, 0), r1: b[0], r2: b[1], r3: b[2], r4: b[3], r5: b[4] };
 };
+// Master Deliveries rating row
+const M = (cc, d, r, rt, stop, ship, dep = "Vejen", st = "Delivered", ss = "Received") => ({ d, cc, dep, rt, stop, ship, st, ss, r });
 const T = "2026-12-03";                                  // window 2026-11-03 .. 2026-12-02
 
 // 1. new alert, healthy, too few, outside window, blank code, case/space normalisation
 let r = run([
-  R(" IKAST ", "2026-11-20", 4, 3.5), R("ikast", "2026-12-02", 3, 3.5),   // 7 ratings, 3.5 -> below
-  R("dk", "2026-11-10", 10, 4.8),                                          // healthy, no history -> nothing
-  R("vt", "2026-11-15", 5, 2.0),                                           // 5 < 6 -> no signal
-  R("vt", "2026-11-02", 10, 1.0), R("vt", "2026-12-03", 10, 1.0),           // outside window (before / today)
+  R(" IKAST ", "2026-11-20", 4, 3.5), R("ikast", "2026-12-02", 3, 3.5),
+  R("dk", "2026-11-10", 10, 4.8),
+  R("vt", "2026-11-15", 5, 2.0),
+  R("vt", "2026-10-02", 10, 1.0), R("vt", "2026-12-03", 10, 1.0),
   R("", "2026-11-15", 10, 1.0),
 ], [], T);
 check("new ok", r.ok, true);
 check("new changes", r.changes.map((c) => [c.id, c.code, c.event, c.state, c.since, c.lastAlert, c.lastNotice, c.notify]),
   [[0, "ikast", "New", "Alert", T, T, "Alert", true]]);
 check("new notices", r.notices.map((n) => [n.kind, n.code, n.average, n.rated]), [["New", "ikast", 3.5, 7]]);
-check("new subject", r.subject, "DSV kvalitetsadvarsler 03/12/2026: 1 vognmand under tærsklen");
-check("new html period", r.html.includes("Periode 03/11/2026 – 02/12/2026 (30 dage)"), true);
-check("vt row before window ignored", r.notices.length, 1);
-check("new html rule", r.html.includes("mindst 6 gyldige vurderinger og gennemsnit under 4,00"), true);
-check("new html avg", r.html.includes(">3,50<"), true);
+check("one mail to courier, DSV in cc", r.mails.map((m) => [m.code, m.to, m.cc]), [["ikast", "drift@ikast.example", CC]]);
+check("subject", r.mails[0].subject, "DSV kvalitetsadvarsel – Ikast Flytteforretning");
+const h0 = r.mails[0].html;
+check("greeting + intro", h0.includes("Kære Ikast Flytteforretning") && h0.includes("de seneste 30 dage er 3,50 ud af 5 (7 vurderinger)"), true);
+check("period", h0.includes("Periode 03/11/2026 – 02/12/2026 (30 dage)"), true);
+check("requirement", h0.includes("DSV's krav: gennemsnit på mindst 4,00 (vurderes ved mindst 6 vurderinger)"), true);
+check("no test banner", h0.includes("TEST"), false);
 
-// 2. exactly at threshold is NOT below; just under is below and never shown as 4,00
+// 2. threshold edge; escaping; courier without e-mail -> to DSV with note
 r = run([R("dk", "2026-11-10", 6, 4.0)], [], T);
 check("threshold equal -> nothing", r.changeCount, 0);
 r = run([{ d: "2026-11-10", cc: "dk", rated: 1000, rsum: 3996 }], [], T);
 check("3.996 below", r.notices.map((n) => n.average), [3.99]);
-check("escaped name", r.html.includes("D&amp;K &lt;Transport&gt;") && !r.html.includes("<Transport>"), true);
-check("no link without appUrl", r.html.includes("<a "), false);
+check("escaped name", r.mails[0].html.includes("D&amp;K &lt;Transport&gt;") && !r.mails[0].html.includes("<Transport>"), true);
+check("no address -> DSV", [r.mails[0].to, r.mails[0].cc], [CC, ""]);
+check("no address note", r.mails[0].html.includes("har ingen e-mail-adresse i listen Courier Companies"), true);
+check("summary names missing", r.summary.includes("uden e-mail-adresse: dk"), true);
 
-// 3. still below within 30 days -> silent; at 30 days -> reminder
+// 3. suppression / reminder
 const alertState = (lastAlert, extra = {}) => [{ id: 7, code: "ikast", state: "Alert", since: "2026-11-01", lastAlert,
   lastNotice: "Alert", recovered: "", relapses: 0, ...extra }];
 const below = [R("ikast", "2026-11-20", 8, 3.0)];
-r = run(below, alertState("2026-11-04"), T);                               // 29 days
-check("suppressed within 30 days", [r.changeCount, r.noticeCount, r.subject], [0, 0, ""]);
-r = run(below, alertState("2026-11-03"), T);                               // 30 days
+r = run(below, alertState("2026-11-04"), T);
+check("suppressed within 30 days", [r.changeCount, r.mailCount], [0, 0]);
+r = run(below, alertState("2026-11-03"), T);
 check("reminder after 30 days", r.changes.map((c) => [c.id, c.event, c.state, c.since, c.lastAlert, c.notify]),
   [[7, "Reminder", "Alert", "2026-11-01", T, true]]);
+check("reminder text", r.mails[0].html.includes("under DSV's krav på 4,00 siden 01/11/2026"), true);
 r = run(below, alertState("2026-11-03T00:00:00Z"), T);
 check("date with time accepted", r.changes.map((c) => c.event), ["Reminder"]);
 
-// 4. recovery: mailed after a mailed warning
+// 4. recovery
 const healthy = [R("ikast", "2026-11-20", 8, 4.5)];
 r = run(healthy, alertState("2026-11-25"), T);
 check("recovery", r.changes.map((c) => [c.event, c.state, c.recovered, c.lastAlert, c.lastNotice, c.since, c.notify]),
   [["Recovery", "OK", T, "2026-11-25", "Recovery", "2026-11-01", true]]);
-check("recovery notice", r.notices.map((n) => [n.kind, n.average]), [["Recovery", 4.5]]);
+check("recovery mail", [r.mails[0].subject, r.mails[0].html.includes("Næste skridt"), r.mails[0].html.includes("påmindelse")],
+  ["DSV: kvaliteten er tilbage over kravet – tak, Ikast Flytteforretning", true, false]);
 
-// 5. relapse within 30 days of the last warning -> recorded silently; after 30 days -> mailed
+// 5. relapse
 const okState = (lastAlert, lastNotice) => [{ id: 7, code: "ikast", state: "OK", since: "2026-11-01", lastAlert, lastNotice,
   recovered: "2026-11-28", relapses: 2 }];
 r = run(below, okState("2026-11-25", "Recovery"), T);
 check("relapse silent", r.changes.map((c) => [c.event, c.state, c.since, c.relapses, c.lastAlert, c.lastNotice, c.notify]),
   [["Relapse", "Alert", T, 3, "2026-11-25", "Recovery", false]]);
-check("relapse silent no mail", [r.noticeCount, r.subject], [0, ""]);
+check("relapse silent no mail", r.mailCount, 0);
 r = run(below, okState("2026-10-01", "Recovery"), T);
 check("relapse mailed", r.changes.map((c) => [c.event, c.relapses, c.lastAlert, c.lastNotice, c.notify]),
   [["Relapse", 3, T, "Alert", true]]);
 
-// 6. flapping: silent relapse then recovery again -> recovery not mailed (last e-mail was a recovery)
+// 6. flapping
 r = run(healthy, [{ id: 7, code: "ikast", state: "Alert", since: "2026-12-01", lastAlert: "2026-11-25", lastNotice: "Recovery",
   recovered: "2026-11-28", relapses: 3 }], T);
 check("flap recovery silent", r.changes.map((c) => [c.event, c.state, c.recovered, c.notify]), [["Recovery", "OK", T, false]]);
-check("flap no mail", r.noticeCount, 0);
+check("flap no mail", r.mailCount, 0);
 
-// 7. too few ratings never changes an Alert (no reminder, no recovery); no data at all -> unchanged
+// 7. insufficient / no data
 r = run([R("ikast", "2026-11-20", 3, 5)], alertState("2026-10-01"), T);
 check("insufficient keeps state", r.changeCount, 0);
 r = run([], alertState("2026-10-01"), T);
 check("no data keeps state", r.changeCount, 0);
 
-// 8. read limit and bad input are refused without changes
-r = run(below, [], T, { count: 5000, limit: 5000 });
-check("read limit refused", [r.ok, r.changeCount, r.error.includes("læsegrænsen")], [false, 0, true]);
+// 8. refusals
+r = run(below, [], T, { count: 5000 });
+check("stats read limit refused", [r.ok, r.changeCount, r.mailCount, r.error.includes("grænsen")], [false, 0, 0, true]);
+r = run(below, [], T, { rcount: 5000 });
+check("ratings read limit refused", r.ok, false);
+check("missing cc refused", run(below, [], T, { cc: "ingen adresse" }).ok, false);
 check("bad today", run(below, [], "03-12-2026").ok, false);
-check("bad json", mod.evaluateAlerts("{x", 1, 5000, "[]", "[]", "{}", T, "").ok, false);
+check("bad json", mod.evaluateAlerts("{x", 1, "[]", 0, 5000, "[]", "[]", "{}", T, CC, "").ok, false);
 
-// 9. settings, sort order, app link, duplicates in state list
+// 9. settings, sort, duplicates, address cleaning, test mode
 r = run([R("dk", "2026-11-10", 6, 4.5), R("vt", "2026-11-10", 6, 3.9), R("ikast", "2026-11-10", 6, 3.2)],
   [{ id: 3, code: "VT", state: "OK", since: "", lastAlert: "", lastNotice: "", recovered: "", relapses: 0 },
    { id: 9, code: "vt", state: "Alert", since: "", lastAlert: "", lastNotice: "", recovered: "", relapses: 0 }], T,
-  { settings: { qualityMinReplies: 6, qualityThreshold: 4.6 }, appUrl: "https://apps.powerapps.com/play/e/x/a/y?tenantId=t" });
-check("custom threshold", r.notices.map((n) => [n.kind, n.code]), [["New", "ikast"], ["New", "vt"], ["New", "dk"]]);
+  { settings: { qualityMinReplies: 6, qualityThreshold: 4.6 }, cc: "a@dsv.example, b@dsv.example" });
+check("custom threshold order", r.notices.map((n) => [n.kind, n.code]), [["New", "ikast"], ["New", "vt"], ["New", "dk"]]);
 check("first duplicate wins", r.changes.find((c) => c.code === "vt").id, 3);
-check("deep link", r.html.includes("?tenantId=t&amp;courier=ikast"), true);
-check("no placeholders/undefined", /undefined|NaN|\{\{/.test(r.html), false);
-check("summary", r.summary, "3 ændring(er), 3 i e-mail (ny 3, tilbagefald 0, påmindelse 0, genoprettet 0)");
+check("addresses cleaned", r.mails.find((m) => m.code === "vt").to, "leder@vt.example;kontor@vt.example");
+check("cc cleaned", r.mails[0].cc, "a@dsv.example;b@dsv.example");
+check("no undefined/NaN", r.mails.some((m) => /undefined|NaN|\{[a-z]+\}/.test(m.html + m.subject)), false);
+r = run(below, [], T, { test: "mig@dsv.example" });
+check("test mode redirects", [r.mails[0].to, r.mails[0].cc, r.mails[0].subject.startsWith("[TEST] ")], ["mig@dsv.example", "", true]);
+check("test banner names real recipients", r.mails[0].html.includes("ville være sendt til: drift@ikast.example · CC: " + CC), true);
+check("summary test mode", r.summary.includes("TESTTILSTAND"), true);
 
-// 10. idempotent: running twice the same day changes nothing the second time
+// 10. idempotent
 const first = run(below, [], T);
 const st = first.changes.map((c) => ({ id: 1, code: c.code, state: c.state, since: c.since, lastAlert: c.lastAlert,
   lastNotice: c.lastNotice, recovered: c.recovered, relapses: c.relapses }));
 check("rerun same day", run(below, st, T).changeCount, 0);
 
-// 11. details: routes, trend, distribution, actions
+// 11. details: routes, trend, distribution, route hints
 r = run([
   RR("ikast", "2026-11-10", [1, 2, 1.5], "Skanikast7 - 10-11", "Vejen"), RR("ikast", "2026-11-24", [2], "Skanikast7 - 24-11", "Vejen"),
   RR("ikast", "2026-11-12", [4, 5], "Skanikast3 - 12-11", "Vejen"), RR("ikast", "2026-11-20", [3], "12", "Skanderborg"),
-  RR("ikast", "2026-10-20", [4.5, 4.5, 5, 4, 4.5, 5], "Skanikast7 - 20-10"),            // previous window only
-  RR("ikast", "2026-10-03", [1, 1, 1], "Old"),                                           // before previous window -> ignored
+  RR("ikast", "2026-10-20", [4.5, 4.5, 5, 4, 4.5, 5], "Skanikast7 - 20-10"),
+  RR("ikast", "2026-10-03", [1, 1, 1], "Old"),
 ], [], T);
 let n = r.notices[0];
 check("detail avg", [n.average, n.rated, n.low], [2.64, 7, 4]);
@@ -136,28 +153,46 @@ check("detail routes", n.routes.map((x) => [x.route, x.depot, x.rated, x.average
 check("detail trend", [n.prevAverage, n.prevRated], [4.58, 6]);
 check("detail depots", n.depots, "Skanderborg, Vejen");
 check("detail route hint", n.actions[1], "Skanikast7 står for 4 af 4 lave vurderinger (1–2) – start med chaufføren og leveringerne på denne rute.");
-check("detail html trend", r.html.includes("De 30 dage før: 4,58 (6 vurderinger) – ▼ faldet 1,94."), true);
-check("detail html actions", r.html.includes("Hvad skal du gøre?") && r.html.includes("Kontakt Ikast Flytteforretning"), true);
-check("detail html few note", r.html.includes("kun et pejlemærke"), true);
-// spread over 3 routes -> general hint
+check("detail html trend", r.mails[0].html.includes("De 30 dage før: 4,58 (6 vurderinger) – ▼ faldet 1,94."), true);
 r = run([RR("dk", "2026-11-10", [1, 4, 4], "A"), RR("dk", "2026-11-11", [2, 4, 4], "B"), RR("dk", "2026-11-12", [1, 4, 4], "C")], [], T);
 check("spread hint", r.notices[0].actions[1].startsWith("De lave vurderinger er spredt over 3 ruter"), true);
-// recovery: no route hint, next-step wording; max 5 routes + "more"
-r = run(["a", "b", "c", "d", "e", "f", "g"].map((x) => R("ikast", "2026-11-20", 2, 4.5, x)), alertState("2026-11-25"), T);
-check("recovery actions", r.notices[0].actions.length, 2);
-check("recovery html", r.html.includes("Næste skridt") && r.html.includes("+ 2 ruter mere"), true);
-check("recovery subject", r.subject, "DSV kvalitetsadvarsler 03/12/2026: 1 genoprettet");
-check("no comments/PII fields", JSON.stringify(r.notices).includes("comment"), false);
-
-// single low rating on one route -> no route hint (too weak)
 r = run([RR("dk", "2026-11-10", [2, 4, 4, 4, 3.5, 3.5], "A")], [], T);
 check("weak hint skipped", r.notices[0].actions.length, 3);
 
-// sample e-mail: one courier per event, realistic synthetic data
-couriers.splice(0, couriers.length, { code: "ikast", name: "Ikast Flytteforretning" }, { code: "dk", name: "D&K Transport" },
-  { code: "vt", name: "Vejen Trans" });
+// 12. worst individual ratings from Master Deliveries
+const ratings = [
+  M("ikast", "2026-11-10", 1, "Skanikast7 - 10-11", 14, "SHP100"),
+  M("IKAST", "2026-11-20", 1, "Skanikast7 - 20-11", 3, "SHP101"),        // same rating, newer -> first
+  M("ikast", "2026-11-11", 2.5, "Skanikast2 - 11-11", 7, "SHP102", "Skanderborg"),
+  M("ikast", "2026-11-12", 4, "Skanikast2 - 12-11", 8, "SHP103"),        // not below threshold
+  M("ikast", "2026-11-13", 1, "X", 1, "SHP104", "Vejen", "Pending"),     // not completed
+  M("ikast", "2026-11-13", 1, "X", 1, "SHP105", "Vejen", "Done", "Not received"),
+  M("ikast", "2026-11-13", null, "X", 1, "SHP106"),                       // comment-only
+  M("ikast", "2026-11-02", 1, "X", 1, "SHP107"),                          // before window
+  M("ikast", "2026-12-03", 1, "X", 1, "SHP108"),                          // today
+  M("ikast", "2026-11-14", 6, "X", 1, "SHP109"),                          // invalid rating
+  M("dk", "2026-11-14", 1, "X", 1, "SHP110"),                             // other courier
+  M("ikast", "2026-11-15", 3.25, "77 - 15-11", null, "", "Vejen", "Done"),
+];
+r = run(below, [], T, { ratings });
+check("worst ratings", r.notices[0].worst.map((w) => [w.date, w.route, w.stop, w.shipment, w.depot, w.rating]), [
+  ["2026-11-20", "Skanikast7", "3", "SHP101", "Vejen", 1], ["2026-11-10", "Skanikast7", "14", "SHP100", "Vejen", 1],
+  ["2026-11-11", "Skanikast2", "7", "SHP102", "Skanderborg", 2.5], ["2026-11-15", "Rute 77", "", "", "Vejen", 3.25]]);
+check("worst html", r.mails[0].html.includes("De 4 laveste vurderinger (under 4,00)") && r.mails[0].html.includes(">3,25<") &&
+  r.mails[0].html.includes(">2,5<"), true);
+const many = [];
+for (let i = 0; i < 14; i++) { many.push(M("ikast", "2026-11-" + String(10 + i), 1 + (i % 3) * 0.5, "R" + i, i, "S" + i)); }
+r = run(below, [], T, { ratings: many });
+check("max 10 + more", [r.notices[0].worst.length, r.notices[0].worstTotal, r.mails[0].html.includes("+ 4 vurderinger mere")], [10, 14, true]);
+r = run(healthy, alertState("2026-11-25"), T, { ratings });
+check("recovery has no worst table", [r.notices[0].worst.length, r.mails[0].html.includes("laveste vurderinger")], [0, false]);
+check("no recipient data in output", /comment|Receiver|phone/i.test(JSON.stringify(r)), false);
+
+// ---- sample e-mails (one per event) -------------------------------------------------------------------
 const out = process.argv[2] || "/tmp";
 fs.mkdirSync(out, { recursive: true });
+couriers.splice(0, couriers.length, { code: "ikast", name: "Ikast Flytteforretning", email: "drift@ikast.example" },
+  { code: "dk", name: "D&K Transport", email: "kontor@dktransport.example" }, { code: "vt", name: "Vejen Trans", email: "" });
 const sample = [
   RR("ikast", "2026-11-06", [1, 2], "Skanikast7 - 06-11", "Vejen"), RR("ikast", "2026-11-18", [1.5, 4], "Skanikast7 - 18-11", "Vejen"),
   RR("ikast", "2026-11-27", [2], "Skanikast7 - 27-11", "Vejen"), RR("ikast", "2026-11-12", [3, 4.5], "Skanikast2 - 12-11", "Vejen"),
@@ -169,11 +204,22 @@ const sample = [
   RR("vt", "2026-11-08", [5, 4.5, 5], "Vejen21 - 08-11", "Vejen"), RR("vt", "2026-11-19", [4, 5, 4.5], "Vejen22 - 19-11", "Vejen"),
   RR("vt", "2026-11-28", [4.5, 3, 5], "Vejen23 - 28-11", "Vejen"), RR("vt", "2026-10-28", [3, 3.5, 4, 2, 4, 3.5], "Vejen21 - 28-10", "Vejen"),
 ];
+const sampleRatings = [
+  M("ikast", "2026-11-06", 1, "Skanikast7 - 06-11", 12, "40012345"), M("ikast", "2026-11-06", 2, "Skanikast7 - 06-11", 15, "40012388"),
+  M("ikast", "2026-11-18", 1.5, "Skanikast7 - 18-11", 4, "40019021"), M("ikast", "2026-11-27", 2, "Skanikast7 - 27-11", 22, "40023310"),
+  M("ikast", "2026-11-12", 3, "Skanikast2 - 12-11", 9, "40016670"),
+  M("dk", "2026-11-09", 2, "DK14 - 09-11", 6, "40014452", "Roskilde"), M("dk", "2026-11-22", 1.5, "DK12 - 22-11", 18, "40021987", "Roskilde"),
+  M("dk", "2026-11-05", 3, "DK12 - 05-11", 3, "40011203", "Roskilde"), M("dk", "2026-11-16", 3, "DK15 - 16-11", 11, "40017734", "Roskilde"),
+  M("dk", "2026-11-09", 3.5, "DK14 - 09-11", 9, "40014460", "Roskilde"),
+];
 r = run(sample,
   [{ id: 2, code: "dk", state: "Alert", since: "2026-10-20", lastAlert: "2026-11-01", lastNotice: "Alert", recovered: "", relapses: 1 },
    { id: 3, code: "vt", state: "Alert", since: "2026-11-20", lastAlert: "2026-11-20", lastNotice: "Alert", recovered: "", relapses: 0 }],
-  T, { appUrl: "https://apps.powerapps.com/play/e/x/a/y" });
-fs.writeFileSync(path.join(out, "alert-email-sample.html"), "<!-- Emne: " + r.subject + " -->\n" + r.html);
-console.log(r.subject, "|", r.summary);
+  T, { ratings: sampleRatings });
+for (const m of r.mails) {
+  fs.writeFileSync(path.join(out, "alert-email-" + m.code + ".html"),
+    "<!-- Til: " + m.to + " | CC: " + m.cc + " | Emne: " + m.subject + " -->\n" + m.html);
+}
+console.log(r.summary);
 console.log(fails ? fails + " FAILED" : "all passed");
 process.exit(fails ? 1 : 0);

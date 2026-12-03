@@ -235,6 +235,7 @@ Average for display only: `if(equals(rated,0), null, div(ratingSum, rated))` –
 Built as a separate scheduled flow; step-by-step guide: `QUALITY_ALERT_FLOW_GUIDE.md`. Once a day it evaluates the
 30 whole days before today per courier (≥ QualityMinReplies and average strictly < QualityThreshold), keeps each
 courier's state in the list **DSV Quality Alerts** (last e-mailed warning, recovery date, relapse count), suppresses
-repeat warnings for 30 days, records recovery and relapse, and sends one summary e-mail only when something changed.
+repeat warnings for 30 days, records recovery and relapse, and e-mails the courier (Courier Companies.AlertEmail, DSV
+drift in CC) with its 10 lowest ratings and worst routes only when something changed.
 The rules are in `backend/office-scripts/EvaluateQualityAlerts.ts` (tested). Status: not yet deployed — the app does
 not claim that alerts are sent until the flow has passed the guide's tests.

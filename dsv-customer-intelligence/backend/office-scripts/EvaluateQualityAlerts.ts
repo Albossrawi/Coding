@@ -2,29 +2,34 @@
  * Office Script: EvaluateQualityAlerts
  *
  * Alert engine for the daily Power Automate flow "DSV Quality Alerts" (docs/QUALITY_ALERT_FLOW_GUIDE.md).
- * The flow reads the last 60 days of Delivery Statistics (30-day window + the 30 days before it, for the trend)
- * and the alert state list, passes them here as JSON, writes back the state changes this script returns and sends
- * ONE summary e-mail when `notices` is non-empty. The workbook the script runs against is not read or written.
+ * The flow reads 60 days of Delivery Statistics (30-day window + the 30 days before it, for the trend), the
+ * individual ratings of the 30-day window from Master Deliveries, the alert state list and the couriers, passes
+ * them here as JSON, sends the e-mails in `mails` (one per courier, to the courier with DSV in CC) and then writes
+ * back the state changes in `changes`. The workbook the script runs against is not read or written.
  *
  * Rules (same quality rule as the app):
  *  - Window: the 30 whole days before `today` (windowStart <= date < today, Danish dates).
- *    The 30 days before the window are used only for the trend shown in the e-mail.
  *  - Per courier code (trimmed, lower case): rated = sum RatedResponses, sum = sum RatingSum.
  *    Below  = rated >= qualityMinReplies and sum / rated < qualityThreshold (strictly below).
  *    Healthy = rated >= qualityMinReplies and average >= threshold.
  *    Fewer ratings than the minimum = no signal: the state is left unchanged.
- *  - Transitions (an "e-mail" means the courier is listed in today's summary e-mail):
+ *  - Transitions (an "e-mail" means the courier gets an e-mail today):
  *    New       OK/no history -> below.           State Alert, e-mail.
  *    Relapse   recovered earlier -> below again.  State Alert, RelapseCount + 1. E-mail only if the last
  *              e-mailed warning is at least 30 days old; otherwise recorded silently (repeat suppression).
  *    Reminder  still below and the last e-mailed warning is at least 30 days old. E-mail.
- *    Recovery  Alert -> healthy.                  State OK. E-mail only if the last e-mail about this courier
- *              was a warning (so a courier flapping around the threshold does not produce daily e-mails).
- *  - Nothing is written for healthy couriers without history, so the state list stays small.
- *  - Incomplete data is refused: if the statistics read returned as many rows as the pagination limit the
- *    result may be truncated; the script then returns ok=false and the flow changes nothing.
- *  - No personal data: only courier companies, routes, depots, averages and counts. Survey comments (SMS texts)
- *    are never put in the e-mail; the reader opens them in the app.
+ *    Recovery  Alert -> healthy.                  State OK. E-mail only if the last e-mail to this courier
+ *              was a warning (so a courier flapping around the threshold does not get daily e-mails).
+ *  - Worst ratings: up to MAX_RATINGS valid ratings below the threshold from the window (lowest first, newest
+ *    first on ties). Valid = SurveyStatus Received on a Done/Delivered stop, 1 <= rating <= 5 (same as the app).
+ *  - The e-mail goes to the courier (Courier Companies.AlertEmail) with `ccRecipients` (DSV) in CC. A courier
+ *    without an address gets no direct mail: the mail goes to `ccRecipients` with a note to forward it.
+ *    `testRecipient` (if set) receives every mail instead, with a TEST banner naming the real recipients.
+ *  - Incomplete data is refused: if a read returned as many rows as the pagination limit the result may be
+ *    truncated; the script then returns ok=false and the flow sends nothing and changes nothing.
+ *  - Personal data: the e-mail contains date, route, stop number, shipment number and rating per delivery – data
+ *    the courier already has for its own deliveries. Recipient names, addresses, phone numbers and the
+ *    recipients' comments/SMS texts are NOT read by the flow and never put in the e-mail.
  *
  * Tested by backend/office-scripts/test_alerts.js (node).
  */
@@ -35,13 +40,16 @@ interface AlertStatRow {
   r1: number; r2: number; r3: number; r4: number; r5: number;
 }
 
+/** Compact Master Deliveries row with a rating (no recipient data). */
+interface AlertRatingRow { d: string; cc: string; dep: string; rt: string; stop: number | null; ship: string; st: string; ss: string; r: number | null; }
+
 /** One item of the SharePoint list "DSV Quality Alerts" (dates as yyyy-mm-dd or ""). */
 interface AlertState {
   id: number; code: string; state: string; since: string; lastAlert: string; lastNotice: string;
   recovered: string; relapses: number;
 }
 
-interface AlertCourier { code: string; name: string; }
+interface AlertCourier { code: string; name: string; email: string; }
 interface AlertSettings { qualityMinReplies: number; qualityThreshold: number; }
 
 /** A write the flow must perform. id > 0: Update item; id = 0: Create item. Dates are "" when blank. */
@@ -52,79 +60,119 @@ interface AlertChange {
 }
 
 interface AlertRoute { route: string; depot: string; rated: number; average: number; low: number; }
+interface AlertRating { date: string; route: string; depot: string; stop: string; shipment: string; rating: number; }
 
 interface AlertNotice {
-  kind: string; code: string; name: string; average: number; rated: number; since: string; relapses: number;
+  kind: string; code: string; name: string; email: string; average: number; rated: number; since: string; relapses: number;
   prevAverage: number; prevRated: number; dist: number[]; low: number; routes: AlertRoute[]; routeCount: number;
-  depots: string; actions: string[];
+  depots: string; worst: AlertRating[]; worstTotal: number; actions: string[];
 }
+
+interface AlertMail { code: string; to: string; cc: string; subject: string; html: string; }
 
 interface AlertResult {
   ok: boolean; error: string; changes: AlertChange[]; changeCount: number; notices: AlertNotice[]; noticeCount: number;
-  subject: string; html: string; summary: string;
+  mails: AlertMail[]; mailCount: number; summary: string;
 }
 
 function main(
   workbook: ExcelScript.Workbook,
   statsJson: string,
-  rowCount: number,
+  statCount: number,
+  ratingsJson: string,
+  ratingCount: number,
   pageLimit: number,
   stateJson: string,
   couriersJson: string,
   settingsJson: string,
   today: string,
-  appUrl: string
+  ccRecipients: string,
+  testRecipient: string
 ): AlertResult {
-  return evaluateAlerts(statsJson, rowCount, pageLimit, stateJson, couriersJson, settingsJson, today, appUrl);
+  return evaluateAlerts(statsJson, statCount, ratingsJson, ratingCount, pageLimit, stateJson, couriersJson, settingsJson,
+                        today, ccRecipients, testRecipient);
 }
 
 const REPEAT_DAYS = 30;
 const WINDOW_DAYS = 30;
 const MAX_ROUTES = 5;
+const MAX_RATINGS = 10;
+
+/** Signature at the bottom of every e-mail. */
+const SIGNATURE = "Med venlig hilsen<br>DSV Last Mile – drift";
 
 /**
- * Recommended actions per event. DSV can change these texts here (then paste the script into Excel again).
- * {name} = courier name, {relapses} = relapse number. Data-based hints about routes are added automatically.
+ * Texts per event, written to the courier. DSV can change them here (then paste the script into Excel again).
+ * {name} courier name, {avg} 30-day average, {n} ratings, {thr} threshold, {min} minimum ratings,
+ * {since} date the courier fell below, {relapses} relapse number. Route hints are added automatically.
  */
-const ACTIONS: { [kind: string]: string[] } = {
-  New: [
-    "Kontakt {name} og gennemgå resultatet sammen – start med ruterne i tabellen.",
-    "Læs kommentarerne til de lave vurderinger i appen (knappen Åbn i appen) for at finde årsagen, fx forsinkelse, håndtering af gods eller kommunikation med modtageren.",
-    "Aftal konkrete forbedringer og en opfølgningsdato. Er gennemsnittet stadig under tærsklen om 30 dage, får I en påmindelse.",
-  ],
-  Reminder: [
-    "Der er gået 30 dage uden forbedring – indkald {name} til et opfølgningsmøde.",
-    "Gennemgå, om de aftalte forbedringer er gennemført, og om de lave vurderinger kommer fra de samme ruter som sidst.",
-    "Aftal en skriftlig handlingsplan med ansvarlig og frist.",
-  ],
-  Relapse: [
-    "{name} var genoprettet, men er igen under tærsklen (tilbagefald nr. {relapses}).",
-    "Tag fat i de tidligere aftaler: hvad er ændret siden sidst – nye chauffører, nye ruter eller mere travlhed?",
-    "Følg tættere op end ved første advarsel, fx ugentligt i appen.",
-  ],
-  Recovery: [
-    "Giv {name} en positiv tilbagemelding – gennemsnittet er nu på eller over tærsklen.",
-    "Ingen yderligere handling. Advarslen er lukket; falder gennemsnittet igen, registreres det som tilbagefald.",
-  ],
+const TEXTS: { [kind: string]: { subject: string; title: string; intro: string; actions: string[] } } = {
+  New: {
+    subject: "DSV kvalitetsadvarsel – {name}",
+    title: "Kvalitetsadvarsel",
+    intro: "Jeres gennemsnitlige kundevurdering på leveringer for DSV de seneste 30 dage er {avg} ud af 5 ({n} vurderinger). " +
+      "Det er under DSV's krav på {thr}. Vi beder jer gennemgå vurderingerne nedenfor sammen med de berørte chauffører.",
+    actions: [
+      "Gennemgå de laveste vurderinger ovenfor med chaufførerne på de nævnte ruter og datoer.",
+      "Find årsagen, fx levering uden for tidsvinduet, håndtering af godset eller manglende kontakt med modtageren før levering.",
+      "Svar på denne e-mail (svar til alle) med, hvad I gør for at forbedre kvaliteten.",
+    ],
+  },
+  Reminder: {
+    subject: "DSV påmindelse – kvaliteten er stadig under kravet – {name}",
+    title: "Påmindelse – stadig under kravet",
+    intro: "Jeres gennemsnit har været under DSV's krav på {thr} siden {since}. De seneste 30 dage er det {avg} ud af 5 " +
+      "({n} vurderinger). Vi beder jer om en skriftlig handlingsplan.",
+    actions: [
+      "Send en handlingsplan med ansvarlig person og frist – svar på denne e-mail (svar til alle).",
+      "Gennemgå, om de tiltag, I har sat i gang, virker, og om de lave vurderinger kommer fra de samme ruter som før.",
+      "DSV kontakter jer for at aftale et opfølgningsmøde.",
+    ],
+  },
+  Relapse: {
+    subject: "DSV kvalitetsadvarsel – gennemsnittet er igen under kravet – {name}",
+    title: "Kvalitetsadvarsel – igen under kravet",
+    intro: "Jeres gennemsnit var kommet over DSV's krav, men er nu igen under {thr}: {avg} ud af 5 de seneste 30 dage " +
+      "({n} vurderinger).",
+    actions: [
+      "Gennemgå de laveste vurderinger ovenfor med chaufførerne på de nævnte ruter og datoer.",
+      "Se på, hvad der har ændret sig siden sidst, fx nye chauffører, nye ruter eller flere stop pr. rute.",
+      "Svar på denne e-mail (svar til alle) med, hvad I gør.",
+    ],
+  },
+  Recovery: {
+    subject: "DSV: kvaliteten er tilbage over kravet – tak, {name}",
+    title: "Tilbage over kravet",
+    intro: "Jeres gennemsnit de seneste 30 dage er nu {avg} ud af 5 ({n} vurderinger) og dermed på eller over DSV's krav " +
+      "på {thr}. Tak for indsatsen – advarslen er lukket.",
+    actions: [
+      "Ingen handling nødvendig. Fortsæt det gode arbejde, og del gerne resultatet med chaufførerne.",
+    ],
+  },
 };
 
 interface Acc { rated: number; rsum: number; dist: number[]; }
 
 function alertFail(msg: string): AlertResult {
-  return { ok: false, error: msg, changes: [], changeCount: 0, notices: [], noticeCount: 0, subject: "", html: "", summary: msg };
+  return { ok: false, error: msg, changes: [], changeCount: 0, notices: [], noticeCount: 0, mails: [], mailCount: 0, summary: msg };
 }
 
 function evaluateAlerts(
-  statsJson: string, rowCount: number, pageLimit: number, stateJson: string, couriersJson: string,
-  settingsJson: string, today: string, appUrl: string
+  statsJson: string, statCount: number, ratingsJson: string, ratingCount: number, pageLimit: number, stateJson: string,
+  couriersJson: string, settingsJson: string, today: string, ccRecipients: string, testRecipient: string
 ): AlertResult {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today || "")) { return alertFail("today skal være en dato (yyyy-MM-dd)."); }
-  if (pageLimit > 0 && rowCount >= pageLimit) {
-    return alertFail("Statistikken ramte læsegrænsen på " + pageLimit + " rækker og kan være ufuldstændig. Intet er ændret.");
+  if (pageLimit > 0 && (statCount >= pageLimit || ratingCount >= pageLimit)) {
+    return alertFail("En læsning ramte grænsen på " + pageLimit + " rækker, så data kan være ufuldstændige. Intet er sendt eller ændret.");
   }
+  const cc = cleanAddresses(ccRecipients);
+  const test = cleanAddresses(testRecipient);
+  if (!cc) { return alertFail("ccRecipients (DSV-modtagere) skal udfyldes."); }
   let rows: AlertStatRow[] = [];
+  let ratings: AlertRatingRow[] = [];
   let states: AlertState[] = [];
   try { rows = JSON.parse(statsJson || "[]") as AlertStatRow[]; } catch (e) { return alertFail("Statistikken kunne ikke læses (statsJson)."); }
+  try { ratings = JSON.parse(ratingsJson || "[]") as AlertRatingRow[]; } catch (e) { return alertFail("Vurderingerne kunne ikke læses (ratingsJson)."); }
   try { states = JSON.parse(stateJson || "[]") as AlertState[]; } catch (e) { return alertFail("Advarselslisten kunne ikke læses (stateJson)."); }
   let couriers: AlertCourier[] = [];
   try { couriers = JSON.parse(couriersJson || "[]") as AlertCourier[]; } catch (e) { couriers = []; }
@@ -136,9 +184,11 @@ function evaluateAlerts(
   } catch (e) { /* defaults */ }
 
   const norm = (c: string): string => (c || "").trim().toLowerCase();
-  const nameOf = (code: string): string => {
-    for (const x of couriers) { if (norm(x.code) === code) { return (x.name || "").trim() || code; } }
-    return "Ukendt vognmand (" + code + ")";
+  const courierOf = (code: string): AlertCourier => {
+    for (const x of couriers) {
+      if (norm(x.code) === code) { return { code: code, name: (x.name || "").trim() || code, email: cleanAddresses(x.email) }; }
+    }
+    return { code: code, name: "Ukendt vognmand (" + code + ")", email: "" };
   };
   const windowStart = addDaysIso(today, -WINDOW_DAYS);
   const prevStart = addDaysIso(today, -2 * WINDOW_DAYS);
@@ -173,6 +223,22 @@ function evaluateAlerts(
     if (dep && routeDepots[code][rk].indexOf(dep) < 0) { routeDepots[code][rk].push(dep); }
   }
 
+  // ---- individual valid ratings below the threshold, per courier --------------------------------------
+  const lowRatings: { [code: string]: AlertRating[] } = {};
+  for (const x of ratings) {
+    const code = norm(x.cc);
+    const d = dateOnly(x.d);
+    const r = typeof x.r === "number" ? x.r : Number(x.r);
+    const done = ["Done", "Delivered"].indexOf((x.st || "").trim()) >= 0;
+    if (!code || !d || d < windowStart || d >= today || !done || (x.ss || "").trim() !== "Received") { continue; }
+    if (x.r === null || !isFinite(r) || r < 1 || r > 5 || r >= settings.qualityThreshold) { continue; }
+    if (!lowRatings[code]) { lowRatings[code] = []; }
+    lowRatings[code].push({
+      date: d, route: routeLabel(x.rt), depot: (x.dep || "").trim(), stop: x.stop === null || x.stop === undefined ? "" : String(x.stop),
+      shipment: (x.ship || "").trim(), rating: r,
+    });
+  }
+
   // ---- current state per courier (first item wins if the list has duplicates) -----------------------
   const byCode: { [code: string]: AlertState } = {};
   for (const s of states) {
@@ -195,9 +261,9 @@ function evaluateAlerts(
     const avg = a.rsum / a.rated;
     const below = avg < settings.qualityThreshold;
     const p = byCode[code];
-    const name = nameOf(code);
+    const courier = courierOf(code);
     const base: AlertChange = {
-      id: p ? p.id : 0, code: code, name: name, state: p ? p.state : "OK", since: p ? p.since : "",
+      id: p ? p.id : 0, code: code, name: courier.name, state: p ? p.state : "OK", since: p ? p.since : "",
       lastAlert: p ? p.lastAlert : "", lastNotice: p ? p.lastNotice : "", recovered: p ? p.recovered : "",
       relapses: p ? p.relapses : 0, event: "", eventDate: today, average: round2(avg), rated: a.rated, notify: false,
     };
@@ -221,172 +287,180 @@ function evaluateAlerts(
     if (base.notify && base.event !== "Recovery") { base.lastAlert = today; base.lastNotice = "Alert"; }
     changes.push(base);
     if (base.notify) {
-      notices.push(buildNotice(base, a, prev[code], routes[code], routeDepots[code]));
+      notices.push(buildNotice(base, courier.email, a, prev[code], routes[code], routeDepots[code], lowRatings[code] || [], settings));
     }
   }
 
   const order = ["New", "Relapse", "Reminder", "Recovery"];
   notices.sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind) || x.average - y.average || (x.code < y.code ? -1 : 1));
-  const res: AlertResult = {
-    ok: true, error: "", changes: changes, changeCount: changes.length, notices: notices, noticeCount: notices.length,
-    subject: "", html: "", summary: "",
-  };
+  const mails: AlertMail[] = notices.map((n) => courierMail(n, settings, windowStart, today, cc, test));
   const count = (k: string): number => notices.filter((n) => n.kind === k).length;
-  res.summary = changes.length + " ændring(er), " + notices.length + " i e-mail (ny " + count("New") + ", tilbagefald " +
-    count("Relapse") + ", påmindelse " + count("Reminder") + ", genoprettet " + count("Recovery") + ")";
-  if (notices.length > 0) {
-    const rec = count("Recovery");
-    const warn = notices.length - rec;
-    const parts: string[] = [];
-    if (warn > 0) { parts.push(warn + (warn === 1 ? " vognmand under tærsklen" : " vognmænd under tærsklen")); }
-    if (rec > 0) { parts.push(rec + " genoprettet"); }
-    res.subject = "DSV kvalitetsadvarsler " + dkDate(today) + ": " + parts.join(", ");
-    res.html = alertMail(notices, settings, windowStart, today, appUrl);
-  }
-  return res;
+  return {
+    ok: true, error: "", changes: changes, changeCount: changes.length, notices: notices, noticeCount: notices.length,
+    mails: mails, mailCount: mails.length,
+    summary: changes.length + " ændring(er), " + mails.length + " e-mail(s) (ny " + count("New") + ", tilbagefald " +
+      count("Relapse") + ", påmindelse " + count("Reminder") + ", genoprettet " + count("Recovery") + ")" +
+      (notices.some((n) => !n.email) ? "; uden e-mail-adresse: " + notices.filter((n) => !n.email).map((n) => n.code).join(", ") : "") +
+      (test ? "; TESTTILSTAND – alt sendt til " + test : ""),
+  };
 }
 
-function buildNotice(c: AlertChange, a: Acc, p: Acc | undefined, rts: { [r: string]: Acc },
-                     deps: { [r: string]: string[] }): AlertNotice {
+function buildNotice(c: AlertChange, email: string, a: Acc, p: Acc | undefined, rts: { [r: string]: Acc },
+                     deps: { [r: string]: string[] }, low: AlertRating[], s: AlertSettings): AlertNotice {
   const list: AlertRoute[] = Object.keys(rts).map((k) => ({
     route: k, depot: deps[k].join(", "), rated: rts[k].rated, average: round2(rts[k].rsum / rts[k].rated),
     low: rts[k].dist[0] + rts[k].dist[1],
   }));
   list.sort((x, y) => x.average - y.average || y.low - x.low || y.rated - x.rated || (x.route < y.route ? -1 : 1));
-  const low = a.dist[0] + a.dist[1];
+  const lowCount = a.dist[0] + a.dist[1];
   const allDeps: string[] = [];
   for (const k of Object.keys(deps)) { for (const d of deps[k]) { if (allDeps.indexOf(d) < 0) { allDeps.push(d); } } }
   allDeps.sort();
-  const fill = (t: string): string => t.replace(/\{name\}/g, c.name).replace(/\{relapses\}/g, String(c.relapses));
-  const actions = (ACTIONS[c.event] || []).map(fill);
-  if (c.event !== "Recovery" && low > 0) {
+  const t = TEXTS[c.event];
+  const actions = t.actions.map((x) => fillText(x, c, s));
+  if (c.event !== "Recovery" && lowCount > 0) {
     const withLow = list.filter((r) => r.low > 0).sort((x, y) => y.low - x.low || x.average - y.average);
     const top = withLow[0];
-    if (top.low >= 2 && top.low * 2 >= low) {
-      actions.splice(1, 0, top.route + " står for " + top.low + " af " + low +
-        (low === 1 ? " lav vurdering (1–2)" : " lave vurderinger (1–2)") + " – start med chaufføren og leveringerne på denne rute.");
+    if (top.low >= 2 && top.low * 2 >= lowCount) {
+      actions.splice(1, 0, top.route + " står for " + top.low + " af " + lowCount +
+        " lave vurderinger (1–2) – start med chaufføren og leveringerne på denne rute.");
     } else if (withLow.length >= 3) {
       actions.splice(1, 0, "De lave vurderinger er spredt over " + withLow.length +
-        " ruter – det peger på et generelt forhold hos vognmanden snarere end én rute eller én chauffør.");
+        " ruter – det peger på noget generelt, fx instruktion af chaufførerne, snarere end én rute.");
     }
   }
+  low.sort((x, y) => x.rating - y.rating || (x.date < y.date ? 1 : x.date > y.date ? -1 : 0) || (x.route < y.route ? -1 : 1));
   return {
-    kind: c.event, code: c.code, name: c.name, average: c.average, rated: a.rated, since: c.since, relapses: c.relapses,
-    prevAverage: p && p.rated > 0 ? round2(p.rsum / p.rated) : -1, prevRated: p ? p.rated : 0,
-    dist: a.dist.slice(), low: low, routes: list.slice(0, MAX_ROUTES), routeCount: list.length,
-    depots: allDeps.join(", "), actions: actions,
+    kind: c.event, code: c.code, name: c.name, email: email, average: c.average, rated: a.rated, since: c.since,
+    relapses: c.relapses, prevAverage: p && p.rated > 0 ? round2(p.rsum / p.rated) : -1, prevRated: p ? p.rated : 0,
+    dist: a.dist.slice(), low: lowCount, routes: list.slice(0, MAX_ROUTES), routeCount: list.length, depots: allDeps.join(", "),
+    worst: c.event === "Recovery" ? [] : low.slice(0, MAX_RATINGS), worstTotal: c.event === "Recovery" ? 0 : low.length,
+    actions: actions,
   };
 }
 
-// ---- e-mail (inline styles and tables only: Outlook ignores <style> blocks and flexbox) --------------------
+function fillText(t: string, c: AlertChange, s: AlertSettings): string {
+  return t.replace(/\{name\}/g, c.name).replace(/\{avg\}/g, dkNum2(c.average)).replace(/\{n\}/g, String(c.rated))
+    .replace(/\{thr\}/g, dkNum2(s.qualityThreshold)).replace(/\{min\}/g, String(s.qualityMinReplies))
+    .replace(/\{since\}/g, dkDate(c.since)).replace(/\{relapses\}/g, String(c.relapses));
+}
 
-function alertMail(notices: AlertNotice[], s: AlertSettings, windowStart: string, today: string, appUrl: string): string {
-  const meta: { [k: string]: { title: string; short: string; color: string; soft: string } } = {
-    New: { title: "Ny advarsel", short: "Ny advarsel", color: "#B42318", soft: "#FEF3F2" },
-    Relapse: { title: "Tilbagefald", short: "Tilbagefald", color: "#B42318", soft: "#FEF3F2" },
-    Reminder: { title: "Påmindelse – stadig under tærsklen efter 30 dage", short: "Påmindelse", color: "#B54708", soft: "#FFFAEB" },
-    Recovery: { title: "Genoprettet", short: "Genoprettet", color: "#067647", soft: "#ECFDF3" },
+// ---- e-mail to one courier (inline styles and tables only: Outlook ignores <style> blocks and flexbox) -----
+
+function courierMail(n: AlertNotice, s: AlertSettings, windowStart: string, today: string, cc: string, test: string): AlertMail {
+  const ch: AlertChange = {
+    id: 0, code: n.code, name: n.name, state: "", since: n.since, lastAlert: "", lastNotice: "", recovered: "",
+    relapses: n.relapses, event: n.kind, eventDate: today, average: n.average, rated: n.rated, notify: true,
   };
+  const t = TEXTS[n.kind];
+  const color = n.kind === "Recovery" ? "#067647" : n.kind === "Reminder" ? "#B54708" : "#B42318";
+  const soft = n.kind === "Recovery" ? "#ECFDF3" : n.kind === "Reminder" ? "#FFFAEB" : "#FEF3F2";
   const F = "font-family:Segoe UI,Arial,sans-serif;";
   const td = "padding:5px 8px;border-bottom:1px solid #E4E7EC;font-size:13px;" + F;
   const th = "padding:5px 8px;border-bottom:1px solid #98A2B3;font-size:11px;text-align:left;color:#475467;font-weight:600;" + F;
   const muted = "font-size:12px;color:#475467;" + F;
-  const u = (appUrl || "").trim();
-  const appLink = (code: string): string => /^https:\/\//i.test(u)
-    ? "<a href=\"" + mailEsc(u + (u.indexOf("?") >= 0 ? "&" : "?") + "courier=" + encodeURIComponent(code)) +
-      "\" style=\"display:inline-block;padding:7px 16px;background:#002664;color:#FFFFFF;text-decoration:none;border-radius:4px;font-size:13px;" +
-      F + "\">Åbn i appen</a>"
-    : "";
+  const h = (x: string): string => "<p style=\"font-size:14px;font-weight:600;margin:18px 0 6px;" + F + "\">" + x + "</p>";
   const thr = s.qualityThreshold;
 
-  let overview = "";
-  for (const n of notices) {
-    const m = meta[n.kind];
-    overview += "<tr><td style=\"" + td + "color:" + m.color + ";font-weight:600;\">" + mailEsc(m.short) + "</td><td style=\"" + td + "\">" +
-      mailEsc(n.name) + "</td><td style=\"" + td + "text-align:right;\">" + dkNum2(n.average) + "</td><td style=\"" + td +
-      "text-align:right;\">" + n.rated + "</td></tr>";
+  const to = n.email || cc;
+  const realCc = n.email ? cc : "";
+  let banner = "";
+  if (test) {
+    banner += "<div style=\"background:#FFFAEB;border:1px solid #FEC84B;padding:8px 12px;margin-bottom:12px;font-size:12px;" + F + "\">" +
+      "<b>TEST</b> – denne e-mail ville være sendt til: " + mailEsc(to) + (realCc ? " · CC: " + mailEsc(realCc) : "") + "</div>";
   }
-  let html = "<div style=\"" + F + "color:#101828;max-width:680px;\">" +
+  if (!n.email) {
+    banner += "<div style=\"background:#FEF3F2;border:1px solid #FDA29B;padding:8px 12px;margin-bottom:12px;font-size:12px;" + F + "\">" +
+      "<b>Til DSV:</b> " + mailEsc(n.name) + " (" + mailEsc(n.code) + ") har ingen e-mail-adresse i listen Courier Companies " +
+      "(kolonnen AlertEmail). Videresend denne e-mail til vognmanden, og tilføj adressen.</div>";
+  }
+
+  let trend = "Ingen vurderinger i de 30 dage før.";
+  if (n.prevAverage >= 0) {
+    const diff = round2(Math.abs(n.average - n.prevAverage) + 1e-9);
+    trend = "De 30 dage før: " + dkNum2(n.prevAverage) + " (" + n.prevRated + " vurderinger)" +
+      (diff === 0 ? " – uændret." : " – " + (n.average < n.prevAverage ? "▼ faldet " : "▲ steget ") + dkNum2(diff) + ".");
+  }
+  const lowPct = n.rated > 0 ? Math.round(100 * n.low / n.rated) : 0;
+  const bar = ["#D92D20", "#F97066", "#FDB022", "#47CD89", "#079455"];
+  let dist = "";
+  for (let i = 0; i < 5; i++) {
+    dist += "<td style=\"padding:0 2px;text-align:center;" + F + "\"><div style=\"background:" + bar[i] + ";color:" +
+      (i === 2 ? "#101828" : "#FFFFFF") + ";border-radius:3px;padding:3px 0;font-size:12px;font-weight:600;\">" + n.dist[i] +
+      "</div><div style=\"font-size:11px;color:#475467;padding-top:2px;\">" + (i + 1) + " ★</div></td>";
+  }
+  const kpi = (label: string, value: string, unit: string, col: string): string =>
+    "<td style=\"width:33%;vertical-align:top;padding:0;" + F + "\"><div style=\"font-size:11px;color:#475467;\">" + label + "</div>" +
+    "<span style=\"font-size:22px;font-weight:600;color:" + col + ";\">" + value + "</span>" +
+    "<span style=\"font-size:12px;color:#475467;\">" + unit + "</span></td>";
+
+  let worst = "";
+  if (n.worst.length > 0) {
+    worst = h("De " + (n.worst.length === 1 ? "laveste vurdering" : n.worst.length + " laveste vurderinger") + " (under " + dkNum2(thr) + ")") +
+      "<table style=\"border-collapse:collapse;width:100%;\"><tr><th style=\"" + th + "\">Dato</th><th style=\"" + th + "\">Rute</th>" +
+      "<th style=\"" + th + "text-align:right;\">Stop</th><th style=\"" + th + "\">Forsendelse</th><th style=\"" + th + "\">Depot</th>" +
+      "<th style=\"" + th + "text-align:right;\">Vurdering</th></tr>" +
+      n.worst.map((w) => "<tr><td style=\"" + td + "white-space:nowrap;\">" + dkDate(w.date) + "</td><td style=\"" + td + "\">" + mailEsc(w.route) +
+        "</td><td style=\"" + td + "text-align:right;\">" + mailEsc(w.stop || "–") + "</td><td style=\"" + td + "\">" + mailEsc(w.shipment || "–") +
+        "</td><td style=\"" + td + "\">" + mailEsc(w.depot || "–") + "</td><td style=\"" + td + "text-align:right;font-weight:600;color:" +
+        (w.rating < 2.5 ? "#B42318" : "#B54708") + ";\">" + dkNum1(w.rating) + "</td></tr>").join("") + "</table>" +
+      (n.worstTotal > n.worst.length
+        ? "<p style=\"" + muted + "margin:4px 0 0;\">+ " + (n.worstTotal - n.worst.length) + " vurderinger mere under " + dkNum2(thr) + " i perioden.</p>" : "");
+  }
+
+  let routeRows = "";
+  for (const r of n.routes) {
+    routeRows += "<tr><td style=\"" + td + "\">" + mailEsc(r.route) + "</td><td style=\"" + td + "\">" + mailEsc(r.depot || "–") +
+      "</td><td style=\"" + td + "text-align:right;\">" + r.rated + "</td><td style=\"" + td + "text-align:right;" +
+      (r.average < thr ? "color:#B42318;font-weight:600;" : "") + "\">" + dkNum2(r.average) + "</td><td style=\"" + td + "text-align:right;\">" +
+      (r.low > 0 ? String(r.low) : "–") + "</td></tr>";
+  }
+  const routes = n.routes.length === 0 ? "" :
+    h("Ruter med lavest gennemsnit") +
+    "<table style=\"border-collapse:collapse;width:100%;\"><tr><th style=\"" + th + "\">Rute</th><th style=\"" + th + "\">Depot</th>" +
+    "<th style=\"" + th + "text-align:right;\">Vurderinger</th><th style=\"" + th + "text-align:right;\">Gennemsnit</th>" +
+    "<th style=\"" + th + "text-align:right;\">Lave (1–2)</th></tr>" + routeRows + "</table>" +
+    (n.routeCount > n.routes.length ? "<p style=\"" + muted + "margin:4px 0 0;\">+ " + (n.routeCount - n.routes.length) + " ruter mere med vurderinger.</p>" : "") +
+    (n.routes.some((r) => r.rated < 3) ? "<p style=\"font-size:11px;color:#667085;margin:4px 0 0;" + F + "\">Ruter med 1–2 vurderinger er kun et pejlemærke.</p>" : "");
+
+  const html = "<div style=\"" + F + "color:#101828;max-width:680px;\">" + banner +
     "<table style=\"border-collapse:collapse;width:100%;\"><tr><td style=\"background:#002664;padding:14px 18px;\">" +
-    "<span style=\"color:#FFFFFF;font-size:18px;font-weight:600;" + F + "\">Kvalitetsadvarsler for vognmænd</span><br>" +
+    "<span style=\"color:#FFFFFF;font-size:18px;font-weight:600;" + F + "\">DSV kundevurderinger – " + mailEsc(n.name) + "</span><br>" +
     "<span style=\"color:#C7D2E5;font-size:13px;" + F + "\">Periode " + dkDate(windowStart) + " – " + dkDate(addDaysIso(today, -1)) +
-    " (30 dage) · Regel: mindst " + s.qualityMinReplies + " gyldige vurderinger og gennemsnit under " + dkNum2(thr) + "</span></td></tr></table>" +
-    "<p style=\"font-size:13px;font-weight:600;margin:16px 0 4px;" + F + "\">Overblik</p>" +
-    "<table style=\"border-collapse:collapse;width:100%;\"><tr><th style=\"" + th + "\">Hændelse</th><th style=\"" + th +
-    "\">Vognmand</th><th style=\"" + th + "text-align:right;\">Gennemsnit</th><th style=\"" + th + "text-align:right;\">Vurderinger</th></tr>" +
-    overview + "</table>";
+    " (30 dage)</span></td></tr>" +
+    "<tr><td style=\"background:" + soft + ";border-left:4px solid " + color + ";padding:10px 18px;font-size:14px;font-weight:600;color:" + color + ";" + F + "\">" +
+    mailEsc(t.title) + "</td></tr></table>" +
+    "<p style=\"font-size:14px;margin:16px 0 6px;" + F + "\">Kære " + mailEsc(n.name) + "</p>" +
+    "<p style=\"font-size:14px;margin:0 0 14px;line-height:1.45;" + F + "\">" + mailEsc(fillText(t.intro, ch, s)) + "</p>" +
+    "<table style=\"border-collapse:collapse;width:100%;\"><tr>" +
+    kpi("Gennemsnit 30 dage", dkNum2(n.average), " / 5", n.average < thr ? "#B42318" : "#067647") +
+    kpi("Gyldige vurderinger", String(n.rated), "", "#101828") +
+    kpi("Lave vurderinger (1–2)", String(n.low), " (" + lowPct + " %)", "#101828") +
+    "</tr></table>" +
+    "<p style=\"" + muted + "margin:6px 0 10px;\">" + mailEsc(trend) + " DSV's krav: gennemsnit på mindst " + dkNum2(thr) +
+    " (vurderes ved mindst " + s.qualityMinReplies + " vurderinger).</p>" +
+    "<table style=\"border-collapse:collapse;width:300px;max-width:100%;\"><tr>" + dist + "</tr></table>" +
+    worst + routes +
+    h(n.kind === "Recovery" ? "Næste skridt" : "Hvad beder vi jer om?") +
+    "<ol style=\"margin:0 0 12px 20px;padding:0;font-size:14px;line-height:1.45;" + F + "\">" +
+    n.actions.map((a) => "<li style=\"margin:0 0 4px;\">" + mailEsc(a) + "</li>").join("") + "</ol>" +
+    "<p style=\"font-size:14px;margin:16px 0 0;" + F + "\">" + SIGNATURE + "</p>" +
+    "<p style=\"font-size:11px;color:#667085;margin-top:22px;" + F + "\">Sendt automatisk af DSV. Vurderingerne kommer fra modtagernes " +
+    "svar på DSV's SMS efter levering. Tallene er foreløbige og kan ændre sig, når vurderinger gennemgås. " +
+    (n.kind === "Recovery" ? "" : "Er gennemsnittet stadig under kravet, sender vi en påmindelse tidligst om 30 dage.") + "</p></div>";
 
-  for (const n of notices) {
-    const m = meta[n.kind];
-    let trend = "Ingen vurderinger i de 30 dage før.";
-    if (n.prevAverage >= 0) {
-      const diff = round2(Math.abs(n.average - n.prevAverage) + 1e-9);
-      trend = "De 30 dage før: " + dkNum2(n.prevAverage) + " (" + n.prevRated + " vurderinger)" +
-        (diff === 0 ? " – uændret." : " – " + (n.average < n.prevAverage ? "▼ faldet " : "▲ steget ") + dkNum2(diff) + ".");
-    }
-    const lowPct = n.rated > 0 ? Math.round(100 * n.low / n.rated) : 0;
-    const sub = n.kind === "Reminder" ? "Under tærsklen siden " + dkDate(n.since)
-      : n.kind === "Relapse" ? "Tilbagefald nr. " + n.relapses : "";
-    const bar = ["#D92D20", "#F97066", "#FDB022", "#47CD89", "#079455"];
-    let dist = "";
-    for (let i = 0; i < 5; i++) {
-      dist += "<td style=\"padding:0 2px;text-align:center;" + F + "\"><div style=\"background:" + bar[i] + ";color:" +
-        (i === 2 ? "#101828" : "#FFFFFF") + ";border-radius:3px;padding:3px 0;font-size:12px;font-weight:600;\">" + n.dist[i] +
-        "</div><div style=\"font-size:11px;color:#475467;padding-top:2px;\">" + (i + 1) + " ★</div></td>";
-    }
-    let routeRows = "";
-    for (const r of n.routes) {
-      const bad = r.average < thr;
-      routeRows += "<tr><td style=\"" + td + "\">" + mailEsc(r.route) + "</td><td style=\"" + td + "\">" + mailEsc(r.depot || "–") +
-        "</td><td style=\"" + td + "text-align:right;\">" + r.rated + "</td><td style=\"" + td + "text-align:right;" +
-        (bad ? "color:#B42318;font-weight:600;" : "") + "\">" + dkNum2(r.average) + "</td><td style=\"" + td + "text-align:right;\">" +
-        (r.low > 0 ? String(r.low) : "–") + "</td></tr>";
-    }
-    const more = n.routeCount > n.routes.length
-      ? "<p style=\"" + muted + "margin:4px 0 0;\">+ " + (n.routeCount - n.routes.length) + " ruter mere med vurderinger – se dem i appen.</p>" : "";
-    const fewNote = n.routes.some((r) => r.rated < 3)
-      ? "<p style=\"font-size:11px;color:#667085;margin:4px 0 0;" + F + "\">Ruter med 1–2 vurderinger er kun et pejlemærke.</p>" : "";
-    const kpi = (label: string, value: string, unit: string, color: string): string =>
-      "<td style=\"width:33%;vertical-align:top;padding:0;" + F + "\"><div style=\"font-size:11px;color:#475467;\">" + label + "</div>" +
-      "<span style=\"font-size:22px;font-weight:600;color:" + color + ";\">" + value + "</span>" +
-      "<span style=\"font-size:12px;color:#475467;\">" + unit + "</span></td>";
-
-    html += "<table style=\"border-collapse:collapse;width:100%;margin-top:22px;border:1px solid #D0D5DD;\">" +
-      "<tr><td style=\"padding:12px 16px;background:" + m.soft + ";border-left:4px solid " + m.color + ";\">" +
-      "<div style=\"font-size:11px;font-weight:600;color:" + m.color + ";text-transform:uppercase;letter-spacing:.5px;" + F + "\">" + mailEsc(m.title) + "</div>" +
-      "<span style=\"font-size:17px;font-weight:600;" + F + "\">" + mailEsc(n.name) + "</span> " +
-      "<span style=\"" + muted + "font-size:13px;\">(" + mailEsc(n.code) + (n.depots ? " · " + mailEsc(n.depots) : "") + ")</span>" +
-      (sub ? "<div style=\"" + muted + "\">" + mailEsc(sub) + "</div>" : "") +
-      "</td></tr><tr><td style=\"padding:12px 16px;border-left:4px solid " + m.color + ";\">" +
-      "<table style=\"border-collapse:collapse;width:100%;\"><tr>" +
-      kpi("Gennemsnit 30 dage", dkNum2(n.average), " / 5", n.average < thr ? "#B42318" : "#067647") +
-      kpi("Gyldige vurderinger", String(n.rated), "", "#101828") +
-      kpi("Lave vurderinger (1–2)", String(n.low), " (" + lowPct + " %)", "#101828") +
-      "</tr></table>" +
-      "<p style=\"" + muted + "margin:6px 0 10px;\">" + mailEsc(trend) + "</p>" +
-      "<table style=\"border-collapse:collapse;width:300px;max-width:100%;\"><tr>" + dist + "</tr></table>" +
-      (n.routes.length > 0
-        ? "<p style=\"font-size:13px;font-weight:600;margin:14px 0 4px;" + F + "\">" +
-          (n.kind === "Recovery" ? "Ruter (lavest først)" : "Ruter med lavest gennemsnit") + "</p>" +
-          "<table style=\"border-collapse:collapse;width:100%;\"><tr><th style=\"" + th + "\">Rute</th><th style=\"" + th + "\">Depot</th>" +
-          "<th style=\"" + th + "text-align:right;\">Vurderinger</th><th style=\"" + th + "text-align:right;\">Gennemsnit</th>" +
-          "<th style=\"" + th + "text-align:right;\">Lave (1–2)</th></tr>" + routeRows + "</table>" + more + fewNote
-        : "") +
-      "<p style=\"font-size:13px;font-weight:600;margin:14px 0 4px;" + F + "\">" +
-      (n.kind === "Recovery" ? "Næste skridt" : "Hvad skal du gøre?") + "</p>" +
-      "<ol style=\"margin:0 0 12px 20px;padding:0;font-size:13px;" + F + "\">" +
-      n.actions.map((a) => "<li style=\"margin:0 0 4px;\">" + mailEsc(a) + "</li>").join("") + "</ol>" +
-      appLink(n.code) +
-      "</td></tr></table>";
-  }
-
-  html += "<p style=\"font-size:11px;color:#667085;margin-top:22px;" + F + "\">Sendt automatisk af flowet \"DSV Quality Alerts\". " +
-    "En vognmand, der stadig er under tærsklen, nævnes igen tidligst efter 30 dage. Tallene er foreløbige og kan ændre sig, " +
-    "når vurderinger gennemgås. Modtagernes kommentarer vises kun i appen.</p></div>";
-  return html;
+  return {
+    code: n.code, to: test || to, cc: test ? "" : realCc,
+    subject: (test ? "[TEST] " : "") + fillText(t.subject, ch, s), html: html,
+  };
 }
 
 // ---- helpers -------------------------------------------------------------------------------------------
+
+/** "a@x.dk, b@x.dk;;" -> "a@x.dk;b@x.dk" (only entries that look like e-mail addresses). */
+function cleanAddresses(v: string): string {
+  return (v || "").split(/[;,\s]+/).map((x) => x.trim()).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).join(";");
+}
 
 /** Route name without the date suffix ("Skanikast7 - 02-12" -> "Skanikast7"); a bare number gets "Rute ". */
 function routeLabel(rt: string): string {
@@ -416,6 +490,9 @@ function daysBetween(a: string, b: string): number { return Math.round((isoToUtc
 function round2(x: number): number { return Math.floor(x * 100 + 1e-9) / 100; }
 
 function dkNum2(x: number): string { return round2(x).toFixed(2).replace(".", ","); }
+
+/** Single rating: 2 -> "2", 2.5 -> "2,5", 3.25 -> "3,25". */
+function dkNum1(x: number): string { return String(Math.round(x * 100) / 100).replace(".", ","); }
 
 function dkDate(d: string): string { return d ? d.substring(8, 10) + "/" + d.substring(5, 7) + "/" + d.substring(0, 4) : ""; }
 

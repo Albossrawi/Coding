@@ -67,6 +67,8 @@ Index `Created` as well (history query).
 One item per courier with an alert history, written only by the flow *DSV Quality Alerts*. Columns and settings:
 `QUALITY_ALERT_FLOW_GUIDE.md` §0.1 (Title = courier code, unique; versioning on).
 
+Courier Companies gets one extra column for this flow: **AlertEmail** (single line of text, `;`-separated).
+
 ## 5. Permissions (enforced by SharePoint, not by the app)
 
 Create SharePoint groups:
