@@ -11,7 +11,7 @@ All rules live in the Office Script `backend/office-scripts/EvaluateQualityAlert
 
 | | |
 |---|---|
-| Window | The 30 whole days before today (Danish date): `WindowStart ≤ StatisticsDate < Today`. Today is not included, because today's ratings are still coming in. |
+| Window | The 30 whole days before today (Danish date): `Today − 30 ≤ StatisticsDate < Today`. Today is not included, because today's ratings are still coming in. |
 | Signal | At least **QualityMinReplies** (default 6) valid ratings **and** an average **strictly below** **QualityThreshold** (default 4,00). Average = Σ RatingSum / Σ RatedResponses. |
 | Too few ratings | No signal: the courier's state is left as it is (no warning, no recovery, no reminder). |
 | Trend | The 30 days before the window are read only to show "De 30 dage før: …" in the e-mail. |
