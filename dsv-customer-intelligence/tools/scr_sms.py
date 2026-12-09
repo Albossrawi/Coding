@@ -431,7 +431,10 @@ def panel():
                                                    'Text(locSelReviewed, "[$-en-US]0.0#", "da-DK") & " / 5" & '
                                                    'If(IsBlank(locSelReviewedAt), "", " (" & '
                                                    + DT("locSelReviewedAt") + ' & ")"))'),
-            kv_row(f"{P}PF5", "Behandlingsnoter", 'If(IsBlank(locSelNotes), "–", locSelNotes)'),
+            # The flow writes the notes with leading tabs/line breaks (seen 09/12/2026): show them as one clean line.
+            kv_row(f"{P}PF5", "Behandlingsnoter",
+                   'With({n: Trim(Substitute(Substitute(Substitute(Substitute(locSelNotes, Char(9), " "), Char(10), " "), '
+                   'Char(13), " "), Char(160), " "))}, If(IsBlank(n), "–", n))'),
         ], gap=6, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.border", FillPortions="0",
             Height="24 + 4 * 22 + 44 + 4 * 6"),
         box(f"{P}PMatch", [

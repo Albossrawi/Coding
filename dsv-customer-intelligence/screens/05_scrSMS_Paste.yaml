@@ -4602,7 +4602,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =If(IsBlank(locSelNotes), "–", locSelNotes)
+                                                  =With({n: Trim(Substitute(Substitute(Substitute(Substitute(locSelNotes, Char(9), " "), Char(10), " "), Char(13), " "), Char(160), " "))}, If(IsBlank(n), "–", n))
                                                 Color: =varT.text
                                                 Size: =10.2
                                                 Font: |-
