@@ -417,8 +417,8 @@ def panel():
                 lbl(f"{P}PMsgBody", 'If(IsBlank(locSel.msg), "(tom besked)", locSel.msg)', "varT.text", 14, Wrap="true",
                     AutoHeight="true", Height="24", FillPortions="0", VerticalAlign="VerticalAlign.Top"),
             ], scroll=True, FillPortions="1"),
-        ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.border", FillPortions="1",
-            LayoutMinHeight="150"),
+        ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.border", FillPortions="0",
+            Height="200"),
         box(f"{P}PFacts", [
             kv_row(f"{P}PF1", "Forsendelse", 'If(IsBlank(locSel.ship), "Ikke fundet i SMS", locSel.ship)'),
             kv_row(f"{P}PF2", "Afsender", 'If(IsBlank(locSel.phone), "–", locSel.phone)'),
@@ -477,7 +477,7 @@ def panel():
                     FillPortions="0"),
             ], "Horizontal", gap=8, Height="36", FillPortions="0"),
         ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.warn", FillPortions="0",
-            Height=f"20 + 24 + 36 + 8 * 3 + If({can_edit}, 40 + 18 + 8, 36)"),
+            Height=f"20 + 24 + 36 + 40 + 8 * 3 + If({can_edit}, 18 + 8, 36)"),
     # Fixed height (sheet minus header 72 and footer 64). The panel itself does not scroll; the message box takes the
     # space left over and only the SMS text scrolls (requested 09/12/2026).
     ], gap=12, pad=(4, 20, 20, 20), FillPortions="0", Height="Parent.Height - 136")
