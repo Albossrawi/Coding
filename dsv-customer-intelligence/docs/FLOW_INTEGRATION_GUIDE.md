@@ -26,7 +26,9 @@ The business rules are specified executable in `reference/survey_logic.py`; the 
 
 | | |
 |---|---|
-| Required | Only set `Done`/`Delivered` from the D-scan report. A missing D-scan must **not** set `Not delivered`. |
+| Required | Only set `Done`/`Delivered` from the D-scan report **or** from a matched reply to the survey SMS (§3.4a). A missing D-scan must **not** set `Not delivered`. |
+| Required | Every row the D-scan report confirms: `DeliveryConfirmedBy = D-scan`, `DeliveryConfirmedAt = <scan time>` (also when the row was already `Delivered` by an SMS reply – the D-scan replaces it and the bonus then counts it). |
+| Required | Row has `DeliveryConfirmedBy = SMS-svar` and the report (or the ND/NC list) says Not delivered / Not collected → do **not** change `DeliveryStatus`; set `DeliveryConfirmedBy = Konflikt` so a person checks it. |
 | Recommended | After the status batch, call flow 5 as a child flow ("Run a Child Flow") so replies waiting for this D-scan are reconciled within minutes instead of waiting for the next schedule. |
 
 ## 3. Process Customer SMS Ratings (existing) — hardening
@@ -93,12 +95,35 @@ Implements `decide_match()`:
    candidates have a *different* phone → `- Needs review` (`phone_mismatch`).
 3. Keep occurrences with `0 ≤ received − DeliveryDate ≤ 14 days`. None → `- Needs review`.
    More than one → `- Needs review` (`multiple_occurrences`).
-4. Exactly one occurrence:
+4. More than one occurrence in the window: drop occurrences with `Not delivered` / `Not collected` (the survey SMS is
+   only sent on a D-scan, so a failed attempt cannot have produced the reply). Still more than one → `- Needs review`.
+5. Exactly one occurrence:
    * `SurveyStatus = Received` → `Duplicate` (do **not** overwrite the accepted rating).
-   * `DeliveryStatus` not Done/Delivered → `Awaiting D scan` (store `MasterDeliveryID`, keep `ReceivedDate`).
+   * `DeliveryStatus` = Not delivered / Not collected → `- Needs review` (`reply_but_marked_not_delivered`).
+   * `DeliveryStatus` = Pending **and matched on the shipment number** → confirm the delivery and accept (§3.4a).
+   * `DeliveryStatus` = Pending, matched on the phone number only → `Awaiting D scan` (store `MasterDeliveryID`, keep
+     `ReceivedDate`) – not proof enough.
    * otherwise → accept (3.5).
-5. Parser `needs_review` → `- Needs review` with `ProcessingNotes = reason` (MasterDeliveryID filled if matched).
-6. Parser `comment_only` → accept without a numeric rating (`SurveyRating` stays blank, comment stored).
+6. Parser `needs_review` → `- Needs review` with `ProcessingNotes = reason` (MasterDeliveryID filled if matched).
+   The delivery is still confirmed (§3.4a) – any reply proves the D-scan, whatever the text says.
+7. Parser `comment_only` → accept without a numeric rating (`SurveyRating` stays blank, comment stored).
+
+### 3.4a Same-day delivery confirmation from the reply (Required, decided 09/12/2026)
+The survey SMS is sent automatically **only** when a shipment gets its D-scan, and it always contains the shipment
+number. A customer reply matched on that number therefore proves the D-scan the same day, before the D-scan list
+arrives the next day. Any reply counts (a rating, a comment, or text the parser cannot read).
+
+In the same ETag MERGE as 3.5 (one write, so the status and the rating can never disagree), add:
+```
+  "DeliveryStatus": "Delivered",
+  "DeliveryConfirmedBy": "SMS-svar",
+  "DeliveryConfirmedAt": "@{variables('ReceivedUtc')}"
+```
+and `ProcessingNotes = sms_reply_proves_delivery` on the response. For a parser `needs_review`, write only these
+three columns (no survey fields) and set the response to `- Needs review` as before.
+Never change the original SMS (`SurveyComment` on Survey Responses). The D-scan list later sets
+`DeliveryConfirmedBy = D-scan` (§2); the bonus screen counts the rating only from then.
+Reference: `decide_match()` → `confirm_and_accept` in `reference/survey_logic.py` (tests: `test_matching`).
 
 Implementation hint: do the candidate filtering with *Filter array* actions and compare dates with
 `div(sub(ticks(variables('Received')), ticks(item()?['DeliveryDate'])), 864000000000)` (days).
@@ -187,6 +212,8 @@ Trigger: *Recurrence* every 15 minutes (+ optional child-flow call from flow 2).
 1. `Get items Survey Responses` – `ProcessingStatus eq 'Awaiting D scan'` (indexed). For each (sequential):
    * get the master row by `MasterDeliveryID`;
    * confirmed → accept with 3.5, using `ReviewedRating` if set, else `SurveyRating`/comment-only;
+   * still Pending and the response has a shipment number → confirm and accept (§3.4a) – this clears replies that were
+     parked before 09/12/2026;
    * master already `Received` → `Duplicate`;
    * waited more than 14 days → `- Needs review` (`d_scan_timeout`);
    * otherwise leave unchanged.

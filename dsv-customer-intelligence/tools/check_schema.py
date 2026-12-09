@@ -20,6 +20,7 @@ EXPECTED = {
         "ReceiverPhone": "text", "TimeWindow": "text", "ETA": "text", "DeliveryType": "choice",
         "DeliveryStatus": "choice", "Begrund": "text", "SurveyStatus": "choice", "SurveyRating": "number",
         "SurveyComment": "text", "SurveyResponseDate": "datetime",
+        "DeliveryConfirmedBy": "choice", "DeliveryConfirmedAt": "datetime",
     },
     "Survey Responses": {
         "Title": "text", "ShipmentID": "text", "SenderPhone": "text", "SurveyRating": "number",

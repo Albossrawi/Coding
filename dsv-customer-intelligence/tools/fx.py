@@ -173,10 +173,17 @@ RATED_COLUMNS = ("ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumb
                  "Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate")
 
 
-def load_accepted(raw, meta, out, frm, to, extra_filter="", days=7):
+def load_accepted(raw, meta, out, frm, to, extra_filter="", days=7, dscan_only=False):
     """Load accepted survey responses (SurveyStatus = Received) directly from 'Master Deliveries'
     in weekly partitions (only rows with a reply are read, a few per week; a partition that reaches the row
-    limit still marks the result as incomplete). Only rows linked to a confirmed delivery (Done / Delivered) are kept as valid."""
+    limit still marks the result as incomplete). Only rows linked to a confirmed delivery (Done / Delivered) are kept as valid.
+
+    dscan_only (bonus): a delivery confirmed only by the customer's SMS reply (DeliveryConfirmedBy = "SMS-svar") counts
+    once the D-scan list has confirmed it. Blank (historical rows) counts as D-scan."""
+    cols = RATED_COLUMNS + (", DeliveryConfirmedBy" if dscan_only else "")
+    keep = 'DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered"'
+    if dscan_only:
+        keep = f'({keep}) && Coalesce(DeliveryConfirmedBy.Value, "D-scan") = "D-scan"'
     return f"""ClearCollect(
     {raw},
     Ungroup(
@@ -194,7 +201,7 @@ def load_accepted(raw, meta, out, frm, to, extra_filter="", days=7):
                             DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= {to} &&
                             SurveyStatus.Value = "Received"{extra_filter}
                         ),
-                        {RATED_COLUMNS}
+                        {cols}
                     ),
                     pIdx, part.Value
                 )
@@ -207,7 +214,7 @@ ClearCollect({meta}, AddColumns(GroupBy({raw}, pIdx, pRows), pN, CountRows(pRows
 ClearCollect(
     {out},
     ForAll(
-        Filter({raw}, DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered"),
+        Filter({raw}, {keep}),
         {{
             id: ID,
             ship: ShipmentID,

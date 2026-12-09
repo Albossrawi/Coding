@@ -87,8 +87,22 @@ def test_matching():
     pending = Delivery(1, "NAKD1-8S864", "2026-12-01", "12345678", "Pending")
     done = Delivery(1, "NAKD1-8S864", "2026-12-01", "12345678", "Done")
     accepted = Delivery(1, "NAKD1-8S864", "2026-12-01", "12345678", "Done", "Received")
-    check("before D-scan", decide_match("NAKD1-8S864", "+4512345678", "2026-12-01T18:05", [pending]).action,
+    # A reply to the survey SMS proves the D-scan (the SMS is only sent on a D-scan): confirm the same day.
+    check("before D-scan list", decide_match("NAKD1-8S864", "+4512345678", "2026-12-01T18:05", [pending]).action,
+          "confirm_and_accept")
+    check("phone-only match waits for D-scan", decide_match(None, "+4512345678", "2026-12-01T18:05", [pending]).action,
           "awaiting_d_scan")
+    nd = Delivery(1, "S-2", "2026-12-01", "12345678", "Not delivered")
+    check("reply but marked ND", decide_match("S-2", "12345678", "2026-12-01T19:00", [nd]).reason,
+          "reply_but_marked_not_delivered")
+    retry = [Delivery(1, "S-3", "2026-11-30", "12345678", "Not collected"),
+             Delivery(2, "S-3", "2026-12-01", "12345678", "Pending")]
+    got = decide_match("S-3", "12345678", "2026-12-01T19:00", retry)
+    check("failed attempt dropped", (got.action, got.delivery_id), ("confirm_and_accept", 2))
+    two_open = [Delivery(1, "S-4", "2026-11-30", "12345678", "Pending"),
+                Delivery(2, "S-4", "2026-12-01", "12345678", "Pending")]
+    check("two open attempts", decide_match("S-4", "12345678", "2026-12-01T19:00", two_open).reason,
+          "multiple_occurrences")
     check("after D-scan", decide_match("NAKD1-8S864", "+4512345678", "2026-12-02T08:00", [done]).action, "accept")
     check("duplicate", decide_match("nakd1-8s864", "12 34 56 78", "2026-12-02", [accepted]).action, "duplicate")
     check("unmatched", decide_match("XX-1", "12345678", "2026-12-02", [done]).action, "unmatched")

@@ -121,13 +121,13 @@ IfError(
         !IsBlank(ThisItem.mdId),
         ClearCollect(
             colSmsMatch,
-            ShowColumns(Filter('Master Deliveries', ID = ThisItem.mdId), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, SurveyStatus, SurveyRating)
+            ShowColumns(Filter('Master Deliveries', ID = ThisItem.mdId), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, DeliveryConfirmedBy, SurveyStatus, SurveyRating)
         ),
         !IsBlank(ThisItem.ship),
         ClearCollect(
             colSmsMatch,
             FirstN(
-                ShowColumns(Filter('Master Deliveries', ShipmentID = ThisItem.ship), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, SurveyStatus, SurveyRating),
+                ShowColumns(Filter('Master Deliveries', ShipmentID = ThisItem.ship), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, DeliveryConfirmedBy, SurveyStatus, SurveyRating),
                 10
             )
         ),

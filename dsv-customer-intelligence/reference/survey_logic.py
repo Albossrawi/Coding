@@ -8,7 +8,8 @@ tested by reference/tests/test_survey_logic.py.
 Nothing here talks to SharePoint; it only encodes decisions:
   * parse_reply()        – extract a decimal rating (1–5) and a comment from an SMS
   * normalize_phone()    – canonical Danish phone numbers without truncating foreign numbers
-  * decide_match()       – which master delivery (if any) a response may be attached to
+  * decide_match()       – which master delivery (if any) a response may be attached to, and whether
+                           the reply itself confirms the delivery (survey SMS is only sent on a D-scan)
   * rating_bin()         – distribution bin for display only
   * weighted_average()   – combine aggregates correctly
   * bonus_state()        – provisional route-group bonus eligibility
@@ -173,6 +174,7 @@ def normalize_phone(value: str) -> Optional[str]:
 # Matching
 # ---------------------------------------------------------------------------
 CONFIRMED = {"Done", "Delivered"}
+NOT_DONE = {"Not delivered", "Not collected"}
 
 
 @dataclass
@@ -187,7 +189,8 @@ class Delivery:
 
 @dataclass
 class MatchDecision:
-    action: str                 # "accept" | "awaiting_d_scan" | "duplicate" | "unmatched" | "needs_review"
+    action: str                 # "accept" | "confirm_and_accept" | "awaiting_d_scan" | "duplicate" | "unmatched"
+                                # | "needs_review"
     delivery_id: Optional[int] = None
     reason: str = ""
 
@@ -224,11 +227,24 @@ def decide_match(shipment_id: Optional[str], phone: Optional[str], received_date
             return MatchDecision("needs_review", reason="reply_before_delivery_date")
         return MatchDecision("needs_review", reason="no_occurrence_in_window")
     if len(in_window) > 1:
-        return MatchDecision("needs_review", reason="multiple_occurrences")
+        # The survey SMS is only sent on a D-scan, so an attempt marked Not delivered / Not collected cannot have
+        # produced this reply. Drop those attempts; still never guess between two remaining occurrences.
+        possible = [d for d in in_window if d.status not in NOT_DONE]
+        if len(possible) != 1:
+            return MatchDecision("needs_review", reason="multiple_occurrences")
+        in_window = possible
     d = in_window[0]
     if d.survey_status == "Received":
         return MatchDecision("duplicate", d.id, "survey_already_accepted")
+    if d.status in NOT_DONE:
+        # A reply proves a D-scan, but our list says the attempt failed: a person must look at it.
+        return MatchDecision("needs_review", d.id, "reply_but_marked_not_delivered")
     if d.status not in CONFIRMED:
+        # The customer can only reply to the survey SMS, and that SMS is only sent when the shipment gets its
+        # D-scan. A reply matched on the shipment number therefore proves delivery the same day, before the D-scan
+        # list arrives (decided 09/12/2026). Phone-only matches are not proof enough: they wait for the D-scan.
+        if shipment_id:
+            return MatchDecision("confirm_and_accept", d.id, "sms_reply_proves_delivery")
         return MatchDecision("awaiting_d_scan", d.id, "delivery_not_confirmed")
     return MatchDecision("accept", d.id, "confirmed_delivery")
 

@@ -1357,7 +1357,7 @@ Screens:
                                   Control: Label@2.5.1
                                   Properties:
                                     Text: |-
-                                      ="Foreløbig analyse pr. rutegruppe. Ruter er ikke køretøjer – chauffører kan skifte rute. Resultatet er ikke en godkendt udbetaling, og der udbetales intet fra denne side."
+                                      ="Foreløbig analyse pr. rutegruppe. Ruter er ikke køretøjer – chauffører kan skifte rute. Resultatet er ikke en godkendt udbetaling, og der udbetales intet fra denne side. Leveringer, der kun er bekræftet via kundens SMS-svar, tæller med, når D-scan-listen har bekræftet dem."
                                     Color: =varT.text
                                     Size: =10.2
                                     Font: |-
@@ -3802,7 +3802,7 @@ Screens:
                                                           DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= wTo &&
                                                           SurveyStatus.Value = "Received"
                                                       ),
-                                                      ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate
+                                                      ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate, DeliveryConfirmedBy
                                                   ),
                                                   pIdx, part.Value
                                               )
@@ -3815,7 +3815,7 @@ Screens:
                               ClearCollect(
                                   colBn,
                                   ForAll(
-                                      Filter(colBnRaw, DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered"),
+                                      Filter(colBnRaw, (DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered") && Coalesce(DeliveryConfirmedBy.Value, "D-scan") = "D-scan"),
                                       {
                                           id: ID,
                                           ship: ShipmentID,

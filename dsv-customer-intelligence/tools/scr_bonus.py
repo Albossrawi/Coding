@@ -65,7 +65,7 @@ LOAD = """If(
             // 2) Accepted ratings for the month, straight from Master Deliveries (daily partitions)
             If(
                 wTo >= wFrom,
-                """ + load_accepted("colBnRaw", "colBnMeta", "colBn", "wFrom", "wTo").replace("\n", "\n                ") + """,
+                """ + load_accepted("colBnRaw", "colBnMeta", "colBn", "wFrom", "wTo", dscan_only=True).replace("\n", "\n                ") + """,
                 Clear(colBn); Clear(colBnMeta)
             );
             ClearCollect(colBnCcOpt, {Value: "Alle vognmænd"});
@@ -278,7 +278,8 @@ def build():
         filter_bar(),
         banner(f"{P}Prelim", "true",
                '"Foreløbig analyse pr. rutegruppe. Ruter er ikke køretøjer – chauffører kan skifte rute. Resultatet er '
-               'ikke en godkendt udbetaling, og der udbetales intet fra denne side."', "info", "info"),
+               'ikke en godkendt udbetaling, og der udbetales intet fra denne side. Leveringer, der kun er bekræftet via kundens '
+               'SMS-svar, tæller med, når D-scan-listen har bekræftet dem."', "info", "info"),
         loading_banner(f"{P}Loading", "locBusy", '"Beregner bonus…"'),
         banner(f"{P}Err", "!IsBlank(locError)", '"Data kunne ikke hentes. " & locError', "err", "alertCircle",
                btn(f"{P}ErrRetry", '"Prøv igen"', f"Select({P}BtnLoad)", "secondary", Width="100",

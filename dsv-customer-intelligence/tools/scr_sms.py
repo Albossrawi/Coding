@@ -139,13 +139,13 @@ IfError(
         !IsBlank(ThisItem.mdId),
         ClearCollect(
             colSmsMatch,
-            ShowColumns(Filter('Master Deliveries', ID = ThisItem.mdId), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, SurveyStatus, SurveyRating)
+            ShowColumns(Filter('Master Deliveries', ID = ThisItem.mdId), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, DeliveryConfirmedBy, SurveyStatus, SurveyRating)
         ),
         !IsBlank(ThisItem.ship),
         ClearCollect(
             colSmsMatch,
             FirstN(
-                ShowColumns(Filter('Master Deliveries', ShipmentID = ThisItem.ship), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, SurveyStatus, SurveyRating),
+                ShowColumns(Filter('Master Deliveries', ShipmentID = ThisItem.ship), ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryStatus, DeliveryConfirmedBy, SurveyStatus, SurveyRating),
                 10
             )
         ),
@@ -392,7 +392,10 @@ def panel():
             "FontWeight.Semibold", X="0", Y="4", Width="Parent.TemplateWidth", Height="20"),
         lbl(f"{P}MG2", f'ThisItem.Depot.Value & " · " & {CCNAME("ThisItem.CourierCompany")} & " · " & ' + ROUTE("ThisItem.Title") + '',
             "varT.text2", 11, X="0", Y="24", Width="Parent.TemplateWidth", Height="18"),
-        lbl(f"{P}MG3", '"Levering: " & ThisItem.DeliveryStatus.Value & " · Survey: " & ThisItem.SurveyStatus.Value & '
+        lbl(f"{P}MG3", '"Levering: " & ThisItem.DeliveryStatus.Value & '
+                       'If(ThisItem.DeliveryConfirmedBy.Value = "SMS-svar", " (bekræftet via SMS-svar)", '
+                       'ThisItem.DeliveryConfirmedBy.Value = "Konflikt", " (konflikt med D-scan)", "") & '
+                       '" · Survey: " & ThisItem.SurveyStatus.Value & '
                        'If(IsBlank(ThisItem.SurveyRating), "", " (" & Text(ThisItem.SurveyRating, "[$-en-US]0.0#", "da-DK") & ")")',
             "varT.muted", 11, X="0", Y="42", Width="Parent.TemplateWidth", Height="18"),
         Ctl(f"{P}MGSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "0", "Y": "Parent.TemplateHeight - 1",

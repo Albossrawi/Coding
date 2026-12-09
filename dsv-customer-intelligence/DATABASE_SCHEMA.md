@@ -47,10 +47,15 @@ One row per imported shipment/stop occurrence. Duplicate protection is the uniqu
 | SurveyRating | SurveyRating | Number (decimal, 2 places) | | | R | Accepted decimal rating 1–5, or blank for comment-only replies. |
 | SurveyComment | SurveyComment | Multiline text (plain) | | | R | **Parsed** customer comment (not the raw SMS). |
 | SurveyResponseDate | SurveyResponseDate | Date and time | | | R | |
+| DeliveryConfirmedBy | DeliveryConfirmedBy | Choice (D-scan, SMS-svar, Konflikt) | | | R | **New (09/12/2026), create before importing the app.** Who confirmed `Done`/`Delivered`. `SMS-svar` = the customer replied to the survey SMS (only sent on a D-scan) before the D-scan list arrived. The D-scan list later sets `D-scan`. `Konflikt` = confirmed by an SMS reply, but the D-scan list says Not delivered / Not collected. Blank on historical rows = D-scan. The bonus screen counts only `D-scan`/blank. |
+| DeliveryConfirmedAt | DeliveryConfirmedAt | Date and time | | | – | **New (09/12/2026).** When it was confirmed: the scan time, or the time of the SMS reply (the delivery happened at or before that). |
 | *AcceptedResponseID* (recommended) | AcceptedResponseID | Number | | | – | **Optional, recommended** for exact partial-failure reconciliation (see `docs/FLOW_INTEGRATION_GUIDE.md` §3.6). Not required by the app. |
 
 Business definitions
-* `Done` / `Delivered` → confirmed completion (counts as *gennemført*).
+* `Done` / `Delivered` → confirmed completion (counts as *gennemført*). Since 09/12/2026 a delivery can be confirmed the
+  same day by the customer's reply to the survey SMS (`DeliveryConfirmedBy = SMS-svar`): that SMS is only sent when the
+  shipment gets its D-scan, so a reply matched on the shipment number proves the D-scan before the D-scan list arrives.
+  The bonus waits for the D-scan list (`DeliveryConfirmedBy = D-scan`).
 * `Pending` → awaiting confirmation (*Afventer*).
 * `Not delivered` / `Not collected` on historical rows are **not** treated as confirmed failures. Until an
   authoritative exception report exists, every unconfirmed shipment is *Afventer*. A missing D-scan is never

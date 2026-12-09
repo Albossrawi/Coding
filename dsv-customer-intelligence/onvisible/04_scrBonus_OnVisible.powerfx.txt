@@ -82,7 +82,7 @@ If(
                                             DeliveryDate >= pA && DeliveryDate < pB && DeliveryDate <= wTo &&
                                             SurveyStatus.Value = "Received"
                                         ),
-                                        ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate
+                                        ID, ShipmentID, DeliveryDate, Depot, CourierCompany, RouteNumber, DeliveryType, DeliveryStatus, Sender, SurveyStatus, SurveyRating, SurveyComment, SurveyResponseDate, DeliveryConfirmedBy
                                     ),
                                     pIdx, part.Value
                                 )
@@ -95,7 +95,7 @@ If(
                 ClearCollect(
                     colBn,
                     ForAll(
-                        Filter(colBnRaw, DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered"),
+                        Filter(colBnRaw, (DeliveryStatus.Value = "Done" || DeliveryStatus.Value = "Delivered") && Coalesce(DeliveryConfirmedBy.Value, "D-scan") = "D-scan"),
                         {
                             id: ID,
                             ship: ShipmentID,
