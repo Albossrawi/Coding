@@ -4140,7 +4140,7 @@ Screens:
                                     BorderColor: =varT.border
                                     BorderThickness: =1
                                     FillPortions: =1
-                                    LayoutMinHeight: =96
+                                    LayoutMinHeight: =150
                                     LayoutMinWidth: =0
                                   Children:
                                     - smsPMsgH:

@@ -418,7 +418,7 @@ def panel():
                     AutoHeight="true", Height="24", FillPortions="0", VerticalAlign="VerticalAlign.Top"),
             ], scroll=True, FillPortions="1"),
         ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.border", FillPortions="1",
-            LayoutMinHeight="96"),
+            LayoutMinHeight="150"),
         box(f"{P}PFacts", [
             kv_row(f"{P}PF1", "Forsendelse", 'If(IsBlank(locSel.ship), "Ikke fundet i SMS", locSel.ship)'),
             kv_row(f"{P}PF2", "Afsender", 'If(IsBlank(locSel.phone), "–", locSel.phone)'),
