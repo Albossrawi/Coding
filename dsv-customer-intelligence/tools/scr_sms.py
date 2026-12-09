@@ -412,10 +412,13 @@ def panel():
                 lbl(f"{P}PMsgT", '"Original SMS (uændret)"', "varT.text", 13, "FontWeight.Semibold", FillPortions="1",
                     Height="20"),
             ], "Horizontal", gap=8, Height="20", FillPortions="0", align="LayoutAlignItems.Center"),
-            lbl(f"{P}PMsgBody", 'If(IsBlank(locSel.msg), "(tom besked)", locSel.msg)', "varT.text", 14, Wrap="true",
-                FillPortions="1", VerticalAlign="VerticalAlign.Top"),
-        ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.border", FillPortions="0",
-            Height="Max(96, 52 + 20 * RoundUp(Len(locSel.msg) / 46, 0))"),
+            # Only the message scrolls: the label grows with the text inside a scroll area that fills the box.
+            box(f"{P}PMsgScroll", [
+                lbl(f"{P}PMsgBody", 'If(IsBlank(locSel.msg), "(tom besked)", locSel.msg)', "varT.text", 14, Wrap="true",
+                    AutoHeight="true", Height="24", FillPortions="0", VerticalAlign="VerticalAlign.Top"),
+            ], scroll=True, FillPortions="1"),
+        ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.border", FillPortions="1",
+            LayoutMinHeight="96"),
         box(f"{P}PFacts", [
             kv_row(f"{P}PF1", "Forsendelse", 'If(IsBlank(locSel.ship), "Ikke fundet i SMS", locSel.ship)'),
             kv_row(f"{P}PF2", "Afsender", 'If(IsBlank(locSel.phone), "–", locSel.phone)'),
@@ -475,9 +478,9 @@ def panel():
             ], "Horizontal", gap=8, Height="36", FillPortions="0"),
         ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.warn", FillPortions="0",
             Height=f"20 + 24 + 36 + 8 * 3 + If({can_edit}, 40 + 18 + 8, 36)"),
-    # Fixed height (sheet minus header 72 and footer 64): a flexible scroll area grew with its content in the
-    # player, so the panel was cut off without a scrollbar (reported 09/12/2026).
-    ], gap=12, pad=(4, 20, 20, 20), scroll=True, FillPortions="0", Height="Parent.Height - 136")
+    # Fixed height (sheet minus header 72 and footer 64). The panel itself does not scroll; the message box takes the
+    # space left over and only the SMS text scrolls (requested 09/12/2026).
+    ], gap=12, pad=(4, 20, 20, 20), FillPortions="0", Height="Parent.Height - 136")
 
     head = box(f"{P}PHead", [
         icon_tile(f"{P}PTile", "sms", "varT.hWarn", "varT.warnSoft", AlignInContainer="AlignInContainer.Center"),

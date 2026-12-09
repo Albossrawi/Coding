@@ -4025,7 +4025,6 @@ Screens:
                               RadiusBottomRight: =0
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
-                              LayoutOverflowY: =LayoutOverflow.Scroll
                               FillPortions: =0
                               Height: =Parent.Height - 136
                               LayoutMinWidth: =0
@@ -4140,10 +4139,9 @@ Screens:
                                     RadiusBottomRight: =12
                                     BorderColor: =varT.border
                                     BorderThickness: =1
-                                    FillPortions: =0
-                                    Height: =Max(96, 52 + 20 * RoundUp(Len(locSel.msg) / 46, 0))
+                                    FillPortions: =1
+                                    LayoutMinHeight: =96
                                     LayoutMinWidth: =0
-                                    LayoutMinHeight: =0
                                   Children:
                                     - smsPMsgH:
                                         Control: GroupContainer@1.5.0
@@ -4209,26 +4207,53 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
-                                    - smsPMsgBody:
-                                        Control: Label@2.5.1
+                                    - smsPMsgScroll:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
                                         Properties:
-                                          Text: |-
-                                            =If(IsBlank(locSel.msg), "(tom besked)", locSel.msg)
-                                          Color: =varT.text
-                                          Size: =11.9
-                                          Font: |-
-                                            =Font.'Segoe UI'
-                                          FontWeight: =FontWeight.Normal
-                                          VerticalAlign: =VerticalAlign.Top
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =0
                                           PaddingTop: =0
+                                          PaddingRight: =0
                                           PaddingBottom: =0
-                                          Wrap: =true
+                                          PaddingLeft: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
+                                          LayoutOverflowY: =LayoutOverflow.Scroll
                                           FillPortions: =1
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
+                                        Children:
+                                          - smsPMsgBody:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Text: |-
+                                                  =If(IsBlank(locSel.msg), "(tom besked)", locSel.msg)
+                                                Color: =varT.text
+                                                Size: =11.9
+                                                Font: |-
+                                                  =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Normal
+                                                VerticalAlign: =VerticalAlign.Top
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                PaddingBottom: =0
+                                                Wrap: =true
+                                                AutoHeight: =true
+                                                Height: =24
+                                                FillPortions: =0
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                TabIndex: =-1
                               - smsPFacts:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
