@@ -475,7 +475,9 @@ def panel():
             ], "Horizontal", gap=8, Height="36", FillPortions="0"),
         ], gap=8, pad=(12, 12, 12, 12), fill="varT.card2", radius=12, border="varT.warn", FillPortions="0",
             Height=f"20 + 24 + 36 + 8 * 3 + If({can_edit}, 40 + 18 + 8, 36)"),
-    ], gap=12, pad=(4, 20, 20, 20), scroll=True, FillPortions="1")
+    # Fixed height (sheet minus header 72 and footer 64): a flexible scroll area grew with its content in the
+    # player, so the panel was cut off without a scrollbar (reported 09/12/2026).
+    ], gap=12, pad=(4, 20, 20, 20), scroll=True, FillPortions="0", Height="Parent.Height - 136")
 
     head = box(f"{P}PHead", [
         icon_tile(f"{P}PTile", "sms", "varT.hWarn", "varT.warnSoft", AlignInContainer="AlignInContainer.Center"),

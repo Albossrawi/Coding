@@ -4026,7 +4026,8 @@ Screens:
                               BorderColor: =RGBA(0,0,0,0)
                               BorderThickness: =0
                               LayoutOverflowY: =LayoutOverflow.Scroll
-                              FillPortions: =1
+                              FillPortions: =0
+                              Height: =Parent.Height - 136
                               LayoutMinWidth: =0
                               LayoutMinHeight: =0
                             Children:

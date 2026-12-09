@@ -346,7 +346,8 @@ def side_panel():
         section(f"{P}PnlRem", "Registrerede bemærkninger", "info", [
             kv_row(f"{P}PnlR15", "Begrundelse", f'Coalesce({d}.Begrund, "Ingen bemærkninger")'),
         ], 40),
-    ], gap=12, pad=(4, 20, 20, 20), scroll=True, FillPortions="1")
+    # Fixed height (sheet minus header 72) so the area scrolls instead of growing with its content.
+    ], gap=12, pad=(4, 20, 20, 20), scroll=True, FillPortions="0", Height="Parent.Height - 72")
     head = box(f"{P}PnlHead", [
         icon_tile(f"{P}PnlTile", "message", AlignInContainer="AlignInContainer.Center"),
         box(f"{P}PnlTitles", [
