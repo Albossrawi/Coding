@@ -185,6 +185,7 @@ class Delivery:
     phone: Optional[str]
     status: str                 # DeliveryStatus
     survey_status: str = "Not received"
+    confirmed_at: Optional[str] = None  # DeliveryConfirmedAt (ISO date-time): scan time, if known
 
 
 @dataclass
@@ -230,6 +231,10 @@ def decide_match(shipment_id: Optional[str], phone: Optional[str], received_date
         # The survey SMS is only sent on a D-scan, so an attempt marked Not delivered / Not collected cannot have
         # produced this reply. Drop those attempts; still never guess between two remaining occurrences.
         possible = [d for d in in_window if d.status not in NOT_DONE]
+        # The SMS is sent at the D-scan: an attempt scanned AFTER the reply cannot have produced it. Needs the reply
+        # time (ReceivedDate as date AND time); a date-only value (00:00) is never used to drop an attempt.
+        if len(received_date) > 10 and received_date[11:16] != "00:00":
+            possible = [d for d in possible if not (d.confirmed_at and d.confirmed_at > received_date)]
         if len(possible) != 1:
             return MatchDecision("needs_review", reason="multiple_occurrences")
         in_window = possible
@@ -247,6 +252,22 @@ def decide_match(shipment_id: Optional[str], phone: Optional[str], received_date
             return MatchDecision("confirm_and_accept", d.id, "sms_reply_proves_delivery")
         return MatchDecision("awaiting_d_scan", d.id, "delivery_not_confirmed")
     return MatchDecision("accept", d.id, "confirmed_delivery")
+
+
+def decide_reviewed_choice(chosen_id: int, deliveries: Sequence[Delivery]) -> MatchDecision:
+    """A reviewer picked the occurrence ("Vælg denne", Survey Responses.ReviewedMasterID). The pick is only valid
+    if it is one of the shipment's occurrences; then the reply proves that occurrence's D-scan (same rule as
+    confirm_and_accept)."""
+    d = next((x for x in deliveries if x.id == chosen_id), None)
+    if d is None:
+        return MatchDecision("needs_review", reason="reviewed_choice_not_a_candidate")
+    if d.survey_status == "Received":
+        return MatchDecision("duplicate", d.id, "survey_already_accepted")
+    if d.status in NOT_DONE:
+        return MatchDecision("needs_review", d.id, "reply_but_marked_not_delivered")
+    if d.status not in CONFIRMED:
+        return MatchDecision("confirm_and_accept", d.id, "reviewed_choice")
+    return MatchDecision("accept", d.id, "reviewed_choice")
 
 
 # ---------------------------------------------------------------------------

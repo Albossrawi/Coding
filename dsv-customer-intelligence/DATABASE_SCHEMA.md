@@ -64,7 +64,7 @@ Business definitions
 ## 2. Survey Responses
 
 Original SMS replies and their processing history. **The app never changes the original message.**
-The only column the app writes is `ReviewedRating`.
+The app writes only `ReviewedRating` and `ReviewedMasterID`.
 
 | Column | Type | Idx | Uniq | App | Notes |
 |---|---|---|---|---|---|
@@ -81,6 +81,7 @@ The only column the app writes is `ReviewedRating`.
 | ProcessingNotes | Multiline text | | | R | Parser/flow reasons (e.g. `ambiguous_numbers`). |
 | ReviewedRating | Number (decimal, 2 places) | | | **W** | Written by SMS-kontrol only. Validated 1–5 in app AND flow. |
 | ReviewedDate | Date and time | | | R | Set by the review flow when it accepts the rating. |
+| ReviewedMasterID | Number | | | **W** | **New (10/12/2026), create before importing the app.** The Master Deliveries `ID` a reviewer chose with *Vælg denne* when one shipment number has several occurrences (e.g. delivered 09/12 on one route and planned again 10/12 on another). The review flow uses it instead of its own matching. |
 
 > **Assumption:** `SurveyComment` holds the complete incoming SMS text. If the original text is stored
 > elsewhere (e.g. in `Title` or a dedicated column), change `msg:` in `tools/scr_sms.py` and rebuild.

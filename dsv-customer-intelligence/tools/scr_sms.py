@@ -7,7 +7,8 @@ from fx import ROUTE, INT, DATE, DT, RATING, TYPE_DA, CCNAME
 
 P = "sms"
 
-UI_STATUS = ('If(ProcessingStatus.Value = "- Needs review" && !IsBlank(ReviewedRating), "Indsendt til flow", '
+UI_STATUS = ('If(ProcessingStatus.Value = "- Needs review" && (!IsBlank(ReviewedRating) || !IsBlank(ReviewedMasterID)), '
+             '"Indsendt til flow", '
              'Coalesce(LookUp(ProcStatus, v = ProcessingStatus.Value).da, Coalesce(ProcessingStatus.Value, "Ukendt status")))')
 
 ONVISIBLE = """UpdateContext({locActive: true, locShowLeave: false});
@@ -57,7 +58,7 @@ LOAD = """If(
                                 ShowColumns(
                                     Filter('Survey Responses', ReceivedDate >= pA && ReceivedDate < pB),
                                     ID, Title, ShipmentID, SenderPhone, SurveyRating, SurveyComment, ReceivedDate,
-                                    ProcessingStatus, MasterDeliveryID, ProcessingNotes, ReviewedRating, ReviewedDate
+                                    ProcessingStatus, MasterDeliveryID, ProcessingNotes, ReviewedRating, ReviewedDate, ReviewedMasterID
                                 ),
                                 pIdx, part.Value
                             )
@@ -84,7 +85,8 @@ LOAD = """If(
                         mdId: MasterDeliveryID,
                         notes: Coalesce(ProcessingNotes, ""),
                         reviewed: ReviewedRating,
-                        reviewedAt: ReviewedDate
+                        reviewedAt: ReviewedDate,
+                        reviewedMd: ReviewedMasterID
                     }
                 )
             );
@@ -127,6 +129,7 @@ OPEN_PANEL = """UpdateContext(
         locSelSt: ThisItem.st,
         locSelReviewed: ThisItem.reviewed,
         locSelReviewedAt: ThisItem.reviewedAt,
+        locSelChosen: ThisItem.reviewedMd,
         locSelNotes: ThisItem.notes,
         locMatchBusy: true,
         locMatchError: ""
@@ -167,6 +170,7 @@ IfError(
                     locSelSt: r.ProcessingStatus.Value,
                     locSelReviewed: r.ReviewedRating,
                     locSelReviewedAt: r.ReviewedDate,
+                    locSelChosen: r.ReviewedMasterID,
                     locSelNotes: Coalesce(r.ProcessingNotes, "")
                 }
             )
@@ -221,6 +225,30 @@ SUBMIT = """With(
         )
     )
 )"""
+
+# "Vælg denne" on a candidate shipment (several occurrences, the flow does not guess). Only ReviewedMasterID is written;
+# the 'Process Reviewed Survey Ratings' flow confirms the delivery and accepts the rating on that occurrence only.
+CHOOSE = """With(
+    {cand: ThisItem, latest: LookUp('Survey Responses', ID = locSel.id)},
+    If(
+        IsBlank(latest),
+        Notify("Svaret findes ikke længere.", NotificationType.Error),
+        latest.ProcessingStatus.Value <> "- Needs review",
+        Notify("Svaret kræver ikke længere kontrol. Intet er ændret.", NotificationType.Warning),
+        !IsBlank(latest.ReviewedMasterID),
+        Notify("En anden medarbejder har allerede valgt en forsendelse. Intet er ændret.", NotificationType.Warning),
+        IfError(
+            Patch('Survey Responses', latest, {ReviewedMasterID: cand.ID}),
+            Notify("Valget blev ikke gemt: " & FirstError.Message, NotificationType.Error),
+            UpdateContext({locSelChosen: cand.ID});
+            Notify("Forsendelsen fra " & Text(cand.DeliveryDate, "dd/mm/yyyy") & " er valgt og sendt til flowet.", NotificationType.Success)
+        )
+    )
+);
+Select(%P%BtnRecheck)"""
+
+CAN_CHOOSE = ('varCanReview && locSelSt = "- Needs review" && IsBlank(locSel.mdId) && IsBlank(locSelChosen) && '
+              'CountRows(colSmsMatch) > 1')
 
 CLOSE = """If(
     !IsBlank(Trim(%P%TxtRating.Text)) && !locSubmitted,
@@ -387,17 +415,22 @@ def panel():
         f'"Gyldig karakter: " & Text({v}, "[$-en-US]0.0#", "da-DK") & " / 5")'
     ).replace("%P%", P)
     valid = VALID_EXPR.replace("%P%", P)
+    tw = f'Parent.TemplateWidth - If(({CAN_CHOOSE}) || ThisItem.ID = locSelChosen, 100, 0)'
     match_gal = gallery(f"{P}MGal", "colSmsMatch", 64, [
         lbl(f"{P}MG1", f'ThisItem.ShipmentID & " · " & {DATE("ThisItem.DeliveryDate")}', "varT.text", 12,
-            "FontWeight.Semibold", X="0", Y="4", Width="Parent.TemplateWidth", Height="20"),
+            "FontWeight.Semibold", X="0", Y="4", Width=tw, Height="20"),
         lbl(f"{P}MG2", f'ThisItem.Depot.Value & " · " & {CCNAME("ThisItem.CourierCompany")} & " · " & ' + ROUTE("ThisItem.Title") + '',
-            "varT.text2", 11, X="0", Y="24", Width="Parent.TemplateWidth", Height="18"),
+            "varT.text2", 11, X="0", Y="24", Width=tw, Height="18"),
         lbl(f"{P}MG3", '"Levering: " & ThisItem.DeliveryStatus.Value & '
                        'If(ThisItem.DeliveryConfirmedBy.Value = "SMS-svar", " (bekræftet via SMS-svar)", '
                        'ThisItem.DeliveryConfirmedBy.Value = "Konflikt", " (konflikt med D-scan)", "") & '
                        '" · Survey: " & ThisItem.SurveyStatus.Value & '
                        'If(IsBlank(ThisItem.SurveyRating), "", " (" & Text(ThisItem.SurveyRating, "[$-en-US]0.0#", "da-DK") & ")")',
-            "varT.muted", 11, X="0", Y="42", Width="Parent.TemplateWidth", Height="18"),
+            "varT.muted", 11, X="0", Y="42", Width=tw, Height="18"),
+        btn(f"{P}MGChoose", '"Vælg denne"', CHOOSE.replace("%P%", P), "secondary", X="Parent.TemplateWidth - 92", Y="16",
+            Width="92", Height="30", Visible=CAN_CHOOSE),
+        lbl(f"{P}MGChosen", '"✓ Valgt"', "varT.ok", 12, "FontWeight.Semibold", X="Parent.TemplateWidth - 92", Y="20",
+            Width="92", Height="22", Align="Align.Right", Visible="ThisItem.ID = locSelChosen"),
         Ctl(f"{P}MGSep", "Rectangle@2.3.0", {"Fill": "varT.border", "X": "0", "Y": "Parent.TemplateHeight - 1",
                                              "Width": "Parent.TemplateWidth", "Height": "1"}),
     ], Height="Min(3, Max(1, CountRows(colSmsMatch))) * 64", FillPortions="0", Visible="CountRows(colSmsMatch) > 0")
@@ -449,7 +482,7 @@ def panel():
                 Visible="!IsBlank(locMatchError)"),
             lbl(f"{P}PMatchNone", '"Ingen forsendelse fundet med dette forsendelsesnummer."', "varT.muted", 12,
                 Height="20", FillPortions="0", Visible="!locMatchBusy && CountRows(colSmsMatch) = 0"),
-            lbl(f"{P}PMatchMulti", '"Flere mulige forsendelser – flowet gætter ikke. Kontrollér dato og telefonnummer."',
+            lbl(f"{P}PMatchMulti", '"Flere mulige forsendelser – flowet gætter ikke. Kontrollér dato og telefonnummer, og vælg den rigtige."',
                 "varT.warn", 11, Height="32", Wrap="true", FillPortions="0",
                 Visible="IsBlank(locSel.mdId) && CountRows(colSmsMatch) > 1"),
             match_gal,

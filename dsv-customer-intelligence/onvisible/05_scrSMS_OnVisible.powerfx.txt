@@ -53,7 +53,7 @@ If(
                                 ShowColumns(
                                     Filter('Survey Responses', ReceivedDate >= pA && ReceivedDate < pB),
                                     ID, Title, ShipmentID, SenderPhone, SurveyRating, SurveyComment, ReceivedDate,
-                                    ProcessingStatus, MasterDeliveryID, ProcessingNotes, ReviewedRating, ReviewedDate
+                                    ProcessingStatus, MasterDeliveryID, ProcessingNotes, ReviewedRating, ReviewedDate, ReviewedMasterID
                                 ),
                                 pIdx, part.Value
                             )
@@ -75,11 +75,12 @@ If(
                         msg: Coalesce(SurveyComment, Title, ""),
                         recvAt: ReceivedDate,
                         st: Coalesce(ProcessingStatus.Value, ""),
-                        uiSt: If(ProcessingStatus.Value = "- Needs review" && !IsBlank(ReviewedRating), "Indsendt til flow", Coalesce(LookUp(ProcStatus, v = ProcessingStatus.Value).da, Coalesce(ProcessingStatus.Value, "Ukendt status"))),
+                        uiSt: If(ProcessingStatus.Value = "- Needs review" && (!IsBlank(ReviewedRating) || !IsBlank(ReviewedMasterID)), "Indsendt til flow", Coalesce(LookUp(ProcStatus, v = ProcessingStatus.Value).da, Coalesce(ProcessingStatus.Value, "Ukendt status"))),
                         mdId: MasterDeliveryID,
                         notes: Coalesce(ProcessingNotes, ""),
                         reviewed: ReviewedRating,
-                        reviewedAt: ReviewedDate
+                        reviewedAt: ReviewedDate,
+                        reviewedMd: ReviewedMasterID
                     }
                 )
             );
@@ -109,6 +110,7 @@ UpdateContext(
         locSelSt: ThisItem.st,
         locSelReviewed: ThisItem.reviewed,
         locSelReviewedAt: ThisItem.reviewedAt,
+        locSelChosen: ThisItem.reviewedMd,
         locSelNotes: ThisItem.notes,
         locMatchBusy: true,
         locMatchError: ""
@@ -198,6 +200,7 @@ IfError(
                     locSelSt: r.ProcessingStatus.Value,
                     locSelReviewed: r.ReviewedRating,
                     locSelReviewedAt: r.ReviewedDate,
+                    locSelChosen: r.ReviewedMasterID,
                     locSelNotes: Coalesce(r.ProcessingNotes, "")
                 }
             )

@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from survey_logic import (BonusRules, Delivery, bonus_state, decide_match, normalize_phone, parse_reply,  # noqa: E402
+from survey_logic import (BonusRules, Delivery, bonus_state, decide_match, decide_reviewed_choice, normalize_phone, parse_reply,  # noqa: E402
                           rating_bin, validate_manual_rating, weighted_average)
 
 
@@ -115,6 +115,23 @@ def test_matching():
     check("nothing to match on", decide_match(None, None, "2026-12-02", [done]).reason, "no_shipment_no_phone")
     old = Delivery(9, "S-9", "2026-10-01", "12345678", "Done")
     check("outside window", decide_match("S-9", "12345678", "2026-12-02", [old]).reason, "no_occurrence_in_window")
+    # NAKD1-8U198 (10/12/2026): Done on 09/12 (Rute 8), planned again 10/12 (Rute 10).
+    two_routes = [Delivery(1, "NAKD1-8U198", "2026-12-09", "12345678", "Done", confirmed_at="2026-12-09T11:40"),
+                  Delivery(2, "NAKD1-8U198", "2026-12-10", "12345678", "Pending")]
+    got = decide_match("NAKD1-8U198", "12345678", "2026-12-09T19:10", two_routes)
+    check("reply on 09/12 -> 09/12 attempt", (got.action, got.delivery_id), ("accept", 1))
+    check("reply on 10/12 -> review", decide_match("NAKD1-8U198", "12345678", "2026-12-10T19:10", two_routes).reason,
+          "multiple_occurrences")
+    scanned_later = [Delivery(1, "S-5", "2026-12-09", "12345678", "Pending"),
+                     Delivery(2, "S-5", "2026-12-09", "12345678", "Done", confirmed_at="2026-12-09T15:00")]
+    got = decide_match("S-5", "12345678", "2026-12-09T12:00", scanned_later)
+    check("scan after the reply is dropped", (got.action, got.delivery_id), ("confirm_and_accept", 1))
+    check("date-only reply time drops nothing",
+          decide_match("S-5", "12345678", "2026-12-09T00:00", scanned_later).reason, "multiple_occurrences")
+    # Reviewer picks the occurrence ("Vælg denne")
+    check("choice: open attempt", decide_reviewed_choice(2, two_routes).action, "confirm_and_accept")
+    check("choice: done attempt", decide_reviewed_choice(1, two_routes).action, "accept")
+    check("choice: unknown id", decide_reviewed_choice(99, two_routes).reason, "reviewed_choice_not_a_candidate")
 
 
 # --- Statistics and bonus ---------------------------------------------------------------------

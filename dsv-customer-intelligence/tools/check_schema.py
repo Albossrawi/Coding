@@ -26,7 +26,7 @@ EXPECTED = {
         "Title": "text", "ShipmentID": "text", "SenderPhone": "text", "SurveyRating": "number",
         "SurveyComment": "text", "ReceivedDate": "datetime", "ProcessingStatus": "choice",
         "MasterDeliveryID": "number", "ProcessingNotes": "text", "ReviewedRating": "number",
-        "ReviewedDate": "datetime",
+        "ReviewedDate": "datetime", "ReviewedMasterID": "number",
     },
     "Delivery Statistics": {
         "StatisticsDate": "date", "Depot": "choice", "CourierCompany": "text", "RouteNumber": "text",

@@ -96,7 +96,10 @@ Implements `decide_match()`:
 3. Keep occurrences with `0 ≤ received − DeliveryDate ≤ 14 days`. None → `- Needs review`.
    More than one → `- Needs review` (`multiple_occurrences`).
 4. More than one occurrence in the window: drop occurrences with `Not delivered` / `Not collected` (the survey SMS is
-   only sent on a D-scan, so a failed attempt cannot have produced the reply). Still more than one → `- Needs review`.
+   only sent on a D-scan, so a failed attempt cannot have produced the reply), and occurrences whose
+   `DeliveryConfirmedAt` is **after** the reply (scanned later – their SMS did not exist yet). The second rule needs the
+   reply time: `ReceivedDate` must be *Date and time* (a date-only 00:00 value never drops an occurrence).
+   Still more than one → `- Needs review`; the reviewer picks the occurrence in the app (*Vælg denne*, §4).
 5. Exactly one occurrence:
    * `SurveyStatus = Received` → `Duplicate` (do **not** overwrite the accepted rating).
    * `DeliveryStatus` = Not delivered / Not collected → `- Needs review` (`reply_but_marked_not_delivered`).
@@ -180,9 +183,14 @@ Trigger: *When an item is created or modified* on `Survey Responses`, **trigger 
 ```
 @and(
   equals(triggerOutputs()?['body/ProcessingStatus/Value'], '- Needs review'),
-  not(equals(triggerOutputs()?['body/ReviewedRating'], null))
+  or(
+    not(equals(triggerOutputs()?['body/ReviewedRating'], null)),
+    not(equals(triggerOutputs()?['body/ReviewedMasterID'], null))
+  )
 )
 ```
+`ReviewedMasterID` (10/12/2026) = the occurrence a reviewer chose with *Vælg denne* when the shipment number has several
+occurrences. It may come without a `ReviewedRating` (the parser's rating is then used).
 
 Settings → *Concurrency control* **on, degree 1** (serialises reviews).
 
@@ -195,8 +203,12 @@ Settings → *Concurrency control* **on, degree 1** (serialises reviews).
    do **not** accept: clear `ReviewedRating`, note "Modstridende kontrol – vurder igen" and stop.
    (The app re-reads before writing, but two reviewers can still press *Indsend* at the same second; this is the
    server-side guard.)
-4. Match exactly as 3.4 using `MasterDeliveryID` if present, else ShipmentID/phone.
-5. Accept with 3.5 using **ReviewedRating** (the parsed comment from the original SMS is reused);
+4. `ReviewedMasterID` set → use that occurrence (`decide_reviewed_choice()`): it must have the same ShipmentID as the
+   response, else note `reviewed_choice_not_a_candidate`, clear `ReviewedMasterID` and stop. Pending → confirm the delivery
+   (§3.4a) and accept. Otherwise match exactly as 3.4 using `MasterDeliveryID` if present, else ShipmentID/phone.
+   Store the chosen ID in `MasterDeliveryID`.
+5. Accept with 3.5 using **ReviewedRating**, or the parser's `SurveyRating` when only an occurrence was chosen
+   (the parsed comment from the original SMS is reused);
    set `ProcessingStatus = Processed`, `ReviewedDate = utcNow()`.
    Delivery not confirmed → `Awaiting D scan` (flow 5 will accept `ReviewedRating` later).
    Master already `Received` → `Duplicate`.
