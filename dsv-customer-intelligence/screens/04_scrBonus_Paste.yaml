@@ -19,7 +19,7 @@ Screens:
                     locLoaded: false,
                     locIncomplete: false,
                     locError: "",
-                    locRules: {minR: DefaultCfg.BonusMinReplies, thr: DefaultCfg.BonusThreshold, amt: DefaultCfg.BonusAmount, src: "Standardværdier"}
+                    locRules: {minR: DefaultCfg.BonusMinReplies, thr: DefaultCfg.BonusThreshold, amt: DefaultCfg.BonusAmount, src: "Standardværdier", tip: "Standardværdier – indstillingerne kunne ikke læses"}
                 }
             )
         );
@@ -315,6 +315,7 @@ Screens:
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                               TabIndex: =-1
+                              Tooltip: =Self.Text
                         - bnNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -571,6 +572,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - bnHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1756,6 +1758,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 Height: =22
+                                                Tooltip: =Self.Text
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
@@ -1867,6 +1870,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - bnRMinV:
                                               Control: Label@2.5.1
                                               Properties:
@@ -1883,6 +1887,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 Height: =22
+                                                Tooltip: =Self.Text
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
@@ -2010,6 +2015,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 Height: =22
+                                                Tooltip: =Self.Text
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
@@ -2136,6 +2142,7 @@ Screens:
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
                                                 Height: =22
+                                                Tooltip: =locRules.tip
                                                 FillPortions: =0
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
@@ -2297,6 +2304,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2318,6 +2326,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - bnK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2448,6 +2457,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2469,6 +2479,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - bnK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2599,6 +2610,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2620,6 +2632,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - bnK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2750,6 +2763,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2771,6 +2785,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - bnK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2901,6 +2916,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2922,6 +2938,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                         - bnTbl:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3031,6 +3048,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - bnTblHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -3065,9 +3083,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.0
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.0
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.2
+                                          Width: =(Parent.Width - 32 - 20) * 0.2
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3086,9 +3104,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.2
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.2
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.1
+                                          Width: =(Parent.Width - 32 - 20) * 0.1
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3107,9 +3125,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.3
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.3
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.07
+                                          Width: =(Parent.Width - 32 - 20) * 0.07
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3128,9 +3146,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.37
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.37
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.1
+                                          Width: =(Parent.Width - 32 - 20) * 0.1
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -3149,9 +3167,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.47
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.47
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.06
+                                          Width: =(Parent.Width - 32 - 20) * 0.06
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -3170,9 +3188,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.53
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.53
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.08
+                                          Width: =(Parent.Width - 32 - 20) * 0.08
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -3191,9 +3209,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.61
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.61
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.08
+                                          Width: =(Parent.Width - 32 - 20) * 0.08
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -3212,9 +3230,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.7
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.7
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.13
+                                          Width: =(Parent.Width - 32 - 20) * 0.13
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3233,9 +3251,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.84
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.84
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.16
+                                          Width: =(Parent.Width - 32 - 20) * 0.16
                                           Height: =32
                                           Align: =Align.Center
                                           TabIndex: =-1
@@ -3287,13 +3305,14 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.2 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.2 - 8
                                           Height: =46
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblDep:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3308,13 +3327,14 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.2
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.2
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.1 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.1 - 8
                                           Height: =46
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblRt:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3330,13 +3350,14 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.3
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.3
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.07 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.07 - 8
                                           Height: =46
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblRn:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3352,14 +3373,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.37
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.37
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.1 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.1 - 8
                                           Height: =46
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblMin:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3374,14 +3396,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.47
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.47
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.06 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.06 - 8
                                           Height: =46
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblAv:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3397,9 +3420,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.53
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.53
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.08 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.08 - 8
                                           Height: =46
                                           Align: =Align.Right
                                           Visible: |-
@@ -3423,14 +3446,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.61
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.61
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.08 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.08 - 8
                                           Height: =46
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblBar:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -3444,9 +3468,9 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           Height: =8
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.7
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.7
                                           Y: =19
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.13 - 8
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
                                         Children:
@@ -3483,9 +3507,9 @@ Screens:
                                           RadiusBottomRight: =12
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Width: =Min(((Parent.TemplateWidth - 12) - 24) * 0.16 - 8, 160)
+                                          Width: =Min(((Parent.TemplateWidth - 20) - 24) * 0.16 - 8, 160)
                                           Height: =24
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.84 + (((Parent.TemplateWidth - 12) - 24) * 0.16 - 8 - Self.Width) / 2
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.84 + (((Parent.TemplateWidth - 20) - 24) * 0.16 - 8 - Self.Width) / 2
                                           Y: =11
                                           Visible: |-
                                             =Parent.TemplateWidth >= 860
@@ -3511,6 +3535,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - bnTblN1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3528,16 +3553,17 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =6
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =20
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 860)
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblN2:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =ThisItem.dep & " · " & ThisItem.rn & " / " & locRules.minR & " vurd. · snit " & Text(ThisItem.av, "[$-en-US]0.000", "da-DK") & " · " & ThisItem.state
+                                            =ThisItem.dep & " · " & ThisItem.rn & " / " & locRules.minR & " målinger · snit " & Text(ThisItem.av, "[$-en-US]0.000", "da-DK") & " · " & ThisItem.state
                                           Color: =varT.text2
                                           Size: =9.3
                                           Font: |-
@@ -3550,11 +3576,12 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =28
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 860)
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - bnTblN3:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -3570,7 +3597,7 @@ Screens:
                                           Height: =6
                                           X: =12
                                           Y: =52
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 860)
                                         Children:
@@ -3600,7 +3627,7 @@ Screens:
                                           Fill: =varT.border
                                           X: =12
                                           Y: =Parent.TemplateHeight - 1
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =1
                                           TabIndex: =-1
                                           AccessibleLabel: |-
@@ -3772,12 +3799,13 @@ Screens:
                                   {
                                       locRules: If(
                                           IsBlank(m),
-                                          {minR: varCfg.BonusMinReplies, thr: varCfg.BonusThreshold, amt: varCfg.BonusAmount, src: "Globale regler (ingen månedsregel for " & locMonthLabel & ")"},
+                                          {minR: varCfg.BonusMinReplies, thr: varCfg.BonusThreshold, amt: varCfg.BonusAmount, src: "Globale regler", tip: "Globale regler – der er ingen månedsregel for " & locMonthLabel},
                                           {
                                               minR: Coalesce(m.BonusMinReplies, varCfg.BonusMinReplies),
                                               thr: Coalesce(m.BonusThreshold, varCfg.BonusThreshold),
                                               amt: Coalesce(m.BonusAmount, varCfg.BonusAmount),
-                                              src: "Månedsregel Bonus-" & locMonthKey
+                                              src: "Månedsregel",
+                                              tip: "Månedsregel Bonus-" & locMonthKey & " fra DSV App Settings"
                                           }
                                       )
                                   }

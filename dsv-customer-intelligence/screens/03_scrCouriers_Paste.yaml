@@ -325,6 +325,7 @@ Screens:
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                               TabIndex: =-1
+                              Tooltip: =Self.Text
                         - vgnNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -581,6 +582,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - vgnHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1382,6 +1384,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                         - vgnErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1662,6 +1665,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - vgnLstHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -1696,9 +1700,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.0
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.0
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.25
+                                          Width: =(Parent.Width - 32 - 20) * 0.25
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -1717,9 +1721,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.25
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.25
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.09
+                                          Width: =(Parent.Width - 32 - 20) * 0.09
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1738,9 +1742,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.34
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.34
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.11
+                                          Width: =(Parent.Width - 32 - 20) * 0.11
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1759,9 +1763,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.45
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.45
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.09
+                                          Width: =(Parent.Width - 32 - 20) * 0.09
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1780,9 +1784,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.54
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.54
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.1
+                                          Width: =(Parent.Width - 32 - 20) * 0.1
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1801,9 +1805,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.64
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.64
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.08
+                                          Width: =(Parent.Width - 32 - 20) * 0.08
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -1822,9 +1826,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.74
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.74
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.13
+                                          Width: =(Parent.Width - 32 - 20) * 0.13
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -1843,9 +1847,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.88
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.88
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.12
+                                          Width: =(Parent.Width - 32 - 20) * 0.12
                                           Height: =32
                                           Align: =Align.Center
                                           TabIndex: =-1
@@ -1934,9 +1938,10 @@ Screens:
                                           PaddingBottom: =0
                                           X: =54
                                           Y: =7
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.25 - 8 - 44
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.25 - 8 - 44
                                           Height: =20
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstDeps:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1954,9 +1959,10 @@ Screens:
                                           PaddingBottom: =0
                                           X: =54
                                           Y: =27
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.25 - 8 - 44
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.25 - 8 - 44
                                           Height: =18
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstTt:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1972,14 +1978,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.25
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.25
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.09 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.09 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstCp:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1995,14 +2002,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.34
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.34
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.11 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.11 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstPd:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2018,14 +2026,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.45
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.45
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.09 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.09 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstRn:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2041,14 +2050,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.54
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.54
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.1 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.1 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstAv:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2064,14 +2074,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.64
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.64
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.08 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.08 - 8
                                           Height: =52
                                           Align: =Align.Right
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstCov:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -2085,9 +2096,9 @@ Screens:
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
                                           Height: =6
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.74
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.74
                                           Y: =23
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 8 - 44
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.13 - 8 - 44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                         Children:
@@ -2125,7 +2136,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.74 + ((Parent.TemplateWidth - 12) - 24) * 0.13 - 8 - 40
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.74 + ((Parent.TemplateWidth - 20) - 24) * 0.13 - 8 - 40
                                           Y: =0
                                           Width: =48
                                           Height: =52
@@ -2133,6 +2144,7 @@ Screens:
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstSt:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -2146,9 +2158,9 @@ Screens:
                                           RadiusBottomRight: =12
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Width: =Min(((Parent.TemplateWidth - 12) - 24) * 0.12 - 8, 120)
+                                          Width: =Min(((Parent.TemplateWidth - 20) - 24) * 0.12 - 8, 120)
                                           Height: =24
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.88 + (((Parent.TemplateWidth - 12) - 24) * 0.12 - 8 - Self.Width) / 2
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.88 + (((Parent.TemplateWidth - 20) - 24) * 0.12 - 8 - Self.Width) / 2
                                           Y: =14
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -2175,6 +2187,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - vgnLstNar:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2192,18 +2205,19 @@ Screens:
                                           PaddingBottom: =0
                                           X: =54
                                           Y: =44
-                                          Width: =(Parent.TemplateWidth - 12) - 68
+                                          Width: =(Parent.TemplateWidth - 20) - 68
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 820)
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnLstSep:
                                         Control: Rectangle@2.3.0
                                         Properties:
                                           Fill: =varT.border
                                           X: =12
                                           Y: =Parent.TemplateHeight - 1
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =1
                                           TabIndex: =-1
                                           AccessibleLabel: |-
@@ -2244,7 +2258,7 @@ Screens:
                                           RadiusBottomRight: =10
                                           X: =4
                                           Y: =2
-                                          Width: =(Parent.TemplateWidth - 12) - 8
+                                          Width: =(Parent.TemplateWidth - 20) - 8
                                           Height: =Parent.TemplateHeight - 4
                               - vgnLstEmpty:
                                   Control: GroupContainer@1.5.0
@@ -2506,6 +2520,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnDSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2526,6 +2541,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - vgnDPdf:
                                   Control: Classic/Button@2.2.0
                                   Properties:
@@ -2845,6 +2861,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnDK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2866,6 +2883,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - vgnDK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2996,6 +3014,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnDK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3017,6 +3036,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - vgnDK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3147,6 +3167,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnDK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3168,6 +3189,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - vgnDK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3298,6 +3320,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnDK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3319,6 +3342,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - vgnDK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3449,6 +3473,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnDK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3470,6 +3495,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                         - vgnDRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3701,6 +3727,7 @@ Screens:
                                                       Width: =Parent.TemplateWidth - 90
                                                       Height: =30
                                                       TabIndex: =-1
+                                                      Tooltip: =Self.Text
                                                 - vgnDTypN:
                                                     Control: Label@2.5.1
                                                     Properties:
@@ -3722,6 +3749,7 @@ Screens:
                                                       Height: =30
                                                       Align: =Align.Right
                                                       TabIndex: =-1
+                                                      Tooltip: =Self.Text
                               - vgnDDist:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -3811,6 +3839,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - vgnDDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3853,6 +3882,7 @@ Screens:
                                                 Width: =76
                                                 Height: =28
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnDDistBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3911,6 +3941,7 @@ Screens:
                                                 Height: =28
                                                 Align: =Align.Right
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - vgnDDistEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3978,6 +4009,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnDDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4139,64 +4171,132 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
-                                    - vgnDDayImg:
-                                        Control: Image@2.2.3
+                                    - vgnDDayChart:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: ManualLayout
                                         Properties:
-                                          Image: |-
-                                            =With(
-                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colVgnDDaily, rn > 0), "d")},
-                                                With(
-                                                    {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, pl: 34, pr: 16, pt: 14, pb: 28},
-                                                    With(
-                                                        {span: Max(1, DateDiff(d0, d1, TimeUnit.Days)), iw: w - pl - pr, ih: h - pt - pb},
-                                                        With(
-                                                            {
-                                                                xy: ForAll(
-                                                                    pts,
-                                                                    {
-                                                                        px: pl + If(n = 1, iw / 2, iw * If(Coalesce(span, 0) = 0, 0, DateDiff(d0, d, TimeUnit.Days) / span)),
-                                                                        py: pt + ih * (5 - If(Coalesce(rn, 0) = 0, 0, rs / rn)) / 4
-                                                                    }
-                                                                )
-                                                            },
-                                                            "data:image/svg+xml;utf8," & EncodeUrl(
-                                                                "<svg xmlns='http://www.w3.org/2000/svg' width='" & Text(w, "[$-en-US]0.0", "en-US") & "' height='" & Text(h, "[$-en-US]0.0", "en-US") & "' viewBox='0 0 " & Text(w, "[$-en-US]0.0", "en-US") & " " & Text(h, "[$-en-US]0.0", "en-US") & "' font-family='Segoe UI, sans-serif'>" &
-                                                                "<defs><linearGradient id='ga' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='" & varT.hAccent & "' stop-opacity='0.38'/><stop offset='100%' stop-color='" & varT.hAccent & "' stop-opacity='0'/></linearGradient></defs>" &
-                                                                Concat(
-                                                                    Sequence(5, 0),
-                                                                    With(
-                                                                        {gy: pt + ih * Value / 4},
-                                                                        "<line x1='" & Text(pl, "[$-en-US]0.0", "en-US") & "' x2='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y1='" & Text(gy, "[$-en-US]0.0", "en-US") & "' y2='" & Text(gy, "[$-en-US]0.0", "en-US") & "' stroke='" & varT.hGrid & "' stroke-width='1'/>" &
-                                                                        "<text x='" & Text(pl - 8, "[$-en-US]0.0", "en-US") & "' y='" & Text(gy + 4, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & (5 - Value) & "</text>"
-                                                                    )
-                                                                ) &
-                                                                If(
-                                                                    n > 1,
-                                                                    "<path d='M" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " L" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " L") & " L" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " Z' fill='url(#ga)'/>" &
-                                                                    "<polyline points='" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " ") & "' fill='none' stroke='" & varT.hAccent & "' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>",
-                                                                    ""
-                                                                ) &
-                                                                If(n <= 40, Concat(xy, "<circle cx='" & Text(px, "[$-en-US]0.0", "en-US") & "' cy='" & Text(py, "[$-en-US]0.0", "en-US") & "' r='3' fill='" & varT.hCard & "' stroke='" & varT.hAccent & "' stroke-width='2'/>"), "") &
-                                                                If(
-                                                                    n > 0,
-                                                                    "<text x='" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='" & If(n = 1, "middle", "start") & "' font-size='11' fill='" & varT.hMuted & "'>" & Text(d0, "[$-en-US]dd/mm") & "</text>" &
-                                                                    If(n > 1, "<text x='" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(d1, "[$-en-US]dd/mm") & "</text>", ""),
-                                                                    ""
-                                                                ) &
-                                                                "</svg>"
-                                                            )
-                                                        )
-                                                    )
-                                                )
-                                            )
-                                          ImagePosition: =ImagePosition.Fit
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colVgnDDaily, rn > 0)) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
-                                          AccessibleLabel: |-
-                                            ="Diagram: Daglig tilfredshed"
+                                        Children:
+                                          - vgnDDayChartImg:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                Image: |-
+                                                  =With(
+                                                      {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colVgnDDaily, rn > 0), "d")},
+                                                      With(
+                                                          {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, pl: 34, pr: 16, pt: 14, pb: 28},
+                                                          With(
+                                                              {sw: If(Coalesce((DateDiff(d0, d1, TimeUnit.Days) + 1), 0) = 0, 0, (w - pl - pr) / (DateDiff(d0, d1, TimeUnit.Days) + 1)), iw: w - pl - pr, ih: h - pt - pb},
+                                                              With(
+                                                                  {
+                                                                      xy: ForAll(
+                                                                          pts,
+                                                                          {
+                                                                              px: pl + sw * (DateDiff(d0, d, TimeUnit.Days) + 0.5),
+                                                                              py: pt + ih * (5 - If(Coalesce(rn, 0) = 0, 0, rs / rn)) / 4
+                                                                          }
+                                                                      )
+                                                                  },
+                                                                  "data:image/svg+xml;utf8," & EncodeUrl(
+                                                                      "<svg xmlns='http://www.w3.org/2000/svg' width='" & Text(w, "[$-en-US]0.0", "en-US") & "' height='" & Text(h, "[$-en-US]0.0", "en-US") & "' viewBox='0 0 " & Text(w, "[$-en-US]0.0", "en-US") & " " & Text(h, "[$-en-US]0.0", "en-US") & "' font-family='Segoe UI, sans-serif'>" &
+                                                                      "<defs><linearGradient id='ga' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='" & varT.hAccent & "' stop-opacity='0.38'/><stop offset='100%' stop-color='" & varT.hAccent & "' stop-opacity='0'/></linearGradient></defs>" &
+                                                                      Concat(
+                                                                          Sequence(5, 0),
+                                                                          With(
+                                                                              {gy: pt + ih * Value / 4},
+                                                                              "<line x1='" & Text(pl, "[$-en-US]0.0", "en-US") & "' x2='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y1='" & Text(gy, "[$-en-US]0.0", "en-US") & "' y2='" & Text(gy, "[$-en-US]0.0", "en-US") & "' stroke='" & varT.hGrid & "' stroke-width='1'/>" &
+                                                                              "<text x='" & Text(pl - 8, "[$-en-US]0.0", "en-US") & "' y='" & Text(gy + 4, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & (5 - Value) & "</text>"
+                                                                          )
+                                                                      ) &
+                                                                      If(
+                                                                          n > 1,
+                                                                          "<path d='M" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " L" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " L") & " L" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " Z' fill='url(#ga)'/>" &
+                                                                          "<polyline points='" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " ") & "' fill='none' stroke='" & varT.hAccent & "' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>",
+                                                                          ""
+                                                                      ) &
+                                                                      If(n <= 40, Concat(xy, "<circle cx='" & Text(px, "[$-en-US]0.0", "en-US") & "' cy='" & Text(py, "[$-en-US]0.0", "en-US") & "' r='3' fill='" & varT.hCard & "' stroke='" & varT.hAccent & "' stroke-width='2'/>"), "") &
+                                                                      If(
+                                                                          n > 0,
+                                                                          "<text x='" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='" & If(n = 1, "middle", "start") & "' font-size='11' fill='" & varT.hMuted & "'>" & Text(d0, "[$-en-US]dd/mm") & "</text>" &
+                                                                          If(n > 1, "<text x='" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(d1, "[$-en-US]dd/mm") & "</text>", ""),
+                                                                          ""
+                                                                      ) &
+                                                                      "</svg>"
+                                                                  )
+                                                              )
+                                                          )
+                                                      )
+                                                  )
+                                                ImagePosition: =ImagePosition.Fit
+                                                X: =0
+                                                Y: =0
+                                                Width: =Parent.Width
+                                                Height: =Parent.Height
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Diagram: Daglig tilfredshed"
+                                          - vgnDDayChartHov:
+                                              Control: Gallery@2.15.0
+                                              Variant: Horizontal
+                                              Properties:
+                                                Items: |-
+                                                  =ForAll(Sequence(Max(1, DateDiff(Min(Filter(colVgnDDaily, rn > 0), d), Max(Filter(colVgnDDaily, rn > 0), d), TimeUnit.Days) + 1), 0), {d: DateAdd(Min(Filter(colVgnDDaily, rn > 0), d), Value, TimeUnit.Days)})
+                                                TemplateSize: |-
+                                                  =If(Coalesce(Max(1, DateDiff(Min(Filter(colVgnDDaily, rn > 0), d), Max(Filter(colVgnDDaily, rn > 0), d), TimeUnit.Days) + 1), 0) = 0, 0, Self.Width / Max(1, DateDiff(Min(Filter(colVgnDDaily, rn > 0), d), Max(Filter(colVgnDDaily, rn > 0), d), TimeUnit.Days) + 1))
+                                                TemplatePadding: =0
+                                                TemplateFill: =RGBA(0,0,0,0)
+                                                ShowScrollbar: =false
+                                                Transition: =Transition.None
+                                                BorderThickness: =0
+                                                FocusedBorderThickness: =0
+                                                Fill: =RGBA(0,0,0,0)
+                                                X: =34
+                                                Y: =8
+                                                Width: =Parent.Width - 50
+                                                Height: =Parent.Height - 30
+                                                TabIndex: =0
+                                                FocusedBorderColor: =varT.border
+                                                AccessibleLabel: |-
+                                                  ="Liste: Daglig tilfredshed"
+                                              Children:
+                                                - vgnDDayChartCell:
+                                                    Control: Classic/Button@2.2.0
+                                                    Properties:
+                                                      Text: |-
+                                                        =""
+                                                      OnSelect: =false
+                                                      Tooltip: |-
+                                                        =With({r: LookUp(colVgnDDaily, d = ThisItem.d && rn > 0)}, Text(ThisItem.d, "dd/mm/yyyy") & ": " & (If(IsBlank(r), "ingen tilfredshedsmålinger", "snit " & Text(If(Coalesce(r.rn, 0) = 0, 0, r.rs / r.rn), "[$-en-US]0.00", "da-DK") & " · " & r.rn & " tilfredshedsmålinger")))
+                                                      Fill: =RGBA(0,0,0,0)
+                                                      HoverFill: =varT.overlayHover
+                                                      PressedFill: =varT.overlayHover
+                                                      BorderColor: =RGBA(0,0,0,0)
+                                                      HoverBorderColor: =RGBA(0,0,0,0)
+                                                      FocusedBorderColor: =RGBA(0,0,0,0)
+                                                      FocusedBorderThickness: =0
+                                                      BorderThickness: =0
+                                                      DisabledFill: =RGBA(0,0,0,0)
+                                                      DisabledBorderColor: =RGBA(0,0,0,0)
+                                                      RadiusTopLeft: =4
+                                                      RadiusTopRight: =4
+                                                      RadiusBottomLeft: =4
+                                                      RadiusBottomRight: =4
+                                                      X: =0
+                                                      Y: =0
+                                                      Width: =Parent.TemplateWidth
+                                                      Height: =Parent.TemplateHeight
+                                                      TabIndex: =-1
                                     - vgnDDayEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4264,6 +4364,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnDDayEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4414,9 +4515,10 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =0
                                                 Y: =4
-                                                Width: =(Parent.TemplateWidth - 12) - 100
+                                                Width: =(Parent.TemplateWidth - 20) - 100
                                                 Height: =22
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnDRtAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4432,12 +4534,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) - 96
+                                                X: =(Parent.TemplateWidth - 20) - 96
                                                 Y: =4
                                                 Width: =96
                                                 Height: =22
                                                 Align: =Align.Right
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnDRtBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -4453,7 +4556,7 @@ Screens:
                                                 Height: =6
                                                 X: =0
                                                 Y: =32
-                                                Width: =(Parent.TemplateWidth - 12) * 0.5
+                                                Width: =(Parent.TemplateWidth - 20) * 0.5
                                               Children:
                                                 - vgnDRtBarFill:
                                                     Control: GroupContainer@1.5.0
@@ -4479,7 +4582,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.cp, "[$-en-US]#,##0", "da-DK") & " gennemf. · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " vurd."
+                                                  =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " målinger"
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -4490,11 +4593,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) * 0.5 + 8
+                                                X: =(Parent.TemplateWidth - 20) * 0.5 + 8
                                                 Y: =26
-                                                Width: =(Parent.TemplateWidth - 12) * 0.5 - 8
+                                                Width: =(Parent.TemplateWidth - 20) * 0.5 - 8
                                                 Height: =20
                                                 Align: =Align.Right
+                                                Tooltip: |-
+                                                  =Text(ThisItem.tt, "[$-en-US]#,##0", "da-DK") & " stop · " & Text(ThisItem.cp, "[$-en-US]#,##0", "da-DK") & " gennemførte · " & Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " tilfredshedsmålinger"
                                                 TabIndex: =-1
                                     - vgnDRtEmpty:
                                         Control: GroupContainer@1.5.0
@@ -4765,6 +4870,7 @@ Screens:
                                                 Width: =220
                                                 Height: =44
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnDBonBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -4780,7 +4886,7 @@ Screens:
                                                 Height: =8
                                                 X: =226
                                                 Y: =18
-                                                Width: =(Parent.TemplateWidth - 12) - 226 - 120
+                                                Width: =(Parent.TemplateWidth - 20) - 226 - 130
                                               Children:
                                                 - vgnDBonBarFill:
                                                     Control: GroupContainer@1.5.0
@@ -4806,7 +4912,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =ThisItem.rn & " / " & varCfg.BonusMinReplies & " vurd."
+                                                  =ThisItem.rn & " / " & varCfg.BonusMinReplies & " målinger"
                                                 Color: =varT.text2
                                                 Size: =9.3
                                                 Font: |-
@@ -4817,12 +4923,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) - 114
+                                                X: =(Parent.TemplateWidth - 20) - 124
                                                 Y: =0
-                                                Width: =114
+                                                Width: =124
                                                 Height: =44
                                                 Align: =Align.Right
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                         - vgnDRow4:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5277,6 +5384,7 @@ Screens:
                                                       Width: =Parent.Width
                                                       Height: =Parent.Height
                                                       TabIndex: =-1
+                                                      Tooltip: =Self.Text
                                           - vgnDCmTxt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5294,7 +5402,7 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =56
                                                 Y: =6
-                                                Width: =(Parent.TemplateWidth - 12) - 56
+                                                Width: =(Parent.TemplateWidth - 20) - 56
                                                 Height: =34
                                                 Wrap: =true
                                                 TabIndex: =-1
@@ -5315,9 +5423,10 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =56
                                                 Y: =40
-                                                Width: =(Parent.TemplateWidth - 12) - 56
+                                                Width: =(Parent.TemplateWidth - 20) - 56
                                                 Height: =18
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - vgnDCmEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -5543,6 +5652,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - vgnAlErr:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -5644,9 +5754,9 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =16 + (Parent.Width - 32 - 12) * 0.0
+                                                X: =16 + (Parent.Width - 32 - 20) * 0.0
                                                 Y: =0
-                                                Width: =(Parent.Width - 32 - 12) * 0.13
+                                                Width: =(Parent.Width - 32 - 20) * 0.13
                                                 Height: =32
                                                 Align: =Align.Left
                                                 TabIndex: =-1
@@ -5665,9 +5775,9 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =16 + (Parent.Width - 32 - 12) * 0.13
+                                                X: =16 + (Parent.Width - 32 - 20) * 0.13
                                                 Y: =0
-                                                Width: =(Parent.Width - 32 - 12) * 0.25
+                                                Width: =(Parent.Width - 32 - 20) * 0.25
                                                 Height: =32
                                                 Align: =Align.Left
                                                 TabIndex: =-1
@@ -5686,9 +5796,9 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =16 + (Parent.Width - 32 - 12) * 0.38
+                                                X: =16 + (Parent.Width - 32 - 20) * 0.38
                                                 Y: =0
-                                                Width: =(Parent.Width - 32 - 12) * 0.17
+                                                Width: =(Parent.Width - 32 - 20) * 0.17
                                                 Height: =32
                                                 Align: =Align.Left
                                                 TabIndex: =-1
@@ -5707,9 +5817,9 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =16 + (Parent.Width - 32 - 12) * 0.55
+                                                X: =16 + (Parent.Width - 32 - 20) * 0.55
                                                 Y: =0
-                                                Width: =(Parent.Width - 32 - 12) * 0.12
+                                                Width: =(Parent.Width - 32 - 20) * 0.12
                                                 Height: =32
                                                 Align: =Align.Right
                                                 TabIndex: =-1
@@ -5728,9 +5838,9 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =16 + (Parent.Width - 32 - 12) * 0.67
+                                                X: =16 + (Parent.Width - 32 - 20) * 0.67
                                                 Y: =0
-                                                Width: =(Parent.Width - 32 - 12) * 0.11
+                                                Width: =(Parent.Width - 32 - 20) * 0.11
                                                 Height: =32
                                                 Align: =Align.Right
                                                 TabIndex: =-1
@@ -5749,9 +5859,9 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =16 + (Parent.Width - 32 - 12) * 0.8
+                                                X: =16 + (Parent.Width - 32 - 20) * 0.8
                                                 Y: =0
-                                                Width: =(Parent.Width - 32 - 12) * 0.2
+                                                Width: =(Parent.Width - 32 - 20) * 0.2
                                                 Height: =32
                                                 Align: =Align.Left
                                                 TabIndex: =-1
@@ -5795,13 +5905,14 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0
+                                                X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0
                                                 Y: =0
-                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 8
+                                                Width: =((Parent.TemplateWidth - 20) - 24) * 0.13 - 8
                                                 Height: =44
                                                 Visible: |-
                                                   =Parent.TemplateWidth >= 640
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnAlN:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5816,13 +5927,14 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.13
+                                                X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.13
                                                 Y: =0
-                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.25 - 8
+                                                Width: =((Parent.TemplateWidth - 20) - 24) * 0.25 - 8
                                                 Height: =44
                                                 Visible: |-
                                                   =Parent.TemplateWidth >= 640
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnAlEv:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -5839,7 +5951,7 @@ Screens:
                                                 Width: |-
                                                   =Len(Switch(ThisItem.ev, "New", "Ny advarsel", "Reminder", "Påmindelse", "Relapse", "Tilbagefald", "Recovery", "Genoprettet", ThisItem.ev)) * 6.6 + 22
                                                 Height: =24
-                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.38
+                                                X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.38
                                                 Y: =10
                                                 Visible: |-
                                                   =Parent.TemplateWidth >= 640
@@ -5866,6 +5978,7 @@ Screens:
                                                       Width: =Parent.Width
                                                       Height: =Parent.Height
                                                       TabIndex: =-1
+                                                      Tooltip: =Self.Text
                                           - vgnAlAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5881,14 +5994,15 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.55
+                                                X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.55
                                                 Y: =0
-                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.12 - 8
+                                                Width: =((Parent.TemplateWidth - 20) - 24) * 0.12 - 8
                                                 Height: =44
                                                 Align: =Align.Right
                                                 Visible: |-
                                                   =Parent.TemplateWidth >= 640
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnAlCnt:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5904,14 +6018,15 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.67
+                                                X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.67
                                                 Y: =0
-                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.11 - 8
+                                                Width: =((Parent.TemplateWidth - 20) - 24) * 0.11 - 8
                                                 Height: =44
                                                 Align: =Align.Right
                                                 Visible: |-
                                                   =Parent.TemplateWidth >= 640
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnAlMail:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5927,13 +6042,14 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.8
+                                                X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.8
                                                 Y: =0
-                                                Width: =((Parent.TemplateWidth - 12) - 24) * 0.2 - 8
+                                                Width: =((Parent.TemplateWidth - 20) - 24) * 0.2 - 8
                                                 Height: =44
                                                 Visible: |-
                                                   =Parent.TemplateWidth >= 640
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnAlNarT:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5951,11 +6067,12 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =12
                                                 Y: =6
-                                                Width: =(Parent.TemplateWidth - 12) - 24
+                                                Width: =(Parent.TemplateWidth - 20) - 24
                                                 Height: =20
                                                 Visible: |-
                                                   =!(Parent.TemplateWidth >= 640)
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnAlNarM:
                                               Control: Label@2.5.1
                                               Properties:
@@ -5973,18 +6090,19 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =12
                                                 Y: =28
-                                                Width: =(Parent.TemplateWidth - 12) - 24
+                                                Width: =(Parent.TemplateWidth - 20) - 24
                                                 Height: =18
                                                 Visible: |-
                                                   =!(Parent.TemplateWidth >= 640)
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - vgnAlSep:
                                               Control: Rectangle@2.3.0
                                               Properties:
                                                 Fill: =varT.border
                                                 X: =12
                                                 Y: =Parent.TemplateHeight - 1
-                                                Width: =(Parent.TemplateWidth - 12) - 24
+                                                Width: =(Parent.TemplateWidth - 20) - 24
                                                 Height: =1
                                                 TabIndex: =-1
                                                 AccessibleLabel: |-

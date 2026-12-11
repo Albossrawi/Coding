@@ -22,7 +22,7 @@ If(
             locLoaded: false,
             locIncomplete: false,
             locError: "",
-            locRules: {minR: DefaultCfg.BonusMinReplies, thr: DefaultCfg.BonusThreshold, amt: DefaultCfg.BonusAmount, src: "Standardværdier"}
+            locRules: {minR: DefaultCfg.BonusMinReplies, thr: DefaultCfg.BonusThreshold, amt: DefaultCfg.BonusAmount, src: "Standardværdier", tip: "Standardværdier – indstillingerne kunne ikke læses"}
         }
     )
 );
@@ -51,12 +51,13 @@ LOAD = """If(
                     {
                         locRules: If(
                             IsBlank(m),
-                            {minR: varCfg.BonusMinReplies, thr: varCfg.BonusThreshold, amt: varCfg.BonusAmount, src: "Globale regler (ingen månedsregel for " & locMonthLabel & ")"},
+                            {minR: varCfg.BonusMinReplies, thr: varCfg.BonusThreshold, amt: varCfg.BonusAmount, src: "Globale regler", tip: "Globale regler – der er ingen månedsregel for " & locMonthLabel},
                             {
                                 minR: Coalesce(m.BonusMinReplies, varCfg.BonusMinReplies),
                                 thr: Coalesce(m.BonusThreshold, varCfg.BonusThreshold),
                                 amt: Coalesce(m.BonusAmount, varCfg.BonusAmount),
-                                src: "Månedsregel Bonus-" & locMonthKey
+                                src: "Månedsregel",
+                                tip: "Månedsregel Bonus-" & locMonthKey & " fra DSV App Settings"
                             }
                         )
                     }
@@ -183,12 +184,12 @@ def filter_bar():
 
 
 def rules_strip():
-    def chip(name, icon_key, label, value):
+    def chip(name, icon_key, label, value, tip=None):
         return box(name, [
             icon_tile(name + "T", icon_key, AlignInContainer="AlignInContainer.Center", Width="32", Height="32"),
             box(name + "Txt", [
                 lbl(name + "L", f'"{label}"', "varT.muted", 11, Height="16"),
-                lbl(name + "V", value, "varT.text", 15, "FontWeight.Semibold", Height="22"),
+                lbl(name + "V", value, "varT.text", 15, "FontWeight.Semibold", Height="22", Tooltip=tip or "Self.Text"),
             ], gap=0, FillPortions="1", justify="LayoutJustifyContent.Center"),
         ], "Horizontal", gap=10, FillPortions="1", LayoutMinWidth="180", Height="44", align="LayoutAlignItems.Center")
 
@@ -196,7 +197,7 @@ def rules_strip():
         chip(f"{P}RAmt", "coins", "Bonusbeløb pr. køretøj", DKK("locRules.amt")),
         chip(f"{P}RMin", "hash", "Minimum gyldige tilfredshedsmålinger", 'locRules.minR & " tilfredshedsmålinger"'),
         chip(f"{P}RThr", "target", "Krævet gennemsnit", '"Over " & ' + AVG("locRules.thr")),
-        chip(f"{P}RSrc", "settings", "Regelkilde", "locRules.src"),
+        chip(f"{P}RSrc", "settings", "Regelkilde", "locRules.src", "locRules.tip"),
     ], "Horizontal", gap=16, wrap=True, pad=(14, 16, 14, 16), fill="varT.cardA", radius=16, border="varT.border",
         FillPortions="0", Height="auto")
 
@@ -252,7 +253,7 @@ def table_card():
         lbl(f"{P}TblN1", 'ThisItem.ccName & " · " & ' + ROUTE("ThisItem.rt"), "varT.text",
             13, "FontWeight.Semibold", X="12", Y="6", Width="Parent.TemplateWidth - 24", Height="20",
             Visible=f"!({wide})"),
-        lbl(f"{P}TblN2", 'ThisItem.dep & " · " & ThisItem.rn & " / " & locRules.minR & " vurd. · snit " & '
+        lbl(f"{P}TblN2", 'ThisItem.dep & " · " & ThisItem.rn & " / " & locRules.minR & " målinger · snit " & '
                          'Text(ThisItem.av, "[$-en-US]0.000", "da-DK") & " · " & ThisItem.state', "varT.text2", 11,
             X="12", Y="28", Width="Parent.TemplateWidth - 24", Height="18", Visible=f"!({wide})"),
         progress(f"{P}TblN3", "ThisItem.rn / locRules.minR", BAR_COLOR, 6, X="12", Y="52",

@@ -318,6 +318,7 @@ Screens:
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                               TabIndex: =-1
+                              Tooltip: =Self.Text
                         - smsNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -579,6 +580,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - smsHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1856,6 +1858,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsK0Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1877,6 +1880,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - smsK1Wrap:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -2024,6 +2028,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsK1Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2045,6 +2050,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsK1Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2219,6 +2225,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsK2Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2240,6 +2247,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsK2Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2414,6 +2422,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsK3Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2435,6 +2444,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsK3Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2609,6 +2619,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsK4Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2630,6 +2641,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsK4Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2804,6 +2816,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsK5Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2825,6 +2838,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsK5Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2999,6 +3013,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsK6Sub:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3020,6 +3035,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsK6Hit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -3156,6 +3172,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - smsQHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -3190,9 +3207,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.0
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.0
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.13
+                                          Width: =(Parent.Width - 32 - 20) * 0.13
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3211,9 +3228,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.13
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.13
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.16
+                                          Width: =(Parent.Width - 32 - 20) * 0.16
                                           Height: =32
                                           Align: =Align.Center
                                           TabIndex: =-1
@@ -3232,9 +3249,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.29
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.29
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.14
+                                          Width: =(Parent.Width - 32 - 20) * 0.14
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3253,9 +3270,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.43
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.43
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.11
+                                          Width: =(Parent.Width - 32 - 20) * 0.11
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3274,9 +3291,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.54
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.54
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.34
+                                          Width: =(Parent.Width - 32 - 20) * 0.34
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3295,9 +3312,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.88
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.88
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.12
+                                          Width: =(Parent.Width - 32 - 20) * 0.12
                                           Height: =32
                                           Align: =Align.Center
                                           TabIndex: =-1
@@ -3350,13 +3367,14 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.13 - 8
                                           Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsQSt:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -3370,9 +3388,9 @@ Screens:
                                           RadiusBottomRight: =12
                                           BorderColor: =RGBA(0,0,0,0)
                                           BorderThickness: =0
-                                          Width: =Min(((Parent.TemplateWidth - 12) - 24) * 0.16 - 8, 150)
+                                          Width: =Min(((Parent.TemplateWidth - 20) - 24) * 0.16 - 8, 150)
                                           Height: =24
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.13 + (((Parent.TemplateWidth - 12) - 24) * 0.16 - 8 - Self.Width) / 2
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.13 + (((Parent.TemplateWidth - 20) - 24) * 0.16 - 8 - Self.Width) / 2
                                           Y: =10
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -3398,6 +3416,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsQShip:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3413,13 +3432,14 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.29
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.29
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.14 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.14 - 8
                                           Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsQPhone:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3435,13 +3455,14 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.43
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.43
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.11 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.11 - 8
                                           Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsQMsg:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3456,9 +3477,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.54
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.54
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.34 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.34 - 8
                                           Height: =44
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
@@ -3480,14 +3501,15 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.88
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.88
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.12 - 8
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.12 - 8
                                           Height: =44
                                           Align: =Align.Center
                                           Visible: |-
                                             =Parent.TemplateWidth >= 820
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsQNSt:
                                         Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
@@ -3529,6 +3551,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsQN1:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3546,11 +3569,12 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =36
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 820)
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsQN2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3567,19 +3591,20 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =56
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =20
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 820)
                                           Wrap: =false
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsQSep:
                                         Control: Rectangle@2.3.0
                                         Properties:
                                           Fill: =varT.border
                                           X: =12
                                           Y: =Parent.TemplateHeight - 1
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =1
                                           TabIndex: =-1
                                           AccessibleLabel: |-
@@ -3647,7 +3672,7 @@ Screens:
                                           RadiusBottomRight: =10
                                           X: =4
                                           Y: =2
-                                          Width: =(Parent.TemplateWidth - 12) - 8
+                                          Width: =(Parent.TemplateWidth - 20) - 8
                                           Height: =Parent.TemplateHeight - 4
                               - smsQEmpty:
                                   Control: GroupContainer@1.5.0
@@ -3716,6 +3741,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsQEmptyS:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3937,6 +3963,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - smsPClose:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -4099,6 +4126,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsPRecv:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4120,6 +4148,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - smsPMsg:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4711,6 +4740,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - smsPMatchLoad:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4815,6 +4845,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsPMatchMulti:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4878,9 +4909,10 @@ Screens:
                                                 X: =0
                                                 Y: =4
                                                 Width: |-
-                                                  =(Parent.TemplateWidth - 12) - If((varCanReview && locSelSt = "- Needs review" && IsBlank(locSel.mdId) && IsBlank(locSelChosen) && CountRows(colSmsMatch) > 1) || ThisItem.ID = locSelChosen, 100, 0)
+                                                  =(Parent.TemplateWidth - 20) - If((varCanReview && locSelSt = "- Needs review" && IsBlank(locSel.mdId) && IsBlank(locSelChosen) && CountRows(colSmsMatch) > 1) || ThisItem.ID = locSelChosen, 100, 0)
                                                 Height: =20
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsMG2:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4899,9 +4931,10 @@ Screens:
                                                 X: =0
                                                 Y: =24
                                                 Width: |-
-                                                  =(Parent.TemplateWidth - 12) - If((varCanReview && locSelSt = "- Needs review" && IsBlank(locSel.mdId) && IsBlank(locSelChosen) && CountRows(colSmsMatch) > 1) || ThisItem.ID = locSelChosen, 100, 0)
+                                                  =(Parent.TemplateWidth - 20) - If((varCanReview && locSelSt = "- Needs review" && IsBlank(locSel.mdId) && IsBlank(locSelChosen) && CountRows(colSmsMatch) > 1) || ThisItem.ID = locSelChosen, 100, 0)
                                                 Height: =18
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsMG3:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4920,9 +4953,10 @@ Screens:
                                                 X: =0
                                                 Y: =42
                                                 Width: |-
-                                                  =(Parent.TemplateWidth - 12) - If((varCanReview && locSelSt = "- Needs review" && IsBlank(locSel.mdId) && IsBlank(locSelChosen) && CountRows(colSmsMatch) > 1) || ThisItem.ID = locSelChosen, 100, 0)
+                                                  =(Parent.TemplateWidth - 20) - If((varCanReview && locSelSt = "- Needs review" && IsBlank(locSel.mdId) && IsBlank(locSelChosen) && CountRows(colSmsMatch) > 1) || ThisItem.ID = locSelChosen, 100, 0)
                                                 Height: =18
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - smsMGChoose:
                                               Control: Classic/Button@2.2.0
                                               Properties:
@@ -4972,7 +5006,7 @@ Screens:
                                                 Height: =30
                                                 PaddingLeft: =12
                                                 PaddingRight: =12
-                                                X: =(Parent.TemplateWidth - 12) - 92
+                                                X: =(Parent.TemplateWidth - 20) - 92
                                                 Y: =16
                                                 Width: =92
                                                 Visible: |-
@@ -4992,7 +5026,7 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) - 92
+                                                X: =(Parent.TemplateWidth - 20) - 92
                                                 Y: =20
                                                 Width: =92
                                                 Height: =22
@@ -5006,7 +5040,7 @@ Screens:
                                                 Fill: =varT.border
                                                 X: =0
                                                 Y: =Parent.TemplateHeight - 1
-                                                Width: =(Parent.TemplateWidth - 12)
+                                                Width: =(Parent.TemplateWidth - 20)
                                                 Height: =1
                                                 TabIndex: =-1
                                                 AccessibleLabel: |-
@@ -5180,6 +5214,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - smsPFormBtns:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -5458,6 +5493,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - smsPConfirmM:
                                   Control: Label@2.5.1
                                   Properties:

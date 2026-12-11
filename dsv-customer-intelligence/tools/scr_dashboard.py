@@ -1,6 +1,6 @@
 """scrDashboard — executive survey dashboard (aggregates from 'Delivery Statistics')."""
 from pa import box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, wrap_height, Ctl, IMAGE, ghost_overlay
-from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, badge,
+from shell import (chart_hover, FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, badge,
                    icon_tile)
 from fx import INT, AVG, PCT, DT, DATE, ROUTE, DELTA, load_stats, area_chart, column_chart, RATING_TONE
 
@@ -293,8 +293,9 @@ def dist_card():
 
 def trend_card():
     return card(f"{P}Trend", "Kundetilfredshed over tid", "trend", [
-        Ctl(f"{P}TrendImg", IMAGE, {"Image": area_chart("colDshDaily"), "ImagePosition": "ImagePosition.Fit",
-                                     "FillPortions": "1", "Visible": "CountRows(Filter(colDshDaily, rn > 0)) > 0"}),
+        chart_hover(f"{P}Trend", area_chart("colDshDaily"), "colDshDaily",
+                    f'If(IsBlank(r), "ingen tilfredshedsmålinger", "snit " & {AVG("r.rs / r.rn")} & " · " & r.rn & " tilfredshedsmålinger")',
+                    "CountRows(Filter(colDshDaily, rn > 0)) > 0", filt="rn > 0"),
         empty_state(f"{P}TrendEmpty", "locLoaded && CountRows(Filter(colDshDaily, rn > 0)) = 0",
                     '"Ingen tilfredshedsmålinger i perioden"', '"Dage uden tilfredshedsmålinger vises ikke som 0."', "trend"),
     ], 300, minw=420, FillPortions="2",
@@ -309,11 +310,14 @@ def perf_gallery(name, items, key_col, show_cov=True):
         lbl(name + "Avg", f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text", 14, "FontWeight.Semibold",
             X="Parent.TemplateWidth - 104", Y="4", Width="104", Height="22", Align="Align.Right"),
         progress(name + "Bar", f"{avg} / 5", RATING_TONE(avg), 6, X="0", Y="32",
-                 Width="Parent.TemplateWidth * 0.55"),
+                 Width="Parent.TemplateWidth * 0.45"),
         lbl(name + "Meta",
-            f'{INT("ThisItem.rn")} & " vurd."' + (f' & If(ThisItem.cp = 0, "", " · " & {PCT("ThisItem.rn / ThisItem.cp")})' if show_cov else ""),
-            "varT.muted", 11, X="Parent.TemplateWidth * 0.55 + 10", Y="26", Width="Parent.TemplateWidth * 0.45 - 10",
-            Height="20", Align="Align.Right"),
+            f'{INT("ThisItem.rn")} & If(ThisItem.rn = 1, " måling", " målinger")'
+            + (f' & If(ThisItem.cp = 0, "", " · " & {PCT("ThisItem.rn / ThisItem.cp")})' if show_cov else ""),
+            "varT.muted", 11, X="Parent.TemplateWidth * 0.45 + 8", Y="26", Width="Parent.TemplateWidth * 0.55 - 8",
+            Height="20", Align="Align.Right",
+            Tooltip=f'{INT("ThisItem.rn")} & " tilfredshedsmålinger"'
+            + (f' & If(ThisItem.cp = 0, "", " · " & {PCT("ThisItem.rn / ThisItem.cp")} & " af de bekræftede stop har en tilfredshedsmåling")' if show_cov else "")),
     ], FillPortions="1")
 
 
@@ -337,8 +341,9 @@ def courier_card():
 
 def volume_card():
     return card(f"{P}Vol", "Svarvolumen over tid", "activity", [
-        Ctl(f"{P}VolImg", IMAGE, {"Image": column_chart("colDshDaily", "rp"), "ImagePosition": "ImagePosition.Fit",
-                                   "FillPortions": "1", "Visible": "Sum(colDshDaily, rp) > 0"}),
+        chart_hover(f"{P}Vol", column_chart("colDshDaily", "rp"), "colDshDaily",
+                    'If(IsBlank(r) || r.rp = 0, "ingen accepterede SMS-svar", r.rp & If(r.rp = 1, " accepteret SMS-svar", " accepterede SMS-svar"))',
+                    "Sum(colDshDaily, rp) > 0"),
         empty_state(f"{P}VolEmpty", "locLoaded && Sum(colDshDaily, rp) = 0", '"Ingen svar i perioden"',
                     '"Der er ikke registreret accepterede SMS-svar."', "activity"),
     ], 280, minw=420, FillPortions="2", subtitle='"Accepterede SMS-svar pr. leveringsdag"')
@@ -352,10 +357,10 @@ def quality_card():
                          f'{AVG("varCfg.QualityThreshold")}', "varT.muted", 11, Height="16", FillPortions="0"),
         gallery(f"{P}QGal", q, 44, [
             icon(f"{P}QGalIco", "alert", "varT.hWarn", 16, X="0", Y="14"),
-            lbl(f"{P}QGalName", "ThisItem.ccName", "varT.text", 13, X="26", Y="0", Width="Parent.TemplateWidth - 140",
+            lbl(f"{P}QGalName", "ThisItem.ccName", "varT.text", 13, X="26", Y="0", Width="Parent.TemplateWidth - 166",
                 Height="44"),
-            lbl(f"{P}QGalVal", f'{AVG("ThisItem.av")} & " · " & ThisItem.rn & " vurd."', "varT.warn", 12,
-                "FontWeight.Semibold", X="Parent.TemplateWidth - 112", Y="0", Width="112", Height="44",
+            lbl(f"{P}QGalVal", f'{AVG("ThisItem.av")} & " · " & ThisItem.rn & " målinger"', "varT.warn", 12,
+                "FontWeight.Semibold", X="Parent.TemplateWidth - 136", Y="0", Width="136", Height="44",
                 Align="Align.Right"),
         ], FillPortions="1"),
         empty_state(f"{P}QEmpty", f"locLoaded && CountRows({q}) = 0", '"Ingen kvalitetssignaler"',

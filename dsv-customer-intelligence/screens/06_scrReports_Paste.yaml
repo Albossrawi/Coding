@@ -320,6 +320,7 @@ Screens:
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                               TabIndex: =-1
+                              Tooltip: =Self.Text
                         - rptNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -576,6 +577,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - rptHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -2294,6 +2296,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - rptHistGal:
                                   Control: Gallery@2.15.0
                                   Variant: Vertical
@@ -2366,9 +2369,10 @@ Screens:
                                           PaddingBottom: =0
                                           X: =60
                                           Y: =8
-                                          Width: =(Parent.TemplateWidth - 12) - 60 - 300
+                                          Width: =(Parent.TemplateWidth - 20) - 60 - 300
                                           Height: =20
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - rptHistT2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2386,9 +2390,10 @@ Screens:
                                           PaddingBottom: =0
                                           X: =60
                                           Y: =28
-                                          Width: =(Parent.TemplateWidth - 12) - 60 - 300
+                                          Width: =(Parent.TemplateWidth - 20) - 60 - 300
                                           Height: =18
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - rptHistT3:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2407,7 +2412,7 @@ Screens:
                                           PaddingBottom: =0
                                           X: =60
                                           Y: =48
-                                          Width: =(Parent.TemplateWidth - 12) - 60 - 300
+                                          Width: =(Parent.TemplateWidth - 20) - 60 - 300
                                           Height: =28
                                           Wrap: =true
                                           TabIndex: =-1
@@ -2427,7 +2432,7 @@ Screens:
                                           Width: |-
                                             =Len(If(ThisItem.st = "Ready" && !(StartsWith(ThisItem.url, ReportsLibraryPrefix) && EndsWith(Lower(ThisItem.url), ".pdf")), "Klar – link afvist", ThisItem.st = "Queued" && DateDiff(ThisItem.created, Now(), TimeUnit.Minutes) >= 10, "I kø – ikke startet", Coalesce(LookUp(ReportStatus, v = ThisItem.st).da, ThisItem.st))) * 6.6 + 22
                                           Height: =24
-                                          X: =(Parent.TemplateWidth - 12) - 290
+                                          X: =(Parent.TemplateWidth - 20) - 290
                                           Y: =30
                                         Children:
                                           - rptHistStTxt:
@@ -2452,6 +2457,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - rptHistOpen:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -2488,7 +2494,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =12
                                           PaddingRight: =12
-                                          X: =(Parent.TemplateWidth - 12) - 132
+                                          X: =(Parent.TemplateWidth - 20) - 132
                                           Y: =24
                                           Width: =120
                                           Visible: |-
@@ -2579,7 +2585,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =12
                                           PaddingRight: =12
-                                          X: =(Parent.TemplateWidth - 12) - 132
+                                          X: =(Parent.TemplateWidth - 20) - 132
                                           Y: =24
                                           Width: =120
                                           Visible: |-
@@ -2634,7 +2640,7 @@ Screens:
                                           Height: =36
                                           PaddingLeft: =12
                                           PaddingRight: =12
-                                          X: =(Parent.TemplateWidth - 12) - 132
+                                          X: =(Parent.TemplateWidth - 20) - 132
                                           Y: =24
                                           Width: =120
                                           Visible: |-
@@ -2647,7 +2653,7 @@ Screens:
                                           Image: |-
                                             ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='9' stroke='" & varT.hBorder & "' stroke-width='2.5'/><path d='M21 12a9 9 0 0 0-9-9' stroke='" & varT.hAccent & "' stroke-width='2.5' stroke-linecap='round'><animateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='0.9s' repeatCount='indefinite'/></path></svg>")
                                           ImagePosition: =ImagePosition.Fit
-                                          X: =(Parent.TemplateWidth - 12) - 318
+                                          X: =(Parent.TemplateWidth - 20) - 318
                                           Y: =33
                                           Width: =18
                                           Height: =18
@@ -2662,7 +2668,7 @@ Screens:
                                           Fill: =varT.border
                                           X: =12
                                           Y: =Parent.TemplateHeight - 1
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =1
                                           TabIndex: =-1
                                           AccessibleLabel: |-

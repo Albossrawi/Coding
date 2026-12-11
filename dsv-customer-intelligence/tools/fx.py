@@ -251,13 +251,13 @@ def area_chart(src, date_col="d", num="rs", den="rn"):
     With(
         {{n: CountRows(pts), d0: First(pts).{date_col}, d1: Last(pts).{date_col}, pl: 34, pr: 16, pt: 14, pb: 28}},
         With(
-            {{span: Max(1, DateDiff(d0, d1, TimeUnit.Days)), iw: w - pl - pr, ih: h - pt - pb}},
+            {{sw: (w - pl - pr) / (DateDiff(d0, d1, TimeUnit.Days) + 1), iw: w - pl - pr, ih: h - pt - pb}},
             With(
                 {{
                     xy: ForAll(
                         pts,
                         {{
-                            px: pl + If(n = 1, iw / 2, iw * DateDiff(d0, {date_col}, TimeUnit.Days) / span),
+                            px: pl + sw * (DateDiff(d0, {date_col}, TimeUnit.Days) + 0.5),
                             py: pt + ih * (5 - {num} / {den}) / 4
                         }}
                     )
@@ -295,15 +295,16 @@ def area_chart(src, date_col="d", num="rs", den="rn"):
 
 
 def column_chart(src, value_col, date_col="d", color="varT.hInfo"):
-    """Daily volume columns on a proportional time axis (days without rows are omitted)."""
+    """Daily volume columns on a proportional time axis (days without rows are omitted). One slot per calendar day
+    from the first to the last day: chart_hover() lays its hover cells on the same slots."""
     return f"""With(
     {{w: Self.Width, h: Self.Height, pts: SortByColumns({src}, {date_col})}},
     With(
         {{n: CountRows(pts), d0: First(pts).{date_col}, d1: Last(pts).{date_col}, vmax: Max(1, Max(pts, {value_col})), pl: 34, pr: 16, pt: 14, pb: 28}},
         With(
-            {{span: Max(1, DateDiff(d0, d1, TimeUnit.Days)), iw: w - pl - pr, ih: h - pt - pb}},
+            {{sw: (w - pl - pr) / (DateDiff(d0, d1, TimeUnit.Days) + 1), iw: w - pl - pr, ih: h - pt - pb}},
             With(
-                {{bw: Max(3, Min(22, (iw / (span + 1)) * 0.62))}},
+                {{bw: Max(3, Min(22, sw * 0.62))}},
                 "data:image/svg+xml;utf8," & EncodeUrl(
                     {svg_open()} &
                     Concat(
@@ -317,7 +318,7 @@ def column_chart(src, value_col, date_col="d", color="varT.hInfo"):
                     Concat(
                         pts,
                         With(
-                            {{cx: pl + If(n = 1, iw / 2, (iw - bw) * DateDiff(d0, {date_col}, TimeUnit.Days) / span + bw / 2), bh: ih * {value_col} / vmax}},
+                            {{cx: pl + sw * (DateDiff(d0, {date_col}, TimeUnit.Days) + 0.5), bh: ih * {value_col} / vmax}},
                             "<rect x='" & {N('cx - bw / 2')} & "' y='" & {N('pt + ih - bh')} & "' width='" & {N('bw')} & "' height='" & {N('Max(0, bh)')} & "' rx='" & {N('Min(4, bw / 2)')} & "' fill='" & {color} & "'/>"
                         )
                     ) &

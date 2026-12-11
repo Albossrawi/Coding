@@ -215,7 +215,8 @@ def section(name, title, icon_key, subtitle, rows, height, admin=True, actions=N
     ] + rows
     if actions:
         # 2 px margin: a button border on the container edge is clipped
-        kids.append(box(name + "Act", actions, "Horizontal", gap=8, pad=(2, 2, 2, 2), Height="36", FillPortions="0",
+        # 6 px at the right: Studio clipped the right border and rounded corner of buttons at 2 px (11/12/2026)
+        kids.append(box(name + "Act", actions, "Horizontal", gap=8, pad=(2, 6, 2, 2), Height="36", FillPortions="0",
                         justify="LayoutJustifyContent.End"))
     # Height is computed by box() from the children's real heights (texts wrap on narrow windows).
     return box(name, kids, gap=14, pad=(16, 16, 16, 16), fill="varT.cardA", radius=16, border="varT.border",
@@ -238,7 +239,8 @@ def setting_row(name, label, desc, control, ctl_width=160):
             lbl(name + "D", f'"{desc}"', "varT.muted", 11, Height="16", auto=True),
         ], gap=2, FillPortions="1", LayoutMinWidth="120"),
         control,
-    ], "Horizontal", gap=16, Height="auto", FillPortions="0", align="LayoutAlignItems.Center")
+    ], "Horizontal", gap=16, pad=(0, 6, 0, 0), Height="auto", FillPortions="0", align="LayoutAlignItems.Center")
+    # 6 px at the right: inputs and dropdowns on the card edge lost their right border and corner (11/12/2026)
 
 
 def validation(name, valid_expr, ok_text, bad_text):

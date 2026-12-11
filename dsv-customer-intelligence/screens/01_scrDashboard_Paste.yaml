@@ -314,6 +314,7 @@ Screens:
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                               TabIndex: =-1
+                              Tooltip: =Self.Text
                         - dshNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -570,6 +571,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - dshHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1058,6 +1060,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - dshFiltersRow:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2076,6 +2079,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshK1Delta:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2123,6 +2127,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - dshK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2278,6 +2283,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshK2Delta:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2325,6 +2331,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - dshK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2480,6 +2487,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshK3Delta:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2527,6 +2535,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - dshK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2682,6 +2691,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshK4Delta:
                                               Control: Label@2.5.1
                                               Properties:
@@ -2729,6 +2739,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - dshK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2859,6 +2870,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - dshK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2880,6 +2892,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                         - dshPend:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3030,10 +3043,11 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =6
-                                          Width: =(Parent.TemplateWidth - 12) - 140
+                                          Width: =(Parent.TemplateWidth - 20) - 140
                                           Height: =22
                                           Wrap: =false
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - dshPendMeta:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3051,10 +3065,11 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =28
-                                          Width: =(Parent.TemplateWidth - 12) - 140
+                                          Width: =(Parent.TemplateWidth - 20) - 140
                                           Height: =18
                                           Wrap: =false
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - dshPendN:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3070,19 +3085,20 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =(Parent.TemplateWidth - 12) - 124
+                                          X: =(Parent.TemplateWidth - 20) - 124
                                           Y: =0
                                           Width: =112
                                           Height: =52
                                           Align: =Align.Right
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - dshPendSep:
                                         Control: Rectangle@2.3.0
                                         Properties:
                                           Fill: =varT.border
                                           X: =12
                                           Y: =Parent.TemplateHeight - 1
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =1
                                           TabIndex: =-1
                                           AccessibleLabel: |-
@@ -3319,6 +3335,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - dshTrendHSub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3341,64 +3358,132 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
-                                    - dshTrendImg:
-                                        Control: Image@2.2.3
+                                    - dshTrendChart:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: ManualLayout
                                         Properties:
-                                          Image: |-
-                                            =With(
-                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colDshDaily, rn > 0), "d")},
-                                                With(
-                                                    {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, pl: 34, pr: 16, pt: 14, pb: 28},
-                                                    With(
-                                                        {span: Max(1, DateDiff(d0, d1, TimeUnit.Days)), iw: w - pl - pr, ih: h - pt - pb},
-                                                        With(
-                                                            {
-                                                                xy: ForAll(
-                                                                    pts,
-                                                                    {
-                                                                        px: pl + If(n = 1, iw / 2, iw * If(Coalesce(span, 0) = 0, 0, DateDiff(d0, d, TimeUnit.Days) / span)),
-                                                                        py: pt + ih * (5 - If(Coalesce(rn, 0) = 0, 0, rs / rn)) / 4
-                                                                    }
-                                                                )
-                                                            },
-                                                            "data:image/svg+xml;utf8," & EncodeUrl(
-                                                                "<svg xmlns='http://www.w3.org/2000/svg' width='" & Text(w, "[$-en-US]0.0", "en-US") & "' height='" & Text(h, "[$-en-US]0.0", "en-US") & "' viewBox='0 0 " & Text(w, "[$-en-US]0.0", "en-US") & " " & Text(h, "[$-en-US]0.0", "en-US") & "' font-family='Segoe UI, sans-serif'>" &
-                                                                "<defs><linearGradient id='ga' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='" & varT.hAccent & "' stop-opacity='0.38'/><stop offset='100%' stop-color='" & varT.hAccent & "' stop-opacity='0'/></linearGradient></defs>" &
-                                                                Concat(
-                                                                    Sequence(5, 0),
-                                                                    With(
-                                                                        {gy: pt + ih * Value / 4},
-                                                                        "<line x1='" & Text(pl, "[$-en-US]0.0", "en-US") & "' x2='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y1='" & Text(gy, "[$-en-US]0.0", "en-US") & "' y2='" & Text(gy, "[$-en-US]0.0", "en-US") & "' stroke='" & varT.hGrid & "' stroke-width='1'/>" &
-                                                                        "<text x='" & Text(pl - 8, "[$-en-US]0.0", "en-US") & "' y='" & Text(gy + 4, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & (5 - Value) & "</text>"
-                                                                    )
-                                                                ) &
-                                                                If(
-                                                                    n > 1,
-                                                                    "<path d='M" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " L" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " L") & " L" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " Z' fill='url(#ga)'/>" &
-                                                                    "<polyline points='" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " ") & "' fill='none' stroke='" & varT.hAccent & "' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>",
-                                                                    ""
-                                                                ) &
-                                                                If(n <= 40, Concat(xy, "<circle cx='" & Text(px, "[$-en-US]0.0", "en-US") & "' cy='" & Text(py, "[$-en-US]0.0", "en-US") & "' r='3' fill='" & varT.hCard & "' stroke='" & varT.hAccent & "' stroke-width='2'/>"), "") &
-                                                                If(
-                                                                    n > 0,
-                                                                    "<text x='" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='" & If(n = 1, "middle", "start") & "' font-size='11' fill='" & varT.hMuted & "'>" & Text(d0, "[$-en-US]dd/mm") & "</text>" &
-                                                                    If(n > 1, "<text x='" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(d1, "[$-en-US]dd/mm") & "</text>", ""),
-                                                                    ""
-                                                                ) &
-                                                                "</svg>"
-                                                            )
-                                                        )
-                                                    )
-                                                )
-                                            )
-                                          ImagePosition: =ImagePosition.Fit
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
                                           FillPortions: =1
                                           Visible: =CountRows(Filter(colDshDaily, rn > 0)) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
-                                          AccessibleLabel: |-
-                                            ="Diagram: Kundetilfredshed over tid"
+                                        Children:
+                                          - dshTrendChartImg:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                Image: |-
+                                                  =With(
+                                                      {w: Self.Width, h: Self.Height, pts: SortByColumns(Filter(colDshDaily, rn > 0), "d")},
+                                                      With(
+                                                          {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, pl: 34, pr: 16, pt: 14, pb: 28},
+                                                          With(
+                                                              {sw: If(Coalesce((DateDiff(d0, d1, TimeUnit.Days) + 1), 0) = 0, 0, (w - pl - pr) / (DateDiff(d0, d1, TimeUnit.Days) + 1)), iw: w - pl - pr, ih: h - pt - pb},
+                                                              With(
+                                                                  {
+                                                                      xy: ForAll(
+                                                                          pts,
+                                                                          {
+                                                                              px: pl + sw * (DateDiff(d0, d, TimeUnit.Days) + 0.5),
+                                                                              py: pt + ih * (5 - If(Coalesce(rn, 0) = 0, 0, rs / rn)) / 4
+                                                                          }
+                                                                      )
+                                                                  },
+                                                                  "data:image/svg+xml;utf8," & EncodeUrl(
+                                                                      "<svg xmlns='http://www.w3.org/2000/svg' width='" & Text(w, "[$-en-US]0.0", "en-US") & "' height='" & Text(h, "[$-en-US]0.0", "en-US") & "' viewBox='0 0 " & Text(w, "[$-en-US]0.0", "en-US") & " " & Text(h, "[$-en-US]0.0", "en-US") & "' font-family='Segoe UI, sans-serif'>" &
+                                                                      "<defs><linearGradient id='ga' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='" & varT.hAccent & "' stop-opacity='0.38'/><stop offset='100%' stop-color='" & varT.hAccent & "' stop-opacity='0'/></linearGradient></defs>" &
+                                                                      Concat(
+                                                                          Sequence(5, 0),
+                                                                          With(
+                                                                              {gy: pt + ih * Value / 4},
+                                                                              "<line x1='" & Text(pl, "[$-en-US]0.0", "en-US") & "' x2='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y1='" & Text(gy, "[$-en-US]0.0", "en-US") & "' y2='" & Text(gy, "[$-en-US]0.0", "en-US") & "' stroke='" & varT.hGrid & "' stroke-width='1'/>" &
+                                                                              "<text x='" & Text(pl - 8, "[$-en-US]0.0", "en-US") & "' y='" & Text(gy + 4, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & (5 - Value) & "</text>"
+                                                                          )
+                                                                      ) &
+                                                                      If(
+                                                                          n > 1,
+                                                                          "<path d='M" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " L" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " L") & " L" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "," & Text(pt + ih, "[$-en-US]0.0", "en-US") & " Z' fill='url(#ga)'/>" &
+                                                                          "<polyline points='" & Concat(xy, Text(px, "[$-en-US]0.0", "en-US") & "," & Text(py, "[$-en-US]0.0", "en-US"), " ") & "' fill='none' stroke='" & varT.hAccent & "' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>",
+                                                                          ""
+                                                                      ) &
+                                                                      If(n <= 40, Concat(xy, "<circle cx='" & Text(px, "[$-en-US]0.0", "en-US") & "' cy='" & Text(py, "[$-en-US]0.0", "en-US") & "' r='3' fill='" & varT.hCard & "' stroke='" & varT.hAccent & "' stroke-width='2'/>"), "") &
+                                                                      If(
+                                                                          n > 0,
+                                                                          "<text x='" & Text(First(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='" & If(n = 1, "middle", "start") & "' font-size='11' fill='" & varT.hMuted & "'>" & Text(d0, "[$-en-US]dd/mm") & "</text>" &
+                                                                          If(n > 1, "<text x='" & Text(Last(xy).px, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(d1, "[$-en-US]dd/mm") & "</text>", ""),
+                                                                          ""
+                                                                      ) &
+                                                                      "</svg>"
+                                                                  )
+                                                              )
+                                                          )
+                                                      )
+                                                  )
+                                                ImagePosition: =ImagePosition.Fit
+                                                X: =0
+                                                Y: =0
+                                                Width: =Parent.Width
+                                                Height: =Parent.Height
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Diagram: Kundetilfredshed over tid"
+                                          - dshTrendChartHov:
+                                              Control: Gallery@2.15.0
+                                              Variant: Horizontal
+                                              Properties:
+                                                Items: |-
+                                                  =ForAll(Sequence(Max(1, DateDiff(Min(Filter(colDshDaily, rn > 0), d), Max(Filter(colDshDaily, rn > 0), d), TimeUnit.Days) + 1), 0), {d: DateAdd(Min(Filter(colDshDaily, rn > 0), d), Value, TimeUnit.Days)})
+                                                TemplateSize: |-
+                                                  =If(Coalesce(Max(1, DateDiff(Min(Filter(colDshDaily, rn > 0), d), Max(Filter(colDshDaily, rn > 0), d), TimeUnit.Days) + 1), 0) = 0, 0, Self.Width / Max(1, DateDiff(Min(Filter(colDshDaily, rn > 0), d), Max(Filter(colDshDaily, rn > 0), d), TimeUnit.Days) + 1))
+                                                TemplatePadding: =0
+                                                TemplateFill: =RGBA(0,0,0,0)
+                                                ShowScrollbar: =false
+                                                Transition: =Transition.None
+                                                BorderThickness: =0
+                                                FocusedBorderThickness: =0
+                                                Fill: =RGBA(0,0,0,0)
+                                                X: =34
+                                                Y: =8
+                                                Width: =Parent.Width - 50
+                                                Height: =Parent.Height - 30
+                                                TabIndex: =0
+                                                FocusedBorderColor: =varT.border
+                                                AccessibleLabel: |-
+                                                  ="Liste: Kundetilfredshed over tid"
+                                              Children:
+                                                - dshTrendChartCell:
+                                                    Control: Classic/Button@2.2.0
+                                                    Properties:
+                                                      Text: |-
+                                                        =""
+                                                      OnSelect: =false
+                                                      Tooltip: |-
+                                                        =With({r: LookUp(colDshDaily, d = ThisItem.d && rn > 0)}, Text(ThisItem.d, "dd/mm/yyyy") & ": " & (If(IsBlank(r), "ingen tilfredshedsmålinger", "snit " & Text(If(Coalesce(r.rn, 0) = 0, 0, r.rs / r.rn), "[$-en-US]0.00", "da-DK") & " · " & r.rn & " tilfredshedsmålinger")))
+                                                      Fill: =RGBA(0,0,0,0)
+                                                      HoverFill: =varT.overlayHover
+                                                      PressedFill: =varT.overlayHover
+                                                      BorderColor: =RGBA(0,0,0,0)
+                                                      HoverBorderColor: =RGBA(0,0,0,0)
+                                                      FocusedBorderColor: =RGBA(0,0,0,0)
+                                                      FocusedBorderThickness: =0
+                                                      BorderThickness: =0
+                                                      DisabledFill: =RGBA(0,0,0,0)
+                                                      DisabledBorderColor: =RGBA(0,0,0,0)
+                                                      RadiusTopLeft: =4
+                                                      RadiusTopRight: =4
+                                                      RadiusBottomLeft: =4
+                                                      RadiusBottomRight: =4
+                                                      X: =0
+                                                      Y: =0
+                                                      Width: =Parent.TemplateWidth
+                                                      Height: =Parent.TemplateHeight
+                                                      TabIndex: =-1
                                     - dshTrendEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3466,6 +3551,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshTrendEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3578,6 +3664,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - dshDistGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3620,6 +3707,7 @@ Screens:
                                                 Width: =76
                                                 Height: =28
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshDistBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3678,6 +3766,7 @@ Screens:
                                                 Height: =28
                                                 Align: =Align.Right
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - dshDistEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -3745,6 +3834,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshDistEmptyS:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3905,6 +3995,7 @@ Screens:
                                                 LayoutMinWidth: =0
                                                 LayoutMinHeight: =0
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - dshDepGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -3942,9 +4033,10 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =0
                                                 Y: =4
-                                                Width: =(Parent.TemplateWidth - 12) - 110
+                                                Width: =(Parent.TemplateWidth - 20) - 110
                                                 Height: =22
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshDepGalAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -3960,12 +4052,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) - 104
+                                                X: =(Parent.TemplateWidth - 20) - 104
                                                 Y: =4
                                                 Width: =104
                                                 Height: =22
                                                 Align: =Align.Right
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshDepGalBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -3981,7 +4074,7 @@ Screens:
                                                 Height: =6
                                                 X: =0
                                                 Y: =32
-                                                Width: =(Parent.TemplateWidth - 12) * 0.55
+                                                Width: =(Parent.TemplateWidth - 20) * 0.45
                                               Children:
                                                 - dshDepGalBarFill:
                                                     Control: GroupContainer@1.5.0
@@ -4007,7 +4100,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " vurd." & If(ThisItem.cp = 0, "", " · " & Text((If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp)) * 100, "[$-en-US]0.0", "da-DK") & " %")
+                                                  =Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & If(ThisItem.rn = 1, " måling", " målinger") & If(ThisItem.cp = 0, "", " · " & Text((If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp)) * 100, "[$-en-US]0.0", "da-DK") & " %")
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -4018,11 +4111,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) * 0.55 + 10
+                                                X: =(Parent.TemplateWidth - 20) * 0.45 + 8
                                                 Y: =26
-                                                Width: =(Parent.TemplateWidth - 12) * 0.45 - 10
+                                                Width: =(Parent.TemplateWidth - 20) * 0.55 - 8
                                                 Height: =20
                                                 Align: =Align.Right
+                                                Tooltip: |-
+                                                  =Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " tilfredshedsmålinger" & If(ThisItem.cp = 0, "", " · " & Text((If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp)) * 100, "[$-en-US]0.0", "da-DK") & " %" & " af de bekræftede stop har en tilfredshedsmåling")
                                                 TabIndex: =-1
                                     - dshDepEmpty:
                                         Control: GroupContainer@1.5.0
@@ -4263,9 +4358,10 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =0
                                                 Y: =4
-                                                Width: =(Parent.TemplateWidth - 12) - 110
+                                                Width: =(Parent.TemplateWidth - 20) - 110
                                                 Height: =22
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshCcGalAvg:
                                               Control: Label@2.5.1
                                               Properties:
@@ -4281,12 +4377,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) - 104
+                                                X: =(Parent.TemplateWidth - 20) - 104
                                                 Y: =4
                                                 Width: =104
                                                 Height: =22
                                                 Align: =Align.Right
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshCcGalBar:
                                               Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
@@ -4302,7 +4399,7 @@ Screens:
                                                 Height: =6
                                                 X: =0
                                                 Y: =32
-                                                Width: =(Parent.TemplateWidth - 12) * 0.55
+                                                Width: =(Parent.TemplateWidth - 20) * 0.45
                                               Children:
                                                 - dshCcGalBarFill:
                                                     Control: GroupContainer@1.5.0
@@ -4328,7 +4425,7 @@ Screens:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " vurd." & If(ThisItem.cp = 0, "", " · " & Text((If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp)) * 100, "[$-en-US]0.0", "da-DK") & " %")
+                                                  =Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & If(ThisItem.rn = 1, " måling", " målinger") & If(ThisItem.cp = 0, "", " · " & Text((If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp)) * 100, "[$-en-US]0.0", "da-DK") & " %")
                                                 Color: =varT.muted
                                                 Size: =9.3
                                                 Font: |-
@@ -4339,11 +4436,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) * 0.55 + 10
+                                                X: =(Parent.TemplateWidth - 20) * 0.45 + 8
                                                 Y: =26
-                                                Width: =(Parent.TemplateWidth - 12) * 0.45 - 10
+                                                Width: =(Parent.TemplateWidth - 20) * 0.55 - 8
                                                 Height: =20
                                                 Align: =Align.Right
+                                                Tooltip: |-
+                                                  =Text(ThisItem.rn, "[$-en-US]#,##0", "da-DK") & " tilfredshedsmålinger" & If(ThisItem.cp = 0, "", " · " & Text((If(Coalesce(ThisItem.cp, 0) = 0, 0, ThisItem.rn / ThisItem.cp)) * 100, "[$-en-US]0.0", "da-DK") & " %" & " af de bekræftede stop har en tilfredshedsmåling")
                                                 TabIndex: =-1
                                     - dshCcEmpty:
                                         Control: GroupContainer@1.5.0
@@ -4572,55 +4671,123 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
-                                    - dshVolImg:
-                                        Control: Image@2.2.3
+                                    - dshVolChart:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: ManualLayout
                                         Properties:
-                                          Image: |-
-                                            =With(
-                                                {w: Self.Width, h: Self.Height, pts: SortByColumns(colDshDaily, "d")},
-                                                With(
-                                                    {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, vmax: Max(1, Max(pts, rp)), pl: 34, pr: 16, pt: 14, pb: 28},
-                                                    With(
-                                                        {span: Max(1, DateDiff(d0, d1, TimeUnit.Days)), iw: w - pl - pr, ih: h - pt - pb},
-                                                        With(
-                                                            {bw: Max(3, Min(22, (If(Coalesce((span + 1), 0) = 0, 0, iw / (span + 1))) * 0.62))},
-                                                            "data:image/svg+xml;utf8," & EncodeUrl(
-                                                                "<svg xmlns='http://www.w3.org/2000/svg' width='" & Text(w, "[$-en-US]0.0", "en-US") & "' height='" & Text(h, "[$-en-US]0.0", "en-US") & "' viewBox='0 0 " & Text(w, "[$-en-US]0.0", "en-US") & " " & Text(h, "[$-en-US]0.0", "en-US") & "' font-family='Segoe UI, sans-serif'>" &
-                                                                Concat(
-                                                                    Sequence(3, 0),
-                                                                    With(
-                                                                        {gy: pt + ih * Value / 2},
-                                                                        "<line x1='" & Text(pl, "[$-en-US]0.0", "en-US") & "' x2='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y1='" & Text(gy, "[$-en-US]0.0", "en-US") & "' y2='" & Text(gy, "[$-en-US]0.0", "en-US") & "' stroke='" & varT.hGrid & "' stroke-width='1'/>" &
-                                                                        "<text x='" & Text(pl - 8, "[$-en-US]0.0", "en-US") & "' y='" & Text(gy + 4, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(vmax * (2 - Value) / 2, "[$-en-US]#,##0", "da-DK") & "</text>"
-                                                                    )
-                                                                ) &
-                                                                Concat(
-                                                                    pts,
-                                                                    With(
-                                                                        {cx: pl + If(n = 1, iw / 2, (iw - bw) * If(Coalesce(span, 0) = 0, 0, DateDiff(d0, d, TimeUnit.Days) / span) + bw / 2), bh: ih * If(Coalesce(vmax, 0) = 0, 0, rp / vmax)},
-                                                                        "<rect x='" & Text(cx - bw / 2, "[$-en-US]0.0", "en-US") & "' y='" & Text(pt + ih - bh, "[$-en-US]0.0", "en-US") & "' width='" & Text(bw, "[$-en-US]0.0", "en-US") & "' height='" & Text(Max(0, bh), "[$-en-US]0.0", "en-US") & "' rx='" & Text(Min(4, bw / 2), "[$-en-US]0.0", "en-US") & "' fill='" & varT.hInfo & "'/>"
-                                                                    )
-                                                                ) &
-                                                                If(
-                                                                    n > 0,
-                                                                    "<text x='" & Text(pl, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='start' font-size='11' fill='" & varT.hMuted & "'>" & Text(d0, "[$-en-US]dd/mm") & "</text>" &
-                                                                    If(n > 1, "<text x='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(d1, "[$-en-US]dd/mm") & "</text>", ""),
-                                                                    ""
-                                                                ) &
-                                                                "</svg>"
-                                                            )
-                                                        )
-                                                    )
-                                                )
-                                            )
-                                          ImagePosition: =ImagePosition.Fit
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          BorderThickness: =0
                                           FillPortions: =1
                                           Visible: =Sum(colDshDaily, rp) > 0
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
-                                          TabIndex: =-1
-                                          AccessibleLabel: |-
-                                            ="Diagram: Svarvolumen over tid"
+                                        Children:
+                                          - dshVolChartImg:
+                                              Control: Image@2.2.3
+                                              Properties:
+                                                Image: |-
+                                                  =With(
+                                                      {w: Self.Width, h: Self.Height, pts: SortByColumns(colDshDaily, "d")},
+                                                      With(
+                                                          {n: CountRows(pts), d0: First(pts).d, d1: Last(pts).d, vmax: Max(1, Max(pts, rp)), pl: 34, pr: 16, pt: 14, pb: 28},
+                                                          With(
+                                                              {sw: If(Coalesce((DateDiff(d0, d1, TimeUnit.Days) + 1), 0) = 0, 0, (w - pl - pr) / (DateDiff(d0, d1, TimeUnit.Days) + 1)), iw: w - pl - pr, ih: h - pt - pb},
+                                                              With(
+                                                                  {bw: Max(3, Min(22, sw * 0.62))},
+                                                                  "data:image/svg+xml;utf8," & EncodeUrl(
+                                                                      "<svg xmlns='http://www.w3.org/2000/svg' width='" & Text(w, "[$-en-US]0.0", "en-US") & "' height='" & Text(h, "[$-en-US]0.0", "en-US") & "' viewBox='0 0 " & Text(w, "[$-en-US]0.0", "en-US") & " " & Text(h, "[$-en-US]0.0", "en-US") & "' font-family='Segoe UI, sans-serif'>" &
+                                                                      Concat(
+                                                                          Sequence(3, 0),
+                                                                          With(
+                                                                              {gy: pt + ih * Value / 2},
+                                                                              "<line x1='" & Text(pl, "[$-en-US]0.0", "en-US") & "' x2='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y1='" & Text(gy, "[$-en-US]0.0", "en-US") & "' y2='" & Text(gy, "[$-en-US]0.0", "en-US") & "' stroke='" & varT.hGrid & "' stroke-width='1'/>" &
+                                                                              "<text x='" & Text(pl - 8, "[$-en-US]0.0", "en-US") & "' y='" & Text(gy + 4, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(vmax * (2 - Value) / 2, "[$-en-US]#,##0", "da-DK") & "</text>"
+                                                                          )
+                                                                      ) &
+                                                                      Concat(
+                                                                          pts,
+                                                                          With(
+                                                                              {cx: pl + sw * (DateDiff(d0, d, TimeUnit.Days) + 0.5), bh: ih * If(Coalesce(vmax, 0) = 0, 0, rp / vmax)},
+                                                                              "<rect x='" & Text(cx - bw / 2, "[$-en-US]0.0", "en-US") & "' y='" & Text(pt + ih - bh, "[$-en-US]0.0", "en-US") & "' width='" & Text(bw, "[$-en-US]0.0", "en-US") & "' height='" & Text(Max(0, bh), "[$-en-US]0.0", "en-US") & "' rx='" & Text(Min(4, bw / 2), "[$-en-US]0.0", "en-US") & "' fill='" & varT.hInfo & "'/>"
+                                                                          )
+                                                                      ) &
+                                                                      If(
+                                                                          n > 0,
+                                                                          "<text x='" & Text(pl, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='start' font-size='11' fill='" & varT.hMuted & "'>" & Text(d0, "[$-en-US]dd/mm") & "</text>" &
+                                                                          If(n > 1, "<text x='" & Text(w - pr, "[$-en-US]0.0", "en-US") & "' y='" & Text(h - 8, "[$-en-US]0.0", "en-US") & "' text-anchor='end' font-size='11' fill='" & varT.hMuted & "'>" & Text(d1, "[$-en-US]dd/mm") & "</text>", ""),
+                                                                          ""
+                                                                      ) &
+                                                                      "</svg>"
+                                                                  )
+                                                              )
+                                                          )
+                                                      )
+                                                  )
+                                                ImagePosition: =ImagePosition.Fit
+                                                X: =0
+                                                Y: =0
+                                                Width: =Parent.Width
+                                                Height: =Parent.Height
+                                                TabIndex: =-1
+                                                AccessibleLabel: |-
+                                                  ="Diagram: Svarvolumen over tid"
+                                          - dshVolChartHov:
+                                              Control: Gallery@2.15.0
+                                              Variant: Horizontal
+                                              Properties:
+                                                Items: |-
+                                                  =ForAll(Sequence(Max(1, DateDiff(Min(Filter(colDshDaily, true), d), Max(Filter(colDshDaily, true), d), TimeUnit.Days) + 1), 0), {d: DateAdd(Min(Filter(colDshDaily, true), d), Value, TimeUnit.Days)})
+                                                TemplateSize: |-
+                                                  =If(Coalesce(Max(1, DateDiff(Min(Filter(colDshDaily, true), d), Max(Filter(colDshDaily, true), d), TimeUnit.Days) + 1), 0) = 0, 0, Self.Width / Max(1, DateDiff(Min(Filter(colDshDaily, true), d), Max(Filter(colDshDaily, true), d), TimeUnit.Days) + 1))
+                                                TemplatePadding: =0
+                                                TemplateFill: =RGBA(0,0,0,0)
+                                                ShowScrollbar: =false
+                                                Transition: =Transition.None
+                                                BorderThickness: =0
+                                                FocusedBorderThickness: =0
+                                                Fill: =RGBA(0,0,0,0)
+                                                X: =34
+                                                Y: =8
+                                                Width: =Parent.Width - 50
+                                                Height: =Parent.Height - 30
+                                                TabIndex: =0
+                                                FocusedBorderColor: =varT.border
+                                                AccessibleLabel: |-
+                                                  ="Liste: Svarvolumen over tid"
+                                              Children:
+                                                - dshVolChartCell:
+                                                    Control: Classic/Button@2.2.0
+                                                    Properties:
+                                                      Text: |-
+                                                        =""
+                                                      OnSelect: =false
+                                                      Tooltip: |-
+                                                        =With({r: LookUp(colDshDaily, d = ThisItem.d && true)}, Text(ThisItem.d, "dd/mm/yyyy") & ": " & (If(IsBlank(r) || r.rp = 0, "ingen accepterede SMS-svar", r.rp & If(r.rp = 1, " accepteret SMS-svar", " accepterede SMS-svar"))))
+                                                      Fill: =RGBA(0,0,0,0)
+                                                      HoverFill: =varT.overlayHover
+                                                      PressedFill: =varT.overlayHover
+                                                      BorderColor: =RGBA(0,0,0,0)
+                                                      HoverBorderColor: =RGBA(0,0,0,0)
+                                                      FocusedBorderColor: =RGBA(0,0,0,0)
+                                                      FocusedBorderThickness: =0
+                                                      BorderThickness: =0
+                                                      DisabledFill: =RGBA(0,0,0,0)
+                                                      DisabledBorderColor: =RGBA(0,0,0,0)
+                                                      RadiusTopLeft: =4
+                                                      RadiusTopRight: =4
+                                                      RadiusBottomLeft: =4
+                                                      RadiusBottomRight: =4
+                                                      X: =0
+                                                      Y: =0
+                                                      Width: =Parent.TemplateWidth
+                                                      Height: =Parent.TemplateHeight
+                                                      TabIndex: =-1
                                     - dshVolEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -4820,6 +4987,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - dshQGal:
                                         Control: Gallery@2.15.0
                                         Variant: Vertical
@@ -4875,14 +5043,15 @@ Screens:
                                                 PaddingBottom: =0
                                                 X: =26
                                                 Y: =0
-                                                Width: =(Parent.TemplateWidth - 12) - 140
+                                                Width: =(Parent.TemplateWidth - 20) - 166
                                                 Height: =44
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                           - dshQGalVal:
                                               Control: Label@2.5.1
                                               Properties:
                                                 Text: |-
-                                                  =Text(ThisItem.av, "[$-en-US]0.00", "da-DK") & " · " & ThisItem.rn & " vurd."
+                                                  =Text(ThisItem.av, "[$-en-US]0.00", "da-DK") & " · " & ThisItem.rn & " målinger"
                                                 Color: =varT.warn
                                                 Size: =10.2
                                                 Font: |-
@@ -4893,12 +5062,13 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 PaddingBottom: =0
-                                                X: =(Parent.TemplateWidth - 12) - 112
+                                                X: =(Parent.TemplateWidth - 20) - 136
                                                 Y: =0
-                                                Width: =112
+                                                Width: =136
                                                 Height: =44
                                                 Align: =Align.Right
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - dshQEmpty:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout

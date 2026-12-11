@@ -315,6 +315,7 @@ Screens:
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                               TabIndex: =-1
+                              Tooltip: =Self.Text
                         - fbNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -571,6 +572,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - fbHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1413,6 +1415,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                         - fbErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1740,6 +1743,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbK1Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1761,6 +1765,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - fbK2:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1891,6 +1896,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbK2Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1912,6 +1918,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - fbK3:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2042,6 +2049,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbK3Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2063,6 +2071,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - fbK4:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2193,6 +2202,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbK4Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2214,6 +2224,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - fbK5:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2344,11 +2355,12 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbK5Sub:
                                         Control: Label@2.5.1
                                         Properties:
                                           Text: |-
-                                            =If(!locLoaded, "Henter data…", "Vognmænd med ≥ " & varCfg.QualityMinReplies & " vurd. og snit < " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK"))
+                                            =If(!locLoaded, "Henter data…", "Vognmænd med ≥ " & varCfg.QualityMinReplies & " tilfredshedsmålinger og snit < " & Text(varCfg.QualityThreshold, "[$-en-US]0.00", "da-DK"))
                                           Color: =varT.muted
                                           Size: =9.3
                                           Font: |-
@@ -2365,6 +2377,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - fbK6:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -2495,6 +2508,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbK6Sub:
                                         Control: Label@2.5.1
                                         Properties:
@@ -2516,6 +2530,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                         - fbTblCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -2808,6 +2823,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - fbTblHead:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -2842,9 +2858,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.0
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.0
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.13
+                                          Width: =(Parent.Width - 32 - 20) * 0.13
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -2863,9 +2879,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.13
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.13
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.09
+                                          Width: =(Parent.Width - 32 - 20) * 0.09
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -2884,9 +2900,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.22
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.22
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.12
+                                          Width: =(Parent.Width - 32 - 20) * 0.12
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -2905,9 +2921,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.34
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.34
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.13
+                                          Width: =(Parent.Width - 32 - 20) * 0.13
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -2926,9 +2942,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.47
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.47
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.09
+                                          Width: =(Parent.Width - 32 - 20) * 0.09
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -2947,9 +2963,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.56
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.56
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.06
+                                          Width: =(Parent.Width - 32 - 20) * 0.06
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -2968,9 +2984,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.62
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.62
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.07
+                                          Width: =(Parent.Width - 32 - 20) * 0.07
                                           Height: =32
                                           Align: =Align.Center
                                           TabIndex: =-1
@@ -2989,9 +3005,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.69
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.69
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.21
+                                          Width: =(Parent.Width - 32 - 20) * 0.21
                                           Height: =32
                                           Align: =Align.Left
                                           TabIndex: =-1
@@ -3010,9 +3026,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =16 + (Parent.Width - 32 - 12) * 0.9
+                                          X: =16 + (Parent.Width - 32 - 20) * 0.9
                                           Y: =0
-                                          Width: =(Parent.Width - 32 - 12) * 0.1
+                                          Width: =(Parent.Width - 32 - 20) * 0.1
                                           Height: =32
                                           Align: =Align.Right
                                           TabIndex: =-1
@@ -3064,7 +3080,7 @@ Screens:
                                           BorderThickness: =0
                                           X: =4
                                           Y: =2
-                                          Width: =(Parent.TemplateWidth - 12) - 8
+                                          Width: =(Parent.TemplateWidth - 20) - 8
                                           Height: =Parent.TemplateHeight - 4
                                     - fbTblSep:
                                         Control: Rectangle@2.3.0
@@ -3072,7 +3088,7 @@ Screens:
                                           Fill: =varT.border
                                           X: =12
                                           Y: =Parent.TemplateHeight - 1
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =1
                                           TabIndex: =-1
                                           AccessibleLabel: |-
@@ -3091,9 +3107,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.0
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.0
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.13 - 6
                                           Height: =40
                                           Align: =Align.Left
                                           Visible: |-
@@ -3116,9 +3132,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.13
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.13
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.09 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.09 - 6
                                           Height: =40
                                           Align: =Align.Left
                                           Visible: |-
@@ -3142,9 +3158,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.22
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.22
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.12 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.12 - 6
                                           Height: =40
                                           Align: =Align.Left
                                           Visible: |-
@@ -3167,9 +3183,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.34
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.34
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.13 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.13 - 6
                                           Height: =40
                                           Align: =Align.Left
                                           Visible: |-
@@ -3191,9 +3207,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.47
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.47
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.09 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.09 - 6
                                           Height: =40
                                           Align: =Align.Left
                                           Visible: |-
@@ -3216,9 +3232,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.56
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.56
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.06 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.06 - 6
                                           Height: =40
                                           Align: =Align.Left
                                           Visible: |-
@@ -3241,7 +3257,7 @@ Screens:
                                           BorderThickness: =0
                                           Width: =44
                                           Height: =24
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.62 + (((Parent.TemplateWidth - 12) - 24) * 0.07 - 44) / 2
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.62 + (((Parent.TemplateWidth - 20) - 24) * 0.07 - 44) / 2
                                           Y: =8
                                           Visible: |-
                                             =Parent.TemplateWidth >= 760
@@ -3268,6 +3284,7 @@ Screens:
                                                 Width: =Parent.Width
                                                 Height: =Parent.Height
                                                 TabIndex: =-1
+                                                Tooltip: =Self.Text
                                     - fbTblC7:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3283,9 +3300,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.69
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.69
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.21 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.21 - 6
                                           Height: =40
                                           Align: =Align.Left
                                           Visible: |-
@@ -3309,9 +3326,9 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           PaddingBottom: =0
-                                          X: =12 + ((Parent.TemplateWidth - 12) - 24) * 0.9
+                                          X: =12 + ((Parent.TemplateWidth - 20) - 24) * 0.9
                                           Y: =0
-                                          Width: =((Parent.TemplateWidth - 12) - 24) * 0.1 - 6
+                                          Width: =((Parent.TemplateWidth - 20) - 24) * 0.1 - 6
                                           Height: =40
                                           Align: =Align.Right
                                           Visible: |-
@@ -3337,11 +3354,12 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =6
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =22
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 760)
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbTblN2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3359,11 +3377,12 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =28
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =18
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 760)
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbTblN3:
                                         Control: Label@2.5.1
                                         Properties:
@@ -3381,12 +3400,13 @@ Screens:
                                           PaddingBottom: =0
                                           X: =12
                                           Y: =48
-                                          Width: =(Parent.TemplateWidth - 12) - 24
+                                          Width: =(Parent.TemplateWidth - 20) - 24
                                           Height: =20
                                           Visible: |-
                                             =!(Parent.TemplateWidth >= 760)
                                           Wrap: =false
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbTblHit:
                                         Control: Classic/Button@2.2.0
                                         Properties:
@@ -3417,7 +3437,7 @@ Screens:
                                           RadiusBottomRight: =10
                                           X: =4
                                           Y: =2
-                                          Width: =(Parent.TemplateWidth - 12) - 8
+                                          Width: =(Parent.TemplateWidth - 20) - 8
                                           Height: =Parent.TemplateHeight - 4
                               - fbTblEmpty:
                                   Control: GroupContainer@1.5.0
@@ -3692,6 +3712,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                         - fbPnlClose:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -3842,6 +3863,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                         - fbPnlErr:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -3973,6 +3995,7 @@ Screens:
                                           Width: =Parent.Width
                                           Height: =Parent.Height
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - fbPnlRatingTxt:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -4019,6 +4042,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                                     - fbPnlRatingT2:
                                         Control: Label@2.5.1
                                         Properties:
@@ -4039,6 +4063,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                         - fbPnlComment:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -5444,6 +5469,7 @@ Screens:
                                           LayoutMinWidth: =0
                                           LayoutMinHeight: =0
                                           TabIndex: =-1
+                                          Tooltip: =Self.Text
                               - fbPnlR15:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout

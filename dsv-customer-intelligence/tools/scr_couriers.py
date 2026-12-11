@@ -1,7 +1,7 @@
 """scrCouriers — Vognmænd: courier performance list + dedicated detail view."""
 from pa import (box, mbox, lbl, icon, btn, gallery, hidden_button, datepicker, dropdown, wrap_height, Ctl, IMAGE,
                 ghost_overlay)
-from shell import (FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
+from shell import (chart_hover, FIELD_H, build_screen, kpi_card, card, banner, loading_banner, empty_state, field, progress, icon_tile,
                    badge)
 from fx import (ROUTE, INT, AVG, PCT, DATE, DT, RATING, load_stats, area_chart, donut, RATING_TONE, report_request)
 from scr_dashboard import two_col
@@ -483,8 +483,9 @@ def dist_card():
 
 def daily_card():
     return card(f"{P}DDay", "Daglig tilfredshed", "trend", [
-        Ctl(f"{P}DDayImg", IMAGE, {"Image": area_chart("colVgnDDaily"), "ImagePosition": "ImagePosition.Fit",
-                                   "FillPortions": "1", "Visible": "CountRows(Filter(colVgnDDaily, rn > 0)) > 0"}),
+        chart_hover(f"{P}DDay", area_chart("colVgnDDaily"), "colVgnDDaily",
+                    f'If(IsBlank(r), "ingen tilfredshedsmålinger", "snit " & {AVG("r.rs / r.rn")} & " · " & r.rn & " tilfredshedsmålinger")',
+                    "CountRows(Filter(colVgnDDaily, rn > 0)) > 0", filt="rn > 0"),
         empty_state(f"{P}DDayEmpty", "CountRows(Filter(colVgnDDaily, rn > 0)) = 0", '"Ingen tilfredshedsmålinger"',
                     '"Dage uden tilfredshedsmålinger vises ikke som 0."', "trend"),
     ], 280, minw=420, FillPortions="2", subtitle='"Kilde: Delivery Statistics"')
@@ -499,10 +500,11 @@ def routes_card():
             lbl(f"{P}DRtAvg", f'If(ThisItem.rn = 0, "–", {AVG(avg)})', "varT.text", 13, "FontWeight.Semibold",
                 X="Parent.TemplateWidth - 96", Y="4", Width="96", Height="22", Align="Align.Right"),
             progress(f"{P}DRtBar", f"{avg} / 5", RATING_TONE(avg), 6, X="0", Y="32", Width="Parent.TemplateWidth * 0.5"),
-            lbl(f"{P}DRtMeta", f'{INT("ThisItem.tt")} & " stop · " & {INT("ThisItem.cp")} & " gennemf. · " & '
-                               f'{INT("ThisItem.rn")} & " vurd."', "varT.muted", 11,
+            lbl(f"{P}DRtMeta", f'{INT("ThisItem.tt")} & " stop · " & {INT("ThisItem.rn")} & " målinger"', "varT.muted", 11,
                 X="Parent.TemplateWidth * 0.5 + 8", Y="26", Width="Parent.TemplateWidth * 0.5 - 8", Height="20",
-                Align="Align.Right"),
+                Align="Align.Right",
+                Tooltip=f'{INT("ThisItem.tt")} & " stop · " & {INT("ThisItem.cp")} & " gennemførte · " & '
+                        f'{INT("ThisItem.rn")} & " tilfredshedsmålinger"'),
         ], FillPortions="1"),
         empty_state(f"{P}DRtEmpty", "CountRows(colVgnDRoutes) = 0", '"Ingen ruter"', '"Ingen ruter i perioden."', "route"),
     ], 280, minw=320)
@@ -521,9 +523,9 @@ def bonus_card():
                 Width="220", Height="44"),
             progress(f"{P}DBonBar", "ThisItem.rn / varCfg.BonusMinReplies",
                      "If(ThisItem.rn >= varCfg.BonusMinReplies && ThisItem.rs / ThisItem.rn > varCfg.BonusThreshold, varT.ok, varT.accent)",
-                     8, X="226", Y="18", Width="Parent.TemplateWidth - 226 - 120"),
-            lbl(f"{P}DBonVal", 'ThisItem.rn & " / " & varCfg.BonusMinReplies & " vurd."', "varT.text2", 11,
-                X="Parent.TemplateWidth - 114", Y="0", Width="114", Height="44", Align="Align.Right"),
+                     8, X="226", Y="18", Width="Parent.TemplateWidth - 226 - 130"),
+            lbl(f"{P}DBonVal", 'ThisItem.rn & " / " & varCfg.BonusMinReplies & " målinger"', "varT.text2", 11,
+                X="Parent.TemplateWidth - 124", Y="0", Width="124", Height="44", Align="Align.Right"),
         ], FillPortions="1"),
     ], 280, minw=320)
 

@@ -96,6 +96,28 @@ def kpi_card(name, icon_key, title, value_expr, sub_expr, tone="accent", tooltip
         FillPortions="1", LayoutMinWidth="150", Height=str(KPI_H), shadow="DropShadow.None")
 
 
+def chart_hover(name, image_expr, src, tip, visible, filt="true", date_col="d"):
+    """Chart image + a transparent strip of hover cells, one per calendar day, on the chart's slots
+    (fx.area_chart / column_chart: plot area from x = 34 to width - 16, slot k centred on day k).
+    An SVG image has no hover of its own, so the cells carry the tooltip (tip: Power Fx over `r`, the day's
+    row, and ThisItem.d; r is blank on days without data) and highlight the day under the mouse."""
+    name += "Chart"  # the card itself carries the plain name
+    pts = f"Filter({src}, {filt})"
+    slots = f"Max(1, DateDiff(Min({pts}, {date_col}), Max({pts}, {date_col}), TimeUnit.Days) + 1)"
+    return mbox(name, [
+        Ctl(name + "Img", "Image@2.2.3", {"Image": image_expr, "ImagePosition": "ImagePosition.Fit",
+                                          "X": "0", "Y": "0", "Width": "Parent.Width", "Height": "Parent.Height"}),
+        gallery(name + "Hov", f"ForAll(Sequence({slots}, 0), {{d: DateAdd(Min({pts}, {date_col}), Value, TimeUnit.Days)}})",
+                f"Self.Width / {slots}", [
+            ghost_overlay(name + "Cell", "false",
+                          f"With({{r: LookUp({src}, {date_col} = ThisItem.d && {filt})}}, "
+                          f'Text(ThisItem.d, "dd/mm/yyyy") & ": " & ({tip}))', 4,
+                          Width="Parent.TemplateWidth", Height="Parent.TemplateHeight", TabIndex="-1"),
+        ], variant="Horizontal", ShowScrollbar="false", X="34", Y="8", Width="Parent.Width - 50",
+            Height="Parent.Height - 30"),
+    ], FillPortions="1", Visible=visible)
+
+
 def card(name, title, icon_key, children, height, minw=None, actions=None, subtitle=None, **kw):
     """Section card with icon header."""
     header_children = [
@@ -422,7 +444,7 @@ def _literal_text(expr):
     return m.group(1) if m else None
 
 
-SCROLLBAR_LANE = 12  # px kept free at the right of scrolling galleries (the scrollbar covered right-aligned text)
+SCROLLBAR_LANE = 20  # px kept free at the right of scrolling galleries (12 px still let the scrollbar cover the last digit, 11/12/2026)
 
 
 def _scrollbar_lane(children):
@@ -470,6 +492,12 @@ def apply_accessibility(ctls, title="Indhold"):
                             child_title = txt
         if t in ("Label", "Image", "Rectangle"):
             props.setdefault("TabIndex", "-1")
+        if t == "Label" and "Tooltip" not in props and props.get("Wrap") != "true" and props.get("AutoHeight") != "true":
+            # A one-line label is cut off when the window is narrow: hovering shows the full text.
+            txt = props.get("Text", "")
+            lit = _literal_text(txt)
+            if txt and (lit is None or len(lit) > 24):
+                props["Tooltip"] = "Self.Text"
         if t == "Image":
             if "AccessibleLabel" not in props:
                 if props.get("Tooltip"):

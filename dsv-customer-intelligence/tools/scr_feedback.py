@@ -200,7 +200,7 @@ def kpis():
                  f'If(Coalesce(locKComp, 0) = 0, "Ingen bekræftede stop i statistikken", "af " & {INT("locKComp")} & " bekræftede stop")',
                  "info", '"Accepterede svar / bekræftede gennemførte stop fra Delivery Statistics"'),
         kpi_card(f"{P}K5", "alert", "Kvalitetssignaler", INT("locKFlags"),
-                 f'"Vognmænd med ≥ " & varCfg.QualityMinReplies & " vurd. og snit < " & {AVG("varCfg.QualityThreshold")}',
+                 f'"Vognmænd med ≥ " & varCfg.QualityMinReplies & " tilfredshedsmålinger og snit < " & {AVG("varCfg.QualityThreshold")}',
                  "warn"),
         kpi_card(f"{P}K6", "message", "Svar med tekst", INT("locKText"),
                  '"Svar hvor parseren har udskilt en kommentar"', "info"),

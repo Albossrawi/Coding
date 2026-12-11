@@ -310,6 +310,7 @@ Screens:
                               Height: =38
                               Visible: =(varSideOpen && App.Width >= 768)
                               TabIndex: =-1
+                              Tooltip: =Self.Text
                         - setNavHit:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -571,6 +572,7 @@ Screens:
                                     LayoutMinWidth: =0
                                     LayoutMinHeight: =0
                                     TabIndex: =-1
+                                    Tooltip: =Self.Text
                               - setHdrTitle:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1451,6 +1453,7 @@ Screens:
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
                                                             TabIndex: =-1
+                                                            Tooltip: =Self.Text
                                           - setBMonthR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -1460,7 +1463,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -1656,7 +1659,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -1783,7 +1786,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -1911,7 +1914,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -2062,7 +2065,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.End
                                                 LayoutGap: =8
                                                 PaddingTop: =2
-                                                PaddingRight: =2
+                                                PaddingRight: =6
                                                 PaddingBottom: =2
                                                 PaddingLeft: =2
                                                 Fill: =RGBA(0,0,0,0)
@@ -2376,6 +2379,7 @@ Screens:
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
                                                             TabIndex: =-1
+                                                            Tooltip: =Self.Text
                                           - setRefOn:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2385,7 +2389,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -2504,7 +2508,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -2654,7 +2658,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.End
                                                 LayoutGap: =8
                                                 PaddingTop: =2
-                                                PaddingRight: =2
+                                                PaddingRight: =6
                                                 PaddingBottom: =2
                                                 PaddingLeft: =2
                                                 Fill: =RGBA(0,0,0,0)
@@ -2952,6 +2956,7 @@ Screens:
                                                             Width: =Parent.Width
                                                             Height: =Parent.Height
                                                             TabIndex: =-1
+                                                            Tooltip: =Self.Text
                                           - setQMinR:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
@@ -2961,7 +2966,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -3088,7 +3093,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.Start
                                                 LayoutGap: =16
                                                 PaddingTop: =0
-                                                PaddingRight: =0
+                                                PaddingRight: =6
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 Fill: =RGBA(0,0,0,0)
@@ -3261,7 +3266,7 @@ Screens:
                                                 LayoutJustifyContent: =LayoutJustifyContent.End
                                                 LayoutGap: =8
                                                 PaddingTop: =2
-                                                PaddingRight: =2
+                                                PaddingRight: =6
                                                 PaddingBottom: =2
                                                 PaddingLeft: =2
                                                 Fill: =RGBA(0,0,0,0)
@@ -3811,6 +3816,7 @@ Screens:
                                                       LayoutMinWidth: =0
                                                       LayoutMinHeight: =0
                                                       TabIndex: =-1
+                                                      Tooltip: =Self.Text
                                                 - setS5V:
                                                     Control: Label@2.5.1
                                                     Properties:
